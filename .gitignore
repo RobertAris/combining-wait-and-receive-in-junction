@@ -1,0 +1,23 @@
+# macOS metadata
+.DS_Store
+
+# Local authentication/environment values; examples may be committed.
+.env
+.env.*
+!.env.example
+
+# Build and interpreter output
+/build/
+/cmake-build-*/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Disposable local work only. Raw research data/logs are NOT globally ignored.
+/tmp/
+/scratch/
+# Reconstructible upstream checkout; its revision is recorded in junction.lock.json.
+/vendor/junction/
+/worktrees/
+/updates/*_share.html
+~$*.docx

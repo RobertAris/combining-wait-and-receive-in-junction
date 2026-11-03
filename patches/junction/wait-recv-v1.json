@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "base_revision": "306b7d1b428b884c5b5bfe0461459e0570800eea",
+  "branch": "wait-recv-v1",
+  "patch_sha256": "3b3c675b1d1689d4b4a67125aaa9af0ae04c483df71fb5a2947f8189fb49f8c8",
+  "status": "Source prototype; native Linux build/runtime validation pending.",
+  "files": {
+    "junction/net/CMakeLists.txt": "c18c2838190a7c1e15f9b081122ea6f17d8ccc2952690c1375197e3adc7bd8c1",
+    "junction/net/tcp_socket.h": "3437f982b13a4ba70398a7f7d52c814e3690d03b0c6d47bf27194de35ff2e6d8",
+    "junction/net/wait_recv.cc": "35ff0315874e7b03862210779de370d82706189e880f8f841bde76909e7ca500",
+    "junction/net/wait_recv.h": "9db18d80f2ef419da307dcaca7bfb28b42cb53f8b18355f063e95b8f4e9aa68f",
+    "junction/net/wait_recv_core.h": "0f3f8e260afd8a6a2a12414d60828b8c620a8cf634ba7326daf4e718dfe720bc",
+    "junction/net/wait_recv_core_test.cc": "bca56dfb19db883597f194193bba94a6c6a911b564c89b679a1f62de747fad7d",
+    "junction/net/wait_recv_test.cc": "a928f5957b5709da06b3125c5de0b7ae1889dfe8f7b969aefb26f531ccb1532c",
+    "junction/syscall/systbl.h": "fa01b528b1ef7769a2d47d4acf2a856e633b4bb1d49e73527cecb57db83e4329",
+    "junction/syscall/systbl.py": "cd2fa7cb81767c82a00ce2f3b4e8a28ac93b823b5b7a94db0741c03d5dd8b5ed"
+  }
+}

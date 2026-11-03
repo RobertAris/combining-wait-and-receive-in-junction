@@ -1,0 +1,1314 @@
+diff --git a/junction/net/CMakeLists.txt b/junction/net/CMakeLists.txt
+index a47a25b..75f26d6 100644
+--- a/junction/net/CMakeLists.txt
++++ b/junction/net/CMakeLists.txt
+@@ -7,6 +7,7 @@ add_library(net
+   netlink.cc
+   socket.cc
+   unix_socket.cc
++  wait_recv.cc
+ )
+ 
+ target_link_libraries(net
+@@ -51,3 +52,14 @@ target_link_libraries(udp_socket_test
+   "$<LINK_LIBRARY:WHOLE_ARCHIVE,gtest_main>"
+ )
+ test_bin(udp_socket_test "$<TARGET_FILE:udp_socket_test>")
++
++# Portable queue/deadline policy tests use the same core as the native backend.
++add_executable(wait_recv_core_test wait_recv_core_test.cc)
++test_bin_native(wait_recv_core_test "$<TARGET_FILE:wait_recv_core_test>")
++
++# The public native gateway is intentionally available only inside Junction.
++add_executable(wait_recv_test wait_recv_test.cc)
++target_link_libraries(wait_recv_test
++  "$<LINK_LIBRARY:WHOLE_ARCHIVE,gtest_main>"
++)
++test_bin_junction(wait_recv_test "$<TARGET_FILE:wait_recv_test>")
+diff --git a/junction/net/tcp_socket.h b/junction/net/tcp_socket.h
+index da7eb71..dc9fec9 100644
+--- a/junction/net/tcp_socket.h
++++ b/junction/net/tcp_socket.h
+@@ -27,6 +27,10 @@ class TCPSocket : public IPSocket {
+ 
+   ~TCPSocket() = default;
+ 
++  [[nodiscard]] bool IsConnected() const {
++    return state_ == SocketState::kSockConnected;
++  }
++
+   Status<void> Bind(const SockAddrPtr addr) override {
+     if (unlikely(state_ != SocketState::kSockUnbound)) return MakeError(EINVAL);
+     Status<netaddr> na = addr.ToNetAddr();
+diff --git a/junction/net/wait_recv.cc b/junction/net/wait_recv.cc
+new file mode 100644
+index 0000000..468f801
+--- /dev/null
++++ b/junction/net/wait_recv.cc
+@@ -0,0 +1,239 @@
++// Copied-buffer native wait-and-receive prototype. See wait_recv.h for scope.
++#include "junction/net/wait_recv.h"
++
++#include <algorithm>
++#include <limits>
++#include <map>
++#include <memory>
++#include <new>
++#include <span>
++
++#include "junction/base/error.h"
++#include "junction/bindings/timer.h"
++#include "junction/fs/file.h"
++#include "junction/kernel/proc.h"
++#include "junction/net/tcp_socket.h"
++#include "junction/net/wait_recv_core.h"
++
++namespace junction {
++namespace {
++
++// Registration/API calls belong to one Junction thread. Network notifications
++// can run concurrently, so only queue state is protected by lock_. The lock
++// order is PollSource -> lock_; never call receive/Attach/Detach under lock_.
++class WaitRecvSet final : public File {
++ public:
++  explicit WaitRecvSet(size_t byte_budget)
++      : File(FileType::kSpecial, 0, FileMode::kRead),
++        owner_(thread_self()), process_(&myproc()), byte_budget_(byte_budget) {}
++
++  ~WaitRecvSet() override {
++    while (!registrations_.empty()) Remove(registrations_.begin()->first);
++  }
++
++  bool IsOwner() const {
++    return thread_self() == owner_ && &myproc() == process_;
++  }
++
++  long Add(int fd, void *buffer, size_t capacity, uint64_t user_data) {
++    if (!buffer || capacity == 0 ||
++        capacity > static_cast<size_t>(std::numeric_limits<int64_t>::max()))
++      return -EINVAL;
++    uintptr_t begin = reinterpret_cast<uintptr_t>(buffer);
++    if (capacity > std::numeric_limits<uintptr_t>::max() - begin) return -EINVAL;
++    if (registrations_.contains(fd)) return -EEXIST;
++
++    auto file = myproc().get_file_table().Dup(fd);
++    if (!file) return -EBADF;
++    if (!most_derived_cast<TCPSocket>(file.get())) return -ENOTSOCK;
++    auto socket = std::static_pointer_cast<TCPSocket>(std::move(file));
++    if (!socket->IsConnected()) return -ENOTCONN;
++    for (const auto &[unused, other] : registrations_) {
++      if (other->socket.get() == socket.get()) return -EEXIST;
++      // Distinct connections must not overwrite one another's receive buffers.
++      uintptr_t other_begin = reinterpret_cast<uintptr_t>(other->buffer.data());
++      if (begin < other_begin + other->buffer.size() &&
++          other_begin < begin + capacity)
++        return -EINVAL;
++    }
++
++    auto registration = std::make_unique<Registration>(
++        *this, std::move(socket), buffer, capacity, user_data);
++    Registration &r = *registration;
++    registrations_.emplace(fd, std::move(registration));
++    // Attach immediately reports any existing readiness through the callback.
++    r.socket->get_poll_source().Attach(r.observer);
++    return 0;
++  }
++
++  long Remove(int fd) {
++    auto it = registrations_.find(fd);
++    if (it == registrations_.end()) return -ENOENT;
++    Registration &r = *it->second;
++    // Detach waits out any callback before the registration is freed.
++    r.observer.Detach();
++    {
++      rt::SpinGuard guard(lock_);
++      queue_.Remove(r);
++    }
++    registrations_.erase(it);
++    return 0;
++  }
++
++  long Wait(junction_wait_recv_result *results, size_t capacity,
++            int64_t timeout_us) {
++    if (!results) return -EFAULT;
++    if (capacity == 0 || capacity > JUNCTION_WAIT_RECV_MAX_RESULTS ||
++        timeout_us < -1)
++      return -EINVAL;
++
++    detail::WaitRecvDeadline deadline(timeout_us, Time::Now().Microseconds());
++    bool expired = false;
++    // Set expired even when the owner is receiving rather than parked. The
++    // absolute deadline is also checked before parking; stale events cannot
++    // restart the timeout or lose a timer wakeup.
++    rt::Timer timer([this, &expired] {
++      rt::SpinGuard guard(lock_);
++      expired = true;
++      waker_.Wake();
++    });
++    if (timeout_us > 0) timer.Start(Duration(timeout_us));
++
++    struct FinishBatch {
++      WaitRecvSet &set;
++      ~FinishBatch() {
++        rt::SpinGuard guard(set.lock_);
++        set.queue_.EndBatch();
++      }
++    } finish{*this};
++
++    size_t count = 0;
++    while (true) {
++      detail::WaitRecvNode *node;
++      {
++        rt::SpinGuard guard(lock_);
++        node = queue_.Take();
++      }
++      if (node) {
++        auto &r = static_cast<Registration &>(*node);
++        auto received = r.socket->ReadFrom(
++            r.buffer.first(std::min(byte_budget_, r.buffer.size())),
++            SockAddrPtr{}, false, true);
++        int error = received ? 0 : received.error().code();
++        bool stale = error == EAGAIN || error == EWOULDBLOCK;
++        bool interrupted = error == EINTR || error == ERESTARTSYS ||
++                           error == ERESTARTNOINTR || error == ERESTARTNOHAND;
++        bool terminal = !stale && !interrupted && (!received || *received == 0);
++        {
++          rt::SpinGuard guard(lock_);
++          queue_.Complete(r, terminal, stale);
++        }
++        if (interrupted) return count ? static_cast<long>(count) : -EINTR;
++        if (!stale) {
++          // Per-connection terminal failures are records, not call failures.
++          int64_t value = received ? static_cast<int64_t>(*received)
++                                   : -(error >= ERESTARTSYS ? EIO : error);
++          results[count++] = {r.user_data, value};
++          if (count == capacity) return count;
++        }
++        continue;
++      }
++
++      // Return immediately after useful work; never wait to fill a batch.
++      if (count) return count;
++      {
++        rt::SpinGuard guard(lock_);
++        queue_.EndBatch();
++        if (timeout_us == 0 || expired ||
++            deadline.Expired(Time::Now().Microseconds()))
++          return 0;
++        if (!queue_.Empty()) continue;
++        if (!rt::WaitInterruptible(lock_, waker_, [this, &expired, &deadline] {
++              return !queue_.Empty() || expired ||
++                     deadline.Expired(Time::Now().Microseconds());
++            }))
++          return -EINTR;
++      }
++    }
++    // timer cancellation/destruction occurs after all queue-lock scopes exit.
++  }
++
++ private:
++  struct Registration : detail::WaitRecvNode {
++    Registration(WaitRecvSet &set, std::shared_ptr<TCPSocket> socket,
++                 void *buffer, size_t capacity, uint64_t user_data)
++        : socket(std::move(socket)),
++          buffer(static_cast<std::byte *>(buffer), capacity),
++          user_data(user_data),
++          observer([this, &set](unsigned int events) {
++            rt::SpinGuard guard(set.lock_);
++            set.queue_.Notify(*this,
++                              events & (kPollIn | kPollErr | kPollHUp | kPollRDHUp));
++            if (!set.queue_.Empty()) set.waker_.Wake();
++          }) {}
++
++    std::shared_ptr<TCPSocket> socket;
++    std::span<std::byte> buffer;
++    uint64_t user_data;
++    Poller observer;
++  };
++
++  thread_t *owner_;
++  Process *process_;
++  size_t byte_budget_;
++  rt::Spin lock_;
++  rt::ThreadWaker waker_;
++  detail::WaitRecvReadyQueue queue_;
++  std::map<int, std::unique_ptr<Registration>> registrations_;
++};
++
++Status<std::shared_ptr<WaitRecvSet>> GetWaitRecvSet(int fd) {
++  auto file = myproc().get_file_table().Dup(fd);
++  if (!file) return MakeError(EBADF);
++  if (!most_derived_cast<WaitRecvSet>(file.get())) return MakeError(EINVAL);
++  auto set = std::static_pointer_cast<WaitRecvSet>(std::move(file));
++  if (!set->IsOwner()) return MakeError(EPERM);
++  return set;
++}
++
++}  // namespace
++
++int64_t DispatchWaitRecv(int64_t operation, int64_t a1, int64_t a2,
++                         int64_t a3, int64_t a4, int64_t a5) {
++  try {
++    if (operation == JUNCTION_WAIT_RECV_CREATE) {
++      if (a1 <= 0) return -EINVAL;
++      return myproc().get_file_table().Insert(
++          std::make_shared<WaitRecvSet>(static_cast<size_t>(a1)), true);
++    }
++    if (a1 < 0 || a1 > std::numeric_limits<int>::max()) return -EBADF;
++    auto set = GetWaitRecvSet(static_cast<int>(a1));
++    if (!set) return MakeCError(set);
++    switch (operation) {
++      case JUNCTION_WAIT_RECV_ADD:
++        if (a2 < 0 || a2 > std::numeric_limits<int>::max()) return -EBADF;
++        if (a4 <= 0) return -EINVAL;
++        return (*set)->Add(static_cast<int>(a2), reinterpret_cast<void *>(a3),
++                           static_cast<size_t>(a4), static_cast<uint64_t>(a5));
++      case JUNCTION_WAIT_RECV_REMOVE:
++        if (a2 < 0 || a2 > std::numeric_limits<int>::max()) return -EBADF;
++        return (*set)->Remove(static_cast<int>(a2));
++      case JUNCTION_WAIT_RECV_WAIT:
++        if (a3 <= 0 || a3 > JUNCTION_WAIT_RECV_MAX_RESULTS) return -EINVAL;
++        return (*set)->Wait(reinterpret_cast<junction_wait_recv_result *>(a2),
++                            static_cast<size_t>(a3), a4);
++      default:
++        return -EINVAL;
++    }
++  } catch (const std::bad_alloc &) {
++    return -ENOMEM;
++  }
++}
++
++}  // namespace junction
++
++extern "C" int64_t junction_wait_recv_dispatch(int64_t operation, int64_t a1,
++                                               int64_t a2, int64_t a3,
++                                               int64_t a4, int64_t a5) {
++  return junction::DispatchWaitRecv(operation, a1, a2, a3, a4, a5);
++}
+diff --git a/junction/net/wait_recv.h b/junction/net/wait_recv.h
+new file mode 100644
+index 0000000..5cbf0fe
+--- /dev/null
++++ b/junction/net/wait_recv.h
+@@ -0,0 +1,98 @@
++// wait_recv.h - experimental copied-buffer native Junction interface.
++#pragma once
++
++#include <stddef.h>
++#include <stdint.h>
++
++// Private prototype ABI, not Linux system-call numbers. These must agree with
++// the Junction binary loading the application. There is no Linux fallback or
++// runtime discovery: calling the native functions outside Junction is invalid.
++enum {
++  JUNCTION_WAIT_RECV_CREATE = 0,
++  JUNCTION_WAIT_RECV_ADD = 1,
++  JUNCTION_WAIT_RECV_REMOVE = 2,
++  JUNCTION_WAIT_RECV_WAIT = 3,
++  JUNCTION_WAIT_RECV_MAX_RESULTS = 8,
++  JUNCTION_WAIT_RECV_DISPATCH_SLOT = 511,
++  JUNCTION_WAIT_RECV_GATEWAY_SLOT = 453
++};
++
++struct junction_wait_recv_result {
++  uint64_t user_data;
++  // Positive: copied bytes. Zero: EOF. Negative: Linux errno for this socket.
++  int64_t result;
++};
++
++// All calls on a set, including closing it, belong to its creating thread.
++// Buffers remain valid and unchanged in address/capacity until removal. Remove
++// a socket before closing it. A socket has one reader; concurrent recv is not
++// supported. Returned data is owned by the caller and needs no release call.
++//
++// Each call returns a nonnegative value on success or a negative Linux errno;
++// errno is not modified. create returns a set fd (destroy with ordinary close),
++// add/remove return zero, and wait returns the number of result records.
++// timeout_us: -1 means infinite, 0 means poll, positive means a relative timeout.
++// wait never waits to fill a batch and returns at most one record per socket.
++// EOF/errors are reported once; the registration is then silent until removed.
++// Buffers for different registrations must not overlap, and the output record
++// array must not overlap any receive buffer. Do not access buffers during wait.
++// Register only connected TCP sockets. Fork/exec/snapshot and cross-thread
++// close/reconfiguration of an active set are outside this prototype's contract.
++
++#if defined(__linux__) && defined(__x86_64__)
++
++#if defined(__cplusplus)
++static_assert(sizeof(long) == 8 && sizeof(void *) == 8);
++static_assert(sizeof(struct junction_wait_recv_result) == 16);
++#else
++_Static_assert(sizeof(long) == 8 && sizeof(void *) == 8, "LP64 ABI required");
++_Static_assert(sizeof(struct junction_wait_recv_result) == 16,
++               "wait_recv result ABI must be 16 bytes");
++#endif
++
++static inline long junction_wait_recv_call(long op, long a1, long a2, long a3,
++                                           long a4, long a5) {
++  // Reuse the existing context gateway: it saves the entry frame, marks the
++  // thread in-kernel and handles signals on return. Junction rewires slot 453
++  // to its stack-switching entry when that mode is enabled.
++  typedef long (*entry_fn)(long, long, long, long, long, long, long);
++  const entry_fn *table = (const entry_fn *)(uintptr_t)0x200000UL;
++  return table[JUNCTION_WAIT_RECV_GATEWAY_SLOT](
++      op, a1, a2, a3, a4, a5, JUNCTION_WAIT_RECV_DISPATCH_SLOT);
++}
++
++static inline long junction_wait_recv_create(size_t byte_budget) {
++  return junction_wait_recv_call(JUNCTION_WAIT_RECV_CREATE, (long)byte_budget,
++                                  0, 0, 0, 0);
++}
++
++static inline long junction_wait_recv_add(int setfd, int sockfd, void *buffer,
++                                          size_t capacity,
++                                          uint64_t user_data) {
++  return junction_wait_recv_call(JUNCTION_WAIT_RECV_ADD, setfd, sockfd,
++                                  (long)(uintptr_t)buffer, (long)capacity,
++                                  (long)user_data);
++}
++
++static inline long junction_wait_recv_remove(int setfd, int sockfd) {
++  return junction_wait_recv_call(JUNCTION_WAIT_RECV_REMOVE, setfd, sockfd, 0,
++                                  0, 0);
++}
++
++static inline long junction_wait_recv(int setfd,
++                                      struct junction_wait_recv_result *results,
++                                      size_t max_results, int64_t timeout_us) {
++  return junction_wait_recv_call(JUNCTION_WAIT_RECV_WAIT, setfd,
++                                  (long)(uintptr_t)results, (long)max_results,
++                                  (long)timeout_us, 0);
++}
++
++#endif  // Linux x86_64 native calls; the result ABI is portable.
++
++#if defined(__cplusplus)
++// LibOS backend reached only after the context gateway. Applications should use
++// the inline interface above rather than linking this backend directly.
++extern "C" int64_t junction_wait_recv_dispatch(int64_t op, int64_t a1,
++                                              int64_t a2, int64_t a3,
++                                              int64_t a4, int64_t a5);
++#endif
+diff --git a/junction/net/wait_recv_core.h b/junction/net/wait_recv_core.h
+new file mode 100644
+index 0000000..cae6b6c
+--- /dev/null
++++ b/junction/net/wait_recv_core.h
+@@ -0,0 +1,190 @@
++// wait_recv_core.h - allocation-free readiness batching and timeout policy
++#pragma once
++
++#include <cassert>
++#include <cstdint>
++#include <limits>
++#include <optional>
++
++namespace junction::detail {
++
++class WaitRecvReadyQueue;
++
++// A registration must remain at a stable address until it has been removed.
++// The containing object owns the socket and buffer; this node owns neither.
++class WaitRecvNode {
++ public:
++  WaitRecvNode() = default;
++  ~WaitRecvNode() { assert(state_ == State::kIdle); }
++  WaitRecvNode(const WaitRecvNode &) = delete;
++  WaitRecvNode &operator=(const WaitRecvNode &) = delete;
++  WaitRecvNode(WaitRecvNode &&) = delete;
++  WaitRecvNode &operator=(WaitRecvNode &&) = delete;
++
++ private:
++  friend class WaitRecvReadyQueue;
++  enum class State { kIdle, kReady, kTaken, kDeferred };
++
++  WaitRecvNode *prev_{nullptr};
++  WaitRecvNode *next_{nullptr};
++  WaitRecvReadyQueue *owner_{nullptr};
++  State state_{State::kIdle};
++  bool enabled_{true};
++  bool ready_{false};
++  uint64_t generation_{0};
++  uint64_t taken_generation_{0};
++};
++
++// Every operation, including readiness callbacks, requires the caller's lock.
++// A completed registration is deferred until EndBatch(), so it cannot consume
++// multiple records in one call. Unserved registrations stay ahead of it.
++class WaitRecvReadyQueue {
++ public:
++  WaitRecvReadyQueue() = default;
++  ~WaitRecvReadyQueue() {
++    assert(ready_.head == nullptr && deferred_.head == nullptr && taken_ == 0);
++  }
++  WaitRecvReadyQueue(const WaitRecvReadyQueue &) = delete;
++  WaitRecvReadyQueue &operator=(const WaitRecvReadyQueue &) = delete;
++  WaitRecvReadyQueue(WaitRecvReadyQueue &&) = delete;
++  WaitRecvReadyQueue &operator=(WaitRecvReadyQueue &&) = delete;
++
++  void Notify(WaitRecvNode &node, bool ready) {
++    CheckOwner(node);
++    if (!node.enabled_) return;
++    node.ready_ = ready;
++    ++node.generation_;
++    if (node.state_ == State::kIdle && ready) {
++      Append(ready_, node, State::kReady);
++    } else if (node.state_ == State::kReady && !ready) {
++      Erase(ready_, node);
++    }
++  }
++
++  // Take transfers a ready registration to the caller, which may drop its lock
++  // while receiving. It must then reacquire the lock and call Complete().
++  WaitRecvNode *Take() {
++    WaitRecvNode *node = ready_.head;
++    if (!node) return nullptr;
++    Erase(ready_, *node);
++    node->state_ = State::kTaken;
++    node->taken_generation_ = node->generation_;
++    ++taken_;
++    return node;
++  }
++
++  void Complete(WaitRecvNode &node, bool terminal = false, bool stale = false) {
++    CheckOwner(node);
++    assert(node.state_ == State::kTaken);
++    --taken_;
++    node.state_ = State::kIdle;
++    if (terminal) {
++      node.ready_ = false;
++      node.enabled_ = false;
++      return;
++    }
++    // EAGAIN invalidates the readiness we consumed, but must not erase a new
++    // arrival notified while the receive was in progress.
++    if (stale && node.generation_ == node.taken_generation_)
++      node.ready_ = false;
++    Append(deferred_, node, State::kDeferred);
++  }
++
++  void EndBatch() {
++    assert(taken_ == 0);
++    while (deferred_.head) {
++      WaitRecvNode &node = *deferred_.head;
++      Erase(deferred_, node);
++      if (node.enabled_ && node.ready_)
++        Append(ready_, node, State::kReady);
++    }
++  }
++
++  // Removal is permanent; reuse requires a new registration/node. The owner
++  // must not remove a node while its receive is in progress.
++  void Remove(WaitRecvNode &node) {
++    CheckOwner(node);
++    assert(node.state_ != State::kTaken);
++    if (node.state_ == State::kReady)
++      Erase(ready_, node);
++    else if (node.state_ == State::kDeferred)
++      Erase(deferred_, node);
++    node.ready_ = false;
++    node.enabled_ = false;
++  }
++
++  // Deferred registrations are not immediately available; call EndBatch()
++  // before parking the event-loop thread or starting the next batch.
++  [[nodiscard]] bool Empty() const { return ready_.head == nullptr; }
++
++ private:
++  using State = WaitRecvNode::State;
++  struct List {
++    WaitRecvNode *head{nullptr};
++    WaitRecvNode *tail{nullptr};
++  };
++
++  void CheckOwner(WaitRecvNode &node) {
++    assert(node.owner_ == nullptr || node.owner_ == this);
++    node.owner_ = this;
++  }
++
++  static void Append(List &list, WaitRecvNode &node, State state) {
++    assert(node.state_ == State::kIdle);
++    node.prev_ = list.tail;
++    node.next_ = nullptr;
++    if (list.tail)
++      list.tail->next_ = &node;
++    else
++      list.head = &node;
++    list.tail = &node;
++    node.state_ = state;
++  }
++
++  static void Erase(List &list, WaitRecvNode &node) {
++    if (node.prev_)
++      node.prev_->next_ = node.next_;
++    else
++      list.head = node.next_;
++    if (node.next_)
++      node.next_->prev_ = node.prev_;
++    else
++      list.tail = node.prev_;
++    node.prev_ = node.next_ = nullptr;
++    node.state_ = State::kIdle;
++  }
++
++  List ready_;
++  List deferred_;
++  unsigned int taken_{0};
++};
++
++// Preserve one absolute microsecond deadline across stale readiness and reparks.
++// timeout_us == -1 means infinite; all other valid values are nonnegative.
++class WaitRecvDeadline {
++ public:
++  WaitRecvDeadline(int64_t timeout_us, uint64_t now) {
++    assert(timeout_us >= -1);
++    if (timeout_us < 0) return;
++    uint64_t duration = static_cast<uint64_t>(timeout_us);
++    constexpr uint64_t max = std::numeric_limits<uint64_t>::max();
++    deadline_ = duration > max - now ? max : now + duration;
++  }
++
++  [[nodiscard]] bool Expired(uint64_t now) const {
++    return deadline_ && now >= *deadline_;
++  }
++
++  [[nodiscard]] std::optional<int64_t> Remaining(uint64_t now) const {
++    if (!deadline_) return std::nullopt;
++    if (now >= *deadline_) return 0;
++    uint64_t remaining = *deadline_ - now;
++    constexpr uint64_t max = std::numeric_limits<int64_t>::max();
++    return static_cast<int64_t>(remaining > max ? max : remaining);
++  }
++
++ private:
++  std::optional<uint64_t> deadline_;
++};
++
++}  // namespace junction::detail
+diff --git a/junction/net/wait_recv_core_test.cc b/junction/net/wait_recv_core_test.cc
+new file mode 100644
+index 0000000..9339550
+--- /dev/null
++++ b/junction/net/wait_recv_core_test.cc
+@@ -0,0 +1,201 @@
++#include "junction/net/wait_recv_core.h"
++
++#include <cstdio>
++#include <cstdlib>
++#include <limits>
++
++namespace {
++
++using junction::detail::WaitRecvDeadline;
++using junction::detail::WaitRecvNode;
++using junction::detail::WaitRecvReadyQueue;
++
++#define CHECK(condition)                                                \
++  do {                                                                \
++    if (!(condition)) {                                               \
++      std::fprintf(stderr, "%s:%d: %s failed\n", __FILE__, __LINE__,     \
++                   #condition);                                      \
++      std::abort();                                                   \
++    }                                                                 \
++  } while (false)
++
++template <unsigned int N>
++struct Fixture {
++  WaitRecvReadyQueue queue;
++  WaitRecvNode nodes[N];
++  ~Fixture() {
++    for (auto &node : nodes) queue.Remove(node);
++  }
++};
++
++void DuplicateNotificationsAndClear() {
++  Fixture<2> f;
++  f.queue.Notify(f.nodes[0], true);
++  f.queue.Notify(f.nodes[0], true);
++  f.queue.Notify(f.nodes[1], true);
++  f.queue.Notify(f.nodes[0], false);
++  CHECK(f.queue.Take() == &f.nodes[1]);
++  CHECK(f.queue.Take() == nullptr);
++  f.queue.Complete(f.nodes[1]);
++  f.queue.EndBatch();
++  CHECK(f.queue.Take() == &f.nodes[1]);
++  f.queue.Complete(f.nodes[1], true);
++}
++
++void OneRecordPerBatchAndFairness() {
++  Fixture<3> f;
++  for (auto &node : f.nodes) f.queue.Notify(node, true);
++  CHECK(f.queue.Take() == &f.nodes[0]);
++  f.queue.Complete(f.nodes[0]);
++  CHECK(f.queue.Take() == &f.nodes[1]);
++  f.queue.Complete(f.nodes[1]);
++  f.queue.EndBatch();
++  // The unserved third socket gets priority over sockets just serviced.
++  CHECK(f.queue.Take() == &f.nodes[2]);
++  f.queue.Complete(f.nodes[2]);
++  CHECK(f.queue.Take() == &f.nodes[0]);
++  f.queue.Complete(f.nodes[0]);
++  CHECK(f.queue.Take() == &f.nodes[1]);
++  f.queue.Complete(f.nodes[1]);
++  CHECK(f.queue.Empty());
++  CHECK(f.queue.Take() == nullptr);
++  f.queue.EndBatch();
++}
++
++void CallbackClearDuringRead() {
++  Fixture<1> f;
++  f.queue.Notify(f.nodes[0], true);
++  CHECK(f.queue.Take() == &f.nodes[0]);
++  f.queue.Notify(f.nodes[0], false);
++  f.queue.Complete(f.nodes[0]);
++  CHECK(f.queue.Empty());
++  f.queue.EndBatch();
++  CHECK(f.queue.Empty());
++}
++
++void RacingArrivalDuringReadAndDeferral() {
++  Fixture<1> f;
++  f.queue.Notify(f.nodes[0], true);
++  CHECK(f.queue.Take() == &f.nodes[0]);
++  f.queue.Notify(f.nodes[0], false);
++  f.queue.Notify(f.nodes[0], true);
++  f.queue.Complete(f.nodes[0], false, true);
++  CHECK(f.queue.Empty());
++  f.queue.Notify(f.nodes[0], true);
++  CHECK(f.queue.Empty());
++  f.queue.EndBatch();
++  CHECK(f.queue.Take() == &f.nodes[0]);
++  f.queue.Complete(f.nodes[0], true);
++}
++
++void StaleReadinessWithoutArrival() {
++  Fixture<1> f;
++  f.queue.Notify(f.nodes[0], true);
++  CHECK(f.queue.Take() == &f.nodes[0]);
++  f.queue.Complete(f.nodes[0], false, true);
++  f.queue.EndBatch();
++  CHECK(f.queue.Empty());
++  f.queue.Notify(f.nodes[0], true);
++  CHECK(f.queue.Take() == &f.nodes[0]);
++  f.queue.Complete(f.nodes[0], true);
++}
++
++void DeferredClearAndNewArrival() {
++  Fixture<2> f;
++  for (auto &node : f.nodes) f.queue.Notify(node, true);
++  CHECK(f.queue.Take() == &f.nodes[0]);
++  f.queue.Complete(f.nodes[0]);
++  f.queue.Notify(f.nodes[0], false);
++  CHECK(f.queue.Take() == &f.nodes[1]);
++  f.queue.Complete(f.nodes[1]);
++  f.queue.Notify(f.nodes[1], false);
++  f.queue.Notify(f.nodes[1], true);
++  f.queue.EndBatch();
++  CHECK(f.queue.Take() == &f.nodes[1]);
++  f.queue.Complete(f.nodes[1], true);
++  CHECK(f.queue.Empty());
++}
++
++void TerminalSuppressesFurtherNotifications() {
++  Fixture<1> f;
++  f.queue.Notify(f.nodes[0], true);
++  CHECK(f.queue.Take() == &f.nodes[0]);
++  f.queue.Complete(f.nodes[0], true);
++  f.queue.Notify(f.nodes[0], true);
++  f.queue.Notify(f.nodes[0], false);
++  f.queue.EndBatch();
++  CHECK(f.queue.Empty());
++}
++
++void RemoveReadyAndDeferredNodes() {
++  Fixture<5> f;
++  for (auto &node : f.nodes) f.queue.Notify(node, true);
++  f.queue.Remove(f.nodes[2]);  // Middle.
++  f.queue.Remove(f.nodes[0]);  // Head.
++  f.queue.Remove(f.nodes[4]);  // Tail.
++  CHECK(f.queue.Take() == &f.nodes[1]);
++  f.queue.Complete(f.nodes[1]);
++  f.queue.Remove(f.nodes[1]);  // Deferred.
++  CHECK(f.queue.Take() == &f.nodes[3]);
++  f.queue.Complete(f.nodes[3]);
++  f.queue.Remove(f.nodes[3]);  // Last deferred node.
++  for (auto &node : f.nodes) f.queue.Notify(node, true);
++  f.queue.EndBatch();
++  CHECK(f.queue.Empty());
++}
++
++void DeadlineIsNotResetByRetries() {
++  WaitRecvDeadline deadline(100, 1000);
++  CHECK(deadline.Remaining(1000) == 100);
++  CHECK(deadline.Remaining(1040) == 60);
++  CHECK(deadline.Remaining(1099) == 1);
++  CHECK(!deadline.Expired(1099));
++  CHECK(deadline.Remaining(1100) == 0);
++  CHECK(deadline.Expired(1100));
++  CHECK(deadline.Remaining(1200) == 0);
++  WaitRecvDeadline immediate(0, 1000);
++  CHECK(immediate.Expired(1000));
++  CHECK(immediate.Remaining(1000) == 0);
++}
++
++void InfiniteAndSaturatingDeadline() {
++  constexpr uint64_t max = std::numeric_limits<uint64_t>::max();
++  WaitRecvDeadline infinite(-1, 17);
++  CHECK(!infinite.Expired(max));
++  CHECK(!infinite.Remaining(max));
++  WaitRecvDeadline saturated(20, max - 10);
++  CHECK(!saturated.Expired(max - 1));
++  CHECK(saturated.Remaining(max - 10) == 10);
++  CHECK(saturated.Remaining(max - 1) == 1);
++  CHECK(saturated.Expired(max));
++  CHECK(saturated.Remaining(max) == 0);
++  // Defensive clamping if a supplied test clock moves backwards.
++  WaitRecvDeadline large(std::numeric_limits<int64_t>::max(), 100);
++  CHECK(large.Remaining(0) == std::numeric_limits<int64_t>::max());
++}
++
++}  // namespace
++
++int main() {
++  struct Test {
++    const char *name;
++    void (*run)();
++  };
++  const Test tests[] = {
++      {"duplicate notifications and clear", DuplicateNotificationsAndClear},
++      {"one record per batch and FIFO fairness", OneRecordPerBatchAndFairness},
++      {"callback clear during receive", CallbackClearDuringRead},
++      {"arrival races with stale receive", RacingArrivalDuringReadAndDeferral},
++      {"stale readiness without arrival", StaleReadinessWithoutArrival},
++      {"deferred clear and new arrival", DeferredClearAndNewArrival},
++      {"terminal suppression", TerminalSuppressesFurtherNotifications},
++      {"remove ready and deferred nodes", RemoveReadyAndDeferredNodes},
++      {"absolute deadline across retries", DeadlineIsNotResetByRetries},
++      {"infinite and saturating deadline", InfiniteAndSaturatingDeadline},
++  };
++  for (const auto &test : tests) {
++    test.run();
++    std::printf("PASS %s\n", test.name);
++  }
++  std::printf("%zu wait_recv core tests passed\n", sizeof(tests) / sizeof(tests[0]));
++}
+diff --git a/junction/net/wait_recv_test.cc b/junction/net/wait_recv_test.cc
+new file mode 100644
+index 0000000..8880eb7
+--- /dev/null
++++ b/junction/net/wait_recv_test.cc
+@@ -0,0 +1,441 @@
++// Real TCP tests for the native copied-buffer wait-and-receive interface.
++// Run inside Junction; there is deliberately no Linux epoll/recv fallback.
++
++extern "C" {
++#include <arpa/inet.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <netinet/in.h>
++#include <poll.h>
++#include <sys/socket.h>
++#include <unistd.h>
++}
++
++#include <gtest/gtest.h>
++
++#include <array>
++#include <chrono>
++#include <memory>
++#include <set>
++#include <string>
++#include <string_view>
++#include <thread>
++#include <utility>
++#include <vector>
++
++#include "junction/net/wait_recv.h"
++
++namespace {
++
++using Clock = std::chrono::steady_clock;
++constexpr int kIoTimeoutMs = 1000;
++constexpr int64_t kWaitTimeoutUs = 1000000;
++constexpr size_t kByteBudget = 4;
++constexpr size_t kBatchSize = 8;
++
++class Fd {
++ public:
++  explicit Fd(int fd = -1) : fd_(fd) {}
++  ~Fd() { Reset(); }
++  Fd(const Fd &) = delete;
++  Fd &operator=(const Fd &) = delete;
++  Fd(Fd &&other) noexcept : fd_(std::exchange(other.fd_, -1)) {}
++  Fd &operator=(Fd &&other) noexcept {
++    if (this != &other) Reset(std::exchange(other.fd_, -1));
++    return *this;
++  }
++  int get() const { return fd_; }
++  void Reset(int fd = -1) {
++    if (fd_ >= 0) close(fd_);
++    fd_ = fd;
++  }
++
++ private:
++  int fd_;
++};
++
++bool WaitReady(int fd, short events, Clock::time_point deadline) {
++  while (Clock::now() < deadline) {
++    auto left = std::chrono::duration_cast<std::chrono::milliseconds>(
++        deadline - Clock::now());
++    pollfd pfd{fd, events, 0};
++    int ret = poll(&pfd, 1, static_cast<int>(left.count()) + 1);
++    if (ret < 0 && errno == EINTR) continue;
++    if (ret <= 0 || (pfd.revents & POLLNVAL)) return false;
++    return (pfd.revents & (events | POLLERR | POLLHUP)) != 0;
++  }
++  return false;
++}
++
++bool WaitReady(int fd, short events) {
++  return WaitReady(fd, events,
++                   Clock::now() + std::chrono::milliseconds(kIoTimeoutMs));
++}
++
++bool SendAll(int fd, std::string_view bytes) {
++  auto deadline = Clock::now() + std::chrono::milliseconds(kIoTimeoutMs);
++  while (!bytes.empty() && Clock::now() < deadline) {
++    ssize_t sent = send(fd, bytes.data(), bytes.size(),
++                        MSG_DONTWAIT | MSG_NOSIGNAL);
++    if (sent > 0) {
++      bytes.remove_prefix(static_cast<size_t>(sent));
++      continue;
++    }
++    if (sent < 0 && errno == EINTR) continue;
++    if (sent < 0 && (errno == EAGAIN || errno == EWOULDBLOCK) &&
++        WaitReady(fd, POLLOUT, deadline))
++      continue;
++    return false;
++  }
++  return bytes.empty();
++}
++
++struct Connection {
++  Fd server;
++  Fd client;
++  std::array<char, 64> buffer{};
++  uint64_t cookie;
++  bool registered = false;
++};
++
++class WaitRecvTest : public ::testing::Test {
++ protected:
++  void SetUp() override {
++    long fd = junction_wait_recv_create(kByteBudget);
++    ASSERT_GE(fd, 0) << "The native interface must be available inside Junction";
++    set_.Reset(static_cast<int>(fd));
++  }
++
++  void TearDown() override {
++    // Detach before closing sockets, including after an ASSERT failure.
++    for (auto &connection : connections_) {
++      if (connection->registered && set_.get() >= 0) {
++        EXPECT_EQ(0, junction_wait_recv_remove(set_.get(),
++                                              connection->server.get()));
++        connection->registered = false;
++      }
++    }
++    set_.Reset();
++    connections_.clear();
++  }
++
++  Connection *Connect() {
++    Fd listener(socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK, 0));
++    if (listener.get() < 0) return ConnectFailed("socket(listener)");
++    sockaddr_in addr{};
++    addr.sin_family = AF_INET;
++    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
++    addr.sin_port = 0;
++    if (bind(listener.get(), reinterpret_cast<sockaddr *>(&addr), sizeof(addr)))
++      return ConnectFailed("bind(loopback, ephemeral port)");
++    if (listen(listener.get(), 16)) return ConnectFailed("listen");
++    socklen_t size = sizeof(addr);
++    if (getsockname(listener.get(), reinterpret_cast<sockaddr *>(&addr), &size))
++      return ConnectFailed("getsockname");
++
++    Fd client(socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK, 0));
++    if (client.get() < 0) return ConnectFailed("socket(client)");
++    int ret = connect(client.get(), reinterpret_cast<sockaddr *>(&addr),
++                      sizeof(addr));
++    if (ret < 0 && errno != EINPROGRESS) return ConnectFailed("connect");
++    if (!WaitReady(client.get(), POLLOUT))
++      return ConnectFailed("timed connect readiness");
++    int error = 0;
++    size = sizeof(error);
++    if (getsockopt(client.get(), SOL_SOCKET, SO_ERROR, &error, &size) || error) {
++      ADD_FAILURE() << "connect SO_ERROR=" << error << ", errno=" << errno;
++      return nullptr;
++    }
++    if (!WaitReady(listener.get(), POLLIN))
++      return ConnectFailed("timed accept readiness");
++    Fd server(accept(listener.get(), nullptr, nullptr));
++    if (server.get() < 0) return ConnectFailed("accept");
++    // Accepted sockets are blocking. The native receive must still use
++    // nonblocking TCP reads, independent of the descriptor's O_NONBLOCK flag.
++    int flags = fcntl(server.get(), F_GETFL);
++    if (flags < 0 || (flags & O_NONBLOCK)) {
++      ADD_FAILURE() << "Expected a blocking accepted socket, flags=" << flags;
++      return nullptr;
++    }
++    auto connection = std::make_unique<Connection>();
++    connection->server = std::move(server);
++    connection->client = std::move(client);
++    connection->cookie = connections_.size() + 1;
++    Connection *result = connection.get();
++    connections_.push_back(std::move(connection));
++    return result;
++  }
++
++  long Register(Connection &connection) {
++    long ret = junction_wait_recv_add(
++        set_.get(), connection.server.get(), connection.buffer.data(),
++        connection.buffer.size(), connection.cookie);
++    if (ret == 0) connection.registered = true;
++    return ret;
++  }
++
++  void ReceiveBytes(Connection &connection, std::string &received,
++                    size_t expected_size) {
++    // Even one byte per read has a finite bound; every native wait is timed.
++    for (size_t attempt = 0;
++         received.size() < expected_size && attempt <= expected_size; ++attempt) {
++      connection.buffer.fill('#');
++      std::array<junction_wait_recv_result, kBatchSize> results{};
++      long count = junction_wait_recv(set_.get(), results.data(), results.size(),
++                                      kWaitTimeoutUs);
++      ASSERT_EQ(count, 1) << "One buffer permits only one record/socket/call";
++      ASSERT_EQ(results[0].user_data, connection.cookie);
++      ASSERT_GT(results[0].result, 0);
++      ASSERT_LE(results[0].result, static_cast<int64_t>(kByteBudget));
++      size_t bytes = static_cast<size_t>(results[0].result);
++      received.append(connection.buffer.data(), bytes);
++      for (size_t i = bytes; i < connection.buffer.size(); ++i)
++        EXPECT_EQ(connection.buffer[i], '#') << "Write past returned bytes";
++    }
++    ASSERT_EQ(received.size(), expected_size);
++  }
++
++  Fd set_;
++  std::vector<std::unique_ptr<Connection>> connections_;
++
++ private:
++  Connection *ConnectFailed(const char *operation) {
++    ADD_FAILURE() << operation << " failed or timed out, errno=" << errno;
++    return nullptr;
++  }
++};
++
++TEST_F(WaitRecvTest, RejectsInvalidArgumentsAndUnsupportedRegistrations) {
++  std::array<junction_wait_recv_result, kBatchSize + 1> results{};
++  EXPECT_EQ(junction_wait_recv_create(0), -EINVAL);
++  EXPECT_EQ(junction_wait_recv(set_.get(), nullptr, 1, 0), -EFAULT);
++  EXPECT_EQ(junction_wait_recv(set_.get(), results.data(), 0, 0), -EINVAL);
++  EXPECT_EQ(junction_wait_recv(set_.get(), results.data(), results.size(), 0),
++            -EINVAL);
++  EXPECT_EQ(junction_wait_recv(set_.get(), results.data(), 1, -2), -EINVAL);
++  EXPECT_LT(junction_wait_recv(-1, results.data(), 1, 0), 0);
++
++  Connection *connection = Connect();
++  ASSERT_NE(connection, nullptr);
++  EXPECT_EQ(junction_wait_recv_add(set_.get(), connection->server.get(), nullptr,
++                                   connection->buffer.size(), 1),
++            -EINVAL);
++  EXPECT_EQ(junction_wait_recv_add(set_.get(), connection->server.get(),
++                                   connection->buffer.data(), 0, 1),
++            -EINVAL);
++  EXPECT_LT(junction_wait_recv_add(set_.get(), -1, connection->buffer.data(),
++                                   connection->buffer.size(), 1),
++            0);
++  ASSERT_EQ(Register(*connection), 0);
++  EXPECT_EQ(Register(*connection), -EEXIST);
++  EXPECT_EQ(junction_wait_recv_remove(set_.get(), -1), -EBADF);
++  EXPECT_EQ(junction_wait_recv_remove(set_.get(), connection->client.get()),
++            -ENOENT);
++
++  Fd datagram(socket(AF_INET, SOCK_DGRAM, 0));
++  ASSERT_GE(datagram.get(), 0);
++  EXPECT_LT(junction_wait_recv_add(set_.get(), datagram.get(),
++                                   connection->buffer.data(),
++                                   connection->buffer.size(), 2),
++            0);
++  Fd unconnected(socket(AF_INET, SOCK_STREAM, 0));
++  ASSERT_GE(unconnected.get(), 0);
++  EXPECT_LT(junction_wait_recv_add(set_.get(), unconnected.get(),
++                                   connection->buffer.data(),
++                                   connection->buffer.size(), 3),
++            0);
++}
++
++TEST_F(WaitRecvTest, EmptySetPollAndFiniteTimeout) {
++  std::array<junction_wait_recv_result, kBatchSize> results{};
++  EXPECT_EQ(junction_wait_recv(set_.get(), results.data(), results.size(), 0), 0);
++  auto begin = Clock::now();
++  EXPECT_EQ(junction_wait_recv(set_.get(), results.data(), results.size(), 20000),
++            0);
++  auto elapsed = Clock::now() - begin;
++  EXPECT_GE(elapsed, std::chrono::milliseconds(10));
++  EXPECT_LT(elapsed, std::chrono::seconds(2));
++}
++
++TEST_F(WaitRecvTest, ShortReadsRespectByteBudgetAndOneBufferPerCall) {
++  Connection *connection = Connect();
++  ASSERT_NE(connection, nullptr);
++  ASSERT_EQ(Register(*connection), 0);
++  constexpr std::string_view payload = "abcdefghijk";
++  ASSERT_TRUE(SendAll(connection->client.get(), payload));
++  std::string received;
++  ReceiveBytes(*connection, received, payload.size());
++  EXPECT_EQ(received, payload);
++  junction_wait_recv_result result{};
++  EXPECT_EQ(junction_wait_recv(set_.get(), &result, 1, 0), 0);
++}
++
++TEST_F(WaitRecvTest, RejectsSocketAliasesAndOverlappingBuffers) {
++  Connection *first = Connect();
++  Connection *second = Connect();
++  ASSERT_NE(first, nullptr);
++  ASSERT_NE(second, nullptr);
++  ASSERT_EQ(Register(*first), 0);
++  Fd alias(dup(first->server.get()));
++  ASSERT_GE(alias.get(), 0);
++  EXPECT_EQ(junction_wait_recv_add(set_.get(), alias.get(), second->buffer.data(),
++                                   second->buffer.size(), 42), -EEXIST);
++  EXPECT_EQ(junction_wait_recv_add(set_.get(), second->server.get(),
++                                   first->buffer.data() + 1,
++                                   first->buffer.size() - 1, 43), -EINVAL);
++  ASSERT_EQ(Register(*second), 0);
++}
++
++TEST_F(WaitRecvTest, RegistrationFindsAlreadyPendingData) {
++  Connection *connection = Connect();
++  ASSERT_NE(connection, nullptr);
++  ASSERT_TRUE(SendAll(connection->client.get(), "old"));
++  ASSERT_TRUE(WaitReady(connection->server.get(), POLLIN));
++  ASSERT_EQ(Register(*connection), 0);
++  junction_wait_recv_result result{};
++  ASSERT_EQ(junction_wait_recv(set_.get(), &result, 1, kWaitTimeoutUs), 1);
++  EXPECT_EQ(result.user_data, connection->cookie);
++  EXPECT_EQ(result.result, 3);
++  EXPECT_EQ(std::string(connection->buffer.data(), 3), "old");
++}
++
++TEST_F(WaitRecvTest, FragmentedAndCoalescedWritesPreserveStreamBytes) {
++  Connection *connection = Connect();
++  ASSERT_NE(connection, nullptr);
++  ASSERT_EQ(Register(*connection), 0);
++  ASSERT_TRUE(SendAll(connection->client.get(), "AB"));
++  std::string received;
++  ReceiveBytes(*connection, received, 2);
++  ASSERT_EQ(received, "AB");
++
++  // Finish the first five-byte request and send two more together. Native
++  // records describe stream bytes; framing remains the application's job.
++  ASSERT_TRUE(SendAll(connection->client.get(), "CDEFGHIJKLMNO"));
++  ReceiveBytes(*connection, received, 15);
++  EXPECT_EQ(received, "ABCDEFGHIJKLMNO");
++  EXPECT_EQ(received.substr(0, 5), "ABCDE");
++  EXPECT_EQ(received.substr(5, 5), "FGHIJ");
++  EXPECT_EQ(received.substr(10, 5), "KLMNO");
++}
++
++TEST_F(WaitRecvTest, ClearedReadinessDoesNotReturnEagainOrFalseEof) {
++  Connection *connection = Connect();
++  ASSERT_NE(connection, nullptr);
++  ASSERT_EQ(Register(*connection), 0);
++  ASSERT_TRUE(SendAll(connection->client.get(), "x"));
++  ASSERT_TRUE(WaitReady(connection->server.get(), POLLIN));
++  char drained;
++  ASSERT_EQ(recv(connection->server.get(), &drained, 1, MSG_DONTWAIT), 1);
++  ASSERT_EQ(drained, 'x');
++  junction_wait_recv_result result{999, 999};
++  EXPECT_EQ(junction_wait_recv(set_.get(), &result, 1, 20000), 0);
++}
++
++TEST_F(WaitRecvTest, PendingDataPrecedesOneShotEof) {
++  Connection *connection = Connect();
++  ASSERT_NE(connection, nullptr);
++  ASSERT_EQ(Register(*connection), 0);
++  constexpr std::string_view payload = "beforeFIN";
++  ASSERT_TRUE(SendAll(connection->client.get(), payload));
++  ASSERT_EQ(shutdown(connection->client.get(), SHUT_WR), 0);
++  std::string received;
++  bool saw_eof = false;
++  for (size_t attempt = 0; attempt < payload.size() + 2; ++attempt) {
++    std::array<junction_wait_recv_result, kBatchSize> results{};
++    ASSERT_EQ(junction_wait_recv(set_.get(), results.data(), results.size(),
++                                 kWaitTimeoutUs),
++              1);
++    ASSERT_EQ(results[0].user_data, connection->cookie);
++    ASSERT_GE(results[0].result, 0);
++    if (results[0].result == 0) {
++      EXPECT_EQ(received, payload);
++      saw_eof = true;
++      break;
++    }
++    ASSERT_LE(results[0].result, static_cast<int64_t>(kByteBudget));
++    received.append(connection->buffer.data(),
++                    static_cast<size_t>(results[0].result));
++  }
++  ASSERT_TRUE(saw_eof);
++  junction_wait_recv_result result{};
++  EXPECT_EQ(junction_wait_recv(set_.get(), &result, 1, 1000), 0);
++}
++
++TEST_F(WaitRecvTest, UnregisterBeforeCloseDropsQueuedRegistration) {
++  Connection *connection = Connect();
++  ASSERT_NE(connection, nullptr);
++  ASSERT_EQ(Register(*connection), 0);
++  ASSERT_TRUE(SendAll(connection->client.get(), "queued"));
++  ASSERT_TRUE(WaitReady(connection->server.get(), POLLIN));
++  ASSERT_EQ(junction_wait_recv_remove(set_.get(), connection->server.get()), 0);
++  connection->registered = false;
++  connection->server.Reset();
++  std::array<junction_wait_recv_result, kBatchSize> results{};
++  EXPECT_EQ(junction_wait_recv(set_.get(), results.data(), results.size(), 0), 0);
++}
++
++TEST_F(WaitRecvTest, TwelveReadySocketsAreBoundedAndServedFairly) {
++  constexpr size_t kConnections = 12;
++  for (size_t i = 0; i < kConnections; ++i) {
++    Connection *connection = Connect();
++    ASSERT_NE(connection, nullptr);
++    ASSERT_EQ(Register(*connection), 0);
++    std::string byte(1, static_cast<char>('a' + i));
++    ASSERT_TRUE(SendAll(connection->client.get(), byte));
++  }
++  for (auto &connection : connections_)
++    ASSERT_TRUE(WaitReady(connection->server.get(), POLLIN));
++
++  std::set<uint64_t> seen;
++  for (size_t batch = 0; batch < 2; ++batch) {
++    std::array<junction_wait_recv_result, kBatchSize> results{};
++    long count = junction_wait_recv(set_.get(), results.data(), results.size(),
++                                    kWaitTimeoutUs);
++    ASSERT_EQ(count, batch == 0 ? 8 : 4);
++    for (long i = 0; i < count; ++i) {
++      auto [unused, inserted] = seen.insert(results[i].user_data);
++      EXPECT_TRUE(inserted) << "A socket appeared twice before all were served";
++      ASSERT_GE(results[i].user_data, 1);
++      ASSERT_LE(results[i].user_data, kConnections);
++      EXPECT_EQ(results[i].result, 1);
++      Connection &connection = *connections_[results[i].user_data - 1];
++      EXPECT_EQ(connection.buffer[0],
++                static_cast<char>('a' + results[i].user_data - 1));
++    }
++  }
++  EXPECT_EQ(seen.size(), kConnections);
++  junction_wait_recv_result result{};
++  EXPECT_EQ(junction_wait_recv(set_.get(), &result, 1, 0), 0);
++}
++
++TEST_F(WaitRecvTest, WaitRejectsAnotherThread) {
++  long result = 0;
++  std::thread other([this, &result] {
++    junction_wait_recv_result entry{};
++    result = junction_wait_recv(set_.get(), &entry, 1, 0);
++  });
++  other.join();
++  EXPECT_EQ(result, -EPERM);
++  junction_wait_recv_result entry{};
++  EXPECT_EQ(junction_wait_recv(set_.get(), &entry, 1, 0), 0);
++}
++
++TEST_F(WaitRecvTest, ResetReturnsOneShotConnectionErrorWhenSupported) {
++  Connection *connection = Connect();
++  ASSERT_NE(connection, nullptr);
++  ASSERT_EQ(Register(*connection), 0);
++  linger reset{1, 0};
++  if (setsockopt(connection->client.get(), SOL_SOCKET, SO_LINGER, &reset,
++                 sizeof(reset)) < 0) {
++    GTEST_SKIP() << "The backend does not support SO_LINGER reset injection, "
++                   "errno=" << errno;
++  }
++  connection->client.Reset();
++  junction_wait_recv_result result{};
++  ASSERT_EQ(junction_wait_recv(set_.get(), &result, 1, kWaitTimeoutUs), 1);
++  EXPECT_EQ(result.user_data, connection->cookie);
++  EXPECT_EQ(result.result, -ECONNRESET);
++  EXPECT_EQ(junction_wait_recv(set_.get(), &result, 1, 1000), 0);
++}
++
++}  // namespace
+diff --git a/junction/syscall/systbl.h b/junction/syscall/systbl.h
+index c16017b..870660a 100644
+--- a/junction/syscall/systbl.h
++++ b/junction/syscall/systbl.h
+@@ -6,8 +6,9 @@
+ 
+ #include "junction/kernel/ksys.h"
+ #include "junction/kernel/usys.h"
++#include "junction/syscall/vdso.h"
+ 
+-#define SYS_NR 456
++#define SYS_NR 512
+ #define SYSTBL_TRAMPOLINE_LOC (0x200000UL)
+ 
+ namespace junction {
+@@ -15,6 +16,10 @@ namespace junction {
+ extern "C" typedef int64_t (*sysfn_t)(int64_t, int64_t, int64_t, int64_t,
+                                       int64_t, int64_t);
+ 
++// The next page (0x201000) contains the VDSO. Keep the private dispatch slot
++// inside the existing syscall-table page rather than growing over that map.
++static_assert(SYSTBL_TRAMPOLINE_LOC + SYS_NR * sizeof(sysfn_t) <= kVDSOLocation);
++
+ // generated by systbl.py
+ extern "C" sysfn_t sys_tbl[SYS_NR];
+ extern sysfn_t sys_tbl_strace[SYS_NR];
+diff --git a/junction/syscall/systbl.py b/junction/syscall/systbl.py
+index 8074d17..7d26330 100755
+--- a/junction/syscall/systbl.py
++++ b/junction/syscall/systbl.py
+@@ -8,7 +8,8 @@ assert len(sys.argv) == 3
+ USYS_LIST = sys.argv[1]
+ OUTPUT_FILE = sys.argv[2]
+ 
+-SYS_NR = 456
++SYS_NR = 512
++WAIT_RECV_SLOT = 511
+ 
+ # Header files scanned in the given order to get a list of syscall numbers.
+ # The first file found is used.
+@@ -308,6 +309,7 @@ dispatch_file = [
+ include_files = [
+     f"junction/syscall/{f}.h" for f in ["systbl", "strace", "syscall", "entry"]]
+ include_files += [f"junction/bindings/{f}.h" for f in ["sync", "log", "stack"]]
++include_files += ["junction/net/wait_recv.h"]
+ 
+ for file in include_files:
+     dispatch_file.append(f"#include \"{file}\"")
+@@ -395,6 +397,15 @@ with open(USYS_LIST) as f:
+         else:
+             systabl_strace_targets[sysnr] = target
+ 
++# This is a private native Junction ABI reached through the existing function
++# gateway, not a Linux syscall or an entry in the host-header syscall namespace.
++# Wire both tables explicitly so --strace cannot silently disable the API.
++assert WAIT_RECV_SLOT not in syscall_nr_to_name, "native ABI slot conflicts with a Linux syscall"
++dispatch_file += [f"static_assert(JUNCTION_WAIT_RECV_DISPATCH_SLOT == {WAIT_RECV_SLOT});"]
++dispatch_file += ["static_assert(is_valid_syscall_v<decltype(&junction_wait_recv_dispatch)>);"]
++systabl_targets[WAIT_RECV_SLOT] = "junction_wait_recv_dispatch"
++systabl_strace_targets[WAIT_RECV_SLOT] = "junction_wait_recv_dispatch"
++
+ for i in range(SYS_NR):
+     if systabl_targets[i]:
+         continue
+@@ -416,7 +427,7 @@ dispatch_file.append("};")
+ dispatch_file += [f"const char *syscall_names[SYS_NR] = {'{'}"]
+ for i in range(SYS_NR):
+     idx = f"__NR_{syscall_nr_to_name[i]}" if i in syscall_nr_to_name else i
+-    name = syscall_nr_to_name.get(i, f"unknown_syscall_{i}")
++    name = "junction_wait_recv" if i == WAIT_RECV_SLOT else syscall_nr_to_name.get(i, f"unknown_syscall_{i}")
+     dispatch_file.append(f"\t[{idx}] = \"{name}\",")
+ dispatch_file.append("};")
+ 

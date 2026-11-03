@@ -1,0 +1,105 @@
+{
+  "recorded_at_utc": "2026-11-03T19:28:25.833087+00:00",
+  "base_revision": "306b7d1b428b884c5b5bfe0461459e0570800eea",
+  "host": "Darwin 25.6.0 arm64",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "scope": "Portable production core and public ABI/generator syntax only. Native LibOS backend and TCP tests remain uncompiled/unrun on Linux.",
+  "checks": [
+    {
+      "name": "shared production core with ASan and UBSan",
+      "command": [
+        "clang++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I",
+        "/Users/robertjahnke/Desktop/Operating Systems/combining-wait-and-receive-in-junction/worktrees/junction-wait-recv",
+        "/Users/robertjahnke/Desktop/Operating Systems/combining-wait-and-receive-in-junction/worktrees/junction-wait-recv/junction/net/wait_recv_core_test.cc",
+        "-o",
+        "/private/tmp/junction-wait-recv-core-test"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "shared production core execution",
+      "command": [
+        "/private/tmp/junction-wait-recv-core-test"
+      ],
+      "returncode": 0,
+      "stdout": "PASS duplicate notifications and clear\nPASS one record per batch and FIFO fairness\nPASS callback clear during receive\nPASS arrival races with stale receive\nPASS stale readiness without arrival\nPASS deferred clear and new arrival\nPASS terminal suppression\nPASS remove ready and deferred nodes\nPASS absolute deadline across retries\nPASS infinite and saturating deadline\n10 wait_recv core tests passed\n",
+      "stderr": ""
+    },
+    {
+      "name": "Linux x86_64 public ABI syntax c",
+      "command": [
+        "clang",
+        "--target=x86_64-unknown-linux-gnu",
+        "-ffreestanding",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsyntax-only",
+        "-I",
+        "/Users/robertjahnke/Desktop/Operating Systems/combining-wait-and-receive-in-junction/worktrees/junction-wait-recv",
+        "-x",
+        "c",
+        "-"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "Linux x86_64 public ABI syntax c++",
+      "command": [
+        "clang++",
+        "--target=x86_64-unknown-linux-gnu",
+        "-ffreestanding",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsyntax-only",
+        "-I",
+        "/Users/robertjahnke/Desktop/Operating Systems/combining-wait-and-receive-in-junction/worktrees/junction-wait-recv",
+        "-x",
+        "c++",
+        "-"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "syscall table fixture",
+      "returncode": 0,
+      "stdout": "Private slot511 wired in both tables; a host-header syscall456 remains distinct. No real Linux compilation performed."
+    },
+    {
+      "name": "implementation whitespace",
+      "command": [
+        "git",
+        "-C",
+        "/Users/robertjahnke/Desktop/Operating Systems/combining-wait-and-receive-in-junction/worktrees/junction-wait-recv",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "complete patch reconstruction",
+      "returncode": 0,
+      "stdout": "Applied via project script to a fresh detached fixture; all 9 file hashes and complete diff hash match. Original baseline remains unchanged."
+    }
+  ],
+  "patch_sha256": "3b3c675b1d1689d4b4a67125aaa9af0ae04c483df71fb5a2947f8189fb49f8c8"
+}
