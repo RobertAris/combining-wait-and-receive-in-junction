@@ -7,6 +7,7 @@ from pathlib import Path
 from matplotlib import rc_context
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.figure import Figure
+from matplotlib.patches import Rectangle
 
 
 INK = "#191919"
@@ -30,13 +31,32 @@ def page(title):
 
 def introduction():
     fig = page("Junction and Caladan")
-    text(fig, LEFT, 0.76, "Robert Jahnke  ·  CIS 7000", 18, color=SECONDARY)
-    text(fig, LEFT, 0.61, "Junction", 27, weight="bold")
-    text(fig, LEFT, 0.53, "A library operating system that runs Linux programs such as Memcached.\n"
-         "It handles system calls in the application’s own address space.")
-    text(fig, LEFT, 0.34, "Caladan", 27, weight="bold")
-    text(fig, LEFT, 0.26, "The runtime underneath Junction. It assigns CPU cores to applications\n"
-         "and polls the network for incoming packets.")
+    fig.text(0.935, 0.885, "Robert Jahnke  ·  CIS 7000", ha="right", va="top",
+             fontsize=17, color=SECONDARY)
+    text(fig, LEFT, 0.79, "How an incoming TCP request reaches the same Memcached binary", 25)
+
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set(xlim=(0, 1), ylim=(0, 1))
+    ax.set_axis_off()
+    columns = (
+        (0.27, "Standard Linux", "Linux kernel", "TCP stack and socket interface", "#f1f1f1"),
+        (0.73, "Junction on Linux", "Junction library OS", "Socket calls and TCP in user space", "#ebf2f7"),
+    )
+    for x, heading, layer, detail, fill in columns:
+        ax.text(x, 0.68, heading, ha="center", va="center", fontsize=25,
+                fontweight="bold", color=INK)
+        ax.text(x, 0.57, "Memcached", ha="center", va="center", fontsize=24, color=INK)
+        ax.add_patch(Rectangle((x - 0.2, 0.325), 0.4, 0.13, facecolor=fill, edgecolor="none"))
+        ax.text(x, 0.415, layer, ha="center", va="center", fontsize=23,
+                fontweight="bold", color=INK)
+        ax.text(x, 0.358, detail, ha="center", va="center", fontsize=18, color=SECONDARY)
+        ax.text(x, 0.21, "Network card", ha="center", va="center", fontsize=22, color=INK)
+        for start, end in ((0.245, 0.32), (0.459, 0.535)):
+            ax.annotate("", xy=(x, end), xytext=(x, start),
+                        arrowprops={"arrowstyle": "-|>", "color": SECONDARY,
+                                    "lw": 1.5, "mutation_scale": 15})
+
+    text(fig, LEFT, 0.12, "Caladan is the runtime beneath Junction. It polls the network and assigns CPU cores.", 23)
     return fig
 
 

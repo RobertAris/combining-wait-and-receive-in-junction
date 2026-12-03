@@ -2,7 +2,7 @@
 
 ## 1. Junction and Caladan · 0:00–0:55
 
-Think of a Memcached server receiving a GET. Memcached is an ordinary Linux program. Junction provides the Linux system-call interface it expects, with much of the operating system running in the same address space as the application. Underneath, Caladan gets packets to the runtime and decides which applications get to run on which cores. We changed the receive interface in our first experiment and the placement of Caladan’s control threads in our second. [Junction source overview](../vendor/junction/README.md)
+Follow the arrows up from the network card. On standard Linux, the kernel’s TCP stack processes the incoming bytes, and Memcached reads them through a socket. On the right, the same Memcached binary makes the same socket calls. Junction implements them in its library OS, and Caladan’s user-space networking handles TCP. Caladan also assigns CPU cores to the applications. Linux still hosts Junction and manages resources such as memory. We changed the receive interface in our first experiment and the placement of Caladan’s control threads in our second. [Junction source overview](../vendor/junction/README.md)
 
 ## 2. How does wait_recv work? · 0:55–2:10
 
