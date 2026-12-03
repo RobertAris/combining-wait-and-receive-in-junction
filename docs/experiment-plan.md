@@ -31,8 +31,10 @@ explained negative results are acceptable.
 The [first prototype](wait-recv-v1.md) now makes provisional choices for API/
 registration/result layout, buffer lifetime, caller-selected byte budget, FIFO
 batch deferral, microsecond deadlines, and error mapping. They are implemented
-but not yet Linux-validated or instructor-approved; discuss
-[the design questions](josh-meeting-2026-11-03.md) before treating them as final.
+and were exercised on Linux on 2026-12-01. The project's
+[TCP validation](../handoff/results.md#r003---native-tcp-validation-on-cloudlab-2026-12-01)
+records the tested cases and remaining caller assumptions. Instructor review
+of the provisional design remains open. [Design questions](josh-meeting-2026-11-03.md).
 
 ## Correctness before performance
 
@@ -89,6 +91,14 @@ The offered-load points, generator, warm-up/measurement durations, framing,
 client validation, and saturation criterion are still to be selected and logged.
 Record failed runs and reasons for any exclusion alongside the raw evidence.
 
+**2026-12-01 implementation decision.** The [pilot protocol](../benchmark/protocol.md)
+now fixes framing, open-loop intended-arrival timestamps, all-socket setup and
+teardown, clock scopes, 5-second warm-up, 30-second measurement and five paired
+repetitions. Calibrate offered loads on the direct baseline for each payload
+before comparing variants on the physical pair. Keep the measured rate and
+client scheduling evidence from calibration. The [study layout](../benchmark/study-layout.md)
+defines raw outputs and pairing.
+
 ## Scope and resource budget
 
 | Tier | Outcome |
@@ -136,3 +146,11 @@ report excluding references, code, and one documented way to regenerate every
 figure from raw data. The proposal also commits to raw-data submission. Preserve
 the data inventory, exact code/configurations, and analysis environment so figure
 generation needs no new benchmark run.
+
+The 2026-12-01 morning development session verified explicit three-core
+placement and the guest/runtime/iokernel accounting pipeline. The optional
+compiled load generator preserves the original wire contract and arrival
+grid with a larger phase limit. Select the physical generator using
+independent server/client capacity controls, retain its identity and library
+hash, and freeze it before treatment comparisons. [Placement and generator
+decisions](../handoff/decisions.md#d13---fix-cpu-placement-before-physical-calibration-2026-12-01).

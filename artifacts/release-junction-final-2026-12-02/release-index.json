@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "release": "junction-original-2026-12-02",
+  "archive_order": [
+    "junction-morning.tar.zst",
+    "junction-physical.tar.zst",
+    "junction-supplement.tar.zst"
+  ],
+  "archives": [
+    {
+      "name": "junction-morning.tar.zst",
+      "bytes": 1115967503,
+      "sha256": "42a3a1032e8633caf54ae70b0a3a4e66de15a79fdac8886dd1b5e0a432910d9f",
+      "parts": [
+        {
+          "name": "junction-morning.tar.zst.part-001",
+          "bytes": 1115967503,
+          "sha256": "42a3a1032e8633caf54ae70b0a3a4e66de15a79fdac8886dd1b5e0a432910d9f"
+        }
+      ],
+      "member_count": 12737,
+      "member_manifest": "morning-files.sha256",
+      "member_manifest_sha256": "ec69f23d1f4f303233dcbd7cb1fe369a7c492b5a4326c4b54be819d53a42b53c",
+      "logical_member_bytes": 5366979567,
+      "stored_member_bytes": 3369679939,
+      "duplicate_paths_as_hard_links": 2869
+    },
+    {
+      "name": "junction-physical.tar.zst",
+      "bytes": 6777139902,
+      "sha256": "138846887d5f810e8b2fa9d32656f3ceb7babe20efadbe9ea537639d7b215b8e",
+      "parts": [
+        {
+          "name": "junction-physical.tar.zst.part-001",
+          "bytes": 1900000000,
+          "sha256": "bb70bf26583bce37fc57a1cdcb9652eb59660723202646dad02414edb0d02128"
+        },
+        {
+          "name": "junction-physical.tar.zst.part-002",
+          "bytes": 1900000000,
+          "sha256": "91adae2a9ab464b29a14c0b3e49cb9c647e908e5bb7ed8918703b18761ce5847"
+        },
+        {
+          "name": "junction-physical.tar.zst.part-003",
+          "bytes": 1900000000,
+          "sha256": "035bdcbb508ec637ff080973a6850221f815110ab3de9b735c52c85e0c887aa3"
+        },
+        {
+          "name": "junction-physical.tar.zst.part-004",
+          "bytes": 1077139902,
+          "sha256": "495d5df84d78c2299e91d3c235707294693a6a2e1f49765d8d98514f0ee81952"
+        }
+      ],
+      "member_count": 52050,
+      "member_manifest": "physical-files.sha256",
+      "member_manifest_sha256": "0df78e10ef568f982ae09674ef26994daf8a3cec2a1a7892cb87a0e2988941a8",
+      "logical_member_bytes": 48886304187,
+      "stored_member_bytes": 24524921136,
+      "duplicate_paths_as_hard_links": 12884
+    },
+    {
+      "name": "junction-supplement.tar.zst",
+      "bytes": 1814584525,
+      "sha256": "6c40f57d0a67017603bc7cbb397d78c356a42960c61ce66d22232df06ecbcbdc",
+      "parts": [
+        {
+          "name": "junction-supplement.tar.zst.part-001",
+          "bytes": 1814584525,
+          "sha256": "6c40f57d0a67017603bc7cbb397d78c356a42960c61ce66d22232df06ecbcbdc"
+        }
+      ],
+      "member_count": 4556,
+      "member_manifest": "supplement-files.sha256",
+      "member_manifest_sha256": "db551a1ce458b76be22f28592275eebda91373b42793d70718e4f1c3f1c83030",
+      "logical_member_bytes": 3769047399,
+      "stored_member_bytes": 3769001913,
+      "duplicate_paths_as_hard_links": 336
+    }
+  ]
+}

@@ -1,10 +1,14 @@
-# Project workflow with Codex
+# Project workflow
 
 ## A. Project setup and changes
 
 Initial setup was performed on **2026-11-03** from the proposal, course guidelines,
 and the local reference template. Keep `AGENTS.md` short and project-specific.
 README/onboarding/handoff files remain editable as the project develops.
+On **2026-11-09**, AI Lab was mapped to the same `handoff/` in
+`.ai-lab/project.json`; its global workflow handles model roles and local compute
+coordination. Use [ONBOARD.md](ONBOARD.md) for launch commands. This mapping does
+not change Junction's scientific plan or CloudLab execution target.
 
 When a project fact changes, verify its source, update its canonical note, and
 fix the pointers affected by it. Do not duplicate full procedures or results in
@@ -14,7 +18,8 @@ changes if useful, rather than duplicating the documentation per person.
 
 ## B. Begin or resume work
 
-1. Read `README.md`, `handoff/INDEX.md`, and `handoff/state.md`.
+1. Read `README.md`, `docs/project-brief.md`, `handoff/INDEX.md`, and
+   `handoff/state.md`.
 2. Check the working tree and any unfinished process/resource recorded there.
 3. Follow the pointers relevant to the requested task. Establish an observable
    outcome and the smallest useful correctness/measurement check.

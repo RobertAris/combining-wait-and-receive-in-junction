@@ -1,0 +1,121 @@
+[
+  {
+    "path": "artifacts/cloudlab-2026-11-09/local-preparation.tar.gz",
+    "kind": "modified",
+    "original_sha256": "fc7444ac920ac6b766abf7862282dd40448a85fd676c866a484f1f9e52f70787",
+    "public_sha256": "f8cfa3cee66c02167b4cc31b501185b200d72984dddcc475a918e171b41c780a",
+    "reason": "Removed 1221 fixture Git metadata entries and 15 machine-specific tool-probe symlinks. Preserved original readiness files and restored the 12 historical evidence links."
+  },
+  {
+    "path": "artifacts/cloudlab-2026-12-01/morning/backups/baseline-verified.tar.zst",
+    "kind": "omitted",
+    "original_sha256": "d81505ad0429739458741495c0a10efa6c0fc1b70206b8f6741ddfac9adf7267",
+    "reason": "Linux build cache with upstream and nested Git metadata, toolchain caches and generated binaries. Matching digest sidecar, pinned sources, patch, relevant logs/runtime kits and exact borrowed-overlay inputs are preserved."
+  },
+  {
+    "path": "artifacts/cloudlab-2026-12-01/morning/backups/jammy-baseline.tar.zst",
+    "kind": "omitted",
+    "original_sha256": "09d223d020b8cc8f1064c123f2ccb374a2e9f03e4a5407b0115c10b7bad2a2e5",
+    "reason": "Linux build cache with upstream and nested Git metadata, toolchain caches and generated binaries. Matching digest sidecar, pinned sources, patch, relevant logs/runtime kits and exact borrowed-overlay inputs are preserved."
+  },
+  {
+    "path": "artifacts/cloudlab-2026-12-01/morning/backups/jammy-native.tar.zst",
+    "kind": "omitted",
+    "original_sha256": "ece116cc10bd0baaeb6beb97270ae35afade934e9da4ce6f0079e5b02a1f195a",
+    "reason": "Linux build cache with upstream and nested Git metadata, toolchain caches and generated binaries. Matching digest sidecar, pinned sources, patch, relevant logs/runtime kits and exact borrowed-overlay inputs are preserved."
+  },
+  {
+    "path": "artifacts/cloudlab-2026-12-01/morning/backups/native-admission-final.tar.zst",
+    "kind": "omitted",
+    "original_sha256": "f5a6e90e5631ae3c232671f73d05abe91ea12bf032f1e58ec2decae53c1e20a9",
+    "reason": "Linux build cache with upstream and nested Git metadata, toolchain caches and generated binaries. Matching digest sidecar, pinned sources, patch, relevant logs/runtime kits and exact borrowed-overlay inputs are preserved."
+  },
+  {
+    "path": "artifacts/cloudlab-2026-12-01/morning/backups/native-original.tar.zst",
+    "kind": "omitted",
+    "original_sha256": "2721501b56b96fa15db4c763e3e1ea346212d3f04ad8b695e6517d3fb7831370",
+    "reason": "Linux build cache with upstream and nested Git metadata, toolchain caches and generated binaries. Matching digest sidecar, pinned sources, patch, relevant logs/runtime kits and exact borrowed-overlay inputs are preserved."
+  },
+  {
+    "path": "artifacts/cloudlab-2026-11-09/cloudlab-session-evidence.partial.tar.gz",
+    "kind": "omitted",
+    "original_sha256": "86bc8ce8771734c0e5e9c40c860452e9dfcc4295413bcc62a9b66880bdebf2de",
+    "reason": "Truncated historical Linux transfer. The complete recovered files and original recovery manifest retain the build evidence."
+  },
+  {
+    "path": "artifacts/extension-2026-12-02/README.md",
+    "kind": "modified",
+    "original_sha256": "c74995979d66f2b17ecfd311a34983737d7aea33dc2d12de6223e3ceb9ee8cee",
+    "public_sha256": "7fd0cbe0ef5821a8ba64f116298bc5e0d7b149caaa5b860419d228f8a4f3929a",
+    "reason": "Removed unrelated project details from a mixed-scope original-project document or helper. Public copy is included in Git."
+  },
+  {
+    "path": "artifacts/extension-2026-12-02/independent-checks/delegate-b18b5d1499a03fde5263347f-managed-review.json",
+    "kind": "omitted",
+    "original_sha256": "78d2aa549da782ba6ee8dbf6def071a28b6a07f6eb8de4c5fd2c4ed6526f73c4",
+    "reason": "Review receipt for work outside the original project scope."
+  },
+  {
+    "path": "artifacts/extension-2026-12-02/independent-checks/network-review.md",
+    "kind": "modified",
+    "original_sha256": "d90f9a12aed3c6e644d882987ed11c90764848b28faa123efecb6e70a6daa4e4",
+    "public_sha256": "105a1a17d19c406e301cc333279376d5ad866627530056ee06e0fb8fa9d76690",
+    "reason": "Removed unrelated project details from a mixed-scope original-project document or helper. Public copy is included in Git."
+  },
+  {
+    "path": "artifacts/extension-2026-12-02/operations/check-candidate.py",
+    "kind": "modified",
+    "original_sha256": "93eea84ad571c9e4fd42744c20c47c3a4b747ea3c6f6537c5fe5dc91ee2fdcd6",
+    "public_sha256": "7917b41f138858a99c1c5f5b05041aa906eee4cc3b946c4bd39860e845c5a087",
+    "reason": "Removed unrelated project details from a mixed-scope original-project document or helper. Public copy is included in Git."
+  },
+  {
+    "path": "README.md",
+    "kind": "modified",
+    "original_sha256": "5447f97cfa644acca4977e667d7c55774930dae5a34ad5c06eba92d41f9387f2",
+    "public_sha256": "2cc9d2e8e3183b073206a092fc96917d3b7c7c74b74a7b3156eed4e6f23f021b",
+    "reason": "Public source or documentation edits. The build and numerical replay inputs are retained."
+  },
+  {
+    "path": "handoff/INDEX-through-2026-12-02-0138.md",
+    "kind": "modified",
+    "original_sha256": "f025245169878a4999563503576a91d464261e1e74069a041c8d21d84afaf6bd",
+    "public_sha256": "ec8bdc6b7ec4de61854b9070f6c7c8f1873301d7dc53137d276f1d1843656207",
+    "reason": "Public source or documentation edits. The build and numerical replay inputs are retained."
+  },
+  {
+    "path": "handoff/INDEX.md",
+    "kind": "modified",
+    "original_sha256": "7190cb51f3bda03b10a49414c764eb79d9e9431357c148a6a1b834d585c42f4a",
+    "public_sha256": "03cb21047c6bae2ce1c23e4a20753603d7bcc62ac6d22f2cdedda3ec7801e4af",
+    "reason": "Public source or documentation edits. The build and numerical replay inputs are retained."
+  },
+  {
+    "path": "handoff/decisions.md",
+    "kind": "modified",
+    "original_sha256": "e11a16695ccb4e27af29289d6fcfbde2d9e29c4fb96b56122af22b76135709c4",
+    "public_sha256": "f2fddf46d2b38156aa98e2d7a25e203e942d58941deabc65ec449a52cf2cc9e6",
+    "reason": "Public source or documentation edits. The build and numerical replay inputs are retained."
+  },
+  {
+    "path": "handoff/state.md",
+    "kind": "modified",
+    "original_sha256": "3f5b25ca1d557d93e0d5614e9061000f1b293e3c071170ca91b49717d2c1de91",
+    "public_sha256": "ebb7cdd3abeee4da5928e3256ed689454d22e104ff6076c5fc65530e5f9000cb",
+    "reason": "Public source or documentation edits. The build and numerical replay inputs are retained."
+  },
+  {
+    "path": "report/README.md",
+    "kind": "modified",
+    "original_sha256": "dc53ed0ab019411c99c83e4fc277e289726cc68264464c3879c0199b7fddcaa1",
+    "public_sha256": "877370974590b904e50960fa093908b7fdb9a5194943a93c38996a060fc673c8",
+    "reason": "Public source or documentation edits. The build and numerical replay inputs are retained."
+  },
+  {
+    "path": "report/final/package.py",
+    "kind": "modified",
+    "original_sha256": "5673e94561f45e8662aca94f9c7527699f5afe4c1263279544d672cf8e71b67d",
+    "public_sha256": "bbddaccbb7f90e7b767d5828fa3d0e98c03422e13961fb3fe0810a71a0222f18",
+    "reason": "Public source or documentation edits. The build and numerical replay inputs are retained."
+  }
+]

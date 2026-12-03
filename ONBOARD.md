@@ -13,10 +13,40 @@
 Use the original proposal/course PDFs when a requirement is ambiguous. The
 handoff summarizes them; it does not silently revise the submitted proposal.
 
-## Starting a Codex session
+## Starting an AI Lab session
 
-Open this repository as the workspace. Root `AGENTS.md` supplies persistent
-project instructions; details are linked on demand. A useful first request is:
+On the Mac with the shared AI Lab kit installed, open this repository as the
+workspace and use the VS Code terminal:
+
+```sh
+ailab models
+ailab start --intelligence max
+ailab start --intelligence high
+ailab start --cloud-only
+ailab day build
+ailab day review
+```
+
+Choose one session command for the task; these are alternatives, not a sequence
+to run in full. `ailab start` reads `.ai-lab/project.json`, root `AGENTS.md`,
+the brief, and the existing `handoff/` state. The global kit supplies current
+roles and coordination rules; this repository supplies scientific constraints.
+Substantive coding uses the cloud implementer. Qwen is only for precise,
+independently checked packets through `ailab`; concurrent editing workers need
+separate worktrees and file ownership. The lead integrates and checks combined
+work. See `~/.local/share/ai-lab-kit/WORKFLOW.md` and
+[project workflow](codex_workflow.md). These commands do not reserve CloudLab
+resources.
+
+This systems project has no local model-training command or training adapter.
+If a future local training task is added, verify its actual interpreter and
+command before documenting it, and use `ailab compute --wait 300 -- <argv>` or a
+compatible `ailab train` adapter so Qwen is unloaded and AI Lab-managed local
+jobs wait for the compute slot. Manual Ollama/notebook processes are outside
+that coordination.
+
+Root `AGENTS.md` supplies persistent project instructions; details are linked
+on demand. A useful first request is:
 
 > Read the project guidance and handoff index. Summarize the verified state,
 > identify the next task, and carry it out within the authorized scope.
@@ -26,10 +56,11 @@ For a specific task, name its observable outcome, for example:
 > Trace the pinned Junction readiness and TCP receive paths. Record exact source
 > locations and propose the smallest copied-buffer wait_recv integration.
 
-Start a fresh session after adding or changing persistent instructions so they
-are discovered at startup. See the
+Start a fresh `ailab start` session after adding or changing persistent
+instructions so they are discovered at startup. See the
 [official AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
-No global Codex configuration or custom plugin is needed for these project notes.
+The project notes remain usable without the global kit, but AI Lab launch and
+compute coordination depend on its installation on that machine.
 
 ## Execution environment
 

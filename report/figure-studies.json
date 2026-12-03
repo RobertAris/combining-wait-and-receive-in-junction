@@ -1,0 +1,42 @@
+{
+  "studies": [
+    {
+      "name": "restricted",
+      "data": "morning/studies/restricted-light-tap",
+      "paired": true
+    },
+    {
+      "name": "counterbalanced",
+      "data": "morning/studies/counterbalanced-light-tap",
+      "paired": true
+    },
+    {
+      "name": "forwarded-pilot",
+      "data": "pair-329924/studies/physical-pilot",
+      "paired": false
+    },
+    {
+      "name": "qs-pilot",
+      "data": "pair-329924/studies/qs-pilot",
+      "paired": false
+    },
+    {
+      "name": "qs-precision",
+      "data": "pair-329924/studies/qs-precision",
+      "paired": true
+    },
+    {
+      "name": "qs-grid",
+      "data": "pair-329924/studies/qs-grid",
+      "paired": false,
+      "grid": true
+    },
+    {
+      "name": "qs-precision-repeat",
+      "data": "pair-329924/studies/qs-precision-repeat",
+      "paired": false,
+      "grid": false,
+      "precision_reference": "qs-precision"
+    }
+  ]
+}

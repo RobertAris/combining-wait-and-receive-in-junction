@@ -26,15 +26,22 @@ index a47a25b..75f26d6 100644
 +)
 +test_bin_junction(wait_recv_test "$<TARGET_FILE:wait_recv_test>")
 diff --git a/junction/net/tcp_socket.h b/junction/net/tcp_socket.h
-index da7eb71..dc9fec9 100644
+index da7eb71..c49d798 100644
 --- a/junction/net/tcp_socket.h
 +++ b/junction/net/tcp_socket.h
-@@ -27,6 +27,10 @@ class TCPSocket : public IPSocket {
+@@ -27,6 +27,17 @@ class TCPSocket : public IPSocket {
  
    ~TCPSocket() = default;
  
-+  [[nodiscard]] bool IsConnected() const {
-+    return state_ == SocketState::kSockConnected;
++  [[nodiscard]] bool CanRegisterForWaitRecv() const {
++    if (state_ != SocketState::kSockConnected) return false;
++
++    // Junction's connected state includes pending handshakes. Other status
++    // errors can occur on established sockets (e.g. after SHUT_WR or a reset).
++    // GetStatus cannot distinguish a failed dial from a post-handshake reset.
++    // Callers must confirm successful nonblocking connects before registration.
++    Status<void> status = TcpConn().GetStatus();
++    return status || status.error().code() != EINPROGRESS;
 +  }
 +
    Status<void> Bind(const SockAddrPtr addr) override {
@@ -42,7 +49,7 @@ index da7eb71..dc9fec9 100644
      Status<netaddr> na = addr.ToNetAddr();
 diff --git a/junction/net/wait_recv.cc b/junction/net/wait_recv.cc
 new file mode 100644
-index 0000000..468f801
+index 0000000..52e6fa3
 --- /dev/null
 +++ b/junction/net/wait_recv.cc
 @@ -0,0 +1,239 @@
@@ -95,7 +102,7 @@ index 0000000..468f801
 +    if (!file) return -EBADF;
 +    if (!most_derived_cast<TCPSocket>(file.get())) return -ENOTSOCK;
 +    auto socket = std::static_pointer_cast<TCPSocket>(std::move(file));
-+    if (!socket->IsConnected()) return -ENOTCONN;
++    if (!socket->CanRegisterForWaitRecv()) return -ENOTCONN;
 +    for (const auto &[unused, other] : registrations_) {
 +      if (other->socket.get() == socket.get()) return -EEXIST;
 +      // Distinct connections must not overwrite one another's receive buffers.
@@ -794,10 +801,10 @@ index 0000000..9339550
 +}
 diff --git a/junction/net/wait_recv_test.cc b/junction/net/wait_recv_test.cc
 new file mode 100644
-index 0000000..8880eb7
+index 0000000..9caca1f
 --- /dev/null
 +++ b/junction/net/wait_recv_test.cc
-@@ -0,0 +1,441 @@
+@@ -0,0 +1,543 @@
 +// Real TCP tests for the native copied-buffer wait-and-receive interface.
 +// Run inside Junction; there is deliberately no Linux epoll/recv fallback.
 +
@@ -854,22 +861,62 @@ index 0000000..8880eb7
 +  int fd_;
 +};
 +
-+bool WaitReady(int fd, short events, Clock::time_point deadline) {
-+  while (Clock::now() < deadline) {
-+    auto left = std::chrono::duration_cast<std::chrono::milliseconds>(
-+        deadline - Clock::now());
++short WaitEvents(int fd, short events, Clock::time_point deadline) {
++  for (auto now = Clock::now(); now < deadline; now = Clock::now()) {
++    auto left =
++        std::chrono::duration_cast<std::chrono::milliseconds>(deadline - now);
 +    pollfd pfd{fd, events, 0};
 +    int ret = poll(&pfd, 1, static_cast<int>(left.count()) + 1);
 +    if (ret < 0 && errno == EINTR) continue;
-+    if (ret <= 0 || (pfd.revents & POLLNVAL)) return false;
-+    return (pfd.revents & (events | POLLERR | POLLHUP)) != 0;
++    if (ret <= 0 || (pfd.revents & POLLNVAL)) return 0;
++    return pfd.revents;
 +  }
-+  return false;
++  return 0;
++}
++
++bool WaitReady(int fd, short events, Clock::time_point deadline) {
++  return (WaitEvents(fd, events, deadline) & (events | POLLERR | POLLHUP)) != 0;
 +}
 +
 +bool WaitReady(int fd, short events) {
 +  return WaitReady(fd, events,
 +                   Clock::now() + std::chrono::milliseconds(kIoTimeoutMs));
++}
++
++int SocketError(int fd) {
++  int error = 0;
++  socklen_t size = sizeof(error);
++  if (getsockopt(fd, SOL_SOCKET, SO_ERROR, &error, &size) < 0) return -errno;
++  return error;
++}
++
++::testing::AssertionResult WaitConnected(
++    int fd, std::chrono::milliseconds timeout =
++                std::chrono::milliseconds(kIoTimeoutMs)) {
++  short events = WaitEvents(fd, POLLOUT, Clock::now() + timeout);
++  int error = SocketError(fd);
++  if ((events & POLLOUT) && error == 0) return ::testing::AssertionSuccess();
++  return ::testing::AssertionFailure()
++         << "Expected a writable, connected socket, poll events=" << events
++         << ", SO_ERROR=" << error;
++}
++
++::testing::AssertionResult ListenLoopback(Fd &listener, sockaddr_in &addr,
++                                         int backlog) {
++  listener.Reset(socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK, 0));
++  if (listener.get() < 0)
++    return ::testing::AssertionFailure() << "socket(listener), errno=" << errno;
++  addr.sin_family = AF_INET;
++  addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
++  addr.sin_port = 0;
++  if (bind(listener.get(), reinterpret_cast<sockaddr *>(&addr), sizeof(addr)))
++    return ::testing::AssertionFailure() << "bind(loopback), errno=" << errno;
++  if (listen(listener.get(), backlog))
++    return ::testing::AssertionFailure() << "listen, errno=" << errno;
++  socklen_t size = sizeof(addr);
++  if (getsockname(listener.get(), reinterpret_cast<sockaddr *>(&addr), &size))
++    return ::testing::AssertionFailure() << "getsockname, errno=" << errno;
++  return ::testing::AssertionSuccess();
 +}
 +
 +bool SendAll(int fd, std::string_view bytes) {
@@ -895,7 +942,7 @@ index 0000000..8880eb7
 +  Fd client;
 +  std::array<char, 64> buffer{};
 +  uint64_t cookie;
-+  bool registered = false;
++  int registered_fd = -1;
 +};
 +
 +class WaitRecvTest : public ::testing::Test {
@@ -909,47 +956,39 @@ index 0000000..8880eb7
 +  void TearDown() override {
 +    // Detach before closing sockets, including after an ASSERT failure.
 +    for (auto &connection : connections_) {
-+      if (connection->registered && set_.get() >= 0) {
-+        EXPECT_EQ(0, junction_wait_recv_remove(set_.get(),
-+                                              connection->server.get()));
-+        connection->registered = false;
-+      }
++      if (connection->registered_fd >= 0 && set_.get() >= 0)
++        EXPECT_EQ(Unregister(*connection), 0);
 +    }
 +    set_.Reset();
 +    connections_.clear();
 +  }
 +
 +  Connection *Connect() {
-+    Fd listener(socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK, 0));
-+    if (listener.get() < 0) return ConnectFailed("socket(listener)");
++    Fd listener;
 +    sockaddr_in addr{};
-+    addr.sin_family = AF_INET;
-+    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-+    addr.sin_port = 0;
-+    if (bind(listener.get(), reinterpret_cast<sockaddr *>(&addr), sizeof(addr)))
-+      return ConnectFailed("bind(loopback, ephemeral port)");
-+    if (listen(listener.get(), 16)) return ConnectFailed("listen");
-+    socklen_t size = sizeof(addr);
-+    if (getsockname(listener.get(), reinterpret_cast<sockaddr *>(&addr), &size))
-+      return ConnectFailed("getsockname");
++    if (auto listening = ListenLoopback(listener, addr, 16); !listening) {
++      ADD_FAILURE() << listening.message();
++      return nullptr;
++    }
 +
 +    Fd client(socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK, 0));
 +    if (client.get() < 0) return ConnectFailed("socket(client)");
 +    int ret = connect(client.get(), reinterpret_cast<sockaddr *>(&addr),
 +                      sizeof(addr));
 +    if (ret < 0 && errno != EINPROGRESS) return ConnectFailed("connect");
-+    if (!WaitReady(client.get(), POLLOUT))
-+      return ConnectFailed("timed connect readiness");
-+    int error = 0;
-+    size = sizeof(error);
-+    if (getsockopt(client.get(), SOL_SOCKET, SO_ERROR, &error, &size) || error) {
-+      ADD_FAILURE() << "connect SO_ERROR=" << error << ", errno=" << errno;
++    if (auto connected = WaitConnected(client.get()); !connected) {
++      ADD_FAILURE() << "client: " << connected.message();
 +      return nullptr;
 +    }
 +    if (!WaitReady(listener.get(), POLLIN))
 +      return ConnectFailed("timed accept readiness");
 +    Fd server(accept(listener.get(), nullptr, nullptr));
 +    if (server.get() < 0) return ConnectFailed("accept");
++    // Caladan can enqueue an accepted socket before the final handshake ACK.
++    if (auto connected = WaitConnected(server.get()); !connected) {
++      ADD_FAILURE() << "accepted socket: " << connected.message();
++      return nullptr;
++    }
 +    // Accepted sockets are blocking. The native receive must still use
 +    // nonblocking TCP reads, independent of the descriptor's O_NONBLOCK flag.
 +    int flags = fcntl(server.get(), F_GETFL);
@@ -957,20 +996,33 @@ index 0000000..8880eb7
 +      ADD_FAILURE() << "Expected a blocking accepted socket, flags=" << flags;
 +      return nullptr;
 +    }
++    return &OwnConnection(std::move(server), std::move(client));
++  }
++
++  Connection &OwnConnection(Fd server, Fd client) {
 +    auto connection = std::make_unique<Connection>();
 +    connection->server = std::move(server);
 +    connection->client = std::move(client);
 +    connection->cookie = connections_.size() + 1;
-+    Connection *result = connection.get();
 +    connections_.push_back(std::move(connection));
-+    return result;
++    return *connections_.back();
++  }
++
++  long Register(Connection &connection, const Fd &socket) {
++    long ret = junction_wait_recv_add(set_.get(), socket.get(),
++                                     connection.buffer.data(),
++                                     connection.buffer.size(), connection.cookie);
++    if (ret == 0) connection.registered_fd = socket.get();
++    return ret;
 +  }
 +
 +  long Register(Connection &connection) {
-+    long ret = junction_wait_recv_add(
-+        set_.get(), connection.server.get(), connection.buffer.data(),
-+        connection.buffer.size(), connection.cookie);
-+    if (ret == 0) connection.registered = true;
++    return Register(connection, connection.server);
++  }
++
++  long Unregister(Connection &connection) {
++    long ret = junction_wait_recv_remove(set_.get(), connection.registered_fd);
++    if (ret == 0) connection.registered_fd = -1;
 +    return ret;
 +  }
 +
@@ -1044,6 +1096,42 @@ index 0000000..8880eb7
 +                                   connection->buffer.data(),
 +                                   connection->buffer.size(), 3),
 +            0);
++}
++
++TEST_F(WaitRecvTest, RejectsPendingConnectThenRegistersSameSocket) {
++  Fd listener;
++  sockaddr_in addr{};
++  ASSERT_TRUE(ListenLoopback(listener, addr, 1));
++
++  // Leave the first connection queued so its entry consumes the only slot.
++  Fd filler(socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK, 0));
++  ASSERT_GE(filler.get(), 0);
++  int ret = connect(filler.get(), reinterpret_cast<sockaddr *>(&addr),
++                    sizeof(addr));
++  ASSERT_TRUE(ret == 0 || (ret == -1 && errno == EINPROGRESS));
++  ASSERT_TRUE(WaitConnected(filler.get()));
++  ASSERT_TRUE(WaitReady(listener.get(), POLLIN));
++
++  Connection &pending =
++      OwnConnection(Fd{}, Fd(socket(AF_INET, SOCK_STREAM | SOCK_NONBLOCK, 0)));
++  int fd = pending.client.get();
++  ASSERT_GE(fd, 0);
++  ret = connect(fd, reinterpret_cast<sockaddr *>(&addr), sizeof(addr));
++  int connect_error = errno;
++  ASSERT_EQ(ret, -1);
++  ASSERT_EQ(connect_error, EINPROGRESS);
++  // Keep the backlog full while the initial SYN is processed.
++  ASSERT_FALSE(WaitReady(fd, POLLOUT,
++                         Clock::now() + std::chrono::milliseconds(50)));
++  ASSERT_EQ(SocketError(fd), EINPROGRESS);
++  ASSERT_EQ(Register(pending, pending.client), -ENOTCONN);
++
++  Fd accepted_filler(accept(listener.get(), nullptr, nullptr));
++  ASSERT_GE(accepted_filler.get(), 0);
++  // Freeing the backlog slot can require the second client to retransmit SYN.
++  ASSERT_TRUE(WaitConnected(fd, std::chrono::seconds(10)));
++  ASSERT_EQ(Register(pending, pending.client), 0);
++  ASSERT_EQ(Unregister(pending), 0);
 +}
 +
 +TEST_F(WaitRecvTest, EmptySetPollAndFiniteTimeout) {
@@ -1161,14 +1249,35 @@ index 0000000..8880eb7
 +  EXPECT_EQ(junction_wait_recv(set_.get(), &result, 1, 1000), 0);
 +}
 +
++TEST_F(WaitRecvTest, RegistersAfterLocalWriteShutdownAndReceivesPeerFin) {
++  Connection *connection = Connect();
++  ASSERT_NE(connection, nullptr);
++  ASSERT_EQ(shutdown(connection->server.get(), SHUT_WR), 0);
++  ASSERT_EQ(SocketError(connection->server.get()), EPIPE);
++  ASSERT_EQ(Register(*connection), 0);
++
++  constexpr std::string_view payload = "reply";
++  ASSERT_TRUE(SendAll(connection->client.get(), payload));
++  ASSERT_EQ(shutdown(connection->client.get(), SHUT_WR), 0);
++  std::string received;
++  ASSERT_NO_FATAL_FAILURE(ReceiveBytes(*connection, received, payload.size()));
++  EXPECT_EQ(received, payload);
++
++  junction_wait_recv_result result{};
++  ASSERT_EQ(junction_wait_recv(set_.get(), &result, 1, kWaitTimeoutUs), 1);
++  EXPECT_EQ(result.user_data, connection->cookie);
++  EXPECT_EQ(result.result, 0);
++  EXPECT_EQ(junction_wait_recv(set_.get(), &result, 1, 1000), 0);
++  ASSERT_EQ(Unregister(*connection), 0);
++}
++
 +TEST_F(WaitRecvTest, UnregisterBeforeCloseDropsQueuedRegistration) {
 +  Connection *connection = Connect();
 +  ASSERT_NE(connection, nullptr);
 +  ASSERT_EQ(Register(*connection), 0);
 +  ASSERT_TRUE(SendAll(connection->client.get(), "queued"));
 +  ASSERT_TRUE(WaitReady(connection->server.get(), POLLIN));
-+  ASSERT_EQ(junction_wait_recv_remove(set_.get(), connection->server.get()), 0);
-+  connection->registered = false;
++  ASSERT_EQ(Unregister(*connection), 0);
 +  connection->server.Reset();
 +  std::array<junction_wait_recv_result, kBatchSize> results{};
 +  EXPECT_EQ(junction_wait_recv(set_.get(), results.data(), results.size(), 0), 0);

@@ -1,0 +1,22 @@
+{
+  "junction-source.tar.zst": {
+    "bytes": 1345172,
+    "sha256": "958240d09c13879e9a80a3b7a82bd54dcb741416c9b770a5ddf292a57ae07839",
+    "verified_files": 164
+  },
+  "junction-morning.tar.zst": {
+    "bytes": 12856859065,
+    "sha256": "cd7daa61ea4a55c3ff03ba51931fa9f444120e7d272b1cdc1dae29fe5ea8ffeb",
+    "verified_files": 12743
+  },
+  "junction-physical.tar.zst": {
+    "bytes": 12841998959,
+    "sha256": "a86cb1825925794fd14f199a9eb2d8d6d9521e76d4ac3b70280a72e0a06d56af",
+    "verified_files": 52041
+  },
+  "junction-supplement.tar.zst": {
+    "bytes": 1815239750,
+    "sha256": "d73b312a7b82006355c320f60108b10c6f95cb6cf980f4dffefddf3e3043cfa2",
+    "verified_files": 4634
+  }
+}

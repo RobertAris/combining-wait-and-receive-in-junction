@@ -1,6 +1,7 @@
 # Copied-buffer wait_recv prototype
 
-Date: **2026-11-03**. Base: `306b7d1b428b884c5b5bfe0461459e0570800eea`.
+First prototype **2026-11-03**. Linux admission revision **2026-12-01**.
+Base `306b7d1b428b884c5b5bfe0461459e0570800eea`.
 
 ## Implementation and status
 
@@ -10,13 +11,11 @@ unchanged. The complete source change is preserved as
 [a patch](../patches/junction/wait-recv-v1.patch) with
 [file hashes](../patches/junction/wait-recv-v1.json); no commit or push was made.
 
-This is an implemented **prototype awaiting Linux compilation/runtime validation**.
-Ten tests of the actual shared queue/deadline core pass on macOS/arm64 under
-AddressSanitizer and UndefinedBehaviorSanitizer. The C-facing header passes C11
-and C++20 Linux x86_64 syntax checks, and a dispatch-generator fixture passes.
-See [local evidence](../artifacts/wait-recv-v1/local-validation.json).
-The concrete LibOS backend and twelve Junction TCP tests have not been compiled
-or run on Linux. No speedup or end-to-end success is claimed.
+The LibOS backend builds on Ubuntu 24.04.5 x86_64. With the revised admission
+guard, 13 TCP tests passed in both normal and stack-switching mode on TAP.
+One guest reset-injection case skipped in each suite. The guest acknowledged receipt of one byte before an external Linux peer reset the connection. In both entry modes, the next wait returned one ECONNRESET record and the following wait timed out. The ten shared queue/deadline tests also pass with macOS sanitizers.
+[Linux evidence](../handoff/tasks/2026-12-01-morning.md) and
+[original portable checks](../artifacts/wait-recv-v1/local-validation.json).
 
 ## Application interface
 
@@ -41,7 +40,17 @@ rc = junction_wait_recv_remove(setfd, connected_fd);
 All operations and close belong to the creating Junction thread/process. A
 registered socket has one reader. This is checked within a set (including fd
 aliases); global ownership across other sets/readers is a caller contract.
-Only connected TCP sockets are accepted. Buffers must remain valid until removal,
+The caller must confirm a successful TCP handshake. On 2026-12-01 the
+registration guard was revised to reject a definite pending connection with
+`-ENOTCONN`. The earlier guard admitted a pending nonblocking dial. After
+completion, the same fd now registers successfully. Caladan can return an
+accepted fd before the final ACK. Applications can confirm completion with
+writability and zero `SO_ERROR` or a completed application-level handshake.
+Caladan exposes the same reset status for a failed dial and some formerly
+established connections. The guard permits terminal status so established
+sockets can still deliver data, EOF and errors. [Original finding](../handoff/tasks/2026-11-09-readiness.md)
+and [Linux regression](../artifacts/cloudlab-2026-12-01/morning/evidence/admission/default.log).
+Buffers must remain valid until removal,
 different registrations may not overlap, and result storage must not overlap
 receive buffers. Arbitrary invalid pointers do not have Linux-style EFAULT
 recovery. Fork, snapshots, and cross-thread close/reconfiguration are outside v1.
@@ -75,11 +84,17 @@ Call-level interruption returns `-EINTR`; already produced records take priority
 
 ## Recreate and validate
 
-Apply to an explicit clean source destination (the baseline is preserved):
+For source reconstruction before dependency installation, apply to an explicit
+clean source destination (the baseline is preserved):
 
 ```sh
 bash scripts/apply-wait-recv.sh /path/to/junction-wait-recv
 ```
+
+For the first Linux build, follow the [separate native build sequence](build.md#separate-native-build-sequence-reviewed-2026-11-09-not-executed):
+guarded dependency installation in a pristine second checkout, then direct
+checksum-verified patch application. The reconstruction helper above rejects
+installed submodule patches; it is not the post-install patch step.
 
 The [baseline build helper](../scripts/build-junction.sh) intentionally refuses
 modified source. For this variant, use the same dependency/toolchain settings
@@ -99,18 +114,19 @@ clang++ -std=c++20 -Wall -Wextra -Werror -pedantic \
 /tmp/junction-wait-recv-core-test
 ```
 
-After Linux compilation, list tests with CTest directly. The real native test is
+List tests with CTest directly. The real native test is
 registered only in Junction, not as an ordinary Linux test. With runtime setup
 and scheduler already established, run `wait_recv_test_junction`; also check
 stack-switching mode. Avoid treating upstream `scripts/test.sh --dry-run` as
-passive discovery. The twelve real TCP tests cover registration/arguments,
+passive discovery. The fourteen real TCP tests cover registration/arguments,
 timeouts, initial readiness, socket aliases/buffer overlap, byte budgets,
 fragmented/coalesced streams, stale/cleared readiness, data before FIN,
-unregister-before-close, batch fairness, owner thread, and reset injection.
+unregister-before-close, batch fairness, owner thread, pending-to-established
+registration, local write shutdown and reset injection.
 Reset injection explicitly skips if the backend lacks `SO_LINGER`; use an
 external Linux TCP peer to complete that validation without expanding this API.
 
-The application-side wrapper and full benchmark are subsequent work. Match their
-terminal suppression, batching, buffers, budgets, deadlines, framing, and sends
-to this prototype before interpreting any comparison. Questions requiring
-instructor input are in [the meeting notes](josh-meeting-2026-11-03.md).
+The application-side wrapper and direct baseline share framing and sends with
+the native benchmark. The [pilot protocol](../benchmark/protocol.md) defines the
+comparison. The [meeting notes](josh-meeting-2026-11-03.md) preserve provisional
+design questions for the instructor.

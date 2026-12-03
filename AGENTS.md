@@ -1,9 +1,10 @@
-# Codex guidance for Junction wait-and-receive
+# Project guidance for Junction wait-and-receive
 
 ## Start and resume
 
-- Read `README.md`, `handoff/INDEX.md`, and `handoff/state.md`, then only the
-  task-relevant files linked there. Read `ONBOARD.md` for first-time setup.
+- Read `README.md`, `handoff/INDEX.md`, `handoff/state.md`, and the concise
+  `docs/project-brief.md`, then only task-relevant linked files. Read
+  `ONBOARD.md` for first-time setup.
 - Check `git status --short` before editing. Preserve unrelated changes and the
   original proposal/course documents, including untracked files.
 - This is a CIS 7000 systems research project with instructor **Josh Fried**.
@@ -11,6 +12,16 @@
 - Fixed source inputs are in `junction.lock.json`; current build/access status
   is in the handoff. Never invent commands, access, revisions, measurements, or
   milestone completion.
+
+## Shared AI Lab workflow
+
+Read `~/.local/share/ai-lab-kit/WORKFLOW.md` for shared coordination and compute
+rules. Launch this project with `ailab start`; use `ailab models` for current
+roles. Keep model/provider settings in the global AI Lab registry. Read the
+project brief and memory files configured in `.ai-lab/project.json` for this
+project's requirements, decisions, and state. This project's research and
+CloudLab rules remain applicable. If the kit is absent on another machine, use
+the portable guidance and handoff here and report that dependency.
 
 ## Work efficiently
 
@@ -70,3 +81,12 @@
   and what decision is needed.
 - End with what changed, validation performed, limitations, and the next concrete
   step. Full session workflow: `codex_workflow.md`.
+
+<!-- ai-lab:project:start -->
+AI Lab project memory:
+- Read `.ai-lab/project.json`, `handoff/INDEX.md`, and `handoff/state.md` at task start; retrieve other handoff files only as relevant.
+- Preserve existing project/lab governance and scientific constraints. Do not change dataset splits, evaluation methods, or experimental conclusions without an explicit task decision.
+- Distinguish hypotheses from verified findings. Record seeds, configuration, code revision, and result paths for experiments.
+- Workers return scoped task results and check evidence; the lead consolidates shared memory after acceptance. Keep current state concise and archive detail in task records.
+- Project instructions take precedence over reusable AI Lab workflow defaults.
+<!-- ai-lab:project:end -->

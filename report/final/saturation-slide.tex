@@ -1,0 +1,4 @@
+\begin{frame}{Retesting the upper load with eight client workers}
+\small Each cell counts qualified physical trials at 256 registered and 64 active sockets. Rates are echoes/s.\vspace{5mm}\par\begin{tabular}{lrrrr}\toprule Payload & Lower & Sustained & Adverse & 125\% reserve\\\midrule 64 B & 192k & 3/3 & 0/3 at 240k & 3/3 at 300k \\
+4 KiB & 128k & 3/3 & 0/3 at 160k & 3/3 at 200k \\\bottomrule\end{tabular}\vspace{5mm}\par For a server-side bracket, all three trials in every column must qualify. The Linux echo reference uses the same client and physical link.\par\medskip At 160k/s (4 KiB), all 15 three-arm trials qualified. Against direct, native saved a median 0.025~$\mu$s of runtime CPU per echo. Intended p99 was +7.334~$\mu$s (-83.9 to +113.8 across five pairs).\par\smallskip In the additional 4-KiB ladder, 3/3 sustained 384k/s and 3/3 controls sustained 480k/s with timely releases.
+\end{frame}

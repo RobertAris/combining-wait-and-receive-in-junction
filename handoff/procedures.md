@@ -1,7 +1,59 @@
 # Procedures and source leads
 
-Last reviewed **2026-11-03**. No Junction build/run/test command has been verified
-on this project yet. Keep verified commands separate from upstream instructions.
+The [2026-12-01 morning checkpoint](tasks/2026-12-01-morning.md) links the
+actual Ubuntu 24.04 build, TAP runtime and restore commands. The
+[two-node procedure](../docs/two-node-run.md) covers the physical link and
+host-specific checks for the next allocation.
+
+## Build-readiness checks (2026-11-09)
+
+`python3 scripts/verify-junction.py vendor/junction junction.lock.json` passed.
+All nine native files and `git diff --binary HEAD` matched the existing patch
+manifest; no native source changed or portable core test was repeated.
+
+`scripts/record-build.py` now records GoogleTest's fetched Git state and the
+`install/bin/ld.so` binary. A disposable local Git fixture passed 26 assertions,
+including missing inputs, dirty dependency diffs, loader/symlink hashes,
+unchanged source/index state, and overwrite refusal. Python syntax and
+`git diff --check` passed; an independent reviewer accepted the source change.
+Tool probes were stubbed: this validates recording behavior, not a real toolchain.
+
+Exact invocation, fixture driver, logs, script hashes and rerun instructions are
+linked from the [task record](tasks/2026-11-09-readiness.md). Raw evidence remains
+local under `scratch/readiness-2026-11-09/recorder-validation/` (ignored runtime
+storage); preserve that directory separately when moving machines.
+
+Use the [separate native build sequence](../docs/build.md#separate-native-build-sequence-reviewed-2026-11-09-not-executed)
+on Linux. It avoids rerunning the clean-checkout helper after official submodule
+patching and requires comparing actual compiler/dependency inputs. No remote
+step or native TCP test has been executed.
+
+## AI Lab onboarding checks (2026-11-09)
+
+From this repository's Git root on the local Mac, the following commands exited
+zero after configuring `.ai-lab/project.json` and running `project-init`:
+
+```sh
+ailab models
+ailab project-init --repo "$PWD"
+ailab context --repo "$PWD"
+ailab start --repo "$PWD" --intelligence high --dry-run
+ailab start --repo "$PWD" --intelligence max --dry-run
+ailab day build --repo "$PWD" --dry-run
+git diff --check
+```
+
+`ailab context` included root instructions, `handoff/INDEX.md`,
+`handoff/state.md`, and `docs/project-brief.md` with no abbreviated-context
+marker. High/Max selected the cloud lead (`gpt-6-astra`, high/max); build selected
+the cloud implementer (`gpt-6.1-sol`, xhigh). These are the roles reported by
+`ailab models` on this date, not a project-pinned role table. The dry-runs only
+constructed commands; they did not start a model, test a provider, or run
+Junction. In this restricted Codex session the dry-runs first failed because
+the kit could not create its external configuration lock; they passed when that
+specific filesystem access was allowed. Targeted local Markdown links had no
+missing targets, and all three original document hashes still match
+[provenance](provenance.md).
 
 ## Fixed source preparation (verified 2026-11-03)
 
@@ -100,3 +152,40 @@ inputs, outputs/log paths, expected vs observed behavior, exit status, approxima
 runtime/resources, and any cleanup. Keep secrets out. Mark failed attempts as
 failed; preserve useful diagnostics. A tool-discovery or dry-run command can
 still have side effects, so inspect it first.
+
+## Offline study and profiling replay, 2026-12-01
+
+Use Python 3 with Matplotlib and a fresh output directory. The source reader
+validates the executed commands, controller hashes, guest/host observations and
+per-request rows before producing its three figures, run ledger, summaries and
+paired differences.
+
+```sh
+M=artifacts/cloudlab-2026-12-01/morning
+python3 benchmark/analyze.py "$M/studies/matrix-tap" --output /tmp/junction-matrix-replay
+python3 benchmark/check_generator_analysis.py "$M/studies/fresh-restore-tap" "$M/studies/compiled-fixture-tap"
+CASE=b1-r64-a8-s4096-q10000-native
+python3 benchmark/summarize_profile.py --case "$M/studies/profile-cut-verified/runs/$CASE" \
+  --profile "$M/studies/profile-cut-verified/profiles/$CASE" --output /tmp/junction-native-profile.json
+```
+
+The profile reader consumes raw perf dumps and decoded samples, kernel and
+process identity receipts, 100-Hz Linux ticks, and the causal clock window.
+Use [the physical run procedure](../docs/two-node-run.md) for independent
+Linux controls, live workloads and separated profile collection.
+
+## Move the validated builds to another allocation
+
+Use the [two-node runbook](../docs/two-node-run.md) and [matching kits](../artifacts/cloudlab-2026-12-01/morning/evening/README.md). Verify each outer archive after transfer and the tools' 53-member internal manifest after extraction. Use actual NIC, CPU, host glibc and running-kernel module evidence to select and validate the server runtime. Repeat the link qualification and a bounded two-size smoke before freezing the five-block physical pilot. The balanced planner was independently checked on a dry-run physical schedule. [Planner review](../artifacts/cloudlab-2026-12-01/morning/ordering-review/).
+
+### Final local regression checks, 2026-12-02
+
+The complete Mac check run covered source reconstruction and sanitizers, both generators and their negative cases, host/clock and packet accounting, the independent role mirror, control qualification, exact 5/6-permutation scheduling, all analysis and figure readers, the two-process CPU and paired precision figure, and cancellation of the supervised D32 transport. All 40 commands exited zero. Run `python3 artifacts/cloudlab-2026-12-01/pair-329924/check-local-release.py` from the project root for a fresh output directory. The Linux epoll server and Junction suites have separate physical execution records. [Commands, source hashes and logs](../artifacts/cloudlab-2026-12-01/pair-329924/release-checks-20261202T135348114455Z/checks.json).
+
+## Restore the final project (2026-12-02)
+
+Start with the [three-part archive guide](../artifacts/release-2026-12-02/README.md) to validate compressed digests and all relative-path members. Use the [report reproduction commands](../report/README.md) in the extracted root to regenerate seven studies, the figures, paper and slides. The separate raw repeat auditor also checks all three latency origins, both role copies and the frozen order.
+
+The [final publication replay](../artifacts/cloudlab-2026-12-01/pair-329924/publication-replays/20261202T222023040594Z/verified.json) recovered 21 byte-identical tables. The [publication check](../artifacts/cloudlab-2026-12-01/pair-329924/publication-reviews/20261202-final/distribution.json) compares the distributed paper, presentation and figures with the independently reviewed copies and verifies 40 local PDF annotations.
+
+Restore the three base archives and the final Junction supplement into one root. Run the standalone reproduction command on that root and the offline eight-worker verifier to rebuild and check the results. [Final restore guide](../artifacts/release-junction-final-2026-12-02/README.md).

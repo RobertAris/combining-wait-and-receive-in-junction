@@ -1,112 +1,29 @@
 # Current state
 
-Last updated: **2026-11-03**. Scope: this repository and the setup work recorded here.
+## Junction complete on 2026-12-02
+
+The original runs finished at 19:31 New York. The copied path saved event-loop CPU throughout the 36-workload grid. Five workloads also improved whole-runtime CPU without higher p99 against direct. The borrowed API and release-delay experiments are complete. The final direct 4-KiB server sustained 384k/s and the reference sustained 480k/s. [Tier audit and verified inputs](tasks/2026-12-02-original-final.md), [restore guide](../artifacts/release-junction-final-2026-12-02/README.md).
+
+## Borrowed receive validation on the restored physical pair
+
+The reviewed Caladan lease and Junction ABI changes linked on amd114. The resulting runtime ran the copied TCP suite in both entry modes. Each passed 13 and skipped the locally generated reset. The borrowed-path measurement plan is frozen at 40 trials across two frame sizes and two release delays. [Correctness receipts](../artifacts/extension-2026-12-02/correctness/), [stretch protocol](../extensions/borrowed/evaluation.md), [frozen study](../artifacts/extension-2026-12-02/stretch-light-dec02/study.json).
+
+## Earlier release checkpoint
+
+**2026-12-02, 17:16 New York.** Physical work is closed. All 540 primary-grid and 36 temporal-repeat trials validated. Both nodes’ final evidence was hash-checked on the Mac. The client restoration completed. The server scheduler stopped, the guest address was returned and the session timers were retired. The server disposition is partial because 34 pre-existing hugepage files lacked project ownership evidence and were retained. [Final closure](../artifacts/cloudlab-2026-12-01/pair-329924/custody-closed.json), [final role transfer](../artifacts/cloudlab-2026-12-01/pair-329924/checkpoints/20261202T221459350596Z/transfer.json) and [release guide](../artifacts/release-2026-12-02/README.md).
 
 ## Verified
 
-- The initial tracked repository contained only a one-line README. The proposal
-  PDF/DOCX and course-guidelines PDF were present but untracked. They were read
-  and preserved; see [provenance](provenance.md).
-- The submitted plan is a copied-buffer native `wait_recv` interface in Junction,
-  compared against tuned epoll/recv and an equivalent application wrapper.
-- Root Codex guidance, onboarding, shared handoff notes, an experiment plan, and
-  an offline instructor update page have been prepared.
-- Owner confirmed CloudLab execution and HTML updates for Josh Fried on
-  **2026-11-03**.
-- The owner then authorized beginning the fixed-revision build. Upstream `main`
-  resolved to `306b7d1b428b884c5b5bfe0461459e0570800eea`; the unchanged detached
-  checkout is at `vendor/junction`. `junction.lock.json` captures its source tree,
-  six direct submodule commits, and the Caladan/glibc patch-set hashes.
-- The pinned source's installers/CI were inspected. Logged checkout/build/source
-  verification/evidence scripts are prepared. CloudLab installation and
-  compilation have not run yet.
-- The owner subsequently requested immediate prototype implementation and
-  meeting questions for Josh. Branch/worktree `wait-recv-v1` now contains the
-  native copied-buffer API/backend, shared queue/deadline core, and twelve
-  Junction TCP tests. Baseline `vendor/junction` remains unchanged.
-- All nine source/build changes are preserved in
-  `patches/junction/wait-recv-v1.patch` plus a hash manifest. Local core/ABI/
-  generator/reconstruction checks pass; concrete LibOS Linux validation is
-  still pending. [Prototype details](../docs/wait-recv-v1.md).
-- [Four prioritized questions](../docs/josh-meeting-2026-11-03.md) cover the native
-  integration boundary, ownership/lifetime scope, batch/terminal semantics,
-  and fair attribution of CPU savings.
+- The pinned baseline and copied native interface both built on Linux. Portable sanitizer checks passed. The native TCP suite passed in both entry modes, and an external peer verified connection resets in both modes. [Native implementation and test evidence](../docs/wait-recv-v1.md).
+- The main grid completed 540 valid trials at all 36 planned workload settings, with three implementations, five paired blocks and 40,275,000 validated measured echoes. Median guest CPU fell in all settings against both direct epoll and the wrapper. Against direct, whole-runtime CPU fell in eight, tied in 23 and rose in five. Intended-arrival p99 fell in 19 and rose in 17. Five settings met the joint CPU and p99 criterion against direct, five against the wrapper and two against both. [Full grid and variation](results.md#r021---five-block-physical-sweep-across-36-workloads-2026-12-02).
+- At eight active sockets and 6,000 4-KiB requests/s, the median whole-runtime saving recurred in a later period (0.078 then 0.073 µs/echo). Intended p99 fell in all five original blocks and three of six later blocks. Median combined runtime-plus-iokernel CPU fell by about 0.043% in each period. [Original study](results.md#r019---longer-paired-cpu-measurements-at-eight-active-sockets-2026-12-02) and [temporal repeat](results.md#r025---same-host-temporal-repeat-of-the-precision-comparison-2026-12-02).
+- Twelve fixed-period diagnostic captures passed independent replay. At high 4-KiB load the application made 2.405/2.261/1.204 waits plus explicit receives per echo for direct/wrapper/native. No more than 0.0182% of successful waits returned multiple results. [Call counters](results.md#r020---calls-returned-batch-sizes-and-original-runtime-profiles-2026-12-02) and [profiles](results.md#r022---fixed-period-runtime-profiles-on-the-original-scheduler-2026-12-02).
+- The 23 supplemental direct attempts and nine separate Linux controls established bounds on the end-to-end system. All four shapes lacked sufficient evidence for server-specific saturation. All 18 trials of a separate qualified 64,000/s stream completed and passed independent replay. [Upper-load bounds](results.md#r023---upper-load-range-and-saturation-attribution-2026-12-02) and [single-stream comparison](results.md#r024---one-active-stream-at-64000-requestss-2026-12-02).
 
-## Setup validation
+## Saved evidence
 
-- Checked 77 local Markdown/HTML links, Markdown heading targets, HTML ID
-  uniqueness/accessibility references, and absence of external page assets.
-- All three original-document SHA-256 values still match their inspection hashes.
-- `git diff --check` passed; documentation received an independent content review.
-- The report rendered in Safari and its visible layout was inspected. Narrow
-  layouts, dark mode, print preview, and future archived-entry behavior have not
-  been exercised; the reporting guide includes those checks before a meeting.
-- These checks validate the collaboration artifacts, not Junction correctness
-  or performance. No Junction build/test was available to run.
+The release comprises the morning build and runtime kits, physical raw evidence and role copies, and project source with the paper and presentation. The archive guide records member manifests, checksums, restore checks and reproduction commands. [Archive guide](../artifacts/release-2026-12-02/README.md), [physical evidence](../artifacts/cloudlab-2026-12-01/pair-329924/README.md), [paper](../output/pdf/wait-recv.pdf) and [slides](../output/pdf/wait-recv-presentation.pdf).
 
-## Fixed-source preparation checks
+### 2026-12-02 19:05 ET checkpoint
 
-- Repeated pinned checkout and source-manifest verification passed locally;
-  the vendor source remains unchanged. Direct submodules are uninitialized.
-- Shell syntax checks passed. The build wrapper rejects Darwin/arm64 before
-  installation/output creation; checkout rejects a wrong origin and local work.
-- Evidence collection was exercised on the source checkout and a temporary
-  fixture for tracked diffs, lock/config copies, compiler selection, fetched
-  dependency state, binary hashing, and overwrite refusal.
-- The installed-source guard correctly rejects missing submodules. Successful
-  compilation and Linux phase execution remain unverified until a node is ready.
-- A temporary submodule fixture confirmed that official patched trees pass even
-  with new `git am` commit IDs, tracked tampering fails, and real indexes/HEADs/
-  source files remain unchanged by validation.
-
-## Prototype validation
-
-- Ten shared production queue/deadline tests pass under Clang 21, C++20, ASan,
-  and UBSan on this Darwin/arm64 host.
-- Public native C11/C++20 ABI syntax checks targeting Linux x86_64 pass. A
-  generator fixture confirms private slot 511 in both dispatch tables without
-  consuming Linux slot 456. Source review checked entry context and lock order.
-- A fresh temporary source checkout recreated the complete patch: all nine
-  file hashes and the full diff hash match. Evidence is indexed as R001 in
-  [results](results.md).
-- Native backend compilation, twelve real TCP tests, runtime signal/stack
-  switching behavior, and performance remain unverified. SO_LINGER reset
-  injection can skip and will need an external Linux peer if unsupported.
-
-## Not yet verified
-
-- CloudLab membership, SSH access, hardware availability, node image, reservation,
-  storage, and actual resource consumption.
-- A Junction build, upstream/native TCP tests, running echo baseline, or native
-  API runtime correctness. Native source now exists; it is not Linux-validated.
-- Any experiment result or completion of the proposal's October milestones.
-- Work or files on other machines/checkouts.
-
-## Running work / resources
-
-No project benchmark, CloudLab reservation, remote installer/job, or `iokerneld`
-was started by Codex. The owner is allocating the first node and will send its
-SSH command. No parent-repository commit or push was made. Original source
-documents remain unchanged.
-
-Owner reports the experiment is scheduled for **2026-11-03 at 15:00 Eastern**.
-The node is not yet confirmed Ready and no SSH target is available. Next required
-input: full CloudLab node SSH command when ready; expiration time is helpful.
-
-## Next, in order
-
-1. Receive the new CloudLab SSH target from the owner. Inspect node/image,
-   storage, sudo, and matching kernel headers; no credentials in the notes.
-2. Stage the project lock/scripts, recreate the exact source, and run the logged
-   install/build phases in [docs/build.md](../docs/build.md). Preserve failures
-   and resolve any host/dependency compatibility issues with evidence.
-3. Apply the preserved native patch to a separate source checkout, compile with
-   the same environment, and run its Junction-only correctness tests. Preserve
-   logs/diffs and distinguish compile success from actual runtime success.
-4. Discuss the meeting questions, establish the epoll echo baseline/wrapper,
-   and collect end-to-end CPU/latency evidence before extending into zero-copy.
-
-Success for that first implementation session: a reproducible upstream revision
-and environment, one working baseline run, saved logs/configuration, and exact
-source locations for the proposed change. This is the next task, not a claim
-that source setup has already happened.
+Copied and borrowed correctness, 40 primary stretch trials and 40 retention trials have verified local copies. D37–D38 and R026 record the method and results. At this checkpoint the per-frame control was running on the physical pair. [New evidence](../artifacts/extension-2026-12-02/README.md).

@@ -1,43 +1,21 @@
 # Start here
 
-## If you have five minutes
+**Final Junction results, 2026-12-02.** [Proposal coverage and physical results](tasks/2026-12-02-original-final.md), [six-page paper](../output/pdf/wait-recv-final.pdf), [17-slide presentation](../output/pdf/wait-recv-presentation-final.pdf), [complete portable release](../artifacts/release-junction-final-2026-12-02/README.md).
 
-- **2026-11-03:** native prototype is written in `worktrees/junction-wait-recv`,
-  preserved as `patches/junction/wait-recv-v1.patch`. Baseline `vendor/junction`
-  stays unchanged at `306b7d1`. No Linux build/runtime result is verified yet.
-- Ten shared-core tests pass locally with sanitizers; public ABI/generator and
-  complete patch reconstruction checks pass. Twelve Junction TCP tests await
-  Linux. [Prototype and validation limits](../docs/wait-recv-v1.md).
-- The owner is allocating the first CloudLab node and will send its SSH command.
-  Local macOS/arm64 remains the editing/inspection host.
-- Next: inspect that node, build the pinned baseline, then compile and exercise
-  the patched native path with the same environment. [Build procedure](../docs/build.md).
-- For the meeting: [four prioritized design questions for Josh](../docs/josh-meeting-2026-11-03.md).
-- The proposal's October targets have passed. Replan around the 75% outcome;
-  measurements are targeted for **2026-11-24**, final artifacts **2026-12-15**.
-- No CloudLab job, reservation, or remote process was started during setup.
+**2026-12-02 evening.** [Original-project supplemental evidence](../artifacts/extension-2026-12-02/README.md), [borrowed-span result R026](results.md).
 
-## Pointers
+**Final physical session, 2026-12-02.** All 36 later precision trials validated. The 4-KiB runtime CPU saving recurred, while intended-arrival p99 changed from lower in five of five original blocks to lower in three of six later blocks. Both nodes’ results have been verified off-node. [Temporal comparison](results.md#r025---same-host-temporal-repeat-of-the-precision-comparison-2026-12-02), [current state](state.md), [paper and slides](../report/README.md), and [portable archives](../artifacts/release-2026-12-02/README.md).
 
-| File | What it holds |
+**2026-12-02, 13:24 New York.** The complete 540-trial physical grid validated 40,275,000 measured requests. Native reduced median guest CPU in all 36 settings against both direct epoll and the wrapper. Five settings combined lower median whole-runtime CPU and equal/lower p99 against each comparator. All five blocks are saved off-node. [Full sweep and independent evidence](results.md#r021---five-block-physical-sweep-across-36-workloads-2026-12-02), [current node activity](state.md) and [allocation evidence](../artifacts/cloudlab-2026-12-01/pair-329924/extension-20261202/).
+
+The [mechanism results](results.md#r020---calls-returned-batch-sizes-and-original-runtime-profiles-2026-12-02) and 30-case [precision result](results.md#r019---longer-paired-cpu-measurements-at-eight-active-sockets-2026-12-02) were independently verified on 2026-12-02. Read [the current state](state.md) for the latest verified result, final host disposition and saved data. Read [the proposal brief](../docs/project-brief.md) for the research question and required comparison.
+
+| Topic | Records |
 |---|---|
-| [state.md](state.md) | Verified current state, active work, next action |
-| [decisions.md](decisions.md) | Decisions, reasons, alternatives, changes to plan |
-| [gotchas.md](gotchas.md) | Known pitfalls and operational caveats |
-| [procedures.md](procedures.md) | Current commands, source map, verification status |
-| [results.md](results.md) | Evidence-backed measurements and correction history |
-| [open-questions.md](open-questions.md) | Unresolved choices and dependencies |
-| [provenance.md](provenance.md) | Original documents, external sources, revision/data origins |
-| [glossary.md](glossary.md) | Project terminology |
-| [../docs/experiment-plan.md](../docs/experiment-plan.md) | Proposal semantics and evaluation contract |
-| [../docs/build.md](../docs/build.md) | Fixed revision, build commands, current verification status |
-| [../junction.lock.json](../junction.lock.json) | Source, direct dependency, and patch-set pins |
-| [../docs/wait-recv-v1.md](../docs/wait-recv-v1.md) | Implemented prototype, API, and current limits |
-| [../docs/josh-meeting-2026-11-03.md](../docs/josh-meeting-2026-11-03.md) | Questions and provisional recommendations for Josh |
-| [../ONBOARD.md](../ONBOARD.md) | New chat/contributor and CloudLab setup |
-| [../codex_workflow.md](../codex_workflow.md) | Session and reporting workflow |
-| [../updates/README.md](../updates/README.md) | Instructor update workflow |
-| [../updates/index.html](../updates/index.html) | Offline update page for Josh Fried |
-
-`../AGENTS.md` contains persistent instructions; `../README.md` is the project
-overview. Read only what the task needs beyond this index and current state.
+| Primary physical evidence | [Two-node session](../artifacts/cloudlab-2026-12-01/pair-329924/), [results and uncertainties](results.md) |
+| Project decisions | [Design and evaluation decisions](decisions.md), [open questions](open-questions.md), [known pitfalls](gotchas.md) |
+| Implementation | [Pinned source and dependencies](../junction.lock.json), [native contract](../docs/wait-recv-v1.md), [complete patch](../patches/junction/wait-recv-v1.patch) |
+| Reproduction | [Build](../docs/build.md), [new-node procedure](../docs/two-node-run.md), [archive parts](../artifacts/release-2026-12-02/), [figure regeneration](../report/README.md) |
+| Reporting | [Instructor update](../updates/index.html), [proposal and course document provenance](provenance.md), [experiment plan](../docs/experiment-plan.md) |
+| Project operations | [Procedures](procedures.md), [AI Lab configuration](../.ai-lab/project.json), [repository instructions](../AGENTS.md), [onboarding](../ONBOARD.md) |
+| Session history | [2026-12-01 morning](tasks/2026-12-01-morning.md), [evening](tasks/2026-12-01-evening.md), [prior index](INDEX-through-2026-12-02-0138.md), [prior state](state-through-2026-12-02-0138.md) |

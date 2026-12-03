@@ -21,3 +21,4 @@ __pycache__/
 /worktrees/
 /updates/*_share.html
 ~$*.docx
+.ai-lab/memory.lock

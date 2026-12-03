@@ -1,5 +1,7 @@
 # Combining Wait and Receive in Junction
 
+**Final project, 2026-12-02.** [Paper](output/pdf/wait-recv-final.pdf), [presentation](output/pdf/wait-recv-presentation-final.pdf), [proposal tier audit](handoff/tasks/2026-12-02-original-final.md), [portable release](artifacts/release-junction-final-2026-12-02/README.md).
+
 CIS 7000, Operating Systems for Datacenters, Fall 2026. Instructor: **Josh Fried**.
 Project owner: Robert Jahnke. Kind 3 (build or extend), following seed B7.
 
@@ -19,21 +21,19 @@ cases, and fair-comparison rules are in [the experiment plan](docs/experiment-pl
 
 ## Current status
 
-**2026-11-03: first native prototype implemented; Linux validation pending.**
-The unchanged baseline is pinned at `306b7d1b428b884c5b5bfe0461459e0570800eea`
-in `vendor/junction`; [junction.lock.json](junction.lock.json) records its inputs.
-The copied-buffer prototype is in `worktrees/junction-wait-recv`, preserved as
-[a reproducible patch](patches/junction/wait-recv-v1.patch). Ten shared-core tests
-pass locally with sanitizers. The LibOS backend and real TCP tests have not been
-compiled/run on Linux; no performance result exists. See
-[prototype details](docs/wait-recv-v1.md) and [build status](docs/build.md).
+**2026-12-02.** The copied-buffer API works on CloudLab. The unchanged Junction baseline is pinned at `306b7d1b428b884c5b5bfe0461459e0570800eea`. A separate nine-file patch contains the native implementation and its tests. Ten portable queue/deadline tests passed with sanitizers. On Linux, the native TCP suite passed 13 cases in each entry mode. A separate Linux peer exercised the conditional reset case. [Implementation and source pin](docs/wait-recv-v1.md), [build procedure](docs/build.md) and [complete patch](patches/junction/wait-recv-v1.patch).
 
-CloudLab is the confirmed build and execution target. The proposal requests two
-`c6525-25g` nodes, with `d6515` as a fallback; actual availability, access, and
-reservations remain to be checked. This Mac is the editing/documentation host.
+At 1,000 requests/s on two physical hosts with hardware queue steering, native used less guest CPU in each of five paired comparisons at both payload sizes. The median reduction against direct epoll was 5.84% for 64 B and 2.44% for 4 KiB. The whole-runtime median difference was zero at both sizes. Tail latency moved in both directions. All 900,000 measured echoes validated. [Per-block results](artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-pilot/paired-results.json) and [CPU accounting and independent verification](handoff/results.md#r015---hardware-queue-steered-light-load-pilot-2026-12-02).
+
+In two periods of 172-second trials at 4 KiB, eight active sockets and 6,000 requests/s, the median whole-runtime CPU saving against direct epoll was 0.078 and 0.073 µs per echo. Including the polling iokernel, the median reduction was about 0.043% in each period. Intended-arrival p99 was lower in all five original blocks. In the later period it was lower in three of six, with a median difference of +0.014 µs. Both periods used the same two hosts. [Original longer trials](handoff/results.md#r019---longer-paired-cpu-measurements-at-eight-active-sockets-2026-12-02) and [temporal comparison](handoff/results.md#r025---same-host-temporal-repeat-of-the-precision-comparison-2026-12-02).
+
+Across the full 540-trial sweep, native saved 1.52–5.74% of event-loop CPU relative to direct epoll in the 36 workloads. It also used less event-loop CPU than the application wrapper in every workload. Whole-runtime CPU fell in eight settings against direct epoll, tied in 23 and rose in five. Five settings combined a whole-runtime reduction with equal or lower p99 against direct epoll. All 40,275,000 measured echoes validated. [Full results and limitations](handoff/results.md#r021---five-block-physical-sweep-across-36-workloads-2026-12-02), [sweep figures](output/pdf/wait-recv-grid.pdf), [paper](output/pdf/wait-recv.pdf) and [data and restoration instructions](artifacts/release-junction-final-2026-12-02/README.md).
 
 Start with [ONBOARD.md](ONBOARD.md) and [handoff/INDEX.md](handoff/INDEX.md).
-Codex instructions live in [AGENTS.md](AGENTS.md).
+The [project brief](docs/project-brief.md) reconciles the submitted plan with
+later decisions and verified progress. [AGENTS.md](AGENTS.md) contains project
+instructions; [.ai-lab/project.json](.ai-lab/project.json) maps AI Lab to the
+existing shared handoff.
 
 ## Repository map
 
@@ -42,7 +42,9 @@ Codex instructions live in [AGENTS.md](AGENTS.md).
 | `Proposal/B7_Junction_Research_Proposal_new.pdf` | Original research proposal |
 | `Proposal/B7_Junction_Research_Proposal_new.docx` | Editable proposal source |
 | `CIS7000_project_guidelines.pdf` | Course requirements and project seeds |
-| [AGENTS.md](AGENTS.md) | Persistent Codex guidance |
+| [AGENTS.md](AGENTS.md) | Persistent project guidance |
+| [docs/project-brief.md](docs/project-brief.md) | Proposal basis, later decisions, and current evidence |
+| [.ai-lab/project.json](.ai-lab/project.json) | AI Lab context and canonical handoff mapping |
 | [ONBOARD.md](ONBOARD.md) | New contributor/chat and CloudLab startup |
 | [codex_workflow.md](codex_workflow.md) | Setup, session handoff, and reporting workflow |
 | [handoff/](handoff/INDEX.md) | State, decisions, procedures, results, questions, and provenance |
@@ -58,9 +60,10 @@ Codex instructions live in [AGENTS.md](AGENTS.md).
 | [updates/](updates/README.md) | Offline progress page for Josh Fried |
 
 The initial upstream source is a separate pinned checkout. Native changes live
-on local branch `wait-recv-v1` and are preserved in the artifact patch, with no
-commit/push made. No Linux build or runtime test is verified yet; see
-[procedures](handoff/procedures.md) for what has actually run.
+in the [copied implementation patch](patches/junction/wait-recv-v1.patch). The
+[borrowed-buffer implementation](extensions/borrowed/evaluation.md) includes its
+source overlay, tests, and run analysis. See [results](handoff/results.md) and
+[procedures](handoff/procedures.md) for the Linux validation.
 
 ## Scope and dates
 

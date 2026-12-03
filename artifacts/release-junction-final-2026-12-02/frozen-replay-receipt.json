@@ -1,0 +1,75 @@
+{
+  "base": {
+    "start": 1796257515.439498,
+    "parts": {
+      "morning": {
+        "files": 12743,
+        "archive_sha256": "cd7daa61ea4a55c3ff03ba51931fa9f444120e7d272b1cdc1dae29fe5ea8ffeb"
+      },
+      "physical": {
+        "files": 52041,
+        "archive_sha256": "a86cb1825925794fd14f199a9eb2d8d6d9521e76d4ac3b70280a72e0a06d56af"
+      },
+      "source": {
+        "files": 164,
+        "archive_sha256": "958240d09c13879e9a80a3b7a82bd54dcb741416c9b770a5ddf292a57ae07839"
+      }
+    },
+    "finished": 1796257606.189075
+  },
+  "supplement": {
+    "kind": "junction",
+    "files": 4634,
+    "source_bytes": 3770353057,
+    "archive_bytes": 1815239750,
+    "archive_sha256": "d73b312a7b82006355c320f60108b10c6f95cb6cf980f4dffefddf3e3043cfa2",
+    "member_hashes_verified": 4634
+  },
+  "independently_extracted_and_hashed": 4634,
+  "sharded_replay_sha256": "7e0b25c19160968452e4ac6d551eb76be6156a9442343d75785b6441b15570a5",
+  "canonical_csv_byte_comparisons": "all enforced by reproduce.py and regenerate_figures.py",
+  "publication_pages": {
+    "wait-recv-final": {
+      "pages": 6,
+      "pixel_sha256": [
+        "97947875fda0edbf1591feb7ad2b7669fb26be1811943d57b26028cb90108e5a",
+        "a88653e40e41561c8f4d70ab736def0a53370da4f63c59610b3f1cd253f6151b",
+        "2cb13cdd96068fe69bbb103106b1493e24e6293a20deb5e2098f31ffee0a9aed",
+        "5621501afcc19a82795899185cce3c4afcd0df86d7e268ae00ddce90be0af7b6",
+        "199ff8094ed663ab6d7e3ea7b6eb37c8577ebd37c4e3922d5d7e0b8c7519f474",
+        "30ec6a844bd6e389838589e8dca33e31f8d950fd24cdacde47a4528530fb8779"
+      ],
+      "equal": true,
+      "original_pdf": "15e222a5a474b7a85db0f73f27188cb45accb00208ff72290e4e7dc3d240ca52",
+      "reconstructed_pdf": "15e222a5a474b7a85db0f73f27188cb45accb00208ff72290e4e7dc3d240ca52"
+    },
+    "wait-recv-presentation-final": {
+      "pages": 17,
+      "pixel_sha256": [
+        "5a52ee06a27ec6bccdf023652fbd04beb10d32f6b8ec4a2272a82745a8726467",
+        "927cd86f2a3f0c981306ee29f4c09689e949faaf47ada5b9d42b1f8a39d53a8b",
+        "a585c5de91c4675807373a37eb15f24f4dbc4bce86086fcbb214790a5993b1b3",
+        "d6d6847426e6aee872e5a69318a79d9596f3322723d15708c983f046fcf8355e",
+        "70a7f258bbedde64e8776bdafa4b50129f32e3d2b31587f7b1570ffdf9479742",
+        "6ffe105c3770e3d7d9c87a0b83345a600b71d7eede6c686743a5816ac57d893b",
+        "860ca705411370d69f2ef1931446f3d6c7dbd898540486c6e727b528ca4cd19c",
+        "6604a6c09247fee61117159307f58193081741467c74a1616f81a5f400366467",
+        "21ed60ca912d32f0bd8452aa319a0e194b9f88b816df8452e07d39108349de4d",
+        "a15544087fbc3e38e258c62a518715ee58943b3b9719148280b9f19a1300f169",
+        "1d8ccc0a6d3ed83a896476db65c033ecc4b52c9cd471462141868db4bbce083d",
+        "5e63b9192c893214550ce398c8f94305e01d880203f0e789e3135a23ef0a3f58",
+        "b03a0b922d93da116ef6d6381b1e16f6589b0ebaaefcd18f2c09ca6b251ab67d",
+        "14050c55375d03c94298ad726da5fa4d16f5e1ba1916394f8730f9b72cc9ca0f",
+        "1e68885585bd499040b9510bf8598813fe5a3e2d1350573419f6f5441d5d8784",
+        "2c2a5b8e1d9dcb8b04a75019bf865da660706cf41898ae4357a9b2e8e74ef5d8",
+        "4228e873e70c6c6b100a4c46fc861af6fa5fd55a65523938c3626a329bdbff66"
+      ],
+      "equal": true,
+      "original_pdf": "2e495acd11b068de45d7fb531fcd26baec3281d3aa4b5d3053ff98df14fdfbd1",
+      "reconstructed_pdf": "2e495acd11b068de45d7fb531fcd26baec3281d3aa4b5d3053ff98df14fdfbd1"
+    }
+  },
+  "pixel_dpi": 96,
+  "start_unix": 1796258604.257843,
+  "finish_unix": 1796258882.7103639
+}

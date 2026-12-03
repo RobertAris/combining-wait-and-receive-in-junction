@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "kit_version": "2.0",
+  "memory_dir": "handoff",
+  "instruction_files": ["AGENTS.md"],
+  "context_files": ["docs/project-brief.md"]
+}

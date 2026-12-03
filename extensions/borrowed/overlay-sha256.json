@@ -1,0 +1,25 @@
+{
+  "source": "native-admission-final.tar.zst",
+  "patch_sha256": "6fa78101f231cba9cb8c95537304c995b7a9470802b007ef1ccb0ccb8ec5de1f",
+  "files": {
+    "junction/net/wait_recv.cc": "1e5babcb0f4c0e4f07c0a58f1ae81a2e66f87006313e7c34b957978cb58bb059",
+    "junction/net/wait_recv.h": "9e702a8af90861a84ca14c2d4bc472a29e52ab08a2559af340a9a70e66c5d577",
+    "junction/net/wait_recv_core.h": "0f3f8e260afd8a6a2a12414d60828b8c620a8cf634ba7326daf4e718dfe720bc",
+    "junction/net/tcp_socket.h": "d758dbaf58b2187387f956e747ae93b4061651c649d8652a926b3f02a0444bb2",
+    "junction/bindings/net.h": "3381cb4f6871e7efd14db4d11dda8d958c7ee4810ddb404b92d2a186982d4f70",
+    "lib/caladan/inc/runtime/tcp.h": "b2310f7a2dfe8a1d5d961ab0781716452309faf126ea2f499e66df5e22b0b8a1",
+    "lib/caladan/runtime/net/tcp.c": "2bc64e629f14b6fa1587f418d87b8bce66d07cf80232740f332dd1dd992aab77",
+    "lib/caladan/runtime/net/tcp.h": "1d29954495094ade74ff84c69615af20310b2698c705b02303c84b05d9523f05",
+    "lib/caladan/runtime/net/tcp_in.c": "ec65485d7043a7d358f2a095a37a0259c0579293eff524a8016616ed19433a9a",
+    "lib/caladan/inc/net/mbuf.h": "3b483ba6cc8213e1418d44bc20df6af6dfa382a30d82d8b1793df427c0ad731d",
+    "lib/caladan/runtime/net/tcp_out.c": "809d2ba1dbaedc4b4b9f178e6afad31cb7b5b1b413c3c7e8079b195791d1b397"
+  },
+  "changed": [
+    "junction/net/wait_recv.cc",
+    "junction/net/wait_recv.h",
+    "junction/net/tcp_socket.h",
+    "junction/bindings/net.h",
+    "lib/caladan/inc/runtime/tcp.h",
+    "lib/caladan/runtime/net/tcp.c"
+  ]
+}

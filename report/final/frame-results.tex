@@ -1,0 +1,4 @@
+\paragraph{Holding once per echo.} In 20 additional trials, both variants performed one 50~$\mu$s hold per complete echo. At 4 KiB the borrowed-minus-copied median difference was +0.4503~$\mu$s/echo for guest CPU, +1~$\mu$s/echo for runtime CPU and -2.286~$\mu$s for intended p99 (five paired values from -8.638 to +14.332~$\mu$s). Each trial acknowledged all 15,000 warm-up and measured holds. This separates two application policies: charging each packet-sized return and charging each complete request. The policies ran in separate periods. \ev{artifacts/extension-2026-12-02/stretch-frame-dec02/analysis/paired.csv}{Per-frame control}.
+\begin{figure*}[t]
+\centering\includegraphics[width=.79\textwidth]{borrowed-frame.pdf}
+\caption{Paired costs of borrowing at 4 KiB. Each point is one matched block; bars are medians. The rightmost group is the separate per-completed-echo control.}\end{figure*}

@@ -74,6 +74,18 @@ The template at `/Users/robertjahnke/lab-claude-template`, commit
 Its durable handoffs, evidence tracking, onboarding, and update structure informed
 this setup. Project guidance was written for Junction and Codex rather than copied.
 
+## Shared AI Lab onboarding (2026-11-09)
+
+The local kit at `~/.local/share/ai-lab-kit` was inspected at Git revision
+`26f6208fe2ac8c4ceffea509e6ce66c7c3e3e55e`. Its `onboard.md` and
+`WORKFLOW.md` supplied the coordination/memory workflow; `ailab models` was
+queried for current roles rather than copying a model table into this project.
+The kit version recorded in [project.json](../.ai-lab/project.json) is scaffold
+version `2.0`, not a runtime pin. The original proposal remains the scientific
+basis; the [project brief](../docs/project-brief.md) cites its sections and
+reconciles D5-D6 with the 2026-11-03 prototype record. The editable DOCX text
+was reread for this migration; no source artifact was changed.
+
 ## Future experiment records
 
 For each input, workload, run, or derived figure, record its origin/version, code
@@ -81,3 +93,29 @@ revision, command/configuration, machine setup, raw output/log paths, and proces
 script. Keep raw measurements intact and document exclusions. Follow the
 [experiment plan](../docs/experiment-plan.md); record protocol changes in
 [decisions.md](decisions.md) and unresolved provenance in [open-questions.md](open-questions.md).
+
+## 2026-12-01 source and evidence
+
+The primary build used fixed Junction revision
+`306b7d1b428b884c5b5bfe0461459e0570800eea` and the separately preserved
+native patch `b36e10790b635874dde26dd86257b72427fb02f08ae3683492ccc82f259cb6d3`.
+The Linux records bind the tested Cargo.lock, compiler, fetched revisions,
+recursive dependencies and installed loaders to the archived trees.
+[Matched build inputs](../artifacts/cloudlab-2026-12-01/morning/matched-builds.json)
+and [three full archive checks](../artifacts/cloudlab-2026-12-01/morning/verification/full-archive-check.txt).
+
+The alternative compatibility probe used authenticated Ubuntu Jammy packages,
+an unmodified trace translation unit from the pinned checkout and a text
+response file whose values were obtained from the reference Noble
+preprocessor. The probe ran on the existing Noble kernel.
+[Commands, package versions and source hashes](../artifacts/cloudlab-2026-12-01/morning/compat-jammy/).
+
+Both December userspace builds use the same Junction revision, exact native patch, Cargo.lock, dependency trees and fetched revisions. Jammy's narrow tracing compiler input has its own data and source hashes. Distinct host ELF requirements, kernel compile-only observations, userspace guest tests and archive digests are [recorded with the build](../artifacts/cloudlab-2026-12-01/morning/compat-jammy/compatibility.json) and [five complete archived trees](../artifacts/cloudlab-2026-12-01/morning/verification/five-full-build-archives.json).
+
+## Scheduled-poll client used on the physical pair, 2026-12-02
+
+The compiled-client trials identify the selected installed ELF by SHA-256 `9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3`. Its compiler input `phase_engine.c` has SHA-256 `4b20db13093e64f86ae80f8b4cd42f892a42ce336d1836173df9b4be5c2be518`. Both original files are in the client role mirror. The commit-independent project source snapshot taken for the grid also contains the later optional sparse-client implementation. Use the [mirrored producer files](../artifacts/cloudlab-2026-12-01/pair-329924/mirrors/client/evidence/client-poll.UrQ5wFw6/) and [full GCC command, flags and build hashes](../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-grid/client-library.json) to reconstruct the executed client.
+
+## Implementation and review records
+
+As of the 2026-12-02 travel checkpoint, AI Lab had accepted 25 bounded implementation tasks in isolated worktrees. All 25 ran on cloud executors. Thirteen qualified for automatic local execution and routed to cloud when the local inference endpoint refused the connection. Ten tasks were scoped for cloud execution by the lead and two used cloud routing for process or signal supervision. The receipts record 22 independent reviews and three completion reviews. Each accepted worktree has its own check results. The lead's integration records identify the files and checks used in the combined project. [Managed task receipts](../.ai-lab/completions/), [physical integration and checks](../artifacts/cloudlab-2026-12-01/pair-329924/) and [41-command Mac release check](../artifacts/cloudlab-2026-12-01/pair-329924/release-checks-20261202T143839297597Z/checks.json).

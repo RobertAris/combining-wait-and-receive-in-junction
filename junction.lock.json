@@ -58,10 +58,11 @@
   "build": {
     "type": "Release",
     "snapshot_samples": false,
-    "initial_rust_toolchain": "1.82.0",
-    "rust_toolchain_basis": "Pinned upstream .github/workflows/ci.yml; compatibility with newly resolved crate versions is not yet verified.",
+    "initial_rust_toolchain": "1.99.1",
+    "rust_toolchain_basis": "2026-11-09: first Rust 1.82 build failed on smawk 0.3.3 Edition 2024; installed stable resolved to rustc 1.99.1, now selected explicitly for matched retries.",
     "cmake_version": "3.31.5",
-    "cmake_executable_sha256": "79ef8d796c0dc16f75b9fb63ddc3fd4191c641db3cd08cb08bafd9e993797596"
+    "cmake_executable_sha256": "79ef8d796c0dc16f75b9fb63ddc3fd4191c641db3cd08cb08bafd9e993797596",
+    "original_initial_rust_toolchain": "1.82.0"
   },
   "status_note": "This locks intended source inputs, not a build outcome. Record recursive submodules, patched tree hashes, Cargo.lock, actual compiler and packages with each build.",
   "external_dependencies": {

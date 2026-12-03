@@ -103,13 +103,97 @@
   </header>
   <main class="wrap">
     <article>
-      <section id="current-update" data-date="2026-11-03" aria-labelledby="update-title">
+      <section id="current-update" data-date="2026-12-02" aria-labelledby="update-title">
+        <p class="eyebrow date"><time datetime="2026-12-02">2 December 2026</time> · Five-block physical sweep</p>
+        <h2 id="update-title">Combining wait and receive saved event-loop CPU in all 36 workloads.</h2>
+        <p>Across 540 trials on the same two CloudLab nodes, native used 1.52–5.74% less median event-loop CPU per completed echo than tuned epoll and recv. It also saved event-loop CPU against an application wrapper at every setting. The clients validated all 40,275,000 measured echoes. <a href="../output/pdf/wait-recv-grid.pdf">All sweep figures</a> · <a href="../artifacts/cloudlab-2026-12-01/pair-329924/grid-independent-audit/final/final-audit-receipt.json">Independent raw-data audit</a>.</p>
+        <aside id="decisions" class="callout" aria-labelledby="decisions-title">
+          <h3 id="decisions-title">Did it save runtime CPU while preserving tail latency?</h3>
+          <p>Five of 36 settings combined lower median whole-runtime CPU with equal or lower intended-arrival p99 against direct epoll. Across the five blocks, no setting met both criteria every time. Whole-runtime CPU fell in eight settings, tied in 23 and rose in five. Tail latency fell in 19 and rose in 17. The event-loop saving is the finding that held across the sweep. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-grid/joint-cpu-latency.json">Paired counts by setting</a>.</p>
+        </aside>
+        <h3>Why combining the calls helped</h3>
+        <p>At 32,000 four-KiB echoes/s with 64 active sockets, direct epoll issued 2.405 wait or receive calls per completed echo. The wrapper issued 2.261 and native issued 1.204. Across all twelve counter runs, at most 0.0182% of successful waits returned multiple items. The native interface saved entries even when it delivered a single result. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/original-mechanism-independent-audit.json">Counters and original profiles</a>.</p>
+        <h3>What the measurements resolve</h3>
+        <p>Five matched blocks covered each combination of payload, registered sockets, active sockets and offered rate. Ten-second trials resolved event-loop costs more finely than whole-process CPU ticks. Two separate 172-second series at 4 KiB, 6,000 requests/s and eight active sockets gave median whole-runtime savings of 0.078 and 0.073 µs per echo. With the polling iokernel included, both savings were about 0.043%. Intended-arrival p99 fell in all five original blocks. It fell in three of six later blocks, with a median difference of +0.014 µs. Both periods used the same hosts. <a href="../output/pdf/wait-recv-precision-periods.pdf">Every block in both periods</a> · <a href="../artifacts/cloudlab-2026-12-01/pair-329924/precision-repeat-independent-audit/final-receipt.json">Independent repeat verification</a> · <a href="../artifacts/cloudlab-2026-12-01/pair-329924/profile-period-independent-audit/receipt.json">Twelve fixed-period profiles</a>.</p>
+        <h3>Higher offered loads</h3>
+        <p>At 64 active sockets, direct epoll accumulated backlog and its achieved rate fell at 192,000 requests/s with 64-byte echoes and at 128,000/s with 4-KiB echoes. The client also sent late, and separate Linux controls failed to demonstrate enough headroom. None of the four tested shapes established a server-specific saturation point. <a href="../handoff/results.md#r023---upper-load-range-and-saturation-attribution-2026-12-02">All tested limits and failed attempts</a>.</p>
+        <p>In a separate single-stream comparison at 64,000 small echoes/s, native saved guest CPU in five of six blocks against direct epoll and all six against the wrapper. The median intended-arrival p99 was 1.94 µs lower than direct and 3.12 µs higher than the wrapper. All three sustained the offered rate. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/boundary-independent-audit/d29-closed/">All 18 trials and their independent replay</a>.</p>
+      </section>
+    </article>
+
+    <section id="evidence" class="references" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Evidence</h2>
+      <p>The report and presentation connect the TCP correctness checks to the experiments. <a href="../output/pdf/wait-recv.pdf">Workshop paper</a> · <a href="../output/pdf/wait-recv-presentation.pdf">Presentation</a> · <a href="../report/README.md">Reproduction instructions</a>.</p>
+      <p>The project records the original proposal, fixed revision and native change, followed by measured results in chronological order. <a href="../docs/project-brief.md">Proposal brief</a> · <a href="../handoff/results.md">Results and limitations</a> · <a href="../artifacts/cloudlab-2026-12-01/README.md">Portable source and data</a>.</p>
+    </section>
+
+    <section id="history" aria-labelledby="history-title">
+      <h2 id="history-title">Earlier updates</h2>
+      <details>
+        <summary>2 December 2026 · Longer trials at eight active sockets</summary>
+      <section id="dec02-precision-current-update" data-date="2026-12-02" aria-labelledby="dec02-precision-update-title">
+        <p class="eyebrow date"><time datetime="2026-12-02">2 December 2026</time> · Physical TCP experiment</p>
+        <h2 id="dec02-precision-update-title">With eight active sockets, 4 KiB echoes used less runtime CPU in all five longer trials.</h2>
+        <p>The client offered 6,000 requests/s across eight of 64 registered connections. Each matched block exercised direct epoll, an application wrapper and native on the same two nodes. Relative to direct epoll, native saved a median 0.078 µs of whole-runtime CPU per echo and reduced intended-arrival p99 by a median 1.643 µs. All five blocks favored native on both measures. The individual p99 reductions ranged from 0.469 to 34.271 µs. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/precision-independent-audit.json">Independent raw-data calculations</a>.</p>
+        <aside id="dec02-precision-decisions" class="callout" aria-labelledby="dec02-precision-decisions-title">
+          <h3 id="dec02-precision-decisions-title">How much server CPU did this save?</h3>
+          <p>In that 4 KiB comparison the median saving was 3.78% of event-loop CPU, 0.50% of whole-runtime CPU and 0.043% of runtime and iokernel CPU combined. The runtime already includes the guest, and the iokernel polls on another core. Reporting all three denominators makes the practical size of the change visible. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-precision/cpu-scope-percent.json">Paired CPU measurements and denominators</a>.</p>
+        </aside>
+        <h3>Payload and variability</h3>
+        <p>At 64 bytes and 1,750 requests/s, event-loop CPU fell in every block, whole-runtime CPU fell in four of five, and p99 fell in three. A separate 1,000 requests/s comparison found median guest savings of 5.84% at 64 bytes and 2.44% at 4 KiB. Its shorter measurement windows gave a median whole-runtime difference of zero at both sizes. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-pilot/paired-results.json">Light-load data</a> · <a href="../report/figures/qs-precision-paired.pdf">Every longer paired trial</a>.</p>
+        <h3>What the interface changed</h3>
+        <p>At 32,000 4 KiB echoes/s and 64 active sockets, direct epoll and the wrapper issued 2.405 and 2.261 waits plus explicit receives per completed echo. Native issued 1.204. Across 12 counter runs at most 0.0182% of successful waits returned multiple items. That leaves combining wait and receive as a source of saved application entries even for single-item batches. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/original-mechanism-independent-audit.json">Batch counters and original profiles</a>.</p>
+        <h3>Workload coverage</h3>
+        <p>The main comparison is running at 64 and 256 registered sockets, independently varying the active count over 1, 16 and 64. It uses three preselected offered rates per payload. Each block is copied off both nodes and every raw request is checked on the Mac. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-grid/study.json">Frozen 540-trial schedule</a> · <a href="../artifacts/cloudlab-2026-12-01/pair-329924/qs-qualified-physical-rates.json">Load selection</a>.</p>
+      </section>
+      </details>
+      <details>
+        <summary>2 December 2026 · First physical light-load comparison</summary>
+      <section id="dec02-light-current-update" data-date="2026-12-02" aria-labelledby="dec02-light-update-title">
+        <p class="eyebrow date"><time datetime="2026-12-02">2 December 2026</time> · Two-node CloudLab experiment</p>
+        <h2 id="dec02-light-update-title">Combining wait and receive saved about 0.05 µs of event-loop CPU per echo at light load.</h2>
+        <p>The client and server ran on separate 25-Gb/s CloudLab nodes. All 900,000 measured echoes validated. Each of the ten matched size-by-block comparisons favored native for event-loop CPU. Whole-runtime CPU tied in three of five blocks and decreased by one Linux accounting tick in two at each payload size. At both sizes, native p99 went up in two blocks and down in three.</p>
+        <aside id="dec02-light-decisions" class="callout" aria-labelledby="dec02-light-decisions-title">
+          <h3 id="dec02-light-decisions-title">Interpretation for discussion</h3>
+          <p>The light-load data support a narrower claim about CPU inside the event loop. The proposal’s whole-runtime outcome needs more completions per trial. The intermediate-rate study targets at least 300,000 measured requests per case to resolve smaller CPU differences.</p>
+        </aside>
+        <h3>Light-load measurement</h3>
+        <p>Each block exercised tuned epoll, an application wrapper and native in counterbalanced order. Each trial used 64 registered connections, eight active connections and 1,000 intended requests/s. For 64-byte echoes the median within-block saving was 5.84% of event-loop CPU. At 4 KiB it was 2.44%. The corresponding median changes in whole-runtime and iokernel CPU were zero at both sizes. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-pilot/paired-results.json">All five block differences and absolute medians</a>.</p>
+        <h3>Which network path ran</h3>
+        <p>An initial physical-link pilot used iokernel forwarding. Its guest logs warned against performance measurements in that configuration. The main study uses hardware queue steering. Separate traces confirmed successful receives and transmits inside each of the three guest variants, and all 30 timed guest logs confirmed the selected configuration. <a href="../handoff/results.md#r014---verified-queue-steering-packet-path-and-tcp-semantics-2026-12-02">Queue evidence and external reset checks</a>.</p>
+        <p>The baseline load calibration is in progress. The next comparisons vary registered sockets, active sockets and the offered load while keeping the echo server and its send path matched. <a href="../docs/experiment-plan.md">Proposal and experimental contract</a>.</p>
+      </section>
+      </details>
+      <details>
+        <summary>1 December 2026 · Correctness and single-node development experiments</summary>
+      <section id="dec01-current-update" data-date="2026-12-01" aria-labelledby="dec01-update-title">
+        <p class="eyebrow date"><time datetime="2026-12-01">1 December 2026</time> · Morning checkpoint</p>
+        <h2 id="dec01-update-title">The native TCP path passes its CloudLab correctness tests.</h2>
+        <p>Junction now builds and runs with and without the copied-buffer <code>wait_recv</code> operation. An application can wait for a socket and receive bytes in one LibOS call. The performance question remains open until the server and load generator run on separate physical nodes.</p>
+        <aside id="dec01-decisions" class="callout" aria-labelledby="dec01-decisions-title">
+          <h3 id="dec01-decisions-title">Question for Josh Fried</h3>
+          <p>For outbound connections, is it reasonable to require the caller to confirm the TCP handshake before registration? A regression showed that Junction labeled a pending dial connected. The revised API rejects a definitely pending dial and preserves terminal events on previously established sockets. The echo experiment registers accepted sockets after an application handshake.</p>
+        </aside>
+        <h3>What ran</h3>
+        <ul>
+          <li>The revised TCP suite passed 13 cases on each of 15 runs in each of two execution modes. One in-guest reset injection skipped each time. A separate Linux peer sent a real reset and confirmed the API delivered the error once in each mode.</li>
+          <li>Two fixed-core TAP studies each validated 900,000 measured echoes. In both, native used less guest-thread CPU than direct epoll in every block at both sizes. With counterbalanced order, the median paired savings were 0.093 µs/request at 64 bytes and 0.163 µs/request at 4 KiB. The median change in whole-runtime CPU was zero at both sizes.</li>
+          <li>The first study found higher 64-byte native p99 in every block. Direct happened to precede native in all five. In the counterbalanced repeat, native p99 fell in four blocks and rose in one at each size. At 64 bytes the paired changes ranged from −0.419 to +2.117 µs. The two studies took place at different times on the same host. <a href="../artifacts/cloudlab-2026-12-01/morning/analysis/counterbalanced-light-tap/paired.csv">Per-block comparisons</a>.</li>
+          <li>Against an independent Linux peer, both load generators sustained the 25% throughput reserve. Only Python met the prespecified timing-origin bound in all six of its trials. The evening comparison will repeat that qualification over the physical link.</li>
+        </ul>
+        <h3>The physical comparison</h3>
+        <p>The morning runtime and study tools are on the Mac and can be restored to new nodes. Verify the separate data link and client headroom, calibrate the direct baseline, freeze each offered rate, and interleave the three variants in five blocks. Record p99 from intended arrival and keep guest event-loop, host runtime, and iokernel CPU in separate series. Retain each trial’s raw timestamps, failed requests, and host configuration.</p>
+      </section>
+      </details>
+      <details>
+        <summary>3 November 2026 · First prototype and portable checks</summary>
+      <section id="nov03-current-update" data-date="2026-11-03" aria-labelledby="nov03-update-title">
         <p class="eyebrow date">Update · <time datetime="2026-11-03">3 November 2026</time></p>
-        <h2 id="update-title">First prototype written; runtime validation is next.</h2>
+        <h2 id="nov03-update-title">First prototype written; runtime validation is next.</h2>
         <p>A copied-buffer native <code>wait_recv</code> prototype is implemented in a separate worktree, preserving the unchanged <code>306b7d1</code> baseline. Ten shared queue/deadline tests pass locally with memory/undefined-behavior sanitizers, and a complete source patch is saved. <strong>The native LibOS backend and twelve real TCP tests still need Linux compilation and execution.</strong> CloudLab readiness and SSH access are pending.</p>
 
-        <aside id="decisions" class="callout" aria-labelledby="decisions-title">
-          <h3 id="decisions-title">Questions for Josh Fried</h3>
+        <aside id="nov03-decisions" class="callout" aria-labelledby="nov03-decisions-title">
+          <h3 id="nov03-decisions-title">Questions for Josh Fried</h3>
           <p>Review the integration boundary (separate wait-set or existing epoll), the ownership/lifetime scope, batch and terminal-event semantics, and the comparison needed to isolate CPU savings. <a href="../docs/josh-meeting-2026-11-03.md">Four prioritized questions with recommendations</a>.</p>
           <p>Recommendation: keep the copied-buffer scope, one owner, and matched controls for the first end-to-end measurement. Agree on revised milestones that protect the 24 November measurement target; zero-copy remains deferred.</p>
         </aside>
@@ -147,21 +231,11 @@
           <li>Replan implementation and measurement dates from that baseline.</li>
         </ol>
       </section>
-    </article>
-
-    <section id="evidence" class="references" aria-labelledby="evidence-title">
-      <h2 id="evidence-title">Project evidence and context</h2>
-      <p><a href="../handoff/state.md">Current handoff</a> · <a href="../docs/experiment-plan.md">Experiment plan</a> · <a href="../handoff/results.md">Result register</a> · <a href="../handoff/provenance.md">Source provenance</a></p>
-      <p><a href="../docs/wait-recv-v1.md">Prototype API and scope</a> · <a href="../artifacts/wait-recv-v1/local-validation.json">Local validation evidence</a>. Local links require the accompanying repository; no implementation commit has been pushed.</p>
-    </section>
-
-    <section id="history" aria-labelledby="history-title">
-      <h2 id="history-title">Earlier updates</h2>
-      <p>No earlier updates. Future dated entries will be preserved here as expandable sections.</p>
+      </details>
     </section>
   </main>
   <footer>
-    <div class="wrap">Prepared 3 November 2026 · Local report, not published · <a href="https://github.com/RobertAris/combining-wait-and-receive-in-junction">Project repository</a></div>
+    <div class="wrap">Prepared 1 December 2026 · Local research report · <a href="https://github.com/RobertAris/combining-wait-and-receive-in-junction">Project repository</a></div>
   </footer>
   <script>
     // Expand the history for printing, then restore the reader's view.

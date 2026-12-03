@@ -64,7 +64,11 @@ def main():
         initialized = source in directory.parents and (directory / ".git").exists()
         metadata["submodules"][relative] = git(directory) if initialized else {"initialized": False}
     corrosion = source / "build/_deps/corrosion-src"
-    metadata["fetched_dependencies"] = {"corrosion": git(corrosion) if (corrosion / ".git").exists() else {"missing_git_checkout": True}}
+    googletest = source / "build/_deps/googletest-src"
+    metadata["fetched_dependencies"] = {
+        "corrosion": git(corrosion) if (corrosion / ".git").exists() else {"missing_git_checkout": True},
+        "googletest": git(googletest) if (googletest / ".git").exists() else {"missing_git_checkout": True},
+    }
 
     for name, command in {"uname": ["uname", "-a"], "cpu": ["lscpu"],
                           "memory": ["free", "-b"], "disk": ["df", "-Pk", str(source)]}.items():
@@ -104,7 +108,7 @@ def main():
         except OSError as exc:
             metadata["files"][str(relative)] = {"error": str(exc)}
 
-    for relative in ("build/junction/junction_run", "lib/caladan/iokerneld", "install/lib/libc.so.6",
+    for relative in ("build/junction/junction_run", "lib/caladan/iokerneld", "install/bin/ld.so", "install/lib/libc.so.6",
                      "install/lib/ld-linux-x86-64.so.2", "install/lib64/ld-linux-x86-64.so.2"):
         path = source / relative
         if not path.is_file():

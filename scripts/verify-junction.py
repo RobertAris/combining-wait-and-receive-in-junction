@@ -37,6 +37,16 @@ def main():
         require(not git(path, "status", "--porcelain=v1", "--untracked-files=no", "--ignore-submodules=all"),
                 f"Tracked source changes in {path}; preserve them before continuing.")
 
+    def verify_patched_tree(directory, relative, base, patches):
+        with tempfile.TemporaryDirectory(prefix="junction-verify-") as temp:
+            index_env = dict(environment, GIT_INDEX_FILE=str(Path(temp) / "index"))
+            git(directory, "read-tree", base, env=index_env)
+            for patch in patches:
+                git(directory, "apply", "--cached", "--whitespace=nowarn", str(patch), env=index_env)
+            expected_tree = git(directory, "write-tree", env=index_env)
+        require(git(directory, "rev-parse", "HEAD^{tree}") == expected_tree,
+                f"Installed {relative} tree differs from the pinned base plus official patches.")
+
     require(git(source, "rev-parse", "HEAD") == lock["junction"]["commit"], "Root HEAD differs from lock.")
     require(git(source, "rev-parse", "HEAD^{tree}") == lock["junction"]["tree"], "Root tree differs from lock.")
     clean(source)
@@ -63,15 +73,31 @@ def main():
         clean(directory)
         name = Path(relative).name
         if args.installed and name in ("caladan", "glibc"):
-            with tempfile.TemporaryDirectory(prefix="junction-verify-") as temp:
-                index_env = dict(environment, GIT_INDEX_FILE=str(Path(temp) / "index"))
-                git(directory, "read-tree", base, env=index_env)
-                for patch in patch_files[name]:
-                    git(directory, "apply", "--cached", "--whitespace=nowarn", str(patch), env=index_env)
-                expected_tree = git(directory, "write-tree", env=index_env)
-            require(git(directory, "rev-parse", "HEAD^{tree}") == expected_tree,
-                    f"Installed {relative} tree differs from the pinned base plus official patches.")
+            verify_patched_tree(directory, relative, base, patch_files[name])
             patched.add(relative)
+            if name == "caladan":
+                for nested, patch_name in (("rdma-core", "rdma-core"), ("dpdk", "dpdk"), ("deps/pcm", "pcm")):
+                    nested_relative = str(Path(relative) / nested)
+                    nested_directory = directory / nested
+                    require((nested_directory / ".git").exists(),
+                            f"Required submodule is uninitialized: {nested_relative}")
+                    clean(nested_directory)
+                    gitlink = git(directory, "ls-tree", "HEAD", "--", nested).split(maxsplit=3)
+                    require(len(gitlink) == 4 and gitlink[:2] == ["160000", "commit"] and gitlink[3] == nested,
+                            f"Expected nested submodule gitlink is missing: {nested_relative}")
+                    patch_directory = f"build/patches/{patch_name}"
+                    nested_patches = sorted(git(directory, "ls-tree", "-r", "--name-only", "HEAD", "--",
+                                                patch_directory).splitlines())
+                    require(nested_patches and all(Path(patch).parent == Path(patch_directory) for patch in nested_patches),
+                            f"Expected official nested patch set is missing or invalid: {nested_relative}")
+                    official_patches = [directory / patch for patch in nested_patches]
+                    actual_patches = sorted((directory / patch_directory).iterdir())
+                    require(actual_patches == official_patches
+                            and all(patch.is_file() and not patch.is_symlink() for patch in actual_patches),
+                            f"Official nested patch set differs from the verified Caladan tree: {nested_relative}")
+                    verify_patched_tree(nested_directory, nested_relative, gitlink[2],
+                                        official_patches)
+                    patched.add(nested_relative)
         else:
             require(git(directory, "rev-parse", "HEAD") == base, f"Unexpected submodule HEAD: {relative}")
             require(git(directory, "rev-parse", "HEAD^{tree}") == git(directory, "rev-parse", base + "^{tree}"),
