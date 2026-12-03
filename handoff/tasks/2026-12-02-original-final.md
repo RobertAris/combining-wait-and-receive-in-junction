@@ -1,6 +1,6 @@
 # Final Junction results and proposal coverage
 
-The original physical study closed on 2026-12-02 at 19:31 New York time. The paper and slides cover the copied API, the borrowed API and upper-load qualification. The 75% and 125% tier deliverables are demonstrated. The 100% comparisons, profiles and rerunnable figures are delivered. The proposal's server-specific saturation point remains a lower bound. [Submitted scope](../../Proposal/B7_Junction_Research_Proposal_new.pdf), [final paper](../../output/pdf/wait-recv-final.pdf), [slides](../../output/pdf/wait-recv-presentation-final.pdf).
+The original physical study closed on 2026-12-02 at 19:31 New York time. The paper and slides cover the copied API, the borrowed API and upper-load qualification. The 75% and 125% tier deliverables are demonstrated. The 100% comparisons, profiles and rerunnable figures are delivered. The proposal's server-specific saturation point remains a lower bound. [Submitted scope](../../Proposal/B7_Junction_Research_Proposal_new.pdf), [final paper](https://github.com/RobertAris/combining-wait-and-receive-in-junction/blob/junction-original-2026-12-02/output/pdf/wait-recv-final.pdf), [slides](https://github.com/RobertAris/combining-wait-and-receive-in-junction/blob/junction-original-2026-12-02/output/pdf/wait-recv-presentation-final.pdf).
 
 | Tier | Evidence | Interpretation |
 |---|---|---|

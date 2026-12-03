@@ -1,0 +1,94 @@
+diff --git a/iokernel/sched.c b/iokernel/sched.c
+--- a/iokernel/sched.c
++++ b/iokernel/sched.c
+@@ -4,6 +4,8 @@
+ 
+ #include <float.h>
+ #include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
+ 
+ #include <base/stddef.h>
+ #include <base/assert.h>
+@@ -972,8 +974,24 @@
+  */
+ int sched_init(void)
+ {
++	const char *share_control_env = getenv("CALADAN_SHARE_CONTROL");
+ 	int i;
+ 	bool valid = true;
++	bool share_control = false;
++	bool share_two_cores;
++
++	if (share_control_env && share_control_env[0] != '\0' &&
++	    strcmp(share_control_env, "0") != 0) {
++		if (strcmp(share_control_env, "1") != 0) {
++			log_err("sched: CALADAN_SHARE_CONTROL must be 0 or 1");
++			return -EINVAL;
++		}
++		if (!cfg.noht || !cfg.nobw || sched_ops != &ias_ops) {
++			log_err("sched: CALADAN_SHARE_CONTROL=1 requires noht, nobw, and IAS");
++			return -EINVAL;
++		}
++		share_control = true;
++	}
+ 
+ 	bitmap_init(sched_allowed_cores, cpu_count, false);
+ 
+@@ -1009,7 +1027,8 @@
+ 	}
+ 	/* check for minimum number of cores required */
+ 	i = bitmap_popcount(sched_allowed_cores, NCPU);
+-	if (i < 3 + !cfg.noht) {
++	share_two_cores = share_control && allowed_cores_supplied && i == 2;
++	if (!share_two_cores && i < 3 + !cfg.noht) {
+ 		log_err("sched: %d is not enough cores\n", i);
+ 		return -EINVAL;
+ 	}
+@@ -1019,10 +1038,46 @@
+ 	 */
+ 
+ 	sched_ctrl_core = bitmap_find_next_set(sched_allowed_cores, NCPU, 0);
++	if (sched_ctrl_core >= NCPU) {
++		log_err("sched: no eligible control core");
++		return -EINVAL;
++	}
+ 	if (cfg.noht)
+ 		sched_dp_core = bitmap_find_next_set(sched_allowed_cores, NCPU, sched_ctrl_core + 1);
+ 	else
+ 		sched_dp_core = sched_siblings[sched_ctrl_core];
++	if (sched_dp_core >= NCPU) {
++		log_err("sched: no eligible dataplane core");
++		return -EINVAL;
++	}
++
++	if (share_two_cores) {
++		if (!bitmap_test(cpu_info_tbl[sched_ctrl_core].thread_siblings_mask, sched_ctrl_core) ||
++		    !bitmap_test(cpu_info_tbl[sched_dp_core].thread_siblings_mask, sched_dp_core)) {
++			log_err("sched: CALADAN_SHARE_CONTROL requires valid CPU sibling masks");
++			return -EINVAL;
++		}
++		if (bitmap_test(cpu_info_tbl[sched_ctrl_core].thread_siblings_mask, sched_dp_core) ||
++		    bitmap_test(cpu_info_tbl[sched_dp_core].thread_siblings_mask, sched_ctrl_core)) {
++			log_err("sched: CALADAN_SHARE_CONTROL requires two distinct physical cores");
++			return -EINVAL;
++		}
++		/* Keep the second eligible CPU for the application scheduler. */
++		sched_dp_core = sched_ctrl_core;
++	}
++
++	if (share_control) {
++		int ret = pin_thread(0, sched_dp_core);
++
++		if (ret < 0) {
++			log_err("sched: CALADAN_SHARE_CONTROL failed to pin to CPU %u: %d",
++				sched_dp_core, ret);
++			return ret;
++		}
++		sched_ctrl_core = sched_dp_core;
++		log_info("sched: CALADAN_SHARE_CONTROL=1 enabled on CPU %u",
++			 sched_dp_core);
++	}
+ 	bitmap_clear(sched_allowed_cores, sched_ctrl_core);
+ 	bitmap_clear(sched_allowed_cores, sched_dp_core);
+ 	log_info("sched: dataplane on %d, control on %d",

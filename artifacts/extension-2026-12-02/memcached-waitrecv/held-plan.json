@@ -1,0 +1,62 @@
+{
+  "sealed_unix": 1796282033.25743,
+  "loads": [
+    70700,
+    73800,
+    77100
+  ],
+  "seeds": [
+    92051,
+    92052,
+    92053,
+    92054,
+    92055
+  ],
+  "shards": 8,
+  "headroom_shards": 12,
+  "headroom_rates": [
+    70700,
+    73800,
+    77100
+  ],
+  "first": "native",
+  "material_gain": 0.1,
+  "calibration_seed": 89401,
+  "brackets": {
+    "stock": [
+      73800,
+      77100
+    ],
+    "native": [
+      70700,
+      73800
+    ]
+  },
+  "inputs": {
+    "usr-cal-r10000-s89401-n8-native": "554a119608f8b0d26c44baf95dd3c17b7d46d9166ba6a69f24190400dd61640a",
+    "usr-cal-r10000-s89401-n8-stock": "5893ca417f9c3474d8c27a68661ada558db3c558df60319bdcab361bcd509cd7",
+    "usr-cal-r100000-s89401-n8-native": "3df9e36d9c3fb22a0f5e7d7677243422ca8a368b309590ba5250dc11aa6d2ca7",
+    "usr-cal-r100000-s89401-n8-stock": "af26197ade39b4bf495d51b6a6d6274854d6b7980e04815fb23e24de62046258",
+    "usr-cal-r200000-s89401-n8-native": "99986ed195005b54a66d8953808eb0b8e6272f0fc86159b8d19bd5bfedea21d6",
+    "usr-cal-r200000-s89401-n8-stock": "8941812e3fbe6aba41a9a83f15884a62eb9e7d8954043add39cffaed7d055e43",
+    "usr-cal-r25000-s89401-n8-native": "a75e9c0d9ccadea75455d8f5d44bfb1a936ac21d0ed1f2441163a09e7998f30d",
+    "usr-cal-r25000-s89401-n8-stock": "4a7fcdd91cf01ed3c165a1a04186b04ea6eb5e9c092e82243d1a84bf109a82a9",
+    "usr-cal-r50000-s89401-n8-native": "47e12e2b08e8cfc8d5fbe6cac4f4b321e9c4421ccbcfed10353ca8ddc28de906",
+    "usr-cal-r50000-s89401-n8-stock": "14b84a4b9602cee88ea4a10407004871d27870b518a78375a72fff70da099750",
+    "usr-cal-r70700-s89401-n8-native": "68049c97cd71dea90a2987b22cc8567faf8b0676c13eccd0a5a958a0d78d6e03",
+    "usr-cal-r70700-s89401-n8-stock": "6884e3f10afcdccfb30003505778b4655e20e5c766d7a11ebd0429a69384cd3a",
+    "usr-cal-r73800-s89401-n8-native": "529ded236cf57fb86e308db5bee067fe32907177cf383f5d90ac2ba367a63b22",
+    "usr-cal-r73800-s89401-n8-stock": "87de41830982291b9d6a87bbe34c06d5629b91466234fddd6908a889d4cd6a5a",
+    "usr-cal-r77100-s89401-n8-native": "f45d00a692204261901cde225d871d8e9d5bbf810958b39e9a7bac3306f97883",
+    "usr-cal-r77100-s89401-n8-stock": "b9ceab1c82b54828c80273147c1ec0fcf24e1616305bc6e01f5a85c7331543b3",
+    "usr-cal-r84100-s89401-n8-native": "ba81f356ed8ea50f7e45fc8887813f354756a2c0dc5cc953480c3ebf406f471d",
+    "usr-cal-r84100-s89401-n8-stock": "0c69b6c4111bf511d2e4cafab6e12d6b5f952bc4837122bca753b04e8d464413",
+    "usr-head-r70700-s89401-n12-native": "d7c74cc86f108c1f6afbc1a1ce711d872e412e5faaf54c16638c36f8abdf9514",
+    "usr-head-r70700-s89401-n12-stock": "038f930778d8d2b01918fe6aec3f03c80600b7f73a2153a9af2803b338b97942",
+    "usr-head-r73800-s89401-n12-native": "d0a97c7dc4855289d8f0419f4839a7e88c4466c7b87a53ecf6ae025d644e7fac",
+    "usr-head-r73800-s89401-n12-stock": "aff3cb5a7a04fa11429b63031f43fe14087120f4b7499d2ed20cf43bebb3f030",
+    "usr-head-r77100-s89401-n12-native": "6d07fb9dba5a6352b1696708a44d5e1899716af56c50497bcb3837eb82c5517d",
+    "usr-head-r77100-s89401-n12-stock": "ad0c9918278e09ff2bb57fcfc864e6cfc76db3f2e18c62992e4788d6f004e401"
+  },
+  "installation": "fddd61cfdd0c1eb14297a458eeef3eeff34594903c3576a701c34093b44d5022"
+}

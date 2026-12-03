@@ -1,0 +1,24 @@
+{
+  "stage": "held",
+  "stock": {
+    "label": "hw50be1",
+    "mode": "hw50",
+    "be_delay": 1
+  },
+  "candidate": {
+    "label": "sharedbe1",
+    "mode": "shared",
+    "be_delay": 1
+  },
+  "rate": 4000,
+  "threshold": 0.1,
+  "plan_sha256": "ab3db786ee7fe13ce15e6ac8b819ee5e3c2e58b4987a743ccb83460d3244a766",
+  "rationale": "Move stock IAS control threads to the polling core and release the former control CPU to IAS on the identical three-CPU host allocation. Compare the fixed intervention to the strongest qualifying tested stock configuration on ten new paired seeds.",
+  "evidence": {
+    "hwf1-cells.csv": "fbab38c8645074a1222ad57050defc70b824e411f98db014355ac51fa17681c3",
+    "share-profile.json": "f3db9e194e35544475e62417249400913f7917677b1595cf2b7a20f5b6455e80",
+    "sharecal-cells.csv": "de021717bccb8d002206fb9b49a56f823cdd51d281afd9df34357f5cf0c35e4f",
+    "shared-build/result.json": "17730ab321d11d00198a826bdd4439c5331a46358e4f9fd689858f64c55a6e79"
+  },
+  "sealed_unix_ns": 1796278724196376000
+}

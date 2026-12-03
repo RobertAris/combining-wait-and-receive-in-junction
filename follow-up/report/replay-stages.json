@@ -1,0 +1,286 @@
+[
+  {
+    "name": "ias-foreground",
+    "argv": [
+      "follow-up/junction/study.py",
+      "analyze",
+      "artifacts/extension-2026-12-02/burst/junction-focus/ref1-cells.json",
+      "artifacts/extension-2026-12-02/burst/junction-focus/ref1-cells.csv"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/burst/junction-focus/ref1-cells.csv"
+    ]
+  },
+  {
+    "name": "ias-background",
+    "argv": [
+      "follow-up/junction/study.py",
+      "analyze",
+      "artifacts/extension-2026-12-02/burst/junction-focus/bed1-cells.json",
+      "artifacts/extension-2026-12-02/burst/junction-focus/bed1-cells.csv"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/burst/junction-focus/bed1-cells.csv"
+    ]
+  },
+  {
+    "name": "ias-hardware",
+    "argv": [
+      "follow-up/junction/study.py",
+      "analyze",
+      "artifacts/extension-2026-12-02/burst/junction-focus/hwl1-cells.json",
+      "artifacts/extension-2026-12-02/burst/junction-focus/hwl1-cells.csv"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/burst/junction-focus/hwl1-cells.csv"
+    ]
+  },
+  {
+    "name": "junction-calibration-figure",
+    "argv": [
+      "follow-up/report/direct_figures.py",
+      "artifacts/extension-2026-12-02/burst",
+      "follow-up/report/figures"
+    ],
+    "expected": [
+      "follow-up/report/figures/junction-stock.pdf"
+    ]
+  },
+  {
+    "name": "hwf1",
+    "argv": [
+      "follow-up/junction/study.py",
+      "analyze",
+      "artifacts/extension-2026-12-02/burst/junction-focus/hwf1-cells.json",
+      "artifacts/extension-2026-12-02/burst/junction-focus/hwf1-cells.csv",
+      "--reference",
+      "fast10"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/burst/junction-focus/hwf1-cells.csv"
+    ]
+  },
+  {
+    "name": "sharecal",
+    "argv": [
+      "follow-up/junction/study.py",
+      "analyze",
+      "artifacts/extension-2026-12-02/burst/junction-focus/sharecal-cells.json",
+      "artifacts/extension-2026-12-02/burst/junction-focus/sharecal-cells.csv",
+      "--reference",
+      "hw50be1"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/burst/junction-focus/sharecal-cells.csv"
+    ]
+  },
+  {
+    "name": "stock-host-operator",
+    "argv": [
+      "follow-up/junction/native_operator.py",
+      "analyze"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/burst/junction-focus/native-control.csv"
+    ]
+  },
+  {
+    "name": "placement-diagnostic",
+    "argv": [
+      "follow-up/junction/placement_residency.py"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/burst/junction-focus/share-diagnostic.json"
+    ]
+  },
+  {
+    "name": "operator-figure",
+    "argv": [
+      "follow-up/report/operator_figures.py",
+      "artifacts/extension-2026-12-02/burst/junction-focus",
+      "follow-up/report/figures"
+    ],
+    "expected": [
+      "follow-up/report/figures/operator-placement.pdf"
+    ]
+  },
+  {
+    "name": "placement-held-table",
+    "argv": [
+      "follow-up/junction/study.py",
+      "analyze",
+      "artifacts/extension-2026-12-02/burst/junction-focus/shareh1-cells.json",
+      "artifacts/extension-2026-12-02/burst/junction-focus/shareh1-cells.csv",
+      "--reference",
+      "hw50be1"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/burst/junction-focus/shareh1-cells.csv"
+    ]
+  },
+  {
+    "name": "placement-held-decision",
+    "argv": [
+      "follow-up/junction/deployment.py",
+      "artifacts/extension-2026-12-02/burst/junction-focus/plans/shareh1.json",
+      "artifacts/extension-2026-12-02/burst/junction-focus/shareh1-verdict.json"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/burst/junction-focus/shareh1-verdict.json"
+    ]
+  },
+  {
+    "name": "placement-held-figure",
+    "argv": [
+      "follow-up/report/held_figures.py",
+      "direct",
+      "artifacts/extension-2026-12-02/burst/junction-focus",
+      "follow-up/report/figures"
+    ],
+    "expected": [
+      "follow-up/report/figures/junction-held.pdf"
+    ]
+  },
+  {
+    "name": "placement-held-prose",
+    "argv": [
+      "follow-up/report/placement_text.py"
+    ],
+    "expected": [
+      "report/dec03/placement-result-slides.tex",
+      "follow-up/report/placement-held.tex"
+    ]
+  },
+  {
+    "name": "operator-paired",
+    "argv": [
+      "follow-up/junction/operator_pair.py",
+      "replay"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/burst/junction-focus/operator-paired/cases.csv",
+      "artifacts/extension-2026-12-02/burst/junction-focus/operator-paired/decision.json"
+    ]
+  },
+  {
+    "name": "operator-paired-report",
+    "argv": [
+      "follow-up/report/operator_text.py"
+    ],
+    "expected": [
+      "follow-up/report/figures/operator-paired.pdf",
+      "follow-up/report/operator-held.tex",
+      "report/dec03/operator-pair-slide.tex"
+    ]
+  },
+  {
+    "name": "smt-smoke",
+    "argv": [
+      "follow-up/report/reproduce.py",
+      "--replay-smt-smoke"
+    ],
+    "stdout_output": true,
+    "expected": [
+      "artifacts/extension-2026-12-02/burst/junction-focus/smt-operator/feasibility.json"
+    ]
+  },
+  {
+    "name": "smt-operator",
+    "argv": [
+      "follow-up/junction/smt_operator.py",
+      "replay"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/burst/junction-focus/smt-operator/cases.csv",
+      "artifacts/extension-2026-12-02/burst/junction-focus/smt-operator/decision.json"
+    ]
+  },
+  {
+    "name": "smt-operator-report",
+    "argv": [
+      "follow-up/report/smt_text.py"
+    ],
+    "expected": [
+      "follow-up/report/figures/smt-paired.pdf",
+      "follow-up/report/smt-held.tex",
+      "report/dec03/smt-result-slide.tex"
+    ]
+  },
+  {
+    "name": "cache-held-results",
+    "argv": [
+      "follow-up/waitrecv-service/results.py"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/memcached-waitrecv/analysis/curves.csv",
+      "artifacts/extension-2026-12-02/memcached-waitrecv/analysis/decision.json"
+    ],
+    "local_errors": {
+      "curves.csv": "cpu_error",
+      "decision.json": "unavailable.reason"
+    }
+  },
+  {
+    "name": "cache-diagnostics",
+    "argv": [
+      "follow-up/waitrecv-service/diagnostic.py"
+    ],
+    "diagnostic_manifest": "follow-up/report/figures/cache-display.json",
+    "expected": [
+      "peers.json",
+      "diagnostic.json"
+    ]
+  },
+  {
+    "name": "cache-layout-probe",
+    "argv": [
+      "follow-up/report/reproduce.py",
+      "--replay-layout-probe"
+    ],
+    "stdout_output": true,
+    "expected": [
+      "artifacts/extension-2026-12-02/memcached-waitrecv/layout-probe/decision.json"
+    ],
+    "local_errors": {
+      "decision.json": "rows.cpu_error"
+    }
+  },
+  {
+    "name": "cache-held-prose",
+    "argv": [
+      "follow-up/report/cache_text.py"
+    ],
+    "expected": [
+      "report/dec03/cache-extension.tex",
+      "report/dec03/cache-result-slides.tex"
+    ]
+  },
+  {
+    "name": "cache-figures",
+    "argv": [
+      "follow-up/report/cache_figures.py",
+      "artifacts/extension-2026-12-02/memcached-waitrecv",
+      "follow-up/report/figures"
+    ],
+    "expected": [
+      "follow-up/report/figures/cache-display.json",
+      "follow-up/report/figures/cache-curves.pdf",
+      "follow-up/report/figures/cache-calibration-talk.pdf",
+      "follow-up/report/figures/cache-held.pdf",
+      "follow-up/report/figures/cache-batches.pdf"
+    ]
+  },
+  {
+    "name": "cache-async-sender",
+    "argv": [
+      "follow-up/waitrecv-service/async_sweep.py",
+      "replay"
+    ],
+    "expected": [
+      "artifacts/extension-2026-12-02/memcached-waitrecv/async-sender/decision.json"
+    ],
+    "local_errors": {
+      "decision.json": "trials.error"
+    }
+  }
+]

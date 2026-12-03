@@ -1,0 +1,56 @@
+{
+  "name": "sharecal",
+  "stage": "calibration",
+  "reference": "hw50be1",
+  "output": "file",
+  "cells": [
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 7,
+      "rate": 4000,
+      "seed": 77707
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 7,
+      "rate": 4000,
+      "seed": 77707
+    },
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 8,
+      "rate": 4000,
+      "seed": 77708
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 8,
+      "rate": 4000,
+      "seed": 77708
+    },
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 9,
+      "rate": 4000,
+      "seed": 77709
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 9,
+      "rate": 4000,
+      "seed": 77709
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "analysis_runtime": {
+    "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-26.7.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "2.3.5",
+      "matplotlib": "3.10.7",
+      "pillow": "12.0.0",
+      "fonttools": "4.60.1"
+    },
+    "freetype": "2.6.1",
+    "font": "DejaVuSans.ttf",
+    "font_sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+  },
+  "release_tools": {
+    "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+    "ghostscript": "10.04.0",
+    "powerpoint_python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]\n1.0.2 12.0.0"
+  },
+  "typesetting": {
+    "vm": "junction-dev-20261202",
+    "container": "junction-slides-20261203",
+    "pdflatex": [
+      "pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian)",
+      "kpathsea version 6.3.5",
+      "Copyright 2023 Han The Thanh (pdfTeX) et al."
+    ],
+    "poppler": "pdftotext version 24.02.0",
+    "fixed_source_date_epoch": 1796256000,
+    "timezone": "UTC"
+  }
+}

@@ -1,0 +1,9 @@
+The held comparison froze the stock finalist and the shared-control configuration before ten new schedule seeds. Each block ran both cache placements, each with the cache alone and with the compressor. Five blocks began with stock and five began with the candidate. A separate dedicated stock guest in each block supplied the common throughput denominator. We used a paired percentile bootstrap over blocks and included every block in the estimate.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrr@{}}\toprule
+ & Stock IAS & Shared control\\\midrule
+Verified MiB/s, mean $\pm$ SD & 166.3 $\pm$ 0.4 & 196.9 $\pm$ 3.0\\
+All-position p99 range (\us) & 130.6--180.2 & 149.5--156.2\\
+Worker-overlap p99 range (\us) & 141.3--196.8 & 142.3--159.3\\
+Minimum GET/s & 4,000 & 4,000\\\bottomrule
+\end{tabular}\end{center}
+Moving the auxiliaries to the polling CPU changed useful work by +15.6 percentage points of a dedicated stock guest (95\% interval +14.9 to +16.7). 10 of ten pairs passed every service gate in both configurations. Each arm scheduled 960,000 colocated requests. The full and overlap latency columns show the minimum and maximum per-run p99. The trial also included a matched service-only arm for every colocated run. A separate diagnostic observed the two applications on separate cores in eight of eight paired samples after the change. The stock diagnostic observed both on CPU 4 in eight of eight. The poller occupied approximately one core in both configurations.

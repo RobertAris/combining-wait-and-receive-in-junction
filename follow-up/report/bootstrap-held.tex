@@ -1,0 +1,10 @@
+\subsection{Changing only the startup affinity on stock}
+The transient runtime normally starts on CPU 4, where the stock cache and guest execute. We evaluated a stock operator intervention that applies \texttt{taskset -c 2} during initialization. After registration IAS still schedules that guest only on CPU 4. We checked the startup log CPU, process identity, affinity, and post-registration marker. The cache, compressor, polling and control CPUs were unchanged between the two stock arms. The patched arm launched its transient on CPU 4. Stock CPU 2 and patched CPU 4 were assigned five prospective paired blocks; the stock CPU 4 control was included in the first three. Each arm had its own cache-alone reference. Latency below covers all GET positions during verified compression. The table counts independently verified pulse runs, including service failures.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrrr@{}}\toprule
+Placement & Passes/runs & p99 ($\mu$s) & MiB/s\\\midrule
+Stock, start on CPU 4 & 0/3 & 41,342--42,383 & 155.9--156.5\\
+Stock, start on CPU 2 & 3/4 & 169--186 & 164.0--173.3\\
+Patch, start on CPU 4 & 3/3 & 153--162 & 185.4--186.8\\
+\bottomrule\end{tabular}\end{center}
+2 of five planned stock CPU 2 versus patch pairs met every admission criterion. The five-pair deployment threshold remains unverified. Acquisition stopped after 24 of 31 planned cells. In block three, stock CPU 2 had an all-position p99 of 177.8\,$\mu$s during compression, while its first-position p99 reached 217.5\,$\mu$s. All observed pulse arms delivered 4,000 GETs/s. Across the three fully observed blocks, the patch added 6.85, 10.78 and 10.59 dedicated-compressor points. These are descriptive effects. The fourth block stopped when the compressor verifier lost its process identity during teardown; the final sentinel never ran.
+Across runs, median time from intended tenant launch to exit was stock, start on cpu 4 145.8--148.8 ms, stock, start on cpu 2 142.5--143.3 ms, patch, start on cpu 4 265.7--269.4 ms. This includes initial runtime work and IAS registration.

@@ -1,0 +1,51 @@
+{
+  "label": "hw50be1",
+  "base_mode": "hw50",
+  "base_wake": "hw",
+  "be_delay": 1,
+  "qdelay": 50,
+  "digest": "ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd",
+  "relative": "followup/shared-control/ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd/iokerneld",
+  "argv": [
+    "/users/jahnke/junction-dec02-stretch-329924/server/followup/shared-control/ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd/iokerneld",
+    "ias",
+    "nobw",
+    "noht",
+    "noidlefastwake",
+    "numanode",
+    "-1",
+    "2,3,4",
+    "nicpci",
+    "0000:41:00.0"
+  ],
+  "cpu_ids": [
+    2,
+    3,
+    4
+  ],
+  "application_cpus": [
+    2,
+    4
+  ],
+  "evidence": {
+    "hwf1-cells.csv": "fbab38c8645074a1222ad57050defc70b824e411f98db014355ac51fa17681c3"
+  },
+  "pins": {
+    "host_sharedbase.py": "c63af5c74571264508a341b5fcec5f99a52f1db00c75ed8da2774579cfe01283",
+    "host_shared.py": "0782ab5c17ed3dbf6ff644a0ed284e0ff3dab84b233a25ca65f7ce27149b57db",
+    "guest_file_shared_1.py": "c84ee9a6b150ce911cf8429058cc5f10573876af838d11adbe03504db29e3989",
+    "start_shared.py": "c9ecfc4eeb2c22902d6bc81cf0d7fe556c5cba321260a25e9ced5d5eb5008bde",
+    "isolate_shared.py": "23b75d6ace4d53cf11b11c3468b4c52f33bd701f22f0d9d396d40cb90c253feb",
+    "record_shared.py": "f78340d4a8183ec345c462cb57a060d27567e40359e32f6d8ef0fdcc21732747",
+    "share-software.json": "30ed700e14296f343318371ffe1e24ddb6e300d316b8325b9213bcaa163d4498",
+    "foreground-shared.config": "8e75c3acc049f0de2857e419a0f8cf288f5651a9bcac0835971190dbce3fc372"
+  },
+  "templates": {
+    "host": "b6f10224b4ed07795e8b077e7c009f1b46aaef3c3c9b7315b0e5759bb8c2fdc2",
+    "service": "40301d52596246d1f3a05a12ecdf9e16b792a8b7547a101bc954fcd2d40b7945",
+    "worker": "59568276a5dfed07861c4ad94f68eadec6b4c503386e8bc5b7f606105946878b",
+    "starter": "eb251211b986c6b5144300f43e642a66800864a872c40e27f579b5a31d716c05",
+    "isolate": "1a0b41c3f15e539032bed8f4d4847490e727e0e6f5011076889f1bed5a005419",
+    "record": "2bd94e129b131d7859177b46f297993aef5bd3d87b224ada8660045b2cef9058"
+  }
+}

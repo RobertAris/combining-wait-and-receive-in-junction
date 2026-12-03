@@ -1,0 +1,65 @@
+{
+  "numerical_gate": false,
+  "ordinary_physical": true,
+  "fixed_shape": true,
+  "schedule_sha256": "43ce54bd0d3fba579572848e759f53dfbf576eecbb09ebd8a399d4102518864f",
+  "plan_sha256": "83beafc315aef9a5e8936c4d2c5eb83323eed9b069b3d264de2ddeb6756fc6d6",
+  "group_sha256": "bca6fdd709533955bc8883563cea545043c169e62121d6fffa9cf37d7cfcea9a",
+  "binary_sha256": "c98352738593cc16aa4afa28c2ea10af8cc3d5cb678a6ffa57de1ca831d79b4b",
+  "warmup_seconds": 4,
+  "seconds": 8.0,
+  "total_scheduled": 926141,
+  "total_validated": 926141,
+  "measured_scheduled": 617124,
+  "distinct_measured_sockets": 1200,
+  "scheduled_get": 615869,
+  "scheduled_set": 1255,
+  "validated": 617124,
+  "failure_count": 0,
+  "timeouts": 0,
+  "errors": 0,
+  "completed_by_end": 617124,
+  "achieved_ops_s": 77140.5,
+  "realized_offered_ops_s": 77140.5,
+  "achieved_fraction": 1.0,
+  "latency_us": {
+    "0.5": 28.155,
+    "0.95": 43.789,
+    "0.99": 93.554,
+    "0.999": 130.253
+  },
+  "get_latency_us": {
+    "0.5": 28.154,
+    "0.95": 43.789,
+    "0.99": 93.548,
+    "0.999": 130.208
+  },
+  "set_latency_us": {
+    "0.5": 28.697,
+    "0.95": 44.52,
+    "0.99": 97.746,
+    "0.999": 158.585
+  },
+  "write_lag_us": {
+    "0.5": 5.498,
+    "0.95": 13.302,
+    "0.99": 20.442,
+    "0.999": 40.265
+  },
+  "attempt_lag_us": {
+    "0.5": 0.234,
+    "0.95": 4.697,
+    "0.99": 10.793,
+    "0.999": 28.669
+  },
+  "write_within_20us": 0.9892987470913464,
+  "external": {
+    "cmd_get": 924278,
+    "cmd_set": 1863,
+    "get_hits": 924278,
+    "get_misses": 0,
+    "evictions": 0
+  },
+  "external_ok": true,
+  "qualifies": false
+}

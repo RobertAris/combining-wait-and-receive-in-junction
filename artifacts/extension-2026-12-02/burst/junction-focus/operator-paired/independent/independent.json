@@ -1,0 +1,3432 @@
+{
+  "result": {
+    "all_qualify": true,
+    "complete_pairs": 5,
+    "errors": [],
+    "terminal_receipt_sha256": "836600fc30f6c5d9bbe528cfb204a18191a0078c6fbb11976cf841f543c1b528",
+    "plan_sha256": "47c0f296ab5b091b87277798968c48f8616a554ff32ac203bd0a87fda810aa8d",
+    "local_zlib": "1.2.12",
+    "corpus_cycle_compressed_bytes": 308904,
+    "mean_mib_s": -17.82990282738664,
+    "mean_core": -0.08252917198800983,
+    "mib_s_interval": [
+      -20.111123587027606,
+      -13.898586470061058
+    ],
+    "core_interval": [
+      -0.09308564529581131,
+      -0.06429684587555658
+    ],
+    "signs": {
+      "positive": 0,
+      "negative": 5,
+      "ties": 0
+    },
+    "sign_two_sided": 0.0625,
+    "positive": false,
+    "saved_decision_matches": true,
+    "source_sha256": {
+      "operator_pair.py": "ff84690f48ff0e0175a87c39df3ef4edd4043e3fc55ad74a7921c7525f91b4eb",
+      "native_operator.py": "77038745f55729b52b4082475c68021ade2589c67ec984da8b994ae8509b2e05",
+      "held_custody.py": "7a3c475f93e7f6594a9f5d59c8cffdc65f252ec8b961074eb6ef0ad2e1bc77a4",
+      "protocol.md": "ed508dc61de2969655abe7fc31564853c16da660d315e0bd5004649d2f6e1596"
+    }
+  },
+  "pairs": [
+    {
+      "block": 1,
+      "seed": 79401,
+      "order": [
+        "host",
+        "guest"
+      ],
+      "sha256": "55ed5778ab87bfb196b955a2c41ff1f0b09b8a1b7ea7c98cc1d376f4bc6288d1",
+      "host": {
+        "work": {
+          "name": "jf-hostcmp-b1-co",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 27825,
+          "bytes": 1823539200,
+          "compressed": 134300853,
+          "thread_cpu_ns": 7968407418,
+          "start": 96182235034368,
+          "end": 96190285338226,
+          "work_check_end": 96190285338226,
+          "lo": 96182238479511,
+          "hi": 96190260202235,
+          "archive_sha256": "246386e0c284bce88f243135913d173656ba13aacd5ccafaaf7949ddaff516e5",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/native_control_hostcmp_5301f1c602882515.py",
+          "mib_s": 216.0244545641348,
+          "scheduler_pid": 812491,
+          "scheduler_ticks": 9599864,
+          "scheduler": {
+            "pid": 812491,
+            "ticks": 9599864,
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/baseline/lib/caladan/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "tasks": {
+              "812491": [
+                [
+                  3
+                ],
+                0
+              ],
+              "812497": [
+                [
+                  2
+                ],
+                0
+              ],
+              "812498": [
+                [
+                  2
+                ],
+                0
+              ],
+              "812499": [
+                [
+                  2
+                ],
+                0
+              ],
+              "812502": [
+                [
+                  2
+                ],
+                0
+              ]
+            }
+          },
+          "samples": 796,
+          "corpus_compressed_bytes_matches": 796,
+          "sample_cpus": {
+            "2": 320
+          }
+        },
+        "dedicated": {
+          "name": "jf-hostcmp-b1-ded",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 27850,
+          "bytes": 1825177600,
+          "compressed": 134421516,
+          "thread_cpu_ns": 7964515680,
+          "start": 96130563142617,
+          "end": 96138612159219,
+          "work_check_end": 96138612159219,
+          "lo": 96130566613238,
+          "hi": 96138587019742,
+          "archive_sha256": "afd5e922f59e9add14ed8327dbb6bf2cd15426bf43f05520bae9b799ba39a176",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/native_control_hostcmp_5301f1c602882515.py",
+          "mib_s": 216.25312582502238,
+          "scheduler_pid": 812491,
+          "scheduler_ticks": 9599864,
+          "scheduler": {
+            "pid": 812491,
+            "ticks": 9599864,
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/baseline/lib/caladan/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "tasks": {
+              "812491": [
+                [
+                  3
+                ],
+                0
+              ],
+              "812497": [
+                [
+                  2
+                ],
+                0
+              ],
+              "812498": [
+                [
+                  2
+                ],
+                0
+              ],
+              "812499": [
+                [
+                  2
+                ],
+                0
+              ],
+              "812502": [
+                [
+                  2
+                ],
+                0
+              ]
+            }
+          },
+          "samples": 797,
+          "corpus_compressed_bytes_matches": 797,
+          "sample_cpus": {
+            "2": 320
+          }
+        },
+        "dedicated_margin_s": 7.400352501,
+        "service": {
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "foreground_cpu_samples": {
+            "4": 8
+          },
+          "service_hashes": {
+            "runtime_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+            "server_elf_sha256": "ba575ab46a8c71dc4bd3238e98c1739e84b5403504e9c62588940e41a214fcc1",
+            "libevent_sha256": "71c7a19af7f4784955e3a473a47225596906b7b0a43f89570168e01235c85375"
+          }
+        },
+        "foreground": {
+          "alone": {
+            "tag": "jf-hostcmp-b1-alone",
+            "seed": 79401,
+            "origin": 96147492025762,
+            "first_release": 96147492025867,
+            "last": 96171490847546,
+            "group_wall": [
+              1796280496615133205,
+              1796280522719604764
+            ],
+            "server_bounds": [
+              96146012511720,
+              96170126631980
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "7e1f63c3cd16159d6fb5abc6757765b01c42e8c954f7a55ef6117daf0a7e7ea9",
+            "schedule_sha256": "55ed5778ab87bfb196b955a2c41ff1f0b09b8a1b7ea7c98cc1d376f4bc6288d1",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 152.265,
+              "first_p99_us": 138.878,
+              "first_write": 0.9999166666666667,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31548,
+              "first_n": 3944,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 152.789,
+              "first_p99_us": 138.224,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          },
+          "co": {
+            "tag": "jf-hostcmp-b1-co",
+            "seed": 79401,
+            "origin": 96178573691236,
+            "first_release": 96178573691676,
+            "last": 96202572506352,
+            "group_wall": [
+              1796280527696798679,
+              1796280553783543027
+            ],
+            "server_bounds": [
+              96177093889789,
+              96201208656776
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "efbf329477ef537506a2b247772498c0979e8b94972c68d0180dc45202f3ccc8",
+            "schedule_sha256": "55ed5778ab87bfb196b955a2c41ff1f0b09b8a1b7ea7c98cc1d376f4bc6288d1",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 152.022,
+              "first_p99_us": 135.997,
+              "first_write": 0.9999166666666667,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31548,
+              "first_n": 3944,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 153.36,
+              "first_p99_us": 137.053,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          }
+        },
+        "protection": {
+          "window": [
+            96177211260308,
+            96201094876467
+          ],
+          "indices": [
+            20608,
+            52156
+          ],
+          "completion_limit": 96191613086910
+        }
+      },
+      "guest": {
+        "work": {
+          "name": "jf-guestcmp-b1-co",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 25650,
+          "bytes": 1680998400,
+          "compressed": 123802941,
+          "thread_cpu_ns": 8000140000,
+          "start": 96267880319800,
+          "end": 96276065655765,
+          "work_check_end": 96276015332237,
+          "lo": 96268035449093,
+          "hi": 96275961939329,
+          "archive_sha256": "c3d07fc8ad89335cfeba0a2527dc8972c95cf6ff4dd2bd7edbaa8a8b97c4bb58",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/guest_file_shared_1.py",
+          "mib_s": 195.85329262657822,
+          "scheduler_pid": 812968,
+          "scheduler_ticks": 9621319,
+          "scheduler": {
+            "pid": 812968,
+            "start_ticks": 9621319,
+            "cpu": 3,
+            "state": "R",
+            "ppid": 1,
+            "pgrp": 812968,
+            "session": 812968,
+            "user_ticks": 5343,
+            "system_ticks": 13,
+            "threads": {
+              "812968": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9621319,
+                "cpu": 3
+              },
+              "812974": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9621381,
+                "cpu": 3
+              },
+              "812975": {
+                "comm": "dpdk-intr",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9621384,
+                "cpu": 3
+              },
+              "812976": {
+                "comm": "dpdk-mp-msg",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9621384,
+                "cpu": 3
+              },
+              "812979": {
+                "comm": "dpdk-telemet-v2",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9621430,
+                "cpu": 3
+              }
+            },
+            "env": "CALADAN_SHARE_CONTROL=1",
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/followup/shared-control/ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "file_stamp": [
+              2051,
+              1132026,
+              21344208,
+              1796278025346001547,
+              1796278025530000960
+            ],
+            "app_cpus": [
+              2,
+              4
+            ],
+            "affinities": {
+              "812968": [
+                3
+              ],
+              "812974": [
+                3
+              ],
+              "812975": [
+                3
+              ],
+              "812976": [
+                3
+              ],
+              "812979": [
+                3
+              ]
+            }
+          },
+          "samples": 785,
+          "corpus_compressed_bytes_matches": 785,
+          "sample_cpus": {
+            "4": 148
+          }
+        },
+        "dedicated": {
+          "name": "jf-guestcmp-b1-ded",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 25688,
+          "bytes": 1683488768,
+          "compressed": 123986352,
+          "thread_cpu_ns": 8000034000,
+          "start": 96215971524072,
+          "end": 96224192668178,
+          "work_check_end": 96224142443084,
+          "lo": 96216176296862,
+          "hi": 96224089027835,
+          "archive_sha256": "720a1f087d4f6f9e1d20387a4fa730a8460351e53f799c71425dc4c2bd52cb78",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/guest_file_shared_1.py",
+          "mib_s": 195.28912026104314,
+          "scheduler_pid": 812968,
+          "scheduler_ticks": 9621319,
+          "scheduler": {
+            "pid": 812968,
+            "start_ticks": 9621319,
+            "cpu": 3,
+            "state": "R",
+            "ppid": 1,
+            "pgrp": 812968,
+            "session": 812968,
+            "user_ticks": 152,
+            "system_ticks": 13,
+            "threads": {
+              "812968": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9621319,
+                "cpu": 3
+              },
+              "812974": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9621381,
+                "cpu": 3
+              },
+              "812975": {
+                "comm": "dpdk-intr",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9621384,
+                "cpu": 3
+              },
+              "812976": {
+                "comm": "dpdk-mp-msg",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9621384,
+                "cpu": 3
+              },
+              "812979": {
+                "comm": "dpdk-telemet-v2",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9621430,
+                "cpu": 3
+              }
+            },
+            "env": "CALADAN_SHARE_CONTROL=1",
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/followup/shared-control/ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "file_stamp": [
+              2051,
+              1132026,
+              21344208,
+              1796278025346001547,
+              1796278025530000960
+            ],
+            "app_cpus": [
+              2,
+              4
+            ],
+            "affinities": {
+              "812968": [
+                3
+              ],
+              "812974": [
+                3
+              ],
+              "812975": [
+                3
+              ],
+              "812976": [
+                3
+              ],
+              "812979": [
+                3
+              ]
+            }
+          },
+          "samples": 788,
+          "corpus_compressed_bytes_matches": 788,
+          "sample_cpus": {
+            "2": 148
+          }
+        },
+        "dedicated_margin_s": 7.41090471,
+        "service": {
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "foreground_cpu_samples": {
+            "2": 8
+          },
+          "service_hashes": {
+            "runtime_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+            "server_elf_sha256": "ba575ab46a8c71dc4bd3238e98c1739e84b5403504e9c62588940e41a214fcc1",
+            "libevent_sha256": "71c7a19af7f4784955e3a473a47225596906b7b0a43f89570168e01235c85375"
+          }
+        },
+        "foreground": {
+          "alone": {
+            "tag": "jf-guestcmp-b1-alone",
+            "seed": 79401,
+            "origin": 96233083279473,
+            "first_release": 96233083280174,
+            "last": 96257082078547,
+            "group_wall": [
+              1796280582206387167,
+              1796280608310889091
+            ],
+            "server_bounds": [
+              96231603572888,
+              96255718133098
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "5e0f3883d4c64a2c14100f699f56c6ba490f71254e64b3c59154841447347353",
+            "schedule_sha256": "55ed5778ab87bfb196b955a2c41ff1f0b09b8a1b7ea7c98cc1d376f4bc6288d1",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 151.787,
+              "first_p99_us": 137.534,
+              "first_write": 0.9999166666666667,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31167,
+              "first_n": 3896,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 155.291,
+              "first_p99_us": 137.662,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 3999.950649436162,
+              "pass": true
+            },
+            "qualifies": true
+          },
+          "co": {
+            "tag": "jf-guestcmp-b1-co",
+            "seed": 79401,
+            "origin": 96263903697511,
+            "first_release": 96263903697811,
+            "last": 96287902443629,
+            "group_wall": [
+              1796280613026805035,
+              1796280639131260828
+            ],
+            "server_bounds": [
+              96262423465759,
+              96286538497501
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "1e029cda68102240c657673e9af370865d8f9cce64e2b932c62ad6754ef55299",
+            "schedule_sha256": "55ed5778ab87bfb196b955a2c41ff1f0b09b8a1b7ea7c98cc1d376f4bc6288d1",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 154.995,
+              "first_p99_us": 135.843,
+              "first_write": 0.9999166666666667,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31167,
+              "first_n": 3896,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 155.766,
+              "first_p99_us": 136.283,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 3999.912380524912,
+              "pass": true
+            },
+            "qualifies": true
+          }
+        },
+        "protection": {
+          "window": [
+            96262541196303,
+            96286424318920
+          ],
+          "indices": [
+            22479,
+            53646
+          ],
+          "completion_limit": 96277315293011
+        }
+      },
+      "delta_mib_s": -20.171161937556576,
+      "delta_norm": -0.09327570115161127
+    },
+    {
+      "block": 2,
+      "seed": 79402,
+      "order": [
+        "guest",
+        "host"
+      ],
+      "sha256": "590b22ac791ac0bcb33a339baa57989cee003ffb56311e03067786d01708c3f3",
+      "guest": {
+        "work": {
+          "name": "jf-guestcmp-b2-co",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 25704,
+          "bytes": 1684537344,
+          "compressed": 124063585,
+          "thread_cpu_ns": 8000284000,
+          "start": 96314050269958,
+          "end": 96322244370781,
+          "work_check_end": 96322194145127,
+          "lo": 96314205473921,
+          "hi": 96322140684352,
+          "archive_sha256": "b537395eecbf121cae889efd633e54c2765d98fc07d7f25bfa46d029de7a1b4e",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/guest_file_shared_1.py",
+          "mib_s": 196.05567892095243,
+          "scheduler_pid": 813366,
+          "scheduler_ticks": 9629962,
+          "scheduler": {
+            "pid": 813366,
+            "start_ticks": 9629962,
+            "cpu": 3,
+            "state": "R",
+            "ppid": 1,
+            "pgrp": 813366,
+            "session": 813366,
+            "user_ticks": 1317,
+            "system_ticks": 13,
+            "threads": {
+              "813366": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9629962,
+                "cpu": 3
+              },
+              "813372": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9630024,
+                "cpu": 3
+              },
+              "813373": {
+                "comm": "dpdk-intr",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9630026,
+                "cpu": 3
+              },
+              "813374": {
+                "comm": "dpdk-mp-msg",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9630026,
+                "cpu": 3
+              },
+              "813377": {
+                "comm": "dpdk-telemet-v2",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9630072,
+                "cpu": 3
+              }
+            },
+            "env": "CALADAN_SHARE_CONTROL=1",
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/followup/shared-control/ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "file_stamp": [
+              2051,
+              1132026,
+              21344208,
+              1796278025346001547,
+              1796278025530000960
+            ],
+            "app_cpus": [
+              2,
+              4
+            ],
+            "affinities": {
+              "813366": [
+                3
+              ],
+              "813372": [
+                3
+              ],
+              "813373": [
+                3
+              ],
+              "813374": [
+                3
+              ],
+              "813377": [
+                3
+              ]
+            }
+          },
+          "samples": 786,
+          "corpus_compressed_bytes_matches": 786,
+          "sample_cpus": {
+            "4": 148
+          }
+        },
+        "dedicated": {
+          "name": "jf-guestcmp-b2-ded",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 25737,
+          "bytes": 1686700032,
+          "compressed": 124222863,
+          "thread_cpu_ns": 8000245000,
+          "start": 96367229772418,
+          "end": 96375455271520,
+          "work_check_end": 96375405050608,
+          "lo": 96367434437599,
+          "hi": 96375351631996,
+          "archive_sha256": "ff92decbbebd8f443dfe1c647206f118778a4d2e96f9bce3dda8a60dfe1ebb48",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/guest_file_shared_1.py",
+          "mib_s": 195.55804213860822,
+          "scheduler_pid": 813366,
+          "scheduler_ticks": 9629962,
+          "scheduler": {
+            "pid": 813366,
+            "start_ticks": 9629962,
+            "cpu": 3,
+            "state": "R",
+            "ppid": 1,
+            "pgrp": 813366,
+            "session": 813366,
+            "user_ticks": 6635,
+            "system_ticks": 13,
+            "threads": {
+              "813366": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9629962,
+                "cpu": 3
+              },
+              "813372": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9630024,
+                "cpu": 3
+              },
+              "813373": {
+                "comm": "dpdk-intr",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9630026,
+                "cpu": 3
+              },
+              "813374": {
+                "comm": "dpdk-mp-msg",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9630026,
+                "cpu": 3
+              },
+              "813377": {
+                "comm": "dpdk-telemet-v2",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9630072,
+                "cpu": 3
+              }
+            },
+            "env": "CALADAN_SHARE_CONTROL=1",
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/followup/shared-control/ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "file_stamp": [
+              2051,
+              1132026,
+              21344208,
+              1796278025346001547,
+              1796278025530000960
+            ],
+            "app_cpus": [
+              2,
+              4
+            ],
+            "affinities": {
+              "813366": [
+                3
+              ],
+              "813372": [
+                3
+              ],
+              "813373": [
+                3
+              ],
+              "813374": [
+                3
+              ],
+              "813377": [
+                3
+              ]
+            }
+          },
+          "samples": 787,
+          "corpus_compressed_bytes_matches": 787,
+          "sample_cpus": {
+            "2": 148
+          }
+        },
+        "dedicated_margin_s": 3.674023894,
+        "service": {
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "foreground_cpu_samples": {
+            "2": 8
+          },
+          "service_hashes": {
+            "runtime_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+            "server_elf_sha256": "ba575ab46a8c71dc4bd3238e98c1739e84b5403504e9c62588940e41a214fcc1",
+            "libevent_sha256": "71c7a19af7f4784955e3a473a47225596906b7b0a43f89570168e01235c85375"
+          }
+        },
+        "foreground": {
+          "co": {
+            "tag": "jf-guestcmp-b2-co",
+            "seed": 79402,
+            "origin": 96310083013297,
+            "first_release": 96310083013968,
+            "last": 96334081839661,
+            "group_wall": [
+              1796280659206120860,
+              1796280685310849372
+            ],
+            "server_bounds": [
+              96308603430441,
+              96332718476027
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "6050d93492b4da3896fcb800823afc639daefa202d11bc9752276c40fc9eaa76",
+            "schedule_sha256": "590b22ac791ac0bcb33a339baa57989cee003ffb56311e03067786d01708c3f3",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 152.74,
+              "first_p99_us": 138.579,
+              "first_write": 0.9998333333333334,
+              "first_release": 0.9999166666666667,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31201,
+              "first_n": 3900,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 155.449,
+              "first_p99_us": 146.517,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          },
+          "alone": {
+            "tag": "jf-guestcmp-b2-alone",
+            "seed": 79402,
+            "origin": 96340921224126,
+            "first_release": 96340921224336,
+            "last": 96364920049618,
+            "group_wall": [
+              1796280690044331669,
+              1796280716148444610
+            ],
+            "server_bounds": [
+              96339441725992,
+              96363555748524
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "f101aa78ce71cd078c4361c3ec17484b2478de3481efd4c02e79096a2b0d4b57",
+            "schedule_sha256": "590b22ac791ac0bcb33a339baa57989cee003ffb56311e03067786d01708c3f3",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 152.372,
+              "first_p99_us": 136.864,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31201,
+              "first_n": 3900,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 151.645,
+              "first_p99_us": 138.534,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          }
+        },
+        "protection": {
+          "window": [
+            96308721451152,
+            96332603778093
+          ],
+          "indices": [
+            22439,
+            53640
+          ],
+          "completion_limit": 96323493454305
+        }
+      },
+      "host": {
+        "work": {
+          "name": "jf-hostcmp-b2-co",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 27850,
+          "bytes": 1825177600,
+          "compressed": 134421516,
+          "thread_cpu_ns": 7968741769,
+          "start": 96399614864287,
+          "end": 96407665040360,
+          "work_check_end": 96407665040360,
+          "lo": 96399618578133,
+          "hi": 96407639929375,
+          "archive_sha256": "47a48accd5a029ed7ecb889d19b66a45e4c76c29bfe4e2c27a9dcea186fefd15",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/native_control_hostcmp_5301f1c602882515.py",
+          "mib_s": 216.2219787760908,
+          "scheduler_pid": 813760,
+          "scheduler_ticks": 9638589,
+          "scheduler": {
+            "pid": 813760,
+            "ticks": 9638589,
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/baseline/lib/caladan/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "tasks": {
+              "813760": [
+                [
+                  3
+                ],
+                0
+              ],
+              "813766": [
+                [
+                  2
+                ],
+                0
+              ],
+              "813767": [
+                [
+                  2
+                ],
+                0
+              ],
+              "813768": [
+                [
+                  2
+                ],
+                0
+              ],
+              "813772": [
+                [
+                  2
+                ],
+                0
+              ]
+            }
+          },
+          "samples": 797,
+          "corpus_compressed_bytes_matches": 797,
+          "sample_cpus": {
+            "2": 320
+          }
+        },
+        "dedicated": {
+          "name": "jf-hostcmp-b2-ded",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 27824,
+          "bytes": 1823473664,
+          "compressed": 134296026,
+          "thread_cpu_ns": 7964523729,
+          "start": 96453163287958,
+          "end": 96461212563509,
+          "work_check_end": 96461212563509,
+          "lo": 96453166798634,
+          "hi": 96461187453478,
+          "archive_sha256": "5230369ddf6704672c8007b9cb3e6ac477c4ef025c31e3683825fc00d3ed2ae0",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/native_control_hostcmp_5301f1c602882515.py",
+          "mib_s": 216.0442873376295,
+          "scheduler_pid": 813760,
+          "scheduler_ticks": 9638589,
+          "scheduler": {
+            "pid": 813760,
+            "ticks": 9638589,
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/baseline/lib/caladan/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "tasks": {
+              "813760": [
+                [
+                  3
+                ],
+                0
+              ],
+              "813766": [
+                [
+                  2
+                ],
+                0
+              ],
+              "813767": [
+                [
+                  2
+                ],
+                0
+              ],
+              "813768": [
+                [
+                  2
+                ],
+                0
+              ],
+              "813772": [
+                [
+                  2
+                ],
+                0
+              ]
+            }
+          },
+          "samples": 796,
+          "corpus_compressed_bytes_matches": 796,
+          "sample_cpus": {
+            "2": 320
+          }
+        },
+        "dedicated_margin_s": 3.462780592,
+        "service": {
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "foreground_cpu_samples": {
+            "4": 8
+          },
+          "service_hashes": {
+            "runtime_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+            "server_elf_sha256": "ba575ab46a8c71dc4bd3238e98c1739e84b5403504e9c62588940e41a214fcc1",
+            "libevent_sha256": "71c7a19af7f4784955e3a473a47225596906b7b0a43f89570168e01235c85375"
+          }
+        },
+        "foreground": {
+          "co": {
+            "tag": "jf-hostcmp-b2-co",
+            "seed": 79402,
+            "origin": 96395933720878,
+            "first_release": 96395933721418,
+            "last": 96419932535411,
+            "group_wall": [
+              1796280745056828331,
+              1796280771161319497
+            ],
+            "server_bounds": [
+              96394454114773,
+              96418569103175
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "5f11c2c85868419f91c55883aea56c6b06c4349c90c18a2166b36c648f95b2cf",
+            "schedule_sha256": "590b22ac791ac0bcb33a339baa57989cee003ffb56311e03067786d01708c3f3",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 155.794,
+              "first_p99_us": 138.445,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31545,
+              "first_n": 3943,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 160.225,
+              "first_p99_us": 139.684,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          },
+          "alone": {
+            "tag": "jf-hostcmp-b2-alone",
+            "seed": 79402,
+            "origin": 96427065610464,
+            "first_release": 96427065610907,
+            "last": 96451064402195,
+            "group_wall": [
+              1796280776188717917,
+              1796280802293492063
+            ],
+            "server_bounds": [
+              96425583984890,
+              96449700507366
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "ca6d4def57ad5b88e0dfa7ea256d9d2c6726ba602bf69f5c87cf6aa2d115a4db",
+            "schedule_sha256": "590b22ac791ac0bcb33a339baa57989cee003ffb56311e03067786d01708c3f3",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 159.584,
+              "first_p99_us": 136.0,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31545,
+              "first_n": 3943,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 153.425,
+              "first_p99_us": 136.462,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          }
+        },
+        "protection": {
+          "window": [
+            96394571756563,
+            96418454770874
+          ],
+          "indices": [
+            20687,
+            52232
+          ],
+          "completion_limit": 96408992416020
+        }
+      },
+      "delta_mib_s": -20.166299855138362,
+      "delta_norm": -0.09334336076946524
+    },
+    {
+      "block": 3,
+      "seed": 79403,
+      "order": [
+        "host",
+        "guest"
+      ],
+      "sha256": "09dc8d959429361452426c590d194da136804db7059cfa3e64e4c245f054a75d",
+      "host": {
+        "work": {
+          "name": "jf-hostcmp-b3-co",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 27800,
+          "bytes": 1821900800,
+          "compressed": 134180184,
+          "thread_cpu_ns": 7968744177,
+          "start": 96517340846464,
+          "end": 96525391061088,
+          "work_check_end": 96525391061088,
+          "lo": 96517344303058,
+          "hi": 96525365908637,
+          "archive_sha256": "a40bba1a378ff665ad36d65d8d3d0144bcf7956f4ec51c438124c0f7a83fa657",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/native_control_hostcmp_5301f1c602882515.py",
+          "mib_s": 215.83275492059727,
+          "scheduler_pid": 813760,
+          "scheduler_ticks": 9638589,
+          "scheduler": {
+            "pid": 813760,
+            "ticks": 9638589,
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/baseline/lib/caladan/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "tasks": {
+              "813760": [
+                [
+                  3
+                ],
+                0
+              ],
+              "813766": [
+                [
+                  2
+                ],
+                0
+              ],
+              "813767": [
+                [
+                  2
+                ],
+                0
+              ],
+              "813768": [
+                [
+                  2
+                ],
+                0
+              ],
+              "813772": [
+                [
+                  2
+                ],
+                0
+              ]
+            }
+          },
+          "samples": 796,
+          "corpus_compressed_bytes_matches": 796,
+          "sample_cpus": {
+            "2": 320
+          }
+        },
+        "dedicated": {
+          "name": "jf-hostcmp-b3-ded",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 27773,
+          "bytes": 1820131328,
+          "compressed": 134049859,
+          "thread_cpu_ns": 7967336617,
+          "start": 96465393448707,
+          "end": 96473442701400,
+          "work_check_end": 96473442701400,
+          "lo": 96465396915901,
+          "hi": 96473417565050,
+          "archive_sha256": "7df0d6af7a2c2a75fc4d586d57cd98f6b198344792529f49516a1a5e01b0550b",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/native_control_hostcmp_5301f1c602882515.py",
+          "mib_s": 215.64890135820215,
+          "scheduler_pid": 813760,
+          "scheduler_ticks": 9638589,
+          "scheduler": {
+            "pid": 813760,
+            "ticks": 9638589,
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/baseline/lib/caladan/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "tasks": {
+              "813760": [
+                [
+                  3
+                ],
+                0
+              ],
+              "813766": [
+                [
+                  2
+                ],
+                0
+              ],
+              "813767": [
+                [
+                  2
+                ],
+                0
+              ],
+              "813768": [
+                [
+                  2
+                ],
+                0
+              ],
+              "813772": [
+                [
+                  2
+                ],
+                0
+              ]
+            }
+          },
+          "samples": 795,
+          "corpus_compressed_bytes_matches": 795,
+          "sample_cpus": {
+            "2": 320
+          }
+        },
+        "dedicated_margin_s": 7.623879021,
+        "service": {
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "foreground_cpu_samples": {
+            "4": 8
+          },
+          "service_hashes": {
+            "runtime_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+            "server_elf_sha256": "ba575ab46a8c71dc4bd3238e98c1739e84b5403504e9c62588940e41a214fcc1",
+            "libevent_sha256": "71c7a19af7f4784955e3a473a47225596906b7b0a43f89570168e01235c85375"
+          }
+        },
+        "foreground": {
+          "alone": {
+            "tag": "jf-hostcmp-b3-alone",
+            "seed": 79403,
+            "origin": 96482546465568,
+            "first_release": 96482546465741,
+            "last": 96506545285292,
+            "group_wall": [
+              1796280831669573062,
+              1796280857774057006
+            ],
+            "server_bounds": [
+              96481066580421,
+              96505181845097
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "cd432f16859959f8081466e6911e268339a1226c9be0e14ba95717a7577e72b5",
+            "schedule_sha256": "09dc8d959429361452426c590d194da136804db7059cfa3e64e4c245f054a75d",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 152.603,
+              "first_p99_us": 139.084,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31544,
+              "first_n": 3943,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 155.771,
+              "first_p99_us": 136.523,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          },
+          "co": {
+            "tag": "jf-hostcmp-b3-co",
+            "seed": 79403,
+            "origin": 96513708513172,
+            "first_release": 96513708513707,
+            "last": 96537707336052,
+            "group_wall": [
+              1796280862831620796,
+              1796280888936392972
+            ],
+            "server_bounds": [
+              96512227216425,
+              96536343352899
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "27208fa723a537d197bb871d1edc7bf4e5d454db41b723885b40f2881f2f3344",
+            "schedule_sha256": "09dc8d959429361452426c590d194da136804db7059cfa3e64e4c245f054a75d",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 157.286,
+              "first_p99_us": 139.283,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31544,
+              "first_n": 3943,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 158.821,
+              "first_p99_us": 140.303,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          }
+        },
+        "protection": {
+          "window": [
+            96512346718608,
+            96536230033605
+          ],
+          "indices": [
+            20496,
+            52040
+          ],
+          "completion_limit": 96526718897856
+        }
+      },
+      "guest": {
+        "work": {
+          "name": "jf-guestcmp-b3-co",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 25680,
+          "bytes": 1682964480,
+          "compressed": 123947741,
+          "thread_cpu_ns": 8000096000,
+          "start": 96602907563391,
+          "end": 96611098342275,
+          "work_check_end": 96611048123610,
+          "lo": 96603062276756,
+          "hi": 96610994700052,
+          "archive_sha256": "dfd208f85c4b88de52b37344eb814324e641c8c62c3539dda5b3cb69c08f7de4",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/guest_file_shared_1.py",
+          "mib_s": 195.9520605708491,
+          "scheduler_pid": 814228,
+          "scheduler_ticks": 9654817,
+          "scheduler": {
+            "pid": 814228,
+            "start_ticks": 9654817,
+            "cpu": 3,
+            "state": "R",
+            "ppid": 1,
+            "pgrp": 814228,
+            "session": 814228,
+            "user_ticks": 5347,
+            "system_ticks": 13,
+            "threads": {
+              "814228": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9654817,
+                "cpu": 3
+              },
+              "814234": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9654879,
+                "cpu": 3
+              },
+              "814238": {
+                "comm": "dpdk-intr",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9654882,
+                "cpu": 3
+              },
+              "814239": {
+                "comm": "dpdk-mp-msg",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9654882,
+                "cpu": 3
+              },
+              "814242": {
+                "comm": "dpdk-telemet-v2",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9654928,
+                "cpu": 3
+              }
+            },
+            "env": "CALADAN_SHARE_CONTROL=1",
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/followup/shared-control/ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "file_stamp": [
+              2051,
+              1132026,
+              21344208,
+              1796278025346001547,
+              1796278025530000960
+            ],
+            "app_cpus": [
+              2,
+              4
+            ],
+            "affinities": {
+              "814228": [
+                3
+              ],
+              "814234": [
+                3
+              ],
+              "814238": [
+                3
+              ],
+              "814239": [
+                3
+              ],
+              "814242": [
+                3
+              ]
+            }
+          },
+          "samples": 785,
+          "corpus_compressed_bytes_matches": 785,
+          "sample_cpus": {
+            "4": 148
+          }
+        },
+        "dedicated": {
+          "name": "jf-guestcmp-b3-ded",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 25740,
+          "bytes": 1686896640,
+          "compressed": 124237335,
+          "thread_cpu_ns": 8000108000,
+          "start": 96550962573093,
+          "end": 96559179767368,
+          "work_check_end": 96559129549217,
+          "lo": 96551167131851,
+          "hi": 96559076123648,
+          "archive_sha256": "6d2f8128ca2b467cae23b7dc233de2533448dffee7195824ef0fd7b7c6b15de5",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/guest_file_shared_1.py",
+          "mib_s": 195.77850372778244,
+          "scheduler_pid": 814228,
+          "scheduler_ticks": 9654817,
+          "scheduler": {
+            "pid": 814228,
+            "start_ticks": 9654817,
+            "cpu": 3,
+            "state": "R",
+            "ppid": 1,
+            "pgrp": 814228,
+            "session": 814228,
+            "user_ticks": 153,
+            "system_ticks": 13,
+            "threads": {
+              "814228": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9654817,
+                "cpu": 3
+              },
+              "814234": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9654879,
+                "cpu": 3
+              },
+              "814238": {
+                "comm": "dpdk-intr",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9654882,
+                "cpu": 3
+              },
+              "814239": {
+                "comm": "dpdk-mp-msg",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9654882,
+                "cpu": 3
+              },
+              "814242": {
+                "comm": "dpdk-telemet-v2",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9654928,
+                "cpu": 3
+              }
+            },
+            "env": "CALADAN_SHARE_CONTROL=1",
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/followup/shared-control/ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "file_stamp": [
+              2051,
+              1132026,
+              21344208,
+              1796278025346001547,
+              1796278025530000960
+            ],
+            "app_cpus": [
+              2,
+              4
+            ],
+            "affinities": {
+              "814228": [
+                3
+              ],
+              "814234": [
+                3
+              ],
+              "814238": [
+                3
+              ],
+              "814239": [
+                3
+              ],
+              "814242": [
+                3
+              ]
+            }
+          },
+          "samples": 788,
+          "corpus_compressed_bytes_matches": 788,
+          "sample_cpus": {
+            "2": 148
+          }
+        },
+        "dedicated_margin_s": 7.396122801,
+        "service": {
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "foreground_cpu_samples": {
+            "2": 8
+          },
+          "service_hashes": {
+            "runtime_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+            "server_elf_sha256": "ba575ab46a8c71dc4bd3238e98c1739e84b5403504e9c62588940e41a214fcc1",
+            "libevent_sha256": "71c7a19af7f4784955e3a473a47225596906b7b0a43f89570168e01235c85375"
+          }
+        },
+        "foreground": {
+          "alone": {
+            "tag": "jf-guestcmp-b3-alone",
+            "seed": 79403,
+            "origin": 96568055469683,
+            "first_release": 96568055470316,
+            "last": 96592054284496,
+            "group_wall": [
+              1796280917178577227,
+              1796280943282864472
+            ],
+            "server_bounds": [
+              96566575890169,
+              96590690376814
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "187f57ce008144771a6fb25f08c2e42e5c894e5f5b101dd5f7b0e7d14b5c6e21",
+            "schedule_sha256": "09dc8d959429361452426c590d194da136804db7059cfa3e64e4c245f054a75d",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 152.987,
+              "first_p99_us": 135.913,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31192,
+              "first_n": 3899,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 155.856,
+              "first_p99_us": 135.907,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          },
+          "co": {
+            "tag": "jf-guestcmp-b3-co",
+            "seed": 79403,
+            "origin": 96598927359524,
+            "first_release": 96598927360097,
+            "last": 96622926144074,
+            "group_wall": [
+              1796280948050466947,
+              1796280974154597184
+            ],
+            "server_bounds": [
+              96597448175671,
+              96621562235444
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "f7451469b6722aacec81086714cdb1dbd0ec767b6fd03ccfc8b0cde762b16e63",
+            "schedule_sha256": "09dc8d959429361452426c590d194da136804db7059cfa3e64e4c245f054a75d",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 129.081,
+              "first_p99_us": 130.931,
+              "first_write": 0.9999166666666667,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31192,
+              "first_n": 3899,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 129.288,
+              "first_p99_us": 129.527,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          }
+        },
+        "protection": {
+          "window": [
+            96597565719280,
+            96621448495091
+          ],
+          "indices": [
+            22488,
+            53680
+          ],
+          "completion_limit": 96612348025273
+        }
+      },
+      "delta_mib_s": -19.880694349748154,
+      "delta_norm": -0.09219010263690358
+    },
+    {
+      "block": 4,
+      "seed": 79404,
+      "order": [
+        "guest",
+        "host"
+      ],
+      "sha256": "2f60a549dd7001915ca306764a00d71f9a55cc3256e2cf1b8fc0c2d73971e04a",
+      "guest": {
+        "work": {
+          "name": "jf-guestcmp-b4-co",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 26852,
+          "bytes": 1759772672,
+          "compressed": 129604547,
+          "thread_cpu_ns": 8000313000,
+          "start": 96649117209591,
+          "end": 96657302418386,
+          "work_check_end": 96657252187552,
+          "lo": 96649272280581,
+          "hi": 96657198742679,
+          "archive_sha256": "81b6e087065c94bda15ed336c28d1b47215c28724de3c5a3dc70cd324d0bf6b4",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/guest_file_shared_1.py",
+          "mib_s": 205.03447646016951,
+          "scheduler_pid": 814628,
+          "scheduler_ticks": 9663463,
+          "scheduler": {
+            "pid": 814628,
+            "start_ticks": 9663463,
+            "cpu": 3,
+            "state": "R",
+            "ppid": 1,
+            "pgrp": 814628,
+            "session": 814628,
+            "user_ticks": 1321,
+            "system_ticks": 13,
+            "threads": {
+              "814628": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9663463,
+                "cpu": 3
+              },
+              "814634": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9663525,
+                "cpu": 3
+              },
+              "814635": {
+                "comm": "dpdk-intr",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9663528,
+                "cpu": 3
+              },
+              "814636": {
+                "comm": "dpdk-mp-msg",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9663528,
+                "cpu": 3
+              },
+              "814639": {
+                "comm": "dpdk-telemet-v2",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9663574,
+                "cpu": 3
+              }
+            },
+            "env": "CALADAN_SHARE_CONTROL=1",
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/followup/shared-control/ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "file_stamp": [
+              2051,
+              1132026,
+              21344208,
+              1796278025346001547,
+              1796278025530000960
+            ],
+            "app_cpus": [
+              2,
+              4
+            ],
+            "affinities": {
+              "814628": [
+                3
+              ],
+              "814634": [
+                3
+              ],
+              "814635": [
+                3
+              ],
+              "814636": [
+                3
+              ],
+              "814639": [
+                3
+              ]
+            }
+          },
+          "samples": 793,
+          "corpus_compressed_bytes_matches": 793,
+          "sample_cpus": {
+            "4": 148
+          }
+        },
+        "dedicated": {
+          "name": "jf-guestcmp-b4-ded",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 25642,
+          "bytes": 1680474112,
+          "compressed": 123764342,
+          "thread_cpu_ns": 8000084000,
+          "start": 96702678144404,
+          "end": 96710895072914,
+          "work_check_end": 96710844849053,
+          "lo": 96702883438743,
+          "hi": 96710791372140,
+          "archive_sha256": "ac386a755eae9f136c03080cc50a22de48f9ddd0d44fd2849f0da6074358d800",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/guest_file_shared_1.py",
+          "mib_s": 195.03942355706343,
+          "scheduler_pid": 814628,
+          "scheduler_ticks": 9663463,
+          "scheduler": {
+            "pid": 814628,
+            "start_ticks": 9663463,
+            "cpu": 3,
+            "state": "R",
+            "ppid": 1,
+            "pgrp": 814628,
+            "session": 814628,
+            "user_ticks": 6677,
+            "system_ticks": 13,
+            "threads": {
+              "814628": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9663463,
+                "cpu": 3
+              },
+              "814634": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9663525,
+                "cpu": 3
+              },
+              "814635": {
+                "comm": "dpdk-intr",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9663528,
+                "cpu": 3
+              },
+              "814636": {
+                "comm": "dpdk-mp-msg",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9663528,
+                "cpu": 3
+              },
+              "814639": {
+                "comm": "dpdk-telemet-v2",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9663574,
+                "cpu": 3
+              }
+            },
+            "env": "CALADAN_SHARE_CONTROL=1",
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/followup/shared-control/ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "file_stamp": [
+              2051,
+              1132026,
+              21344208,
+              1796278025346001547,
+              1796278025530000960
+            ],
+            "app_cpus": [
+              2,
+              4
+            ],
+            "affinities": {
+              "814628": [
+                3
+              ],
+              "814634": [
+                3
+              ],
+              "814635": [
+                3
+              ],
+              "814636": [
+                3
+              ],
+              "814639": [
+                3
+              ]
+            }
+          },
+          "samples": 787,
+          "corpus_compressed_bytes_matches": 787,
+          "sample_cpus": {
+            "2": 148
+          }
+        },
+        "dedicated_margin_s": 3.778404189,
+        "service": {
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "foreground_cpu_samples": {
+            "2": 8
+          },
+          "service_hashes": {
+            "runtime_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+            "server_elf_sha256": "ba575ab46a8c71dc4bd3238e98c1739e84b5403504e9c62588940e41a214fcc1",
+            "libevent_sha256": "71c7a19af7f4784955e3a473a47225596906b7b0a43f89570168e01235c85375"
+          }
+        },
+        "foreground": {
+          "co": {
+            "tag": "jf-guestcmp-b4-co",
+            "seed": 79404,
+            "origin": 96645124542416,
+            "first_release": 96645124542882,
+            "last": 96669123371144,
+            "group_wall": [
+              1796280994247649949,
+              1796281020351698624
+            ],
+            "server_bounds": [
+              96643645281571,
+              96667759396488
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "d9ec6234edcebbe8439f4cb1a42f8517c196b9354141335d5534ac8750cc516e",
+            "schedule_sha256": "2f60a549dd7001915ca306764a00d71f9a55cc3256e2cf1b8fc0c2d73971e04a",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 152.539,
+              "first_p99_us": 135.568,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31174,
+              "first_n": 3897,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 151.642,
+              "first_p99_us": 135.765,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          },
+          "alone": {
+            "tag": "jf-guestcmp-b4-alone",
+            "seed": 79404,
+            "origin": 96676264717044,
+            "first_release": 96676264717226,
+            "last": 96700263446428,
+            "group_wall": [
+              1796281025387824538,
+              1796281051486179846
+            ],
+            "server_bounds": [
+              96674784927230,
+              96698899740215
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "124d696a267ed3d584c4afc6c366e73808acbc0b4c37f8d6e4c682350507667d",
+            "schedule_sha256": "2f60a549dd7001915ca306764a00d71f9a55cc3256e2cf1b8fc0c2d73971e04a",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 158.654,
+              "first_p99_us": 139.662,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31174,
+              "first_n": 3897,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 166.524,
+              "first_p99_us": 137.923,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          }
+        },
+        "protection": {
+          "window": [
+            96643763171368,
+            96667645556948
+          ],
+          "indices": [
+            22536,
+            53710
+          ],
+          "completion_limit": 96658552140817
+        }
+      },
+      "host": {
+        "work": {
+          "name": "jf-hostcmp-b4-co",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 27721,
+          "bytes": 1816723456,
+          "compressed": 133798887,
+          "thread_cpu_ns": 7967836666,
+          "start": 96735403351576,
+          "end": 96743453182243,
+          "work_check_end": 96743453182243,
+          "lo": 96735407138728,
+          "hi": 96743428071846,
+          "archive_sha256": "1be6d6ec355fe447dbb6c394cef99e273659edc363271b10a440f3cafc44dbec",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/native_control_hostcmp_5301f1c602882515.py",
+          "mib_s": 215.22968266929882,
+          "scheduler_pid": 815024,
+          "scheduler_ticks": 9672143,
+          "scheduler": {
+            "pid": 815024,
+            "ticks": 9672143,
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/baseline/lib/caladan/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "tasks": {
+              "815024": [
+                [
+                  3
+                ],
+                0
+              ],
+              "815030": [
+                [
+                  2
+                ],
+                0
+              ],
+              "815031": [
+                [
+                  2
+                ],
+                0
+              ],
+              "815032": [
+                [
+                  2
+                ],
+                0
+              ],
+              "815035": [
+                [
+                  2
+                ],
+                0
+              ]
+            }
+          },
+          "samples": 794,
+          "corpus_compressed_bytes_matches": 794,
+          "sample_cpus": {
+            "2": 320
+          }
+        },
+        "dedicated": {
+          "name": "jf-hostcmp-b4-ded",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 27845,
+          "bytes": 1824849920,
+          "compressed": 134397375,
+          "thread_cpu_ns": 7966979011,
+          "start": 96788995834527,
+          "end": 96797044653163,
+          "work_check_end": 96797044653163,
+          "lo": 96788999369157,
+          "hi": 96797019540892,
+          "archive_sha256": "66fbea8437c5da304075aa71311d50e57ff2926e1862fb51b36004bccdd77c77",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/native_control_hostcmp_5301f1c602882515.py",
+          "mib_s": 216.21961913964537,
+          "scheduler_pid": 815024,
+          "scheduler_ticks": 9672143,
+          "scheduler": {
+            "pid": 815024,
+            "ticks": 9672143,
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/baseline/lib/caladan/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "tasks": {
+              "815024": [
+                [
+                  3
+                ],
+                0
+              ],
+              "815030": [
+                [
+                  2
+                ],
+                0
+              ],
+              "815031": [
+                [
+                  2
+                ],
+                0
+              ],
+              "815032": [
+                [
+                  2
+                ],
+                0
+              ],
+              "815035": [
+                [
+                  2
+                ],
+                0
+              ]
+            }
+          },
+          "samples": 797,
+          "corpus_compressed_bytes_matches": 797,
+          "sample_cpus": {
+            "2": 320
+          }
+        },
+        "dedicated_margin_s": 3.712322194,
+        "service": {
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "foreground_cpu_samples": {
+            "4": 8
+          },
+          "service_hashes": {
+            "runtime_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+            "server_elf_sha256": "ba575ab46a8c71dc4bd3238e98c1739e84b5403504e9c62588940e41a214fcc1",
+            "libevent_sha256": "71c7a19af7f4784955e3a473a47225596906b7b0a43f89570168e01235c85375"
+          }
+        },
+        "foreground": {
+          "co": {
+            "tag": "jf-hostcmp-b4-co",
+            "seed": 79404,
+            "origin": 96731734173903,
+            "first_release": 96731734174226,
+            "last": 96755733009379,
+            "group_wall": [
+              1796281080857281417,
+              1796281106961605652
+            ],
+            "server_bounds": [
+              96730254585732,
+              96754369558071
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "242b7cc43fba8c4e1e702689d49fc99bb943baa06ac9ab7b22b95bc52a0e10d7",
+            "schedule_sha256": "2f60a549dd7001915ca306764a00d71f9a55cc3256e2cf1b8fc0c2d73971e04a",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 155.657,
+              "first_p99_us": 136.871,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31544,
+              "first_n": 3943,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 166.508,
+              "first_p99_us": 139.179,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          },
+          "alone": {
+            "tag": "jf-hostcmp-b4-alone",
+            "seed": 79404,
+            "origin": 96762647702963,
+            "first_release": 96762647703375,
+            "last": 96786646452557,
+            "group_wall": [
+              1796281111770810526,
+              1796281137875000090
+            ],
+            "server_bounds": [
+              96761167927384,
+              96785283512333
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "1ae22a0df6b60a217dd9d9781e5f11309dc3d742e02d783b27e116beb9a5d6f8",
+            "schedule_sha256": "2f60a549dd7001915ca306764a00d71f9a55cc3256e2cf1b8fc0c2d73971e04a",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 132.088,
+              "first_p99_us": 132.679,
+              "first_write": 0.9999166666666667,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31544,
+              "first_n": 3943,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 131.3,
+              "first_p99_us": 131.616,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          }
+        },
+        "protection": {
+          "window": [
+            96730372543222,
+            96754254105703
+          ],
+          "indices": [
+            20640,
+            52184
+          ],
+          "completion_limit": 96744780565232
+        }
+      },
+      "delta_mib_s": -10.19520620912931,
+      "delta_norm": -0.04715208661312431
+    },
+    {
+      "block": 5,
+      "seed": 79405,
+      "order": [
+        "host",
+        "guest"
+      ],
+      "sha256": "b560ceaba5f1b97f12def9197a65d5a7d486bcf47f82a700cc92dbb2c54a1695",
+      "host": {
+        "work": {
+          "name": "jf-hostcmp-b5-co",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 27831,
+          "bytes": 1823932416,
+          "compressed": 134329805,
+          "thread_cpu_ns": 7964789703,
+          "start": 96852851789202,
+          "end": 96860901188859,
+          "work_check_end": 96860901188859,
+          "lo": 96852855514919,
+          "hi": 96860876077971,
+          "archive_sha256": "63f1bf1f9adc54f7496207103fea477af31b9ff70626f98d10027a1fd028b503",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/native_control_hostcmp_5301f1c602882515.py",
+          "mib_s": 216.09530823672458,
+          "scheduler_pid": 815024,
+          "scheduler_ticks": 9672143,
+          "scheduler": {
+            "pid": 815024,
+            "ticks": 9672143,
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/baseline/lib/caladan/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "tasks": {
+              "815024": [
+                [
+                  3
+                ],
+                0
+              ],
+              "815030": [
+                [
+                  2
+                ],
+                0
+              ],
+              "815031": [
+                [
+                  2
+                ],
+                0
+              ],
+              "815032": [
+                [
+                  2
+                ],
+                0
+              ],
+              "815035": [
+                [
+                  2
+                ],
+                0
+              ]
+            }
+          },
+          "samples": 797,
+          "corpus_compressed_bytes_matches": 797,
+          "sample_cpus": {
+            "2": 320
+          }
+        },
+        "dedicated": {
+          "name": "jf-hostcmp-b5-ded",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 27837,
+          "bytes": 1824325632,
+          "compressed": 134358763,
+          "thread_cpu_ns": 7966785720,
+          "start": 96801322244691,
+          "end": 96809371654603,
+          "work_check_end": 96809371654603,
+          "lo": 96801325608581,
+          "hi": 96809346543705,
+          "archive_sha256": "474d7b1a579c72b3052b6c64d7ed0c661178a7c6caed9fda597d56506c4747fc",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/native_control_hostcmp_5301f1c602882515.py",
+          "mib_s": 216.14162019582338,
+          "scheduler_pid": 815024,
+          "scheduler_ticks": 9672143,
+          "scheduler": {
+            "pid": 815024,
+            "ticks": 9672143,
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/baseline/lib/caladan/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "tasks": {
+              "815024": [
+                [
+                  3
+                ],
+                0
+              ],
+              "815030": [
+                [
+                  2
+                ],
+                0
+              ],
+              "815031": [
+                [
+                  2
+                ],
+                0
+              ],
+              "815032": [
+                [
+                  2
+                ],
+                0
+              ],
+              "815035": [
+                [
+                  2
+                ],
+                0
+              ]
+            }
+          },
+          "samples": 797,
+          "corpus_compressed_bytes_matches": 797,
+          "sample_cpus": {
+            "2": 320
+          }
+        },
+        "dedicated_margin_s": 7.562893175,
+        "service": {
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "foreground_cpu_samples": {
+            "4": 8
+          },
+          "service_hashes": {
+            "runtime_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+            "server_elf_sha256": "ba575ab46a8c71dc4bd3238e98c1739e84b5403504e9c62588940e41a214fcc1",
+            "libevent_sha256": "71c7a19af7f4784955e3a473a47225596906b7b0a43f89570168e01235c85375"
+          }
+        },
+        "foreground": {
+          "alone": {
+            "tag": "jf-hostcmp-b5-alone",
+            "seed": 79405,
+            "origin": 96818413938896,
+            "first_release": 96818413939463,
+            "last": 96842412761382,
+            "group_wall": [
+              1796281167537046379,
+              1796281193641300022
+            ],
+            "server_bounds": [
+              96816934547778,
+              96841049071228
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "f294ad312dd2f23deea758567418fe82de6388e58b90521d0ecb8c148ccd6371",
+            "schedule_sha256": "b560ceaba5f1b97f12def9197a65d5a7d486bcf47f82a700cc92dbb2c54a1695",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 152.007,
+              "first_p99_us": 137.482,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31548,
+              "first_n": 3943,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 151.695,
+              "first_p99_us": 137.908,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          },
+          "co": {
+            "tag": "jf-hostcmp-b5-co",
+            "seed": 79405,
+            "origin": 96849184928918,
+            "first_release": 96849184929175,
+            "last": 96873183706632,
+            "group_wall": [
+              1796281198308036391,
+              1796281224412397113
+            ],
+            "server_bounds": [
+              96847705333814,
+              96871820101616
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "f0795bc60e4a179b7849e49fde10e8379918623e4e94a939c7f30037a5ea991c",
+            "schedule_sha256": "b560ceaba5f1b97f12def9197a65d5a7d486bcf47f82a700cc92dbb2c54a1695",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 154.067,
+              "first_p99_us": 140.062,
+              "first_write": 0.9999166666666667,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31548,
+              "first_n": 3943,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 157.873,
+              "first_p99_us": 143.598,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          }
+        },
+        "protection": {
+          "window": [
+            96847822921409,
+            96871706492775
+          ],
+          "indices": [
+            20628,
+            52176
+          ],
+          "completion_limit": 96862228928918
+        }
+      },
+      "guest": {
+        "work": {
+          "name": "jf-guestcmp-b5-co",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 25719,
+          "bytes": 1685520384,
+          "compressed": 124135973,
+          "thread_cpu_ns": 8000199000,
+          "start": 96939619701172,
+          "end": 96947764433491,
+          "work_check_end": 96947764337270,
+          "lo": 96939774315067,
+          "hi": 96947710344414,
+          "archive_sha256": "add6e9f45088815fc71fdd02c9024068051dc2e3ee0e2ed4fae10ade19bb2aec",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/guest_file_shared_1.py",
+          "mib_s": 197.3591564513638,
+          "scheduler_pid": 815562,
+          "scheduler_ticks": 9688342,
+          "scheduler": {
+            "pid": 815562,
+            "start_ticks": 9688342,
+            "cpu": 3,
+            "state": "R",
+            "ppid": 1,
+            "pgrp": 815562,
+            "session": 815562,
+            "user_ticks": 5493,
+            "system_ticks": 13,
+            "threads": {
+              "815562": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9688342,
+                "cpu": 3
+              },
+              "815568": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9688404,
+                "cpu": 3
+              },
+              "815569": {
+                "comm": "dpdk-intr",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9688407,
+                "cpu": 3
+              },
+              "815570": {
+                "comm": "dpdk-mp-msg",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9688407,
+                "cpu": 3
+              },
+              "815573": {
+                "comm": "dpdk-telemet-v2",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9688453,
+                "cpu": 3
+              }
+            },
+            "env": "CALADAN_SHARE_CONTROL=1",
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/followup/shared-control/ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "file_stamp": [
+              2051,
+              1132026,
+              21344208,
+              1796278025346001547,
+              1796278025530000960
+            ],
+            "app_cpus": [
+              2,
+              4
+            ],
+            "affinities": {
+              "815562": [
+                3
+              ],
+              "815568": [
+                3
+              ],
+              "815569": [
+                3
+              ],
+              "815570": [
+                3
+              ],
+              "815573": [
+                3
+              ]
+            }
+          },
+          "samples": 786,
+          "corpus_compressed_bytes_matches": 786,
+          "sample_cpus": {
+            "4": 148
+          }
+        },
+        "dedicated": {
+          "name": "jf-guestcmp-b5-ded",
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "units": 25703,
+          "bytes": 1684471808,
+          "compressed": 124058758,
+          "thread_cpu_ns": 8000047000,
+          "start": 96886250961710,
+          "end": 96894427966431,
+          "work_check_end": 96894427966431,
+          "lo": 96886455340294,
+          "hi": 96894377821512,
+          "archive_sha256": "8e6141863c3587341eb16129904c61e6bddd6d98eaf7254277327ff0cfded89f",
+          "supervisor": "/users/jahnke/junction-dec02-stretch-329924/server/followup/guest_file_shared_1.py",
+          "mib_s": 196.45793965049126,
+          "scheduler_pid": 815562,
+          "scheduler_ticks": 9688342,
+          "scheduler": {
+            "pid": 815562,
+            "start_ticks": 9688342,
+            "cpu": 3,
+            "state": "R",
+            "ppid": 1,
+            "pgrp": 815562,
+            "session": 815562,
+            "user_ticks": 156,
+            "system_ticks": 13,
+            "threads": {
+              "815562": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9688342,
+                "cpu": 3
+              },
+              "815568": {
+                "comm": "iokerneld",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9688404,
+                "cpu": 3
+              },
+              "815569": {
+                "comm": "dpdk-intr",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9688407,
+                "cpu": 3
+              },
+              "815570": {
+                "comm": "dpdk-mp-msg",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9688407,
+                "cpu": 3
+              },
+              "815573": {
+                "comm": "dpdk-telemet-v2",
+                "cpus": [
+                  3
+                ],
+                "policy": "SCHED_OTHER",
+                "start_ticks": 9688453,
+                "cpu": 3
+              }
+            },
+            "env": "CALADAN_SHARE_CONTROL=1",
+            "argv": [
+              "/users/jahnke/junction-dec02-stretch-329924/server/followup/shared-control/ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd/iokerneld",
+              "ias",
+              "nobw",
+              "noht",
+              "noidlefastwake",
+              "numanode",
+              "-1",
+              "2,3,4",
+              "nicpci",
+              "0000:41:00.0"
+            ],
+            "file_stamp": [
+              2051,
+              1132026,
+              21344208,
+              1796278025346001547,
+              1796278025530000960
+            ],
+            "app_cpus": [
+              2,
+              4
+            ],
+            "affinities": {
+              "815562": [
+                3
+              ],
+              "815568": [
+                3
+              ],
+              "815569": [
+                3
+              ],
+              "815570": [
+                3
+              ],
+              "815573": [
+                3
+              ]
+            }
+          },
+          "samples": 787,
+          "corpus_compressed_bytes_matches": 787,
+          "sample_cpus": {
+            "2": 148
+          }
+        },
+        "dedicated_margin_s": 8.879833683,
+        "service": {
+          "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591",
+          "foreground_cpu_samples": {
+            "2": 8
+          },
+          "service_hashes": {
+            "runtime_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+            "server_elf_sha256": "ba575ab46a8c71dc4bd3238e98c1739e84b5403504e9c62588940e41a214fcc1",
+            "libevent_sha256": "71c7a19af7f4784955e3a473a47225596906b7b0a43f89570168e01235c85375"
+          }
+        },
+        "foreground": {
+          "alone": {
+            "tag": "jf-guestcmp-b5-alone",
+            "seed": 79405,
+            "origin": 96904787563266,
+            "first_release": 96904787563776,
+            "last": 96928786365955,
+            "group_wall": [
+              1796281253910670789,
+              1796281280009077787
+            ],
+            "server_bounds": [
+              96903307800114,
+              96927422234666
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "6fd8f7cc9b53f328c281c7fd88b41dc0b335f9c6b3928900169eb5090b3e6724",
+            "schedule_sha256": "b560ceaba5f1b97f12def9197a65d5a7d486bcf47f82a700cc92dbb2c54a1695",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 154.571,
+              "first_p99_us": 136.596,
+              "first_write": 0.9999166666666667,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31207,
+              "first_n": 3901,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 158.479,
+              "first_p99_us": 137.793,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          },
+          "co": {
+            "tag": "jf-guestcmp-b5-co",
+            "seed": 79405,
+            "origin": 96935775710272,
+            "first_release": 96935775710798,
+            "last": 96959774486353,
+            "group_wall": [
+              1796281284898817645,
+              1796281311003203780
+            ],
+            "server_bounds": [
+              96934295942313,
+              96958410723228
+            ],
+            "stats": {
+              "cmd_get": 96000,
+              "get_hits": 96000,
+              "get_misses": 0,
+              "evictions": 0
+            },
+            "raw_sha256": "b386bc4d06ec4beaf036c8068bced760e03a38e9d2541cc7bce6dc88afbf9c3e",
+            "schedule_sha256": "b560ceaba5f1b97f12def9197a65d5a7d486bcf47f82a700cc92dbb2c54a1695",
+            "status": {
+              "trial_exit": 0,
+              "group_reason": "completed",
+              "group_exits": [
+                0
+              ],
+              "group_signal": null,
+              "group_error": null
+            },
+            "whole": {
+              "n": 96000,
+              "first_n": 12000,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 153.585,
+              "first_p99_us": 136.788,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "overlap": {
+              "n": 31207,
+              "first_n": 3901,
+              "failures": {},
+              "failed": 0,
+              "p99_us": 161.53,
+              "first_p99_us": 136.965,
+              "first_write": 1.0,
+              "first_release": 1.0,
+              "achieved": 4000.0,
+              "pass": true
+            },
+            "qualifies": true
+          }
+        },
+        "protection": {
+          "window": [
+            96934414135794,
+            96958296596058
+          ],
+          "indices": [
+            21944,
+            53151
+          ],
+          "completion_limit": 96949063391086
+        }
+      },
+      "delta_mib_s": -18.73615178536079,
+      "delta_norm": -0.08668460876894471
+    }
+  ]
+}

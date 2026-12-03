@@ -1,0 +1,68 @@
+{
+  "binary": "/work/iokernel-stage/runs/share-df68637caaf8170a/caladan/iokerneld.vm-relink",
+  "sha256": "ab3c05a7252b182f3298d6e2278845a082d90d7359696cad4be977e1f059d4fd",
+  "compiler_package": "13.3.0-6ubuntu2~24.04.1",
+  "objects": {
+    "ias": {
+      "sha256": "ec6b9d61ac060e5d5db1fe0adaca858baa6c8586256ea23ab90b07900393ed08",
+      "archived_sha256": "09e2327a613a403dc31d7ff4deefbfebe2c865147538f63ff19141596dd17262",
+      "disassembly_equals_archived": true,
+      "relocations_equals_archived": false,
+      "defined_symbols_equal_archived": true,
+      "source_sha256": "35b158f0ff1ffd864f4ec1eb0c3aade9cc72a5eeae6842db416d3671f5e1f606",
+      "dependency_names_equal_archived": true
+    },
+    "sched": {
+      "sha256": "f4ebea388bd6cc84ef8a6b52b5fb3f03722904d5ed0254ee8a0ccab881b9e10a",
+      "archived_sha256": "8bf0189f1a39432d0068273110e8cd72f564f4d85e38315586fa9f8443cb41c3",
+      "disassembly_equals_archived": false,
+      "relocations_equals_archived": false,
+      "defined_symbols_equal_archived": true,
+      "source_sha256": "df68637caaf8170ab7ed826d29aa9f2e499adf26b4387bd2d2ecea6263e195e0",
+      "dependency_names_equal_archived": true
+    }
+  },
+  "candidate_source": "sched",
+  "source_replacement_sha256": "df68637caaf8170ab7ed826d29aa9f2e499adf26b4387bd2d2ecea6263e195e0",
+  "verified_elf_symbols": [
+    "ias_init",
+    "ias_ops",
+    "main",
+    "sched_init",
+    "sched_poll"
+  ],
+  "needed_libraries_match": [
+    "libm.so.6",
+    "libnuma.so.1",
+    "libmlx5.so.1",
+    "libibverbs.so.1",
+    "libmana.so.1",
+    "libstdc++.so.6",
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux-x86-64.so.2"
+  ],
+  "verified_argument_tokens": [
+    "ias",
+    "nicpci",
+    "no_hw_qdel",
+    "nobw",
+    "noht",
+    "noidlefastwake",
+    "numanode"
+  ],
+  "intended_stock_argv": [
+    "ias",
+    "nobw",
+    "noht",
+    "no_hw_qdel",
+    "numanode",
+    "-1",
+    "2,3,4",
+    "nicpci",
+    "<recorded PCI BDF>"
+  ],
+  "slow_wake_additional_option": "noidlefastwake",
+  "runtime_executed": false,
+  "verification": "offline object, link and CLI inspection"
+}

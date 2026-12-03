@@ -1,0 +1,40 @@
+{
+  "contract": {
+    "seeds": [
+      79801,
+      79802,
+      79803,
+      79804,
+      79805
+    ],
+    "order": [
+      [
+        "smt",
+        "shared"
+      ],
+      [
+        "shared",
+        "smt"
+      ],
+      [
+        "smt",
+        "shared"
+      ],
+      [
+        "shared",
+        "smt"
+      ],
+      [
+        "smt",
+        "shared"
+      ]
+    ],
+    "stock_minimum_retention": 0.95,
+    "patch_minimum_extra_core": 0.1,
+    "profile": "74db44a2adc0e3900de7aaa4cb522ece372d656ca4755f3b3a25973f0f4aac2d",
+    "method": "6a7b825856981408d7758909631e50b0b66650e81953c3f190db32dc6a1c9619",
+    "service_rate": 4000,
+    "seconds": 24
+  },
+  "sealed_ns": 1796284463628115000
+}

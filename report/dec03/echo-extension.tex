@@ -1,0 +1,14 @@
+\paragraph{Independent per-path capacity.}
+We used an eight-core sharded generator on the 25-Gb/s link and independently qualified direct epoll and native receive on the same hardware and socket population. Each run warmed for two seconds and measured for five. The 125\% reserves used a separate Linux echo peer and the identical sender. We verified per-host packet and byte counter movement, link speed, counter errors and client clock timing. The candidate lower must sustain the offered rate in all three complete runs. A strict upper requires three complete, timely measured shortfalls at a higher rate and a verified 125\% reserve. We retained setup failures, finite-queue overflow and imprecisely timed requests as separate outcomes.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}llrr@{}}\toprule
+Payload & Queue & Direct low / high & Native low / high\\\midrule
+64 B & 1 MiB & 560k / open & 560k / open\\
+4 KiB & 1 MiB & 400k / open & 392k / open\\
+4 KiB & 16 MiB & unresolved / open & unresolved / open\\
+64 B & 16 MiB & 720k / open & 720k / open\\
+\bottomrule\end{tabular}\end{center}
+Rates are echoes/s. Low endpoints also require all three 125\% reserve runs. An open high endpoint precludes a ratio of maximum throughputs. Above 560k/s the original fixed 64-byte grid encountered an input-count limit before sending traffic. The separate 16-MiB sender series has its own binary and headroom checks. We make comparisons within a queue policy.
+
+At 720k offered 64-byte echoes/s, intended-arrival p99 was 1.36--1.55 ms for direct epoll and 1.47--1.52 ms for native. The echo capacity contract enforces timely sender releases and sustained throughput. The 200\,$\mu$s objective applies to the separate bursty-cache study.
+
+\paragraph{Sender controls.} At 520,000 four-KiB echoes/s, Linux passed 0/3 reserve trials with lazy allocation and 3/3 after the sender pre-touched its buffers. Across 7.8 million releases per arm, counts over 250\,$\mu$s late fell from 90,885 to 260 in the first half-second and from 874 to 88 thereafter. Only two of three fresh 500,000/s controls qualified. All twelve dependent Junction cases stayed unstarted. In a separate 64-byte probe, one of three Linux controls sustained 1.25 million echoes/s with the required release fidelity. All six planned 1 million/s Junction runs stayed unstarted. The one qualifying reserve had 351 ms p99. The echo pacing rule scales with measured latency and has no absolute service-latency ceiling.

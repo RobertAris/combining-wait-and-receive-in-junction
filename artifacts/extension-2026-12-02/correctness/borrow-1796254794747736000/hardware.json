@@ -1,0 +1,9 @@
+{
+  "group": "jq4794748925000",
+  "wrapper_exit": 0,
+  "capture_exit": 0,
+  "counts": {
+    "rxregular": 32,
+    "tx__return": 26
+  }
+}

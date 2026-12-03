@@ -1,0 +1,168 @@
+{
+  "name": "shareh1",
+  "stage": "held",
+  "reference": "hw50be1",
+  "output": "file",
+  "cells": [
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 1,
+      "rate": 4000,
+      "seed": 78101
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 1,
+      "rate": 4000,
+      "seed": 78101
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 2,
+      "rate": 4000,
+      "seed": 78102
+    },
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 2,
+      "rate": 4000,
+      "seed": 78102
+    },
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 3,
+      "rate": 4000,
+      "seed": 78103
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 3,
+      "rate": 4000,
+      "seed": 78103
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 4,
+      "rate": 4000,
+      "seed": 78104
+    },
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 4,
+      "rate": 4000,
+      "seed": 78104
+    },
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 5,
+      "rate": 4000,
+      "seed": 78105
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 5,
+      "rate": 4000,
+      "seed": 78105
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 6,
+      "rate": 4000,
+      "seed": 78106
+    },
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 6,
+      "rate": 4000,
+      "seed": 78106
+    },
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 7,
+      "rate": 4000,
+      "seed": 78107
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 7,
+      "rate": 4000,
+      "seed": 78107
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 8,
+      "rate": 4000,
+      "seed": 78108
+    },
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 8,
+      "rate": 4000,
+      "seed": 78108
+    },
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 9,
+      "rate": 4000,
+      "seed": 78109
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 9,
+      "rate": 4000,
+      "seed": 78109
+    },
+    {
+      "label": "sharedbe1",
+      "mode": "shared",
+      "be_delay": 1,
+      "block": 10,
+      "rate": 4000,
+      "seed": 78110
+    },
+    {
+      "label": "hw50be1",
+      "mode": "hw50",
+      "be_delay": 1,
+      "block": 10,
+      "rate": 4000,
+      "seed": 78110
+    }
+  ]
+}

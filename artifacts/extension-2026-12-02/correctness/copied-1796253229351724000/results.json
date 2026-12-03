@@ -1,0 +1,40 @@
+[
+  {
+    "entry": "default",
+    "argv": [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oConnectTimeout=8",
+      "jahnke@amd114.utah.cloudlab.us",
+      "sudo -n env DROP_PRIV_UID=20013 timeout -k 4s 50s /users/jahnke/junction-dec02-stretch-329924/server/native/build/junction/junction_run /users/jahnke/junction-dec02-stretch-329924/server/directpath-qs.config --interpreter_path=/users/jahnke/junction-dec02-stretch-329924/server/native/install/bin/ld.so --glibc_path=/users/jahnke/junction-dec02-stretch-329924/server/native/install/lib/ -- /users/jahnke/junction-dec02-stretch-329924/server/native/build/junction/net/wait_recv_test"
+    ],
+    "exit": 0,
+    "directpath": true,
+    "test_output": [
+      "[  SKIPPED ] WaitRecvTest.ResetReturnsOneShotConnectionErrorWhenSupported (0 ms)",
+      "[  PASSED  ] 13 tests.",
+      "[  SKIPPED ] 1 test, listed below:",
+      "[  SKIPPED ] WaitRecvTest.ResetReturnsOneShotConnectionErrorWhenSupported"
+    ],
+    "elf_sha256": "e7517755043732bbfe35af584157035a6639b2c960f8a18e6e93b03eeda7635a"
+  },
+  {
+    "entry": "stackswitch",
+    "argv": [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oConnectTimeout=8",
+      "jahnke@amd114.utah.cloudlab.us",
+      "sudo -n env DROP_PRIV_UID=20013 timeout -k 4s 50s /users/jahnke/junction-dec02-stretch-329924/server/native/build/junction/junction_run /users/jahnke/junction-dec02-stretch-329924/server/directpath-qs.config --interpreter_path=/users/jahnke/junction-dec02-stretch-329924/server/native/install/bin/ld.so --glibc_path=/users/jahnke/junction-dec02-stretch-329924/server/native/install/lib/ --stackswitch -- /users/jahnke/junction-dec02-stretch-329924/server/native/build/junction/net/wait_recv_test"
+    ],
+    "exit": 0,
+    "directpath": true,
+    "test_output": [
+      "[  SKIPPED ] WaitRecvTest.ResetReturnsOneShotConnectionErrorWhenSupported (0 ms)",
+      "[  PASSED  ] 13 tests.",
+      "[  SKIPPED ] 1 test, listed below:",
+      "[  SKIPPED ] WaitRecvTest.ResetReturnsOneShotConnectionErrorWhenSupported"
+    ],
+    "elf_sha256": "e7517755043732bbfe35af584157035a6639b2c960f8a18e6e93b03eeda7635a"
+  }
+]

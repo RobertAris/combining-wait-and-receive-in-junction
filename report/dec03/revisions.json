@@ -1,0 +1,34 @@
+{
+  "working_tree_parent": "b7ab766d707d41efb95bbb064ff7587874485692",
+  "private_source_identity": "Private working tree with uncommitted sources. The five archive member manifests identify exact file bytes.",
+  "published_release": {
+    "tag": "junction-original-2026-12-02",
+    "commit": "c5cd6ef4deb4756a75e2c57d5011402fb426ea59"
+  },
+  "junction": {
+    "repository": "https://github.com/JunctionOS/junction.git",
+    "commit": "306b7d1b428b884c5b5bfe0461459e0570800eea",
+    "tree": "bd55681f525ef6a4aa0b83c0f061d6f31978c1ff",
+    "commit_date": "2025-11-13T17:03:53Z",
+    "subject": "uintr: fix bug in stackswitch mode",
+    "selected_from": "refs/heads/main"
+  },
+  "caladan": {
+    "path": "lib/caladan",
+    "repository": "https://github.com/shenango/caladan.git",
+    "commit": "5dccc71587298ed5fce6c10238749ef685489e5c"
+  },
+  "checked_inputs": {
+    "junction.lock.json": "a32dfafa7bdf39efea3ef7dd9fd8b4e90ee99d0c4710a489386655143ff24fe2",
+    "patches/junction/wait-recv-v1.patch": "b36e10790b635874dde26dd86257b72427fb02f08ae3683492ccc82f259cb6d3",
+    "patches/junction/wait-recv-v1.json": "c58fcb867381b4abbe63c3a233e79452553ef7229f25d58bca1e77e14fd6e3a1",
+    "follow-up/junction/control-share.patch": "e4cd12ca12d1d127ee1914551cc0e6c72fe502c8720a6d7b2516a291564e6b4d",
+    "artifacts/extension-2026-12-02/burst/junction-focus/shared-install/share-software.json": "30ed700e14296f343318371ffe1e24ddb6e300d316b8325b9213bcaa163d4498",
+    "artifacts/extension-2026-12-02/burst/junction-focus/shared-install/start_shared.py": "c9ecfc4eeb2c22902d6bc81cf0d7fe556c5cba321260a25e9ced5d5eb5008bde",
+    "artifacts/extension-2026-12-02/portable-binaries/sha256.json": "23b330aa7f785542a4b80496259613b859ff7742b9b5360d9d8e7db7784f2cb5",
+    "follow-up/waitrecv-service/memcached-waitrecv.patch": "1d3a94dc415d4f499ae95851f8c07bb1613b53c06d2b6bcdee1ae4228be2d71a",
+    "artifacts/extension-2026-12-02/memcached-waitrecv/inputs/source.json": "e714305cfc301b1097017101898dd67d5530e4604555d1f2bc179eadc0667f87",
+    "artifacts/extension-2026-12-02/memcached-waitrecv/deployment/installed.json": "fddd61cfdd0c1eb14297a458eeef3eeff34594903c3576a701c34093b44d5022",
+    "follow-up/waitrecv-service/workload.md": "48b1593c40612bc2b22dc1246fe517915f32b5cb0aefdc6b17a09dfa0c82e5db"
+  }
+}

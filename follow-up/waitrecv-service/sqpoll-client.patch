@@ -1,0 +1,759 @@
+diff --git a/usr_client.c b/usr_client.c
+--- a/usr_client.c
++++ b/usr_client.c
+@@ -1,4 +1,9 @@
+-#if defined(__linux__)
++#if defined(USE_SQPOLL) && !defined(__linux__)
++#error USE_SQPOLL requires Linux
++#endif
++#if defined(USE_SQPOLL)
++#define _GNU_SOURCE
++#elif defined(__linux__)
+ #define _POSIX_C_SOURCE 200809L
+ #else
+ #define _DARWIN_C_SOURCE
+@@ -24,6 +29,14 @@
+ #include <sys/epoll.h>
+ #endif
+ 
++#if defined(USE_SQPOLL) && defined(__linux__)
++#include <linux/io_uring.h>
++#include <sched.h>
++#include <sys/file.h>
++#include <sys/mman.h>
++#include <sys/syscall.h>
++#endif
++
+ #define NS_PER_MS UINT64_C(1000000)
+ #define SETUP_NS (60 * 1000 * NS_PER_MS)
+ #define DRAIN_NS (2 * 1000 * NS_PER_MS)
+@@ -66,6 +79,11 @@
+     unsigned head, count;
+     size_t sent, matched;
+     bool write_blocked, failed;
++#ifdef USE_SQPOLL
++    bool send_active, read_stopped;
++    const char *read_fault;
++    uint64_t early_received;
++#endif
+ };
+ 
+ struct Client {
+@@ -78,6 +96,9 @@
+     const char *first_fault;
+     uint32_t fault_conn;
+     bool wait_failed;
++#ifdef USE_SQPOLL
++    struct SqRing *ring;
++#endif
+ #ifdef __linux__
+     int epoll_fd;
+ #else
+@@ -352,18 +373,42 @@
+-static void fail_conn(struct Client *c, uint32_t slot, const char *reason)
++static void record_conn_fault(struct Client *c, uint32_t slot, const char *reason)
+ {
+-    struct Conn *s = &c->conns[slot];
+     if (!c->first_fault) {
+         c->first_fault = reason;
+         c->fault_conn = c->shard + slot * c->shards;
+     }
+-    s->failed = true;
++    c->conns[slot].failed = true;
++}
++
++static void fail_conn(struct Client *c, uint32_t slot, const char *reason)
++{
++    struct Conn *s = &c->conns[slot];
++    record_conn_fault(c, slot, reason);
+     c->remaining -= s->remaining;
+     close_conn(c, slot);
+ }
+ 
++#ifdef USE_SQPOLL
++static bool sqpoll_setup(struct Client *c);
++static bool sqpoll_verify(struct Client *c);
++static void sqpoll_close(struct Client *c);
++static bool sqpoll_reap(struct Client *c);
++static bool sqpoll_submit(struct Client *c, uint32_t slot, const char *bytes, size_t length);
++#endif
++
+ static void flush_conn(struct Client *c, uint32_t slot)
+ {
+     struct Conn *s = &c->conns[slot];
++#ifdef USE_SQPOLL
++    if (s->pending == NONE || s->count == DEPTH || s->send_active ||
++        s->read_stopped || c->wait_failed)
++        return;
++    const struct Request *r = &c->requests[s->pending];
++    const struct Wire *w = &wire[r->key];
++    const char *command = r->operation ? w->set : w->get;
++    size_t length = r->operation ? SET_LEN : GET_LEN;
++    if (!sqpoll_submit(c, slot, command + s->sent, length - s->sent))
++        c->wait_failed = true;
++#else
+     bool blocked = false;
+     while (s->pending != NONE && s->count < DEPTH) {
+         uint32_t index = s->pending;
+@@ -399,6 +444,17 @@
+     }
+     if (blocked != s->write_blocked && !watch(c, slot, false, blocked))
+         fail_conn(c, slot, "cannot update write readiness");
++#endif
++}
++
++static void finish_response(struct Client *c, struct Conn *s, uint64_t stamp)
++{
++    c->results[s->inflight[s->head]].received = stamp;
++    s->matched = 0;
++    s->head = (s->head + 1) % DEPTH;
++    s->count--;
++    s->remaining--;
++    c->remaining--;
+ }
+ 
+ /* All complete frames ending in the same recv share its observation time. */
+@@ -406,9 +462,18 @@
+                     uint64_t stamp)
+ {
+     while (length) {
+-        if (s->count == 0)
++        uint32_t index;
++        if (s->count) {
++            index = s->inflight[s->head];
++#ifdef USE_SQPOLL
++        } else if (s->send_active && !s->early_received) {
++            /* Any bytes beyond the full-write FIFO can only belong to its
++             * one unconfirmed successor. Keep matching across recv calls. */
++            index = s->pending;
++#endif
++        } else {
+             return false;
+-        uint32_t index = s->inflight[s->head];
++        }
+         const struct Request *r = &c->requests[index];
+         const char *expected = r->operation ? "STORED\r\n" : wire[r->key].value;
+         size_t total = r->operation ? STORED_LEN : VALUE_LEN;
+@@ -421,15 +486,49 @@
+         length -= part;
+         s->matched += part;
+         if (s->matched == total) {
+-            c->results[index].received = stamp;
+-            s->matched = 0;
+-            s->head = (s->head + 1) % DEPTH;
+-            s->count--;
+-            s->remaining--;
+-            c->remaining--;
++#ifdef USE_SQPOLL
++            if (!s->count) {
++                s->early_received = stamp;
++                continue;
++            }
++#endif
++            finish_response(c, s, stamp);
+         }
+     }
+     return true;
++}
++
++static void stop_receive(struct Client *c, uint32_t slot, const char *reason)
++{
++    struct Conn *s = &c->conns[slot];
++#ifdef USE_SQPOLL
++    if (s->send_active) {
++        /* Preserve the fd and FIFO until the CQE establishes the write
++         * result. Remove readiness so a pending FIN cannot spin epoll. */
++#ifdef __linux__
++        if (epoll_ctl(c->epoll_fd, EPOLL_CTL_DEL, s->fd, NULL) < 0) {
++            perror("SQPOLL stop socket readiness");
++            c->wait_failed = true;
++        }
++#else
++        c->pollfds[slot].fd = -1;
++#endif
++        s->read_stopped = true;
++        /* remaining still includes a complete reply received before its CQE. */
++        if (!reason && s->remaining > (s->early_received ? 1u : 0u))
++            reason = "peer closed before completing its stream";
++        s->read_fault = reason;
++        if (reason)
++            record_conn_fault(c, slot, reason);
++        return;
++    }
++#endif
++    if (reason)
++        fail_conn(c, slot, reason);
++    else if (s->remaining)
++        fail_conn(c, slot, "peer closed before completing its stream");
++    else
++        close_conn(c, slot);
+ }
+ 
+ static void receive(struct Client *c, uint32_t slot, bool error, bool hangup)
+@@ -443,29 +542,429 @@
+             if (stamp >= c->deadline)
+                 return;
+             if (!consume(c, s, buffer, (size_t)n, stamp)) {
+-                fail_conn(c, slot, "unexpected response bytes");
++                stop_receive(c, slot, "unexpected response bytes");
+                 return;
+             }
+         } else if (n == 0) {
+-            if (s->remaining || error)
+-                fail_conn(c, slot, "peer closed before completing its stream");
+-            else
+-                close_conn(c, slot);
++            stop_receive(c, slot, error ? "peer closed before completing its stream" : NULL);
+             return;
+         } else if (errno == EINTR) {
+             continue;
+         } else {
+             if (error || hangup || (errno != EAGAIN && errno != EWOULDBLOCK))
+-                fail_conn(c, slot, "receive failed");
++                stop_receive(c, slot, "receive failed");
+             return;
+         }
+     }
+ }
++
++#ifdef USE_SQPOLL
++static void complete_send(struct Client *c, uint32_t slot, int result, uint64_t stamp)
++{
++    struct Conn *s = &c->conns[slot];
++    const struct Request *r = &c->requests[s->pending];
++    size_t left = (r->operation ? SET_LEN : GET_LEN) - s->sent;
++    s->send_active = false;
++    if (result == (int)left) {
++        c->results[s->pending].written = stamp;
++        s->inflight[(s->head + s->count) % DEPTH] = s->pending;
++        s->count++;
++        s->pending = r->next;
++        s->sent = 0;
++        if (s->early_received) {
++            /* Both timestamps are observations. RX can precede CQ service. */
++            finish_response(c, s, s->early_received);
++            s->early_received = 0;
++        }
++    } else if ((result > 0 && result < (int)left) ||
++               result == -EAGAIN || result == -EWOULDBLOCK || result == -EINTR) {
++        if (!s->count && s->matched) {
++            fail_conn(c, slot, "response to an incomplete SQPOLL send");
++            return;
++        }
++        if (result > 0)
++            s->sent += (size_t)result;
++        if (!s->read_stopped && !watch(c, slot, false, true))
++            fail_conn(c, slot, "cannot arm SQPOLL write readiness");
++    } else {
++        int error = result < 0 && result >= -4095 ? -result : EIO;
++        fprintf(stderr, "SQPOLL SEND connection %u: errno=%d (%s), CQE res=%d\n",
++                c->shard + slot * c->shards, error, strerror(error), result);
++        /* A failed later write does not invalidate earlier readable replies. */
++        if (s->count && !s->read_stopped)
++            receive(c, slot, false, false);
++        if (s->fd >= 0)
++            fail_conn(c, slot, "SQPOLL send failed");
++        return;
++    }
++    if (s->read_stopped)
++        stop_receive(c, slot, s->read_fault);
++    else if (s->fd >= 0 && !s->write_blocked)
++        flush_conn(c, slot);
++}
++#endif
++
++/* Linux SQPOLL transport */
++#if defined(USE_SQPOLL) && defined(__linux__)
++struct SqRing {
++    int fd, core_lock, sender_cpu, worker_cpu, worker_tid;
++    void *sq_map, *cq_map;
++    size_t sq_size, cq_size, sqes_size;
++    struct io_uring_sqe *sqes;
++    struct io_uring_cqe *cqes;
++    uint32_t *sq_head, *sq_tail, *sq_flags, *sq_dropped, *sq_array;
++    uint32_t *cq_head, *cq_tail, *cq_overflow;
++    uint32_t sq_entries, cq_entries, features;
++};
++
++static bool sqpoll_error(const struct Client *c, const char *stage)
++{
++    int error = errno;
++    fprintf(stderr, "SQPOLL shard %u %s: errno=%d (%s)\n",
++            c->shard, stage, error, strerror(error));
++    return false;
++}
++
++static int sibling_of(int cpu)
++{
++    char path[128], list[128];
++    snprintf(path, sizeof(path), "/sys/devices/system/cpu/cpu%d/topology/thread_siblings_list", cpu);
++    FILE *file = fopen(path, "r");
++    if (!file)
++        return -1;
++    bool read = fgets(list, sizeof(list), file) != NULL;
++    fclose(file);
++
++    /* Require an actual two-thread core. Linux prints a pair as a,b or a-b. */
++    int a, b, used = 0;
++    char sep;
++    if (!read || sscanf(list, "%d%c%d%n", &a, &sep, &b, &used) != 3 ||
++        strcmp(list + used, "\n") != 0 || a < 0 || a >= b || b >= CPU_SETSIZE ||
++        (sep != ',' && (sep != '-' || b - a != 1)) || (cpu != a && cpu != b)) {
++        errno = ENOTSUP;
++        return -1;
++    }
++    return cpu == a ? b : a;
++}
++
++static bool reserve_core(struct SqRing *ring)
++{
++    cpu_set_t affinity;
++    if (sched_getaffinity(0, sizeof(affinity), &affinity) < 0)
++        return false;
++    if (CPU_COUNT(&affinity) != 1) {
++        errno = EINVAL;
++        return false;
++    }
++    ring->sender_cpu = sched_getcpu();
++    if (ring->sender_cpu < 0)
++        return false;
++    ring->worker_cpu = sibling_of(ring->sender_cpu);
++    if (ring->worker_cpu < 0)
++        return false;
++    int reciprocal = sibling_of(ring->worker_cpu);
++    if (reciprocal < 0)
++        return false;
++    if (reciprocal != ring->sender_cpu) {
++        errno = ENOTSUP;
++        return false;
++    }
++
++    /* Lock the same sysfs inode for both placements on this physical core.
++     * Two opted-in shards cannot share either hardware thread of the pair. */
++    int first = ring->sender_cpu < ring->worker_cpu ? ring->sender_cpu : ring->worker_cpu;
++    char path[128];
++    snprintf(path, sizeof(path), "/sys/devices/system/cpu/cpu%d/topology/thread_siblings_list", first);
++    ring->core_lock = open(path, O_RDONLY | O_CLOEXEC);
++    return ring->core_lock >= 0 && flock(ring->core_lock, LOCK_EX | LOCK_NB) == 0;
++}
++
++static bool read_worker(int fd, int *tid, int *cpu)
++{
++    char path[64], line[256];
++    snprintf(path, sizeof(path), "/proc/self/fdinfo/%d", fd);
++    FILE *file = fopen(path, "r");
++    if (!file)
++        return false;
++    *tid = *cpu = -1;
++    while (fgets(line, sizeof(line), file)) {
++        if (sscanf(line, "SqThread: %d", tid) == 1)
++            continue;
++        if (sscanf(line, "SqThreadCpu: %d", cpu) == 1)
++            break;
++    }
++    fclose(file);
++    if (*tid <= 0 || *cpu < 0) {
++        errno = ENOTSUP;
++        return false;
++    }
++    return true;
++}
++
++static int worker_last_cpu(int tid)
++{
++    char path[64], line[4096];
++    snprintf(path, sizeof(path), "/proc/%d/stat", tid);
++    FILE *file = fopen(path, "r");
++    if (!file)
++        return -1;
++    bool read = fgets(line, sizeof(line), file) != NULL;
++    fclose(file);
++
++    /* Field 2 (comm) is parenthesized and may itself contain spaces or ')'. */
++    char *field = read ? strrchr(line, ')') : NULL;
++    for (unsigned i = 3; field && i <= 39; ++i)
++        field = strchr(field + 1, ' ');
++    int cpu;
++    if (!field || sscanf(field, "%d", &cpu) != 1 || cpu < 0) {
++        errno = EPROTO;
++        return -1;
++    }
++    return cpu;
++}
++
++static bool sqpoll_verify(struct Client *c)
++{
++    struct SqRing *ring = c->ring;
++    cpu_set_t sender, worker;
++    int tid, fdinfo_cpu, actual_cpu;
++    if (!read_worker(ring->fd, &tid, &fdinfo_cpu))
++        return sqpoll_error(c, "requires readable fdinfo SqThread and SqThreadCpu");
++    if (sched_getaffinity(0, sizeof(sender), &sender) < 0 ||
++        sched_getaffinity(tid, sizeof(worker), &worker) < 0)
++        return sqpoll_error(c, "cannot read sender/SQ worker affinity");
++    if (CPU_COUNT(&sender) != 1 || !CPU_ISSET(ring->sender_cpu, &sender) ||
++        CPU_COUNT(&worker) != 1 || !CPU_ISSET(ring->worker_cpu, &worker) ||
++        fdinfo_cpu != ring->worker_cpu || (ring->worker_tid && ring->worker_tid != tid)) {
++        errno = EINVAL;
++        return sqpoll_error(c, "sender/SQ worker affinity or identity mismatch");
++    }
++    uint64_t limit = now_ns() + 1000 * NS_PER_MS;
++    for (;;) {
++        actual_cpu = worker_last_cpu(tid);
++        if (actual_cpu < 0)
++            return sqpoll_error(c, "cannot read SQ worker CPU from /proc/<tid>/stat");
++        if (actual_cpu == ring->worker_cpu)
++            break;
++        if (ring->worker_tid || now_ns() >= limit) {
++            errno = EINVAL;
++            return sqpoll_error(c, "SQ worker did not execute on its assigned SMT sibling");
++        }
++        nanosleep(&(struct timespec){.tv_nsec = 1000000}, NULL);
++    }
++    fprintf(stderr,
++            "SQPOLL shard=%u phase=%s sender_pid=%ld sender_cpu=%d worker_tid=%d "
++            "worker_affinity=%d worker_last_cpu=%d fd=%d SqThread=%d SqThreadCpu=%d "
++            "features=0x%x sq_entries=%u cq_entries=%u\n",
++            c->shard, ring->worker_tid ? "finish" : "ready", (long)getpid(),
++            ring->sender_cpu, tid, ring->worker_cpu, actual_cpu, ring->fd, tid,
++            fdinfo_cpu, ring->features, ring->sq_entries, ring->cq_entries);
++    ring->worker_tid = tid;
++    return true;
++}
++
++static void sqpoll_close(struct Client *c)
++{
++    struct SqRing *ring = c->ring;
++    if (!ring)
++        return;
++    if (ring->sqes != MAP_FAILED)
++        munmap(ring->sqes, ring->sqes_size);
++    if (ring->cq_map != MAP_FAILED && ring->cq_map != ring->sq_map)
++        munmap(ring->cq_map, ring->cq_size);
++    if (ring->sq_map != MAP_FAILED)
++        munmap(ring->sq_map, ring->sq_size);
++    if (ring->fd >= 0) {
++        epoll_ctl(c->epoll_fd, EPOLL_CTL_DEL, ring->fd, NULL);
++        close(ring->fd);
++    }
++    if (ring->core_lock >= 0)
++        close(ring->core_lock);
++    free(ring);
++    c->ring = NULL;
++}
++
++static bool sqpoll_setup(struct Client *c)
++{
++    struct SqRing *ring = c->ring = calloc(1, sizeof(*ring));
++    if (!ring)
++        return sqpoll_error(c, "allocate ring");
++    ring->fd = ring->core_lock = -1;
++    ring->sq_map = ring->cq_map = ring->sqes = MAP_FAILED;
++    if (!reserve_core(ring))
++        return sqpoll_error(c, "pin sender to one CPU and reserve its unused SMT sibling");
++
++    struct io_uring_params p = {
++        .flags = IORING_SETUP_SQPOLL | IORING_SETUP_SQ_AFF,
++        .sq_thread_cpu = (uint32_t)ring->worker_cpu,
++        .sq_thread_idle = 1000
++    };
++    uint32_t entries = c->nconns ? c->nconns : 1;
++    /* Kernels may check SQ_AFF against the caller's mask. Include the
++     * sibling during setup only, then restore the launcher placement. */
++    cpu_set_t sender, pair;
++    CPU_ZERO(&sender);
++    CPU_SET(ring->sender_cpu, &sender);
++    pair = sender;
++    CPU_SET(ring->worker_cpu, &pair);
++    if (sched_setaffinity(0, sizeof(pair), &pair) < 0)
++        return sqpoll_error(c, "allow SMT sibling for SQ_AFF setup");
++    ring->fd = (int)syscall(SYS_io_uring_setup, entries, &p);
++    int setup_errno = errno;
++    if (sched_setaffinity(0, sizeof(sender), &sender) < 0)
++        return sqpoll_error(c, "restore single sender CPU after setup");
++    errno = setup_errno;
++    if (ring->fd < 0)
++        return sqpoll_error(c, "io_uring_setup(SQPOLL|SQ_AFF) failed; check kernel and sandbox permissions");
++
++    const unsigned required = IORING_FEAT_SQPOLL_NONFIXED | IORING_FEAT_NODROP;
++    uint64_t sq_size = (uint64_t)p.sq_off.array + (uint64_t)p.sq_entries * sizeof(uint32_t);
++    uint64_t cq_size = (uint64_t)p.cq_off.cqes + (uint64_t)p.cq_entries * sizeof(*ring->cqes);
++    uint64_t sqes_size = (uint64_t)p.sq_entries * sizeof(*ring->sqes);
++    if ((p.features & required) != required ||
++        p.flags != (IORING_SETUP_SQPOLL | IORING_SETUP_SQ_AFF) ||
++        p.sq_entries < entries || p.cq_entries < p.sq_entries ||
++        (p.sq_entries & (p.sq_entries - 1)) || (p.cq_entries & (p.cq_entries - 1)) ||
++        sq_size > SIZE_MAX || cq_size > SIZE_MAX || sqes_size > SIZE_MAX) {
++        errno = ENOTSUP;
++        return sqpoll_error(c, "kernel ring requires SQPOLL_NONFIXED, NODROP and adequate SQ/CQ depth");
++    }
++    ring->features = p.features;
++    ring->sq_entries = p.sq_entries;
++    ring->cq_entries = p.cq_entries;
++    ring->sq_size = (size_t)sq_size;
++    ring->cq_size = (size_t)cq_size;
++    ring->sqes_size = (size_t)sqes_size;
++    bool single = p.features & IORING_FEAT_SINGLE_MMAP;
++    if (single && ring->sq_size < ring->cq_size)
++        ring->sq_size = ring->cq_size;
++    ring->sq_map = mmap(NULL, ring->sq_size, PROT_READ | PROT_WRITE, MAP_SHARED,
++                        ring->fd, IORING_OFF_SQ_RING);
++    if (ring->sq_map == MAP_FAILED)
++        return sqpoll_error(c, "mmap SQ ring");
++    ring->cq_map = single ? ring->sq_map :
++        mmap(NULL, ring->cq_size, PROT_READ | PROT_WRITE, MAP_SHARED,
++             ring->fd, IORING_OFF_CQ_RING);
++    if (ring->cq_map == MAP_FAILED)
++        return sqpoll_error(c, "mmap CQ ring");
++    ring->sqes = mmap(NULL, ring->sqes_size, PROT_READ | PROT_WRITE, MAP_SHARED,
++                      ring->fd, IORING_OFF_SQES);
++    if (ring->sqes == MAP_FAILED)
++        return sqpoll_error(c, "mmap SQEs");
++
++    char *sq = ring->sq_map, *cq = ring->cq_map;
++    ring->sq_head = (uint32_t *)(sq + p.sq_off.head);
++    ring->sq_tail = (uint32_t *)(sq + p.sq_off.tail);
++    ring->sq_flags = (uint32_t *)(sq + p.sq_off.flags);
++    ring->sq_dropped = (uint32_t *)(sq + p.sq_off.dropped);
++    ring->sq_array = (uint32_t *)(sq + p.sq_off.array);
++    ring->cq_head = (uint32_t *)(cq + p.cq_off.head);
++    ring->cq_tail = (uint32_t *)(cq + p.cq_off.tail);
++    ring->cq_overflow = (uint32_t *)(cq + p.cq_off.overflow);
++    ring->cqes = (struct io_uring_cqe *)(cq + p.cq_off.cqes);
++    if (*(uint32_t *)(sq + p.sq_off.ring_entries) != ring->sq_entries ||
++        *(uint32_t *)(cq + p.cq_off.ring_entries) != ring->cq_entries ||
++        *(uint32_t *)(sq + p.sq_off.ring_mask) != ring->sq_entries - 1 ||
++        *(uint32_t *)(cq + p.cq_off.ring_mask) != ring->cq_entries - 1) {
++        errno = EPROTO;
++        return sqpoll_error(c, "kernel ring layout mismatch");
++    }
++    struct epoll_event event = {.events = EPOLLIN, .data.u32 = NONE};
++    if (epoll_ctl(c->epoll_fd, EPOLL_CTL_ADD, ring->fd, &event) < 0)
++        return sqpoll_error(c, "watch completion fd in epoll");
++    return true;
++}
++
++/* Wire data are initialized once and immutable through ring teardown. */
++static bool sqpoll_submit(struct Client *c, uint32_t slot, const char *bytes, size_t length)
++{
++    struct SqRing *ring = c->ring;
++    uint32_t tail = __atomic_load_n(ring->sq_tail, __ATOMIC_RELAXED);
++    uint32_t head = __atomic_load_n(ring->sq_head, __ATOMIC_ACQUIRE);
++    struct Conn *s = &c->conns[slot];
++    if (tail - head > ring->sq_entries) {
++        errno = EOVERFLOW;
++        return sqpoll_error(c, "invalid submission ring indices");
++    }
++    /* A CQE can become visible before the kernel publishes its SQ head.
++     * Retry a temporarily full SQ without stamping an unsubmitted write. */
++    bool full = tail - head == ring->sq_entries;
++    if (full != s->write_blocked && !watch(c, slot, false, full)) {
++        fail_conn(c, slot, "cannot update SQPOLL write readiness");
++        return true;
++    }
++    if (full)
++        return true;
++    uint32_t index = tail & (ring->sq_entries - 1);
++    ring->sqes[index] = (struct io_uring_sqe){
++        .opcode = IORING_OP_SEND, .fd = s->fd, .addr = (uintptr_t)bytes,
++        .len = (uint32_t)length, .msg_flags = MSG_DONTWAIT,
++        .user_data = ((uint64_t)s->pending << 32) | slot
++    };
++    ring->sq_array[index] = index;
++    uint64_t stamp = now_ns();
++    if (stamp >= c->deadline)
++        return true;
++    if (!c->results[s->pending].attempted)
++        c->results[s->pending].attempted = stamp;
++    s->send_active = true;
++    __atomic_store_n(ring->sq_tail, tail + 1, __ATOMIC_RELEASE);
++
++    /* Pair with the poller's sleep barrier before checking NEED_WAKEUP. */
++    __atomic_thread_fence(__ATOMIC_SEQ_CST);
++    if (__atomic_load_n(ring->sq_flags, __ATOMIC_ACQUIRE) & IORING_SQ_NEED_WAKEUP) {
++        while (syscall(SYS_io_uring_enter, ring->fd, 0u, 0u, IORING_ENTER_SQ_WAKEUP,
++                       NULL, (size_t)0) < 0) {
++            if (errno != EINTR)
++                return sqpoll_error(c, "io_uring_enter(SQ_WAKEUP)");
++            if (now_ns() >= c->deadline)
++                break;
++        }
++    }
++    return true;
++}
++
++static bool sqpoll_reap(struct Client *c)
++{
++    struct SqRing *ring = c->ring;
++    uint32_t head = __atomic_load_n(ring->cq_head, __ATOMIC_RELAXED);
++    uint32_t tail = __atomic_load_n(ring->cq_tail, __ATOMIC_ACQUIRE);
++    if (tail - head > ring->cq_entries ||
++        __atomic_load_n(ring->cq_overflow, __ATOMIC_RELAXED) ||
++        __atomic_load_n(ring->sq_dropped, __ATOMIC_RELAXED) ||
++        (__atomic_load_n(ring->sq_flags, __ATOMIC_ACQUIRE) & IORING_SQ_CQ_OVERFLOW)) {
++        errno = EOVERFLOW;
++        return sqpoll_error(c, "SQ dropped entries or CQ overflow");
++    }
++    for (unsigned i = 0; i < EVENT_BATCH && head != tail && !c->wait_failed; ++i) {
++        const struct io_uring_cqe *event = &ring->cqes[head & (ring->cq_entries - 1)];
++        uint32_t slot = (uint32_t)event->user_data;
++        uint32_t request = (uint32_t)(event->user_data >> 32);
++        int result = event->res;
++        uint32_t flags = event->flags;
++        uint64_t stamp = now_ns();
++        if (stamp >= c->deadline)
++            break;
++        if (slot >= c->nconns || !c->conns[slot].send_active ||
++            c->conns[slot].pending != request || flags != 0) {
++            errno = EPROTO;
++            return sqpoll_error(c, "unexpected SEND CQE");
++        }
++        __atomic_store_n(ring->cq_head, ++head, __ATOMIC_RELEASE);
++        complete_send(c, slot, result, stamp);
++    }
++    return !c->wait_failed;
++}
++#endif
+ 
+ static void service(struct Client *c, uint32_t slot, bool read, bool write,
+                     bool error, bool hangup)
+ {
+     struct Conn *s = &c->conns[slot];
++#ifdef USE_SQPOLL
++    if (s->fd < 0 || s->read_stopped)
++        return;
++#endif
+     if (read || error || hangup)
+         receive(c, slot, error, hangup);
+     if (!error && !hangup && s->fd >= 0 && s->pending != NONE && s->count < DEPTH &&
+@@ -475,12 +974,31 @@
+ 
+ static bool wait_events(struct Client *c, int millis)
+ {
++#ifdef USE_SQPOLL
++    if (c->wait_failed || !sqpoll_reap(c))
++        return false;
++    uint64_t now = now_ns();
++    if (now >= c->deadline || (c->start && now >= c->end && !c->remaining))
++        return true;
++    uint64_t left_ms = (c->deadline - now) / NS_PER_MS;
++    if ((uint64_t)millis > left_ms)
++        millis = (int)left_ms;
++#endif
+     /* Return to the arrival schedule between bounded readiness batches. */
+ #ifdef __linux__
+     struct epoll_event events[EVENT_BATCH];
+     int n = epoll_wait(c->epoll_fd, events, EVENT_BATCH, millis);
+     for (int i = 0; i < n; ++i) {
+         uint32_t bits = events[i].events;
++#ifdef USE_SQPOLL
++        if (events[i].data.u32 == NONE) {
++            if (bits & (EPOLLERR | EPOLLHUP)) {
++                errno = EIO;
++                return sqpoll_error(c, "completion fd readiness error");
++            }
++            continue; /* Ring readability wakes epoll; reap on the next turn. */
++        }
++#endif
+         service(c, events[i].data.u32, bits & EPOLLIN, bits & EPOLLOUT,
+                 bits & EPOLLERR, bits & EPOLLHUP);
+     }
+@@ -615,6 +1133,23 @@
+         flush_conn(c, r->connection);
+ }
+ 
++static void release_due(struct Client *c, uint32_t *cursor, uint64_t now)
++{
++    if (now < c->start || now >= c->deadline || !c->remaining)
++        return;
++    for (unsigned i = 0; i < RELEASE_BATCH && *cursor < c->nrows; ++i) {
++#ifdef USE_SQPOLL
++        if (c->wait_failed)
++            break;
++#endif
++        const struct Arrival *a = &c->arrivals[*cursor];
++        if (a->due > now - c->start)
++            break;
++        release(c, a->index);
++        ++*cursor;
++    }
++}
++
+ static void run(struct Client *c)
+ {
+     uint32_t cursor = 0;
+@@ -634,16 +1169,7 @@
+             c->wait_failed = true;
+             return;
+         }
+-        now = now_ns();
+-        if (now < c->start || now >= c->deadline || !c->remaining)
+-            continue;
+-        for (unsigned i = 0; i < RELEASE_BATCH && cursor < c->nrows; ++i) {
+-            const struct Arrival *a = &c->arrivals[cursor];
+-            if (a->due > now - c->start)
+-                break;
+-            release(c, a->index);
+-            ++cursor;
+-        }
++        release_due(c, &cursor, now_ns());
+     }
+ }
+ 
+@@ -657,13 +1183,20 @@
+     bool ok = fwrite(header, 1, sizeof(header), file) == sizeof(header);
+     for (uint32_t i = 0; i < c->nrows; ++i) {
+         const struct Result *r = &c->results[i];
++        const struct Conn *s = &c->conns[c->requests[i].connection];
++        uint64_t received = r->received;
++#ifdef USE_SQPOLL
++        /* Keep a matched RX timestamp when its SEND CQE was not observed. */
++        if (s->send_active && s->pending == i)
++            received = s->early_received;
++#endif
+         unsigned status = VALIDATED;
+-        if (!r->received)
+-            status = c->wait_failed || c->conns[c->requests[i].connection].failed ? ERROR : TIMEOUT;
++        if (!r->written || !received)
++            status = c->wait_failed || s->failed ? ERROR : TIMEOUT;
+         counts[status]++;
+         put_le(block + used, r->attempted);
+         put_le(block + used + 8, r->written);
+-        put_le(block + used + 16, r->received);
++        put_le(block + used + 16, received);
+         block[used + 24] = (unsigned char)status;
+         used += RESULT_ROW;
+         if (used == sizeof(block)) {
+@@ -715,6 +1248,11 @@
+     if (!connect_shard(&client, &address))
+         goto cleanup;
+ 
++#ifdef USE_SQPOLL
++    if (!sqpoll_setup(&client) || !sqpoll_verify(&client))
++        goto cleanup;
++#endif
++
+     int fd = open(argv[4], O_WRONLY | O_CREAT | O_EXCL, 0666);
+     if (fd >= 0)
+         result = fdopen(fd, "wb");
+@@ -732,8 +1270,20 @@
+         goto cleanup;
+     run(&client);
+     ran = true;
++#ifdef USE_SQPOLL
++    /* Revoke writes still pending at abort/deadline before inspecting procfs
++     * or closing fds. The ring can still refer to these socket numbers. */
++    for (uint32_t i = 0; i < client.nconns; ++i)
++        if (client.conns[i].send_active)
++            shutdown(client.conns[i].fd, SHUT_RDWR);
++    if (!sqpoll_verify(&client))
++        client.wait_failed = true;
++#endif
+ 
+ cleanup:
++#ifdef USE_SQPOLL
++    sqpoll_close(&client);
++#endif
+     if (client.conns)
+         for (uint32_t i = 0; i < client.nconns; ++i)
+             if (client.conns[i].fd >= 0)

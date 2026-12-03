@@ -1,0 +1,362 @@
+[
+  {
+    "arms": {
+      "direct": {
+        "achieved_at_confirmed_lower": {
+          "max": 559981.298640558,
+          "median": 559978.5360227142,
+          "min": 559972.8198152827
+        },
+        "grid": [
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 400000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 560000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 0,
+            "rate": 760000,
+            "reserve": 0
+          },
+          {
+            "adverse": 0,
+            "ok": 0,
+            "rate": 960000,
+            "reserve": 0
+          }
+        ],
+        "headroom_confirmed_lower": 560000,
+        "p99_us_at_confirmed_lower": {
+          "max": 1751.624,
+          "median": 1702.141,
+          "min": 1355.931
+        },
+        "repeated_lower": 560000,
+        "repeats": [
+          "direct-s64-r560000-b1",
+          "direct-s64-r560000-b2",
+          "direct-s64-r560000-b3"
+        ],
+        "strict_upper": null
+      },
+      "native": {
+        "achieved_at_confirmed_lower": {
+          "max": 559983.2171909842,
+          "median": 559975.1387837634,
+          "min": 559971.031466606
+        },
+        "grid": [
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 400000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 560000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 0,
+            "rate": 760000,
+            "reserve": 0
+          },
+          {
+            "adverse": 0,
+            "ok": 0,
+            "rate": 960000,
+            "reserve": 0
+          }
+        ],
+        "headroom_confirmed_lower": 560000,
+        "p99_us_at_confirmed_lower": {
+          "max": 1732.917,
+          "median": 1710.243,
+          "min": 1677.911
+        },
+        "repeated_lower": 560000,
+        "repeats": [
+          "native-s64-r560000-b1",
+          "native-s64-r560000-b2",
+          "native-s64-r560000-b3"
+        ],
+        "strict_upper": null
+      }
+    },
+    "id": "fixed-64",
+    "queue_mib": 1,
+    "size": 64
+  },
+  {
+    "arms": {
+      "direct": {
+        "achieved_at_confirmed_lower": {
+          "max": 399983.96272301144,
+          "median": 399978.99870269414,
+          "min": 399978.40092636296
+        },
+        "grid": [
+          {
+            "adverse": 0,
+            "ok": 2,
+            "rate": 368000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 376000,
+            "reserve": 2
+          },
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 384000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 2,
+            "rate": 392000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 400000,
+            "reserve": 3
+          }
+        ],
+        "headroom_confirmed_lower": 400000,
+        "p99_us_at_confirmed_lower": {
+          "max": 745.152,
+          "median": 679.468,
+          "min": 671.256
+        },
+        "repeated_lower": 400000,
+        "repeats": [
+          "direct-s4096-r400000-b1",
+          "direct-s4096-r400000-b2",
+          "direct-s4096-r400000-b3"
+        ],
+        "strict_upper": null
+      },
+      "native": {
+        "achieved_at_confirmed_lower": {
+          "max": 391984.8969787134,
+          "median": 391981.7610102638,
+          "min": 391980.09313417814
+        },
+        "grid": [
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 368000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 376000,
+            "reserve": 2
+          },
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 384000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 392000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 2,
+            "rate": 400000,
+            "reserve": 3
+          }
+        ],
+        "headroom_confirmed_lower": 392000,
+        "p99_us_at_confirmed_lower": {
+          "max": 723.925,
+          "median": 699.775,
+          "min": 687.808
+        },
+        "repeated_lower": 392000,
+        "repeats": [
+          "native-s4096-r392000-b1",
+          "native-s4096-r392000-b2",
+          "native-s4096-r392000-b3"
+        ],
+        "strict_upper": null
+      }
+    },
+    "id": "refined-4096",
+    "queue_mib": 1,
+    "size": 4096
+  },
+  {
+    "arms": {
+      "direct": {
+        "achieved_at_confirmed_lower": null,
+        "grid": [
+          {
+            "adverse": 0,
+            "ok": 0,
+            "rate": 400000,
+            "reserve": 1
+          },
+          {
+            "adverse": 0,
+            "ok": 0,
+            "rate": 416000,
+            "reserve": 0
+          },
+          {
+            "adverse": 0,
+            "ok": 0,
+            "rate": 432000,
+            "reserve": 0
+          }
+        ],
+        "headroom_confirmed_lower": null,
+        "p99_us_at_confirmed_lower": null,
+        "repeated_lower": null,
+        "repeats": [],
+        "strict_upper": null
+      },
+      "native": {
+        "achieved_at_confirmed_lower": null,
+        "grid": [
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 400000,
+            "reserve": 1
+          },
+          {
+            "adverse": 0,
+            "ok": 0,
+            "rate": 416000,
+            "reserve": 0
+          },
+          {
+            "adverse": 0,
+            "ok": 0,
+            "rate": 432000,
+            "reserve": 0
+          }
+        ],
+        "headroom_confirmed_lower": null,
+        "p99_us_at_confirmed_lower": null,
+        "repeated_lower": 400000,
+        "repeats": [],
+        "strict_upper": null
+      }
+    },
+    "id": "deeper-4096",
+    "queue_mib": 16,
+    "size": 4096
+  },
+  {
+    "arms": {
+      "direct": {
+        "achieved_at_confirmed_lower": {
+          "max": 719962.1115619018,
+          "median": 719959.896073909,
+          "min": 719942.7835551968
+        },
+        "grid": [
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 560000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 640000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 720000,
+            "reserve": 3
+          }
+        ],
+        "headroom_confirmed_lower": 720000,
+        "p99_us_at_confirmed_lower": {
+          "max": 1546.583,
+          "median": 1454.967,
+          "min": 1364.58
+        },
+        "repeated_lower": 720000,
+        "repeats": [
+          "admitted64-direct-s64-r720000-b1",
+          "admitted64-direct-s64-r720000-b2",
+          "admitted64-direct-s64-r720000-b3"
+        ],
+        "strict_upper": null
+      },
+      "native": {
+        "achieved_at_confirmed_lower": {
+          "max": 719956.830812459,
+          "median": 719952.5836348608,
+          "min": 719943.4209424463
+        },
+        "grid": [
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 560000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 640000,
+            "reserve": 3
+          },
+          {
+            "adverse": 0,
+            "ok": 3,
+            "rate": 720000,
+            "reserve": 3
+          }
+        ],
+        "headroom_confirmed_lower": 720000,
+        "p99_us_at_confirmed_lower": {
+          "max": 1522.813,
+          "median": 1515.514,
+          "min": 1469.115
+        },
+        "repeated_lower": 720000,
+        "repeats": [
+          "admitted64-native-s64-r720000-b1",
+          "admitted64-native-s64-r720000-b2",
+          "admitted64-native-s64-r720000-b3"
+        ],
+        "strict_upper": null
+      }
+    },
+    "id": "admitted64",
+    "queue_mib": 16,
+    "size": 64
+  }
+]

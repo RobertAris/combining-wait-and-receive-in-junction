@@ -1,0 +1,31 @@
+diff --git a/memcached.c b/memcached.c
+index d4157b20d56025185e28217950fa76eb9ce7e83a..e041e340026536c2f5cd6be6cb38562e25307e98 100644
+--- a/memcached.c
++++ b/memcached.c
+@@ -3790,11 +3790,13 @@ static void junction_recv_save_trace(struct junction_recv_worker *worker,
+     struct junction_recv_trace_peer *peer = stage->trace_peer;
+     if (result > 0)
+         peer->stream_end += (uint64_t) result;
++    size_t index;
+     if (worker->trace_count == junction_recv_trace_limit) {
+-        worker->trace_dropped++;
+-        return;
++        index = worker->trace_dropped++ % junction_recv_trace_limit;
++    } else {
++        index = worker->trace_count++;
+     }
+-    struct junction_recv_trace *record = &worker->trace[worker->trace_count++];
++    struct junction_recv_trace *record = &worker->trace[index];
+     record->wait = worker->waits;
+     record->cookie = stage->cookie;
+     record->stream_end = peer->stream_end;
+@@ -3954,7 +3956,8 @@ void junction_recv_worker_report(LIBEVENT_THREAD *me) {
+     funlockfile(stderr);
+ 
+     for (size_t i = 0; i < worker->trace_count; i++) {
+-        struct junction_recv_trace *record = &worker->trace[i];
++        size_t first = worker->trace_dropped % worker->trace_count;
++        struct junction_recv_trace *record = &worker->trace[(first + i) % worker->trace_count];
+         char host[NI_MAXHOST], port[NI_MAXSERV];
+         if (getnameinfo((struct sockaddr *) &record->peer, record->peer_len,
+                     host, sizeof(host), port, sizeof(port),

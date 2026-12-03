@@ -1,0 +1,2525 @@
+{
+  "plan_sha256": "054a263450e4c3a0ed09c6f38e6320025f39941b70e51b43e8ee2aa742d00b0c",
+  "chronology_valid": true,
+  "qualified": {
+    "stockmask": false,
+    "twocore": false
+  },
+  "historical_stock_mib_s": [
+    166.13826852599357,
+    165.8529314546617,
+    165.72690593005643
+  ],
+  "absolute_guest_floor_mib_s": 157.8313550996939,
+  "rates_mib_s": {
+    "stockmask": {
+      "host": {
+        "min": 215.05737082807357,
+        "median": 215.6882252188778,
+        "max": 216.05103248802436
+      },
+      "guest": {
+        "min": 166.2706522359857,
+        "median": 166.75956962833914,
+        "max": 167.428095625616
+      },
+      "host_reference": {
+        "min": 215.7970469270493,
+        "median": 216.2615514077539,
+        "max": 216.91584596960982
+      },
+      "guest_reference": {
+        "min": 194.07729708639158,
+        "median": 195.64911722595377,
+        "max": 205.06852176506354
+      }
+    },
+    "twocore": {
+      "host": {
+        "min": 214.28917297675704,
+        "median": 215.2774882364123,
+        "max": 216.02511941718373
+      },
+      "guest": {
+        "min": 165.75419204807136,
+        "median": 166.9057495471552,
+        "max": 175.69540333848482
+      },
+      "host_reference": {
+        "min": 216.2659553942,
+        "median": 216.60359468148127,
+        "max": 216.95373654668253
+      },
+      "guest_reference": {
+        "min": 194.11784469523778,
+        "median": 194.8338243237681,
+        "max": 204.0028429406425
+      }
+    }
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "mode": "stockmask",
+      "seed": 79911,
+      "schedule_sha256": "400d1e5b77cf26bcf5b9d008fea8456803349a6ce7799e66066b0ae5634b4238",
+      "role_order": [
+        "host",
+        "guest",
+        "alone",
+        "co"
+      ],
+      "started_ns": 1796290291992044000,
+      "ended_ns": 1796290390378877000,
+      "cache": {
+        "co": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 153.525,
+            "all_p99_us": 168.287,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31227,
+            "first_rows": 3904,
+            "failed": 0,
+            "first_release_10us": 3904,
+            "first_write_10us": 3904,
+            "first_p99_us": 204.813,
+            "all_p99_us": 169.042,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99"
+            ],
+            "counted_ordinals": [
+              22560,
+              53786
+            ],
+            "client_bounds_ns": [
+              106012049727030,
+              106019856493479,
+              106019857494480
+            ]
+          },
+          "host": {
+            "rows": 31504,
+            "first_rows": 3938,
+            "failed": 0,
+            "first_release_10us": 3938,
+            "first_write_10us": 3938,
+            "first_p99_us": 374.888,
+            "all_p99_us": 316.934,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99",
+              "all-GET p99"
+            ],
+            "counted_ordinals": [
+              20408,
+              51911
+            ],
+            "client_bounds_ns": [
+              106011511965765,
+              106019387804276,
+              106019388805278
+            ]
+          },
+          "common": {
+            "rows": 23904,
+            "first_rows": 2988,
+            "failed": 0,
+            "first_release_10us": 2988,
+            "first_write_10us": 2988,
+            "first_p99_us": 199.285,
+            "all_p99_us": 167.367,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              25960,
+              49863
+            ],
+            "client_bounds_ns": [
+              106012899235450,
+              106018875818122,
+              106018876819123
+            ]
+          }
+        },
+        "alone": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 136.689,
+            "all_p99_us": 158.672,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31227,
+            "first_rows": 3904,
+            "failed": 0,
+            "first_release_10us": 3904,
+            "first_write_10us": 3904,
+            "first_p99_us": 134.029,
+            "all_p99_us": 171.011,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22560,
+              53786
+            ],
+            "client_bounds_ns": [
+              106012049727030,
+              106019856493479,
+              106019857494480
+            ]
+          },
+          "host": {
+            "rows": 31504,
+            "first_rows": 3938,
+            "failed": 0,
+            "first_release_10us": 3938,
+            "first_write_10us": 3938,
+            "first_p99_us": 133.905,
+            "all_p99_us": 172.174,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              20408,
+              51911
+            ],
+            "client_bounds_ns": [
+              106011511965765,
+              106019387804276,
+              106019388805278
+            ]
+          },
+          "common": {
+            "rows": 23904,
+            "first_rows": 2988,
+            "failed": 0,
+            "first_release_10us": 2988,
+            "first_write_10us": 2988,
+            "first_p99_us": 134.029,
+            "all_p99_us": 179.779,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              25960,
+              49863
+            ],
+            "client_bounds_ns": [
+              106012899235450,
+              106018875818122,
+              106018876819123
+            ]
+          }
+        }
+      },
+      "simultaneous": {
+        "common_window_ns": [
+          106011412981860,
+          106017524819119
+        ],
+        "halves": [
+          {
+            "bounds_ns": [
+              106011412981860,
+              106014468900489
+            ],
+            "host": {
+              "bytes": 692781056,
+              "observed_cpu_ns": 2977026433
+            },
+            "guest": {
+              "bytes": 402391040,
+              "observed_cpu_ns": 2650000000
+            },
+            "simultaneous_cpu_lower_ns": 2571107804
+          },
+          {
+            "bounds_ns": [
+              106014468900489,
+              106017524819119
+            ],
+            "host": {
+              "bytes": 692781056,
+              "observed_cpu_ns": 2996054690
+            },
+            "guest": {
+              "bytes": 402653184,
+              "observed_cpu_ns": 2660000000
+            },
+            "simultaneous_cpu_lower_ns": 2600136060
+          }
+        ]
+      },
+      "stock_affinity_log": "/users/jahnke/junction-dec02-stretch-329924/server/evidence/scheduler-1796290296965175437.log",
+      "work": {
+        "host": {
+          "bytes": 1818886144,
+          "launch_to_exit_ns": 8038744107,
+          "mib_s": 215.78308463501386,
+          "process_identity": [
+            881786,
+            10601002
+          ]
+        },
+        "guest": {
+          "bytes": 1428488192,
+          "launch_to_exit_ns": 8175836741,
+          "mib_s": 166.626676040179,
+          "process_identity": [
+            881790,
+            10601038
+          ]
+        },
+        "host_reference": {
+          "bytes": 1825243136,
+          "launch_to_exit_ns": 8048992013,
+          "mib_s": 216.2615514077539,
+          "process_identity": [
+            881733,
+            10594793
+          ]
+        },
+        "guest_reference": {
+          "bytes": 1684930560,
+          "launch_to_exit_ns": 8190493064,
+          "mib_s": 196.1878225698965,
+          "process_identity": [
+            881748,
+            10595764
+          ]
+        }
+      },
+      "host_retention": 0.997787555071045,
+      "guest_historical_fraction": 1.0029397652841736
+    },
+    {
+      "block": 1,
+      "mode": "twocore",
+      "seed": 79911,
+      "schedule_sha256": "400d1e5b77cf26bcf5b9d008fea8456803349a6ce7799e66066b0ae5634b4238",
+      "role_order": [
+        "host",
+        "guest",
+        "alone",
+        "co"
+      ],
+      "started_ns": 1796290391003137000,
+      "ended_ns": 1796290488885590000,
+      "cache": {
+        "co": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 11999,
+            "first_p99_us": 140.228,
+            "all_p99_us": 147.182,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31388,
+            "first_rows": 3923,
+            "failed": 0,
+            "first_release_10us": 3923,
+            "first_write_10us": 3923,
+            "first_p99_us": 140.496,
+            "all_p99_us": 174.856,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22612,
+              53999
+            ],
+            "client_bounds_ns": [
+              106110334255256,
+              106118181597003,
+              106118182598005
+            ]
+          },
+          "host": {
+            "rows": 31440,
+            "first_rows": 3930,
+            "failed": 0,
+            "first_release_10us": 3930,
+            "first_write_10us": 3929,
+            "first_p99_us": 217.048,
+            "all_p99_us": 233.612,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99",
+              "all-GET p99"
+            ],
+            "counted_ordinals": [
+              20432,
+              51871
+            ],
+            "client_bounds_ns": [
+              106109788739170,
+              106117649873770,
+              106117650874771
+            ]
+          },
+          "common": {
+            "rows": 23818,
+            "first_rows": 2977,
+            "failed": 0,
+            "first_release_10us": 2977,
+            "first_write_10us": 2977,
+            "first_p99_us": 140.515,
+            "all_p99_us": 176.62,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              26142,
+              49959
+            ],
+            "client_bounds_ns": [
+              106111216445398,
+              106117170754957,
+              106117171755959
+            ]
+          }
+        },
+        "alone": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 135.962,
+            "all_p99_us": 154.67,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31388,
+            "first_rows": 3923,
+            "failed": 0,
+            "first_release_10us": 3923,
+            "first_write_10us": 3923,
+            "first_p99_us": 135.783,
+            "all_p99_us": 159.265,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22612,
+              53999
+            ],
+            "client_bounds_ns": [
+              106110334255256,
+              106118181597003,
+              106118182598005
+            ]
+          },
+          "host": {
+            "rows": 31440,
+            "first_rows": 3930,
+            "failed": 0,
+            "first_release_10us": 3930,
+            "first_write_10us": 3930,
+            "first_p99_us": 135.522,
+            "all_p99_us": 158.822,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              20432,
+              51871
+            ],
+            "client_bounds_ns": [
+              106109788739170,
+              106117649873770,
+              106117650874771
+            ]
+          },
+          "common": {
+            "rows": 23818,
+            "first_rows": 2977,
+            "failed": 0,
+            "first_release_10us": 2977,
+            "first_write_10us": 2977,
+            "first_p99_us": 135.522,
+            "all_p99_us": 163.178,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              26142,
+              49959
+            ],
+            "client_bounds_ns": [
+              106111216445398,
+              106117170754957,
+              106117171755959
+            ]
+          }
+        }
+      },
+      "simultaneous": {
+        "common_window_ns": [
+          106109729526428,
+          106115820357949
+        ],
+        "halves": [
+          {
+            "bounds_ns": [
+              106109729526428,
+              106112774942188
+            ],
+            "host": {
+              "bytes": 683474944,
+              "observed_cpu_ns": 2994485735
+            },
+            "guest": {
+              "bytes": 414318592,
+              "observed_cpu_ns": 2670000000
+            },
+            "simultaneous_cpu_lower_ns": 2619069975
+          },
+          {
+            "bounds_ns": [
+              106112774942188,
+              106115820357949
+            ],
+            "host": {
+              "bytes": 683474944,
+              "observed_cpu_ns": 2971203964
+            },
+            "guest": {
+              "bytes": 416612352,
+              "observed_cpu_ns": 2710000000
+            },
+            "simultaneous_cpu_lower_ns": 2635788203
+          }
+        ]
+      },
+      "stock_affinity_log": null,
+      "work": {
+        "host": {
+          "bytes": 1803354112,
+          "launch_to_exit_ns": 8025662128,
+          "mib_s": 214.28917297675704,
+          "process_identity": [
+            882214,
+            10610829
+          ]
+        },
+        "guest": {
+          "bytes": 1502674944,
+          "launch_to_exit_ns": 8210764479,
+          "mib_s": 174.53460072630588,
+          "process_identity": [
+            882218,
+            10610867
+          ]
+        },
+        "host_reference": {
+          "bytes": 1820524544,
+          "launch_to_exit_ns": 8028020392,
+          "mib_s": 216.2659553942,
+          "process_identity": [
+            882163,
+            10604630
+          ]
+        },
+        "guest_reference": {
+          "bytes": 1762000896,
+          "launch_to_exit_ns": 8237017562,
+          "mib_s": 204.0028429406425,
+          "process_identity": [
+            882178,
+            10605588
+          ]
+        }
+      },
+      "host_retention": 0.9908594840374215,
+      "guest_historical_fraction": 1.0505382190076131
+    },
+    {
+      "block": 2,
+      "mode": "twocore",
+      "seed": 79912,
+      "schedule_sha256": "9ff162bb578451885a459f704f5dedbfbd6c66fe1acaf0701029c3f740a6b1a4",
+      "role_order": [
+        "co",
+        "alone",
+        "guest",
+        "host"
+      ],
+      "started_ns": 1796290489455716000,
+      "ended_ns": 1796290586722078000,
+      "cache": {
+        "co": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 147.877,
+            "all_p99_us": 170.643,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31200,
+            "first_rows": 3900,
+            "failed": 0,
+            "first_release_10us": 3900,
+            "first_write_10us": 3900,
+            "first_p99_us": 162.34,
+            "all_p99_us": 180.454,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22672,
+              53871
+            ],
+            "client_bounds_ns": [
+              106158458763066,
+              106166258363026,
+              106166259364027
+            ]
+          },
+          "host": {
+            "rows": 31473,
+            "first_rows": 3934,
+            "failed": 0,
+            "first_release_10us": 3934,
+            "first_write_10us": 3934,
+            "first_p99_us": 611.284,
+            "all_p99_us": 411.364,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99",
+              "all-GET p99"
+            ],
+            "counted_ordinals": [
+              20471,
+              51943
+            ],
+            "client_bounds_ns": [
+              106157907411818,
+              106165775557816,
+              106165776558818
+            ]
+          },
+          "common": {
+            "rows": 23991,
+            "first_rows": 2998,
+            "failed": 0,
+            "first_release_10us": 2998,
+            "first_write_10us": 2998,
+            "first_p99_us": 167.51,
+            "all_p99_us": 179.981,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              26009,
+              49999
+            ],
+            "client_bounds_ns": [
+              106159292860088,
+              106165290348541,
+              106165291349543
+            ]
+          }
+        },
+        "alone": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 136.688,
+            "all_p99_us": 154.251,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31200,
+            "first_rows": 3900,
+            "failed": 0,
+            "first_release_10us": 3900,
+            "first_write_10us": 3900,
+            "first_p99_us": 135.996,
+            "all_p99_us": 153.556,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22672,
+              53871
+            ],
+            "client_bounds_ns": [
+              106158458763066,
+              106166258363026,
+              106166259364027
+            ]
+          },
+          "host": {
+            "rows": 31473,
+            "first_rows": 3934,
+            "failed": 0,
+            "first_release_10us": 3934,
+            "first_write_10us": 3934,
+            "first_p99_us": 136.037,
+            "all_p99_us": 152.563,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              20471,
+              51943
+            ],
+            "client_bounds_ns": [
+              106157907411818,
+              106165775557816,
+              106165776558818
+            ]
+          },
+          "common": {
+            "rows": 23991,
+            "first_rows": 2998,
+            "failed": 0,
+            "first_release_10us": 2998,
+            "first_write_10us": 2998,
+            "first_p99_us": 136.283,
+            "all_p99_us": 151.837,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              26009,
+              49999
+            ],
+            "client_bounds_ns": [
+              106159292860088,
+              106165290348541,
+              106165291349543
+            ]
+          }
+        }
+      },
+      "simultaneous": {
+        "common_window_ns": [
+          106157805515739,
+          106163939807356
+        ],
+        "halves": [
+          {
+            "bounds_ns": [
+              106157805515739,
+              106160872661547
+            ],
+            "host": {
+              "bytes": 692715520,
+              "observed_cpu_ns": 3003396148
+            },
+            "guest": {
+              "bytes": 405995520,
+              "observed_cpu_ns": 2710000000
+            },
+            "simultaneous_cpu_lower_ns": 2646250340
+          },
+          {
+            "bounds_ns": [
+              106160872661547,
+              106163939807356
+            ],
+            "host": {
+              "bytes": 692715520,
+              "observed_cpu_ns": 3000809097
+            },
+            "guest": {
+              "bytes": 406126592,
+              "observed_cpu_ns": 2660000000
+            },
+            "simultaneous_cpu_lower_ns": 2593663288
+          }
+        ]
+      },
+      "stock_affinity_log": null,
+      "work": {
+        "host": {
+          "bytes": 1812529152,
+          "launch_to_exit_ns": 8035000201,
+          "mib_s": 215.12911720709988,
+          "process_identity": [
+            882621,
+            10615641
+          ]
+        },
+        "guest": {
+          "bytes": 1429405696,
+          "launch_to_exit_ns": 8177270383,
+          "mib_s": 166.7044669128192,
+          "process_identity": [
+            882625,
+            10615678
+          ]
+        },
+        "host_reference": {
+          "bytes": 1823145984,
+          "launch_to_exit_ns": 8027048224,
+          "mib_s": 216.60359468148127,
+          "process_identity": [
+            882676,
+            10622017
+          ]
+        },
+        "guest_reference": {
+          "bytes": 1680736256,
+          "launch_to_exit_ns": 8226882604,
+          "mib_s": 194.8338243237681,
+          "process_identity": [
+            882662,
+            10621072
+          ]
+        }
+      },
+      "host_retention": 0.9931927377449592,
+      "guest_historical_fraction": 1.0034079949902515
+    },
+    {
+      "block": 2,
+      "mode": "stockmask",
+      "seed": 79912,
+      "schedule_sha256": "9ff162bb578451885a459f704f5dedbfbd6c66fe1acaf0701029c3f740a6b1a4",
+      "role_order": [
+        "co",
+        "alone",
+        "guest",
+        "host"
+      ],
+      "started_ns": 1796290587290915000,
+      "ended_ns": 1796290684843418000,
+      "cache": {
+        "co": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 11999,
+            "first_p99_us": 150.731,
+            "all_p99_us": 180.106,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31243,
+            "first_rows": 3906,
+            "failed": 0,
+            "first_release_10us": 3906,
+            "first_write_10us": 3906,
+            "first_p99_us": 174.698,
+            "all_p99_us": 186.598,
+            "achieved_rps": 3999.5985874176154,
+            "failures": [],
+            "counted_ordinals": [
+              22774,
+              54016
+            ],
+            "client_bounds_ns": [
+              106256586122325,
+              106264397630779,
+              106264398631780
+            ]
+          },
+          "host": {
+            "rows": 31496,
+            "first_rows": 3937,
+            "failed": 0,
+            "first_release_10us": 3937,
+            "first_write_10us": 3936,
+            "first_p99_us": 456.332,
+            "all_p99_us": 416.282,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99",
+              "all-GET p99"
+            ],
+            "counted_ordinals": [
+              20544,
+              52039
+            ],
+            "client_bounds_ns": [
+              106256029360672,
+              106263902833025,
+              106263903834026
+            ]
+          },
+          "common": {
+            "rows": 23924,
+            "first_rows": 2990,
+            "failed": 0,
+            "first_release_10us": 2990,
+            "first_write_10us": 2990,
+            "first_p99_us": 193.983,
+            "all_p99_us": 191.048,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              26178,
+              50101
+            ],
+            "client_bounds_ns": [
+              106257437753211,
+              106263418118954,
+              106263419119955
+            ]
+          }
+        },
+        "alone": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 135.946,
+            "all_p99_us": 151.93,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31243,
+            "first_rows": 3906,
+            "failed": 0,
+            "first_release_10us": 3906,
+            "first_write_10us": 3906,
+            "first_p99_us": 134.761,
+            "all_p99_us": 150.404,
+            "achieved_rps": 3999.615433705231,
+            "failures": [],
+            "counted_ordinals": [
+              22774,
+              54016
+            ],
+            "client_bounds_ns": [
+              106256586122325,
+              106264397630779,
+              106264398631780
+            ]
+          },
+          "host": {
+            "rows": 31496,
+            "first_rows": 3937,
+            "failed": 0,
+            "first_release_10us": 3937,
+            "first_write_10us": 3937,
+            "first_p99_us": 134.761,
+            "all_p99_us": 150.397,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              20544,
+              52039
+            ],
+            "client_bounds_ns": [
+              106256029360672,
+              106263902833025,
+              106263903834026
+            ]
+          },
+          "common": {
+            "rows": 23924,
+            "first_rows": 2990,
+            "failed": 0,
+            "first_release_10us": 2990,
+            "first_write_10us": 2990,
+            "first_p99_us": 135.734,
+            "all_p99_us": 151.307,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              26178,
+              50101
+            ],
+            "client_bounds_ns": [
+              106257437753211,
+              106263418118954,
+              106263419119955
+            ]
+          }
+        }
+      },
+      "simultaneous": {
+        "common_window_ns": [
+          106255951289528,
+          106262067000342
+        ],
+        "halves": [
+          {
+            "bounds_ns": [
+              106255951289528,
+              106259009144935
+            ],
+            "host": {
+              "bytes": 692977664,
+              "observed_cpu_ns": 2974019091
+            },
+            "guest": {
+              "bytes": 404094976,
+              "observed_cpu_ns": 2650000000
+            },
+            "simultaneous_cpu_lower_ns": 2566163684
+          },
+          {
+            "bounds_ns": [
+              106259009144935,
+              106262067000342
+            ],
+            "host": {
+              "bytes": 695074816,
+              "observed_cpu_ns": 2998902331
+            },
+            "guest": {
+              "bytes": 404357120,
+              "observed_cpu_ns": 2650000000
+            },
+            "simultaneous_cpu_lower_ns": 2591046924
+          }
+        ]
+      },
+      "stock_affinity_log": "/users/jahnke/junction-dec02-stretch-329924/server/evidence/scheduler-1796290592133694315.log",
+      "work": {
+        "host": {
+          "bytes": 1820590080,
+          "launch_to_exit_ns": 8036295777,
+          "mib_s": 216.05103248802436,
+          "process_identity": [
+            883066,
+            10625454
+          ]
+        },
+        "guest": {
+          "bytes": 1429143552,
+          "launch_to_exit_ns": 8173069186,
+          "mib_s": 166.75956962833914,
+          "process_identity": [
+            883070,
+            10625492
+          ]
+        },
+        "host_reference": {
+          "bytes": 1826291712,
+          "launch_to_exit_ns": 8029323502,
+          "mib_s": 216.91584596960982,
+          "process_identity": [
+            883121,
+            10631811
+          ]
+        },
+        "guest_reference": {
+          "bytes": 1683030016,
+          "launch_to_exit_ns": 8203780946,
+          "mib_s": 195.64911722595377,
+          "process_identity": [
+            883108,
+            10630873
+          ]
+        }
+      },
+      "host_retention": 0.9960131382854039,
+      "guest_historical_fraction": 1.0037396627992927
+    },
+    {
+      "block": 3,
+      "mode": "stockmask",
+      "seed": 79913,
+      "schedule_sha256": "ee0e1f9353da27637d3e216ff3d9a34f2f7b525181126a6b9a16cbea6abe3040",
+      "role_order": [
+        "host",
+        "guest",
+        "alone",
+        "co"
+      ],
+      "started_ns": 1796290685417670000,
+      "ended_ns": 1796290783184023000,
+      "cache": {
+        "co": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 155.695,
+            "all_p99_us": 155.351,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31208,
+            "first_rows": 3901,
+            "failed": 0,
+            "first_release_10us": 3901,
+            "first_write_10us": 3901,
+            "first_p99_us": 207.381,
+            "all_p99_us": 135.734,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99"
+            ],
+            "counted_ordinals": [
+              22512,
+              53719
+            ],
+            "client_bounds_ns": [
+              106405156434975,
+              106412957633033,
+              106412958634035
+            ]
+          },
+          "host": {
+            "rows": 31454,
+            "first_rows": 3931,
+            "failed": 0,
+            "first_release_10us": 3931,
+            "first_write_10us": 3931,
+            "first_p99_us": 257.24,
+            "all_p99_us": 239.441,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99",
+              "all-GET p99"
+            ],
+            "counted_ordinals": [
+              20402,
+              51855
+            ],
+            "client_bounds_ns": [
+              106404628702150,
+              106412491556954,
+              106412492557954
+            ]
+          },
+          "common": {
+            "rows": 23752,
+            "first_rows": 2969,
+            "failed": 0,
+            "first_release_10us": 2969,
+            "first_write_10us": 2969,
+            "first_p99_us": 213.727,
+            "all_p99_us": 133.6,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99"
+            ],
+            "counted_ordinals": [
+              26000,
+              49751
+            ],
+            "client_bounds_ns": [
+              106406027670972,
+              106411966038885,
+              106411967039887
+            ]
+          }
+        },
+        "alone": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 138.124,
+            "all_p99_us": 146.955,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31208,
+            "first_rows": 3901,
+            "failed": 0,
+            "first_release_10us": 3901,
+            "first_write_10us": 3901,
+            "first_p99_us": 138.063,
+            "all_p99_us": 146.718,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22512,
+              53719
+            ],
+            "client_bounds_ns": [
+              106405156434975,
+              106412957633033,
+              106412958634035
+            ]
+          },
+          "host": {
+            "rows": 31454,
+            "first_rows": 3931,
+            "failed": 0,
+            "first_release_10us": 3931,
+            "first_write_10us": 3931,
+            "first_p99_us": 138.063,
+            "all_p99_us": 146.747,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              20402,
+              51855
+            ],
+            "client_bounds_ns": [
+              106404628702150,
+              106412491556954,
+              106412492557954
+            ]
+          },
+          "common": {
+            "rows": 23752,
+            "first_rows": 2969,
+            "failed": 0,
+            "first_release_10us": 2969,
+            "first_write_10us": 2969,
+            "first_p99_us": 140.068,
+            "all_p99_us": 146.574,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              26000,
+              49751
+            ],
+            "client_bounds_ns": [
+              106406027670972,
+              106411966038885,
+              106411967039887
+            ]
+          }
+        }
+      },
+      "simultaneous": {
+        "common_window_ns": [
+          106404540988408,
+          106410615279302
+        ],
+        "halves": [
+          {
+            "bounds_ns": [
+              106404540988408,
+              106407578133855
+            ],
+            "host": {
+              "bytes": 685834240,
+              "observed_cpu_ns": 2968806213
+            },
+            "guest": {
+              "bytes": 396230656,
+              "observed_cpu_ns": 2640000000
+            },
+            "simultaneous_cpu_lower_ns": 2571660766
+          },
+          {
+            "bounds_ns": [
+              106407578133855,
+              106410615279302
+            ],
+            "host": {
+              "bytes": 685834240,
+              "observed_cpu_ns": 2972785519
+            },
+            "guest": {
+              "bytes": 394461184,
+              "observed_cpu_ns": 2640000000
+            },
+            "simultaneous_cpu_lower_ns": 2575640072
+          }
+        ]
+      },
+      "stock_affinity_log": "/users/jahnke/junction-dec02-stretch-329924/server/evidence/scheduler-1796290690358407109.log",
+      "work": {
+        "host": {
+          "bytes": 1814626304,
+          "launch_to_exit_ns": 8026164390,
+          "mib_s": 215.61513269727584,
+          "process_identity": [
+            883540,
+            10640313
+          ]
+        },
+        "guest": {
+          "bytes": 1423572992,
+          "launch_to_exit_ns": 8165151106,
+          "mib_s": 166.2706522359857,
+          "process_identity": [
+            883544,
+            10640349
+          ]
+        },
+        "host_reference": {
+          "bytes": 1823735808,
+          "launch_to_exit_ns": 8051312078,
+          "mib_s": 216.0206911805661,
+          "process_identity": [
+            883486,
+            10634119
+          ]
+        },
+        "guest_reference": {
+          "bytes": 1675689984,
+          "launch_to_exit_ns": 8234154762,
+          "mib_s": 194.07729708639158,
+          "process_identity": [
+            883501,
+            10635082
+          ]
+        }
+      },
+      "host_retention": 0.998122594270605,
+      "guest_historical_fraction": 1.000796828516191
+    },
+    {
+      "block": 3,
+      "mode": "twocore",
+      "seed": 79913,
+      "schedule_sha256": "ee0e1f9353da27637d3e216ff3d9a34f2f7b525181126a6b9a16cbea6abe3040",
+      "role_order": [
+        "host",
+        "guest",
+        "alone",
+        "co"
+      ],
+      "started_ns": 1796290783880793000,
+      "ended_ns": 1796290881463209000,
+      "cache": {
+        "co": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 151.985,
+            "all_p99_us": 180.072,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31265,
+            "first_rows": 3908,
+            "failed": 0,
+            "first_release_10us": 3908,
+            "first_write_10us": 3908,
+            "first_p99_us": 153.645,
+            "all_p99_us": 192.668,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22631,
+              53895
+            ],
+            "client_bounds_ns": [
+              106503359553966,
+              106511176437119,
+              106511177438121
+            ]
+          },
+          "host": {
+            "rows": 31496,
+            "first_rows": 3937,
+            "failed": 0,
+            "first_release_10us": 3937,
+            "first_write_10us": 3937,
+            "first_p99_us": 426.483,
+            "all_p99_us": 302.76,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99",
+              "all-GET p99"
+            ],
+            "counted_ordinals": [
+              20432,
+              51927
+            ],
+            "client_bounds_ns": [
+              106502810811006,
+              106510684260626,
+              106510685261628
+            ]
+          },
+          "common": {
+            "rows": 24056,
+            "first_rows": 3007,
+            "failed": 0,
+            "first_release_10us": 3007,
+            "first_write_10us": 3007,
+            "first_p99_us": 152.478,
+            "all_p99_us": 194.2,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              25976,
+              50031
+            ],
+            "client_bounds_ns": [
+              106504196729955,
+              106510210721846,
+              106510211722848
+            ]
+          }
+        },
+        "alone": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 138.471,
+            "all_p99_us": 150.137,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31265,
+            "first_rows": 3908,
+            "failed": 0,
+            "first_release_10us": 3908,
+            "first_write_10us": 3908,
+            "first_p99_us": 135.794,
+            "all_p99_us": 147.473,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22631,
+              53895
+            ],
+            "client_bounds_ns": [
+              106503359553966,
+              106511176437119,
+              106511177438121
+            ]
+          },
+          "host": {
+            "rows": 31496,
+            "first_rows": 3937,
+            "failed": 0,
+            "first_release_10us": 3937,
+            "first_write_10us": 3937,
+            "first_p99_us": 135.586,
+            "all_p99_us": 147.681,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              20432,
+              51927
+            ],
+            "client_bounds_ns": [
+              106502810811006,
+              106510684260626,
+              106510685261628
+            ]
+          },
+          "common": {
+            "rows": 24056,
+            "first_rows": 3007,
+            "failed": 0,
+            "first_release_10us": 3007,
+            "first_write_10us": 3007,
+            "first_p99_us": 136.045,
+            "all_p99_us": 144.349,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              25976,
+              50031
+            ],
+            "client_bounds_ns": [
+              106504196729955,
+              106510210721846,
+              106510211722848
+            ]
+          }
+        }
+      },
+      "simultaneous": {
+        "common_window_ns": [
+          106502708492917,
+          106508859398577
+        ],
+        "halves": [
+          {
+            "bounds_ns": [
+              106502708492917,
+              106505783945747
+            ],
+            "host": {
+              "bytes": 697565184,
+              "observed_cpu_ns": 3002224069
+            },
+            "guest": {
+              "bytes": 430112768,
+              "observed_cpu_ns": 2720000000
+            },
+            "simultaneous_cpu_lower_ns": 2646771239
+          },
+          {
+            "bounds_ns": [
+              106505783945747,
+              106508859398577
+            ],
+            "host": {
+              "bytes": 697434112,
+              "observed_cpu_ns": 2999429321
+            },
+            "guest": {
+              "bytes": 430309376,
+              "observed_cpu_ns": 2730000000
+            },
+            "simultaneous_cpu_lower_ns": 2653976491
+          }
+        ]
+      },
+      "stock_affinity_log": null,
+      "work": {
+        "host": {
+          "bytes": 1820721152,
+          "launch_to_exit_ns": 8037838399,
+          "mib_s": 216.02511941718373,
+          "process_identity": [
+            883979,
+            10650132
+          ]
+        },
+        "guest": {
+          "bytes": 1507131392,
+          "launch_to_exit_ns": 8180706340,
+          "mib_s": 175.69540333848482,
+          "process_identity": [
+            883983,
+            10650169
+          ]
+        },
+        "host_reference": {
+          "bytes": 1825505280,
+          "launch_to_exit_ns": 8026122643,
+          "mib_s": 216.9089082532725,
+          "process_identity": [
+            883919,
+            10643934
+          ]
+        },
+        "guest_reference": {
+          "bytes": 1686044672,
+          "launch_to_exit_ns": 8203281460,
+          "mib_s": 196.0114995249718,
+          "process_identity": [
+            883938,
+            10644891
+          ]
+        }
+      },
+      "host_retention": 0.9959255300153149,
+      "guest_historical_fraction": 1.057525186083157
+    },
+    {
+      "block": 4,
+      "mode": "twocore",
+      "seed": 79914,
+      "schedule_sha256": "c4cf720c459bb1ced33c56333d3fa5727a5f2ad72ee7282af8624a2e0e37e56a",
+      "role_order": [
+        "co",
+        "alone",
+        "guest",
+        "host"
+      ],
+      "started_ns": 1796290882046211000,
+      "ended_ns": 1796290978859839000,
+      "cache": {
+        "co": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 152.906,
+            "all_p99_us": 172.893,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31216,
+            "first_rows": 3902,
+            "failed": 0,
+            "first_release_10us": 3902,
+            "first_write_10us": 3902,
+            "first_p99_us": 211.401,
+            "all_p99_us": 205.029,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99",
+              "all-GET p99"
+            ],
+            "counted_ordinals": [
+              22336,
+              53551
+            ],
+            "client_bounds_ns": [
+              106550729604759,
+              106558532887385,
+              106558533888387
+            ]
+          },
+          "host": {
+            "rows": 31472,
+            "first_rows": 3934,
+            "failed": 0,
+            "first_release_10us": 3934,
+            "first_write_10us": 3934,
+            "first_p99_us": 433.544,
+            "all_p99_us": 288.373,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99",
+              "all-GET p99"
+            ],
+            "counted_ordinals": [
+              20192,
+              51663
+            ],
+            "client_bounds_ns": [
+              106550193032495,
+              106558060654539,
+              106558061655539
+            ]
+          },
+          "common": {
+            "rows": 23777,
+            "first_rows": 2973,
+            "failed": 0,
+            "first_release_10us": 2973,
+            "first_write_10us": 2973,
+            "first_p99_us": 211.401,
+            "all_p99_us": 202.731,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99",
+              "all-GET p99"
+            ],
+            "counted_ordinals": [
+              25792,
+              49568
+            ],
+            "client_bounds_ns": [
+              106551593724436,
+              106557537821737,
+              106557538822738
+            ]
+          }
+        },
+        "alone": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 136.271,
+            "all_p99_us": 151.086,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31216,
+            "first_rows": 3902,
+            "failed": 0,
+            "first_release_10us": 3902,
+            "first_write_10us": 3902,
+            "first_p99_us": 135.097,
+            "all_p99_us": 150.9,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22336,
+              53551
+            ],
+            "client_bounds_ns": [
+              106550729604759,
+              106558532887385,
+              106558533888387
+            ]
+          },
+          "host": {
+            "rows": 31472,
+            "first_rows": 3934,
+            "failed": 0,
+            "first_release_10us": 3934,
+            "first_write_10us": 3934,
+            "first_p99_us": 135.168,
+            "all_p99_us": 150.934,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              20192,
+              51663
+            ],
+            "client_bounds_ns": [
+              106550193032495,
+              106558060654539,
+              106558061655539
+            ]
+          },
+          "common": {
+            "rows": 23777,
+            "first_rows": 2973,
+            "failed": 0,
+            "first_release_10us": 2973,
+            "first_write_10us": 2973,
+            "first_p99_us": 135.355,
+            "all_p99_us": 152.3,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              25792,
+              49568
+            ],
+            "client_bounds_ns": [
+              106551593724436,
+              106557537821737,
+              106557538822738
+            ]
+          }
+        }
+      },
+      "simultaneous": {
+        "common_window_ns": [
+          106550106559243,
+          106556186542122
+        ],
+        "halves": [
+          {
+            "bounds_ns": [
+              106550106559243,
+              106553146550682
+            ],
+            "host": {
+              "bytes": 685834240,
+              "observed_cpu_ns": 2972003842
+            },
+            "guest": {
+              "bytes": 393871360,
+              "observed_cpu_ns": 2650000000
+            },
+            "simultaneous_cpu_lower_ns": 2582012403
+          },
+          {
+            "bounds_ns": [
+              106553146550682,
+              106556186542122
+            ],
+            "host": {
+              "bytes": 685834240,
+              "observed_cpu_ns": 2968690095
+            },
+            "guest": {
+              "bytes": 394723328,
+              "observed_cpu_ns": 2650000000
+            },
+            "simultaneous_cpu_lower_ns": 2578698655
+          }
+        ]
+      },
+      "stock_affinity_log": null,
+      "work": {
+        "host": {
+          "bytes": 1812922368,
+          "launch_to_exit_ns": 8031058778,
+          "mib_s": 215.28139038605852,
+          "process_identity": [
+            884384,
+            10654870
+          ]
+        },
+        "guest": {
+          "bytes": 1421410304,
+          "launch_to_exit_ns": 8178149121,
+          "mib_s": 165.75419204807136,
+          "process_identity": [
+            884388,
+            10654905
+          ]
+        },
+        "host_reference": {
+          "bytes": 1821900800,
+          "launch_to_exit_ns": 8033322792,
+          "mib_s": 216.28659086502694,
+          "process_identity": [
+            884437,
+            10661221
+          ]
+        },
+        "guest_reference": {
+          "bytes": 1676017664,
+          "launch_to_exit_ns": 8234044647,
+          "mib_s": 194.11784469523778,
+          "process_identity": [
+            884424,
+            10660285
+          ]
+        }
+      },
+      "host_retention": 0.9953524604787186,
+      "guest_historical_fraction": 0.9976882118651542
+    },
+    {
+      "block": 4,
+      "mode": "stockmask",
+      "seed": 79914,
+      "schedule_sha256": "c4cf720c459bb1ced33c56333d3fa5727a5f2ad72ee7282af8624a2e0e37e56a",
+      "role_order": [
+        "co",
+        "alone",
+        "guest",
+        "host"
+      ],
+      "started_ns": 1796290979429106000,
+      "ended_ns": 1796291076463928000,
+      "cache": {
+        "co": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 222.987,
+            "all_p99_us": 157.631,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99"
+            ]
+          },
+          "guest": {
+            "rows": 31228,
+            "first_rows": 3903,
+            "failed": 0,
+            "first_release_10us": 3903,
+            "first_write_10us": 3903,
+            "first_p99_us": 232.111,
+            "all_p99_us": 198.398,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99"
+            ],
+            "counted_ordinals": [
+              22596,
+              53823
+            ],
+            "client_bounds_ns": [
+              106648705924857,
+              106656513315979,
+              106656514316979
+            ]
+          },
+          "host": {
+            "rows": 31487,
+            "first_rows": 3935,
+            "failed": 0,
+            "first_release_10us": 3935,
+            "first_write_10us": 3935,
+            "first_p99_us": 276.272,
+            "all_p99_us": 233.104,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99",
+              "all-GET p99"
+            ],
+            "counted_ordinals": [
+              20425,
+              51911
+            ],
+            "client_bounds_ns": [
+              106648163563714,
+              106656034401221,
+              106656035402223
+            ]
+          },
+          "common": {
+            "rows": 24016,
+            "first_rows": 3002,
+            "failed": 0,
+            "first_release_10us": 3002,
+            "first_write_10us": 3002,
+            "first_p99_us": 232.987,
+            "all_p99_us": 198.398,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99"
+            ],
+            "counted_ordinals": [
+              25960,
+              49975
+            ],
+            "client_bounds_ns": [
+              106649546841225,
+              106655550237203,
+              106655551238205
+            ]
+          }
+        },
+        "alone": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 113.603,
+            "all_p99_us": 119.411,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31228,
+            "first_rows": 3903,
+            "failed": 0,
+            "first_release_10us": 3903,
+            "first_write_10us": 3903,
+            "first_p99_us": 113.727,
+            "all_p99_us": 119.542,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22596,
+              53823
+            ],
+            "client_bounds_ns": [
+              106648705924857,
+              106656513315979,
+              106656514316979
+            ]
+          },
+          "host": {
+            "rows": 31487,
+            "first_rows": 3935,
+            "failed": 0,
+            "first_release_10us": 3935,
+            "first_write_10us": 3935,
+            "first_p99_us": 113.603,
+            "all_p99_us": 119.643,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              20425,
+              51911
+            ],
+            "client_bounds_ns": [
+              106648163563714,
+              106656034401221,
+              106656035402223
+            ]
+          },
+          "common": {
+            "rows": 24016,
+            "first_rows": 3002,
+            "failed": 0,
+            "first_release_10us": 3002,
+            "first_write_10us": 3002,
+            "first_p99_us": 113.387,
+            "all_p99_us": 122.876,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              25960,
+              49975
+            ],
+            "client_bounds_ns": [
+              106649546841225,
+              106655550237203,
+              106655551238205
+            ]
+          }
+        }
+      },
+      "simultaneous": {
+        "common_window_ns": [
+          106648059451793,
+          106654199250117
+        ],
+        "halves": [
+          {
+            "bounds_ns": [
+              106648059451793,
+              106651129350955
+            ],
+            "host": {
+              "bytes": 695009280,
+              "observed_cpu_ns": 3000546986
+            },
+            "guest": {
+              "bytes": 408879104,
+              "observed_cpu_ns": 2710000000
+            },
+            "simultaneous_cpu_lower_ns": 2640647824
+          },
+          {
+            "bounds_ns": [
+              106651129350955,
+              106654199250117
+            ],
+            "host": {
+              "bytes": 695009280,
+              "observed_cpu_ns": 3002228476
+            },
+            "guest": {
+              "bytes": 410517504,
+              "observed_cpu_ns": 2660000000
+            },
+            "simultaneous_cpu_lower_ns": 2592329314
+          }
+        ]
+      },
+      "stock_affinity_log": "/users/jahnke/junction-dec02-stretch-329924/server/evidence/scheduler-1796290984357130835.log",
+      "work": {
+        "host": {
+          "bytes": 1817182208,
+          "launch_to_exit_ns": 8034745514,
+          "mib_s": 215.6882252188778,
+          "process_identity": [
+            884824,
+            10664667
+          ]
+        },
+        "guest": {
+          "bytes": 1433337856,
+          "launch_to_exit_ns": 8164325676,
+          "mib_s": 167.428095625616,
+          "process_identity": [
+            884828,
+            10664704
+          ]
+        },
+        "host_reference": {
+          "bytes": 1818689536,
+          "launch_to_exit_ns": 8037355120,
+          "mib_s": 215.7970469270493,
+          "process_identity": [
+            884879,
+            10670984
+          ]
+        },
+        "guest_reference": {
+          "bytes": 1763311616,
+          "launch_to_exit_ns": 8200307807,
+          "mib_s": 205.06852176506354,
+          "process_identity": [
+            884866,
+            10670055
+          ]
+        }
+      },
+      "host_retention": 0.9994957219771023,
+      "guest_historical_fraction": 1.0077635761529598
+    },
+    {
+      "block": 5,
+      "mode": "stockmask",
+      "seed": 79915,
+      "schedule_sha256": "ec68fb1eaef8b5f5b081550d6e2ff5728f802e88dcdab0e3de1f706cdac96718",
+      "role_order": [
+        "host",
+        "guest",
+        "alone",
+        "co"
+      ],
+      "started_ns": 1796291077035683000,
+      "ended_ns": 1796291174615383000,
+      "cache": {
+        "co": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 11998,
+            "first_p99_us": 154.462,
+            "all_p99_us": 163.982,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31240,
+            "first_rows": 3905,
+            "failed": 0,
+            "first_release_10us": 3905,
+            "first_write_10us": 3905,
+            "first_p99_us": 186.633,
+            "all_p99_us": 167.888,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22520,
+              53759
+            ],
+            "client_bounds_ns": [
+              106796559745434,
+              106804369410503,
+              106804370411504
+            ]
+          },
+          "host": {
+            "rows": 31501,
+            "first_rows": 3937,
+            "failed": 0,
+            "first_release_10us": 3937,
+            "first_write_10us": 3936,
+            "first_p99_us": 319.684,
+            "all_p99_us": 282.154,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99",
+              "all-GET p99"
+            ],
+            "counted_ordinals": [
+              20379,
+              51879
+            ],
+            "client_bounds_ns": [
+              106796024279225,
+              106803899534044,
+              106803900535045
+            ]
+          },
+          "common": {
+            "rows": 23711,
+            "first_rows": 2963,
+            "failed": 0,
+            "first_release_10us": 2963,
+            "first_write_10us": 2963,
+            "first_p99_us": 186.633,
+            "all_p99_us": 164.275,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              26033,
+              49743
+            ],
+            "client_bounds_ns": [
+              106797438002081,
+              106803364695164,
+              106803365696165
+            ]
+          }
+        },
+        "alone": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 139.944,
+            "all_p99_us": 152.543,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31240,
+            "first_rows": 3905,
+            "failed": 0,
+            "first_release_10us": 3905,
+            "first_write_10us": 3905,
+            "first_p99_us": 137.726,
+            "all_p99_us": 150.767,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22520,
+              53759
+            ],
+            "client_bounds_ns": [
+              106796559745434,
+              106804369410503,
+              106804370411504
+            ]
+          },
+          "host": {
+            "rows": 31501,
+            "first_rows": 3937,
+            "failed": 0,
+            "first_release_10us": 3937,
+            "first_write_10us": 3937,
+            "first_p99_us": 139.193,
+            "all_p99_us": 150.227,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              20379,
+              51879
+            ],
+            "client_bounds_ns": [
+              106796024279225,
+              106803899534044,
+              106803900535045
+            ]
+          },
+          "common": {
+            "rows": 23711,
+            "first_rows": 2963,
+            "failed": 0,
+            "first_release_10us": 2963,
+            "first_write_10us": 2963,
+            "first_p99_us": 136.742,
+            "all_p99_us": 150.915,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              26033,
+              49743
+            ],
+            "client_bounds_ns": [
+              106797438002081,
+              106803364695164,
+              106803365696165
+            ]
+          }
+        }
+      },
+      "simultaneous": {
+        "common_window_ns": [
+          106795949680083,
+          106802013446099
+        ],
+        "halves": [
+          {
+            "bounds_ns": [
+              106795949680083,
+              106798981563091
+            ],
+            "host": {
+              "bytes": 685834240,
+              "observed_cpu_ns": 2947556927
+            },
+            "guest": {
+              "bytes": 392953856,
+              "observed_cpu_ns": 2650000000
+            },
+            "simultaneous_cpu_lower_ns": 2565673919
+          },
+          {
+            "bounds_ns": [
+              106798981563091,
+              106802013446099
+            ],
+            "host": {
+              "bytes": 683540480,
+              "observed_cpu_ns": 2975257167
+            },
+            "guest": {
+              "bytes": 393805824,
+              "observed_cpu_ns": 2650000000
+            },
+            "simultaneous_cpu_lower_ns": 2593374159
+          }
+        ]
+      },
+      "stock_affinity_log": "/users/jahnke/junction-dec02-stretch-329924/server/evidence/scheduler-1796291081911221137.log",
+      "work": {
+        "host": {
+          "bytes": 1812987904,
+          "launch_to_exit_ns": 8039715139,
+          "mib_s": 215.05737082807357,
+          "process_identity": [
+            885296,
+            10679453
+          ]
+        },
+        "guest": {
+          "bytes": 1429864448,
+          "launch_to_exit_ns": 8171505984,
+          "mib_s": 166.87560440756081,
+          "process_identity": [
+            885300,
+            10679489
+          ]
+        },
+        "host_reference": {
+          "bytes": 1824522240,
+          "launch_to_exit_ns": 8032057948,
+          "mib_s": 216.63190321395325,
+          "process_identity": [
+            885241,
+            10673274
+          ]
+        },
+        "guest_reference": {
+          "bytes": 1676148736,
+          "launch_to_exit_ns": 8191281794,
+          "mib_s": 195.1465033434546,
+          "process_identity": [
+            885256,
+            10674237
+          ]
+        }
+      },
+      "host_retention": 0.9927317612848343,
+      "guest_historical_fraction": 1.0044380857469444
+    },
+    {
+      "block": 5,
+      "mode": "twocore",
+      "seed": 79915,
+      "schedule_sha256": "ec68fb1eaef8b5f5b081550d6e2ff5728f802e88dcdab0e3de1f706cdac96718",
+      "role_order": [
+        "host",
+        "guest",
+        "alone",
+        "co"
+      ],
+      "started_ns": 1796291175210459000,
+      "ended_ns": 1796291273045440000,
+      "cache": {
+        "co": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 11998,
+            "first_write_10us": 11998,
+            "first_p99_us": 173.226,
+            "all_p99_us": 165.851,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31232,
+            "first_rows": 3904,
+            "failed": 0,
+            "first_release_10us": 3903,
+            "first_write_10us": 3903,
+            "first_p99_us": 219.399,
+            "all_p99_us": 171.108,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99"
+            ],
+            "counted_ordinals": [
+              22624,
+              53855
+            ],
+            "client_bounds_ns": [
+              106894803316700,
+              106902611075648,
+              106902612076650
+            ]
+          },
+          "host": {
+            "rows": 31475,
+            "first_rows": 3934,
+            "failed": 0,
+            "first_release_10us": 3933,
+            "first_write_10us": 3933,
+            "first_p99_us": 483.188,
+            "all_p99_us": 349.666,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99",
+              "all-GET p99"
+            ],
+            "counted_ordinals": [
+              20395,
+              51869
+            ],
+            "client_bounds_ns": [
+              106894246095696,
+              106902114382341,
+              106902115383343
+            ]
+          },
+          "common": {
+            "rows": 23952,
+            "first_rows": 2994,
+            "failed": 0,
+            "first_release_10us": 2994,
+            "first_write_10us": 2994,
+            "first_p99_us": 220.362,
+            "all_p99_us": 171.429,
+            "achieved_rps": 4000.0,
+            "failures": [
+              "first-GET p99"
+            ],
+            "counted_ordinals": [
+              26016,
+              49967
+            ],
+            "client_bounds_ns": [
+              106895651292178,
+              106901639777819,
+              106901640778821
+            ]
+          }
+        },
+        "alone": {
+          "full": {
+            "rows": 96000,
+            "first_rows": 12000,
+            "failed": 0,
+            "first_release_10us": 12000,
+            "first_write_10us": 12000,
+            "first_p99_us": 137.515,
+            "all_p99_us": 151.039,
+            "achieved_rps": 4000.0,
+            "failures": []
+          },
+          "guest": {
+            "rows": 31232,
+            "first_rows": 3904,
+            "failed": 0,
+            "first_release_10us": 3904,
+            "first_write_10us": 3904,
+            "first_p99_us": 137.351,
+            "all_p99_us": 149.691,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              22624,
+              53855
+            ],
+            "client_bounds_ns": [
+              106894803316700,
+              106902611075648,
+              106902612076650
+            ]
+          },
+          "host": {
+            "rows": 31475,
+            "first_rows": 3934,
+            "failed": 0,
+            "first_release_10us": 3934,
+            "first_write_10us": 3934,
+            "first_p99_us": 137.55,
+            "all_p99_us": 150.555,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              20395,
+              51869
+            ],
+            "client_bounds_ns": [
+              106894246095696,
+              106902114382341,
+              106902115383343
+            ]
+          },
+          "common": {
+            "rows": 23952,
+            "first_rows": 2994,
+            "failed": 0,
+            "first_release_10us": 2994,
+            "first_write_10us": 2994,
+            "first_p99_us": 137.915,
+            "all_p99_us": 141.283,
+            "achieved_rps": 4000.0,
+            "failures": [],
+            "counted_ordinals": [
+              26016,
+              49967
+            ],
+            "client_bounds_ns": [
+              106895651292178,
+              106901639777819,
+              106901640778821
+            ]
+          }
+        }
+      },
+      "simultaneous": {
+        "common_window_ns": [
+          106894163508187,
+          106900288356073
+        ],
+        "halves": [
+          {
+            "bounds_ns": [
+              106894163508187,
+              106897225932130
+            ],
+            "host": {
+              "bytes": 692715520,
+              "observed_cpu_ns": 2999549430
+            },
+            "guest": {
+              "bytes": 406061056,
+              "observed_cpu_ns": 2660000000
+            },
+            "simultaneous_cpu_lower_ns": 2597125487
+          },
+          {
+            "bounds_ns": [
+              106897225932130,
+              106900288356073
+            ],
+            "host": {
+              "bytes": 690421760,
+              "observed_cpu_ns": 2995274471
+            },
+            "guest": {
+              "bytes": 406716416,
+              "observed_cpu_ns": 2650000000
+            },
+            "simultaneous_cpu_lower_ns": 2582850528
+          }
+        ]
+      },
+      "stock_affinity_log": null,
+      "work": {
+        "host": {
+          "bytes": 1813118976,
+          "launch_to_exit_ns": 8032075319,
+          "mib_s": 215.2774882364123,
+          "process_identity": [
+            885734,
+            10689275
+          ]
+        },
+        "guest": {
+          "bytes": 1429864448,
+          "launch_to_exit_ns": 8170030114,
+          "mib_s": 166.9057495471552,
+          "process_identity": [
+            885738,
+            10689314
+          ]
+        },
+        "host_reference": {
+          "bytes": 1826816000,
+          "launch_to_exit_ns": 8030225834,
+          "mib_s": 216.95373654668253,
+          "process_identity": [
+            885678,
+            10683070
+          ]
+        },
+        "guest_reference": {
+          "bytes": 1678835712,
+          "launch_to_exit_ns": 8235358959,
+          "mib_s": 194.41320141246317,
+          "process_identity": [
+            885693,
+            10684036
+          ]
+        }
+      },
+      "host_retention": 0.9922737061967607,
+      "guest_historical_fraction": 1.0046195318391775
+    }
+  ],
+  "frozen_replay_sha256": "196a788630bd899c80098c90f0d4e7f6e923d0c7aa388cb328ebd29bc6c2613b"
+}

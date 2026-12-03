@@ -1,0 +1,58 @@
+{
+  "pairs": [
+    {
+      "block": 7,
+      "order": "AB",
+      "seed": 77707,
+      "stock_mib_s": 166.49660013667597,
+      "candidate_mib_s": 195.6905591114872,
+      "stock_dedicated_mib_s": 195.78106993666904,
+      "candidate_dedicated_mib_s": 195.6843508756687,
+      "stock_fraction": 0.8504223630534558,
+      "candidate_fraction": 0.9995376936840159,
+      "absolute": 29.19395897481124,
+      "delta": 0.14911533063056023,
+      "stock_qualifies": true,
+      "candidate_qualifies": true
+    },
+    {
+      "block": 8,
+      "order": "AB",
+      "seed": 77708,
+      "stock_mib_s": 166.690300142706,
+      "candidate_mib_s": 205.589367449439,
+      "stock_dedicated_mib_s": 195.0862949801509,
+      "candidate_dedicated_mib_s": 194.73686204029428,
+      "stock_fraction": 0.8544439277995717,
+      "candidate_fraction": 1.0538380846812265,
+      "absolute": 38.899067306733,
+      "delta": 0.19939415688165482,
+      "stock_qualifies": true,
+      "candidate_qualifies": true
+    },
+    {
+      "block": 9,
+      "order": "AB",
+      "seed": 77709,
+      "stock_mib_s": 166.3098221437642,
+      "candidate_mib_s": 195.78603905143265,
+      "stock_dedicated_mib_s": 196.03088865800984,
+      "candidate_dedicated_mib_s": 196.74548638833267,
+      "stock_fraction": 0.8483857992089389,
+      "candidate_fraction": 0.9987509641554279,
+      "absolute": 29.47621690766846,
+      "delta": 0.15036516494648894,
+      "stock_qualifies": true,
+      "candidate_qualifies": true
+    }
+  ],
+  "mean_delta": 0.166291550819568,
+  "paired_percentile_ci": [
+    0.14911533063056023,
+    0.19939415688165482
+  ],
+  "mean_absolute_mib_s": 32.5230810630709,
+  "sign_p": 0.25,
+  "passing_pairs": 3,
+  "deployment_positive": false
+}

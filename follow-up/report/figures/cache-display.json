@@ -1,0 +1,2290 @@
+{
+  "calibration": {
+    "arms": {
+      "native": {
+        "integrity_counts": {
+          "failed": 0,
+          "unknown": 0,
+          "verified": 9
+        },
+        "metrics": {
+          "achieved": {
+            "mean": 76722.93055555556,
+            "n": 9,
+            "sd": 54401.259007436434,
+            "total": 9
+          },
+          "control_cores": {
+            "mean": 0.0,
+            "n": 9,
+            "sd": 0.0,
+            "total": 9
+          },
+          "p99_us": {
+            "mean": 92.39077777777777,
+            "n": 9,
+            "sd": 19.12669138127252,
+            "total": 9
+          },
+          "poll_cores": {
+            "mean": 0.9999511797372653,
+            "n": 9,
+            "sd": 6.108823737684647e-05,
+            "total": 9
+          },
+          "service_cores": {
+            "mean": 0.42114739775103094,
+            "n": 9,
+            "sd": 0.14800298026564954,
+            "total": 9
+          }
+        },
+        "pacing_ok": 4,
+        "qualified": 4,
+        "runs": 9
+      },
+      "stock": {
+        "integrity_counts": {
+          "failed": 0,
+          "unknown": 0,
+          "verified": 9
+        },
+        "metrics": {
+          "achieved": {
+            "mean": 76722.97222222222,
+            "n": 9,
+            "sd": 54401.31067828014,
+            "total": 9
+          },
+          "control_cores": {
+            "mean": 0.0,
+            "n": 9,
+            "sd": 0.0,
+            "total": 9
+          },
+          "p99_us": {
+            "mean": 94.42244444444444,
+            "n": 9,
+            "sd": 18.508028738301054,
+            "total": 9
+          },
+          "poll_cores": {
+            "mean": 0.9999646827239351,
+            "n": 9,
+            "sd": 4.474108981202247e-05,
+            "total": 9
+          },
+          "service_cores": {
+            "mean": 0.41000680046416504,
+            "n": 9,
+            "sd": 0.16251642424557697,
+            "total": 9
+          }
+        },
+        "pacing_ok": 5,
+        "qualified": 5,
+        "runs": 9
+      }
+    },
+    "excluded": [],
+    "pairs": [
+      {
+        "native": {
+          "achieved": 10032.5,
+          "clean": true,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.006853198,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "producer clean flag",
+          "integrity_sources": [],
+          "integrity_status": "verified",
+          "mode": "native",
+          "offered": 10032.75,
+          "p99_us": 68.695,
+          "pacing": 0.9972340584585483,
+          "pacing_ok": true,
+          "phase": "cal",
+          "poll_cores": 0.9998482310147009,
+          "qualifies": true,
+          "rate": 10000,
+          "scheduled_ops": 80262,
+          "seed": 89401,
+          "service_cores": 0.18149297709890452,
+          "shards": 8,
+          "tag": "usr-cal-r10000-s89401-n8-native",
+          "timeouts": 0
+        },
+        "rate": 10000,
+        "stock": {
+          "achieved": 10032.625,
+          "clean": true,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.507453327,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "producer clean flag",
+          "integrity_sources": [],
+          "integrity_status": "verified",
+          "mode": "stock",
+          "offered": 10032.75,
+          "p99_us": 69.096,
+          "pacing": 0.9969101193590989,
+          "pacing_ok": true,
+          "phase": "cal",
+          "poll_cores": 1.0000385265132399,
+          "qualifies": true,
+          "rate": 10000,
+          "scheduled_ops": 80262,
+          "seed": 89401,
+          "service_cores": 0.12917518481430582,
+          "shards": 8,
+          "tag": "usr-cal-r10000-s89401-n8-stock",
+          "timeouts": 0
+        }
+      },
+      {
+        "native": {
+          "achieved": 25045.375,
+          "clean": true,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.0071835715,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "producer clean flag",
+          "integrity_sources": [],
+          "integrity_status": "verified",
+          "mode": "native",
+          "offered": 25045.375,
+          "p99_us": 67.104,
+          "pacing": 0.9947495296037692,
+          "pacing_ok": true,
+          "phase": "cal",
+          "poll_cores": 1.000082311030404,
+          "qualifies": true,
+          "rate": 25000,
+          "scheduled_ops": 200363,
+          "seed": 89401,
+          "service_cores": 0.2639519000933027,
+          "shards": 8,
+          "tag": "usr-cal-r25000-s89401-n8-native",
+          "timeouts": 0
+        },
+        "rate": 25000,
+        "stock": {
+          "achieved": 25045.375,
+          "clean": true,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.50753201,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "producer clean flag",
+          "integrity_sources": [],
+          "integrity_status": "verified",
+          "mode": "stock",
+          "offered": 25045.375,
+          "p99_us": 70.853,
+          "pacing": 0.9947545205452104,
+          "pacing_ok": true,
+          "phase": "cal",
+          "poll_cores": 0.999893716470481,
+          "qualifies": true,
+          "rate": 25000,
+          "scheduled_ops": 200363,
+          "seed": 89401,
+          "service_cores": 0.2368467982063256,
+          "shards": 8,
+          "tag": "usr-cal-r25000-s89401-n8-stock",
+          "timeouts": 0
+        }
+      },
+      {
+        "native": {
+          "achieved": 49928.625,
+          "clean": true,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.0071740525,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "producer clean flag",
+          "integrity_sources": [],
+          "integrity_status": "verified",
+          "mode": "native",
+          "offered": 49928.625,
+          "p99_us": 78.92,
+          "pacing": 0.9913826988025406,
+          "pacing_ok": true,
+          "phase": "cal",
+          "poll_cores": 0.9999346108007926,
+          "qualifies": true,
+          "rate": 50000,
+          "scheduled_ops": 399429,
+          "seed": 89401,
+          "service_cores": 0.36072937264890353,
+          "shards": 8,
+          "tag": "usr-cal-r50000-s89401-n8-native",
+          "timeouts": 0
+        },
+        "rate": 50000,
+        "stock": {
+          "achieved": 49928.625,
+          "clean": true,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.0070191125,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "producer clean flag",
+          "integrity_sources": [],
+          "integrity_status": "verified",
+          "mode": "stock",
+          "offered": 49928.625,
+          "p99_us": 92.667,
+          "pacing": 0.9916831276647414,
+          "pacing_ok": true,
+          "phase": "cal",
+          "poll_cores": 0.999960816790194,
+          "qualifies": true,
+          "rate": 50000,
+          "scheduled_ops": 399429,
+          "seed": 89401,
+          "service_cores": 0.3511419698585844,
+          "shards": 8,
+          "tag": "usr-cal-r50000-s89401-n8-stock",
+          "timeouts": 0
+        }
+      },
+      {
+        "native": {
+          "achieved": 70654.5,
+          "clean": true,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.007149719,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "producer clean flag",
+          "integrity_sources": [],
+          "integrity_status": "verified",
+          "mode": "native",
+          "offered": 70654.5,
+          "p99_us": 95.879,
+          "pacing": 0.9902960887133869,
+          "pacing_ok": true,
+          "phase": "cal",
+          "poll_cores": 0.9999523974778082,
+          "qualifies": true,
+          "rate": 70700,
+          "scheduled_ops": 565236,
+          "seed": 89401,
+          "service_cores": 0.4268686745609981,
+          "shards": 8,
+          "tag": "usr-cal-r70700-s89401-n8-native",
+          "timeouts": 0
+        },
+        "rate": 70700,
+        "stock": {
+          "achieved": 70654.5,
+          "clean": true,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.0070196105,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "producer clean flag",
+          "integrity_sources": [],
+          "integrity_status": "verified",
+          "mode": "stock",
+          "offered": 70654.5,
+          "p99_us": 94.399,
+          "pacing": 0.990414623272403,
+          "pacing_ok": true,
+          "phase": "cal",
+          "poll_cores": 0.9999596471087969,
+          "qualifies": true,
+          "rate": 70700,
+          "scheduled_ops": 565236,
+          "seed": 89401,
+          "service_cores": 0.4245256945681271,
+          "shards": 8,
+          "tag": "usr-cal-r70700-s89401-n8-stock",
+          "timeouts": 0
+        }
+      },
+      {
+        "native": {
+          "achieved": 73768.0,
+          "clean": false,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.007199997,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+          "integrity_sources": [
+            "runs/usr-cal-r73800-s89401-n8-native/client/group.json",
+            "runs/usr-cal-r73800-s89401-n8-native/score.json"
+          ],
+          "integrity_status": "verified",
+          "mode": "native",
+          "offered": 73768.125,
+          "p99_us": 95.637,
+          "pacing": 0.9895856103161087,
+          "pacing_ok": false,
+          "phase": "cal",
+          "poll_cores": 0.9999321894622384,
+          "qualifies": false,
+          "rate": 73800,
+          "scheduled_ops": 590145,
+          "seed": 89401,
+          "service_cores": 0.43580217395070875,
+          "shards": 8,
+          "tag": "usr-cal-r73800-s89401-n8-native",
+          "timeouts": 0
+        },
+        "rate": 73800,
+        "stock": {
+          "achieved": 73768.0,
+          "clean": true,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.0071450095,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "producer clean flag",
+          "integrity_sources": [],
+          "integrity_status": "verified",
+          "mode": "stock",
+          "offered": 73768.125,
+          "p99_us": 97.22,
+          "pacing": 0.9902956053173373,
+          "pacing_ok": true,
+          "phase": "cal",
+          "poll_cores": 0.9999484399852564,
+          "qualifies": true,
+          "rate": 73800,
+          "scheduled_ops": 590145,
+          "seed": 89401,
+          "service_cores": 0.4329213398448651,
+          "shards": 8,
+          "tag": "usr-cal-r73800-s89401-n8-stock",
+          "timeouts": 0
+        }
+      },
+      {
+        "native": {
+          "achieved": 77084.25,
+          "clean": false,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.00710015,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+          "integrity_sources": [
+            "runs/usr-cal-r77100-s89401-n8-native/client/group.json",
+            "runs/usr-cal-r77100-s89401-n8-native/score.json"
+          ],
+          "integrity_status": "verified",
+          "mode": "native",
+          "offered": 77084.625,
+          "p99_us": 97.042,
+          "pacing": 0.9896477410378529,
+          "pacing_ok": false,
+          "phase": "cal",
+          "poll_cores": 0.9999677467147376,
+          "qualifies": false,
+          "rate": 77100,
+          "scheduled_ops": 616677,
+          "seed": 89401,
+          "service_cores": 0.44524570581455153,
+          "shards": 8,
+          "tag": "usr-cal-r77100-s89401-n8-native",
+          "timeouts": 0
+        },
+        "rate": 77100,
+        "stock": {
+          "achieved": 77084.25,
+          "clean": false,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.007156886,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+          "integrity_sources": [
+            "runs/usr-cal-r77100-s89401-n8-stock/client/group.json",
+            "runs/usr-cal-r77100-s89401-n8-stock/score.json"
+          ],
+          "integrity_status": "verified",
+          "mode": "stock",
+          "offered": 77084.625,
+          "p99_us": 96.778,
+          "pacing": 0.9896947672768727,
+          "pacing_ok": false,
+          "phase": "cal",
+          "poll_cores": 0.9999471590252618,
+          "qualifies": false,
+          "rate": 77100,
+          "scheduled_ops": 616677,
+          "seed": 89401,
+          "service_cores": 0.4445898346052816,
+          "shards": 8,
+          "tag": "usr-cal-r77100-s89401-n8-stock",
+          "timeouts": 0
+        }
+      },
+      {
+        "native": {
+          "achieved": 84040.0,
+          "clean": false,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.0071321405,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+          "integrity_sources": [
+            "runs/usr-cal-r84100-s89401-n8-native/client/group.json",
+            "runs/usr-cal-r84100-s89401-n8-native/score.json"
+          ],
+          "integrity_status": "verified",
+          "mode": "native",
+          "offered": 84040.5,
+          "p99_us": 97.884,
+          "pacing": 0.9892284077319864,
+          "pacing_ok": false,
+          "phase": "cal",
+          "poll_cores": 0.9999501689859704,
+          "qualifies": false,
+          "rate": 84100,
+          "scheduled_ops": 672324,
+          "seed": 89401,
+          "service_cores": 0.4657926801658836,
+          "shards": 8,
+          "tag": "usr-cal-r84100-s89401-n8-native",
+          "timeouts": 0
+        },
+        "rate": 84100,
+        "stock": {
+          "achieved": 84040.0,
+          "clean": false,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.5074608015,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+          "integrity_sources": [
+            "runs/usr-cal-r84100-s89401-n8-stock/client/group.json",
+            "runs/usr-cal-r84100-s89401-n8-stock/score.json"
+          ],
+          "integrity_status": "verified",
+          "mode": "stock",
+          "offered": 84040.5,
+          "p99_us": 95.568,
+          "pacing": 0.9886587419160999,
+          "pacing_ok": false,
+          "phase": "cal",
+          "poll_cores": 1.0000319456213413,
+          "qualifies": false,
+          "rate": 84100,
+          "scheduled_ops": 672324,
+          "seed": 89401,
+          "service_cores": 0.4635480273576224,
+          "shards": 8,
+          "tag": "usr-cal-r84100-s89401-n8-stock",
+          "timeouts": 0
+        }
+      },
+      {
+        "native": {
+          "achieved": 99934.375,
+          "clean": false,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.006941834,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+          "integrity_sources": [
+            "runs/usr-cal-r100000-s89401-n8-native/client/group.json",
+            "runs/usr-cal-r100000-s89401-n8-native/score.json"
+          ],
+          "integrity_status": "verified",
+          "mode": "native",
+          "offered": 99934.625,
+          "p99_us": 100.494,
+          "pacing": 0.988063446478135,
+          "pacing_ok": false,
+          "phase": "cal",
+          "poll_cores": 0.999969976202888,
+          "qualifies": false,
+          "rate": 100000,
+          "scheduled_ops": 799477,
+          "seed": 89401,
+          "service_cores": 0.5081235476686562,
+          "shards": 8,
+          "tag": "usr-cal-r100000-s89401-n8-native",
+          "timeouts": 0
+        },
+        "rate": 100000,
+        "stock": {
+          "achieved": 99934.375,
+          "clean": false,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.0070735205,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+          "integrity_sources": [
+            "runs/usr-cal-r100000-s89401-n8-stock/client/group.json",
+            "runs/usr-cal-r100000-s89401-n8-stock/score.json"
+          ],
+          "integrity_status": "verified",
+          "mode": "stock",
+          "offered": 99934.625,
+          "p99_us": 100.163,
+          "pacing": 0.9882385609592271,
+          "pacing_ok": false,
+          "phase": "cal",
+          "poll_cores": 0.9999534094370431,
+          "qualifies": false,
+          "rate": 100000,
+          "scheduled_ops": 799477,
+          "seed": 89401,
+          "service_cores": 0.5057323087352356,
+          "shards": 8,
+          "tag": "usr-cal-r100000-s89401-n8-stock",
+          "timeouts": 0
+        }
+      },
+      {
+        "native": {
+          "achieved": 200018.75,
+          "clean": false,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.007305432,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+          "integrity_sources": [
+            "runs/usr-cal-r200000-s89401-n8-native/client/group.json",
+            "runs/usr-cal-r200000-s89401-n8-native/score.json"
+          ],
+          "integrity_status": "verified",
+          "mode": "native",
+          "offered": 200020.0,
+          "p99_us": 129.862,
+          "pacing": 0.9617275772422758,
+          "pacing_ok": false,
+          "phase": "cal",
+          "poll_cores": 0.9999229859458479,
+          "qualifies": false,
+          "rate": 200000,
+          "scheduled_ops": 1600160,
+          "seed": 89401,
+          "service_cores": 0.7023195477573697,
+          "shards": 8,
+          "tag": "usr-cal-r200000-s89401-n8-native",
+          "timeouts": 0
+        },
+        "rate": 200000,
+        "stock": {
+          "achieved": 200019.0,
+          "clean": false,
+          "control_cores": 0.0,
+          "cpu_covered_seconds": 7.0070743755,
+          "cpu_error": "",
+          "errors": 0,
+          "external_ok": true,
+          "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+          "integrity_sources": [
+            "runs/usr-cal-r200000-s89401-n8-stock/client/group.json",
+            "runs/usr-cal-r200000-s89401-n8-stock/score.json"
+          ],
+          "integrity_status": "verified",
+          "mode": "stock",
+          "offered": 200020.0,
+          "p99_us": 133.058,
+          "pacing": 0.9649547545245476,
+          "pacing_ok": false,
+          "phase": "cal",
+          "poll_cores": 0.9999484835638021,
+          "qualifies": false,
+          "rate": 200000,
+          "scheduled_ops": 1600160,
+          "seed": 89401,
+          "service_cores": 0.7015800461871379,
+          "shards": 8,
+          "tag": "usr-cal-r200000-s89401-n8-stock",
+          "timeouts": 0
+        }
+      }
+    ],
+    "seed": 89401,
+    "shards": 8
+  },
+  "diagnostics": [
+    {
+      "basis": "selected late-ring capture, commands attributed by final byte in a traced receive",
+      "cap_basis": "all visible slots, including terminal records and unrelated sockets",
+      "captured_command_intended_ns": [
+        11085919625,
+        11999958750
+      ],
+      "commands": 64331,
+      "commands_per_wait": 1.2585542404382275,
+      "complete_command_peer_hist": {
+        "0": 0,
+        "1": 39747,
+        "2": 9728,
+        "3": 1454,
+        "4": 165,
+        "5": 20,
+        "6": 1,
+        "7": 0,
+        "8": 0
+      },
+      "coverage_basis": "captured command ends scheduled by intended arrival in the measured window",
+      "fraction_at_cap": 0.0,
+      "measured_commands": 64331,
+      "measured_coverage": 0.11373054429994837,
+      "positive_socket_hist": {
+        "1": 39747,
+        "2": 9728,
+        "3": 1454,
+        "4": 165,
+        "5": 20,
+        "6": 1,
+        "7": 0,
+        "8": 0
+      },
+      "positive_waits_at_cap": 0,
+      "rate": 70700,
+      "scheduled_measured_commands": 565644,
+      "seed": 90571,
+      "wait_denominator": "captured waits with a positive receive on a scheduled socket",
+      "waits": 51115,
+      "waits_at_cap": 55
+    },
+    {
+      "basis": "selected late-ring capture, commands attributed by final byte in a traced receive",
+      "cap_basis": "all visible slots, including terminal records and unrelated sockets",
+      "captured_command_intended_ns": [
+        11168142281,
+        11999999696
+      ],
+      "commands": 64333,
+      "commands_per_wait": 1.2732400498743246,
+      "complete_command_peer_hist": {
+        "0": 0,
+        "1": 38808,
+        "2": 9835,
+        "3": 1695,
+        "4": 177,
+        "5": 12,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "coverage_basis": "captured command ends scheduled by intended arrival in the measured window",
+      "fraction_at_cap": 0.0,
+      "measured_commands": 64333,
+      "measured_coverage": 0.10424562773747466,
+      "positive_socket_hist": {
+        "1": 38808,
+        "2": 9835,
+        "3": 1695,
+        "4": 177,
+        "5": 12,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "positive_waits_at_cap": 0,
+      "rate": 77100,
+      "scheduled_measured_commands": 617129,
+      "seed": 90571,
+      "wait_denominator": "captured waits with a positive receive on a scheduled socket",
+      "waits": 50527,
+      "waits_at_cap": 42
+    },
+    {
+      "basis": "selected late-ring capture, commands attributed by final byte in a traced receive",
+      "cap_basis": "all visible slots, including terminal records and unrelated sockets",
+      "captured_command_intended_ns": [
+        11359929337,
+        11999981856
+      ],
+      "commands": 64332,
+      "commands_per_wait": 1.3450698335702935,
+      "complete_command_peer_hist": {
+        "0": 0,
+        "1": 34544,
+        "2": 10559,
+        "3": 2303,
+        "4": 360,
+        "5": 54,
+        "6": 6,
+        "7": 1,
+        "8": 1
+      },
+      "coverage_basis": "captured command ends scheduled by intended arrival in the measured window",
+      "fraction_at_cap": 2.0908254578907753e-05,
+      "measured_commands": 64332,
+      "measured_coverage": 0.08034239056452731,
+      "positive_socket_hist": {
+        "1": 34544,
+        "2": 10559,
+        "3": 2303,
+        "4": 360,
+        "5": 54,
+        "6": 6,
+        "7": 1,
+        "8": 1
+      },
+      "positive_waits_at_cap": 1,
+      "rate": 100000,
+      "scheduled_measured_commands": 800723,
+      "seed": 90571,
+      "wait_denominator": "captured waits with a positive receive on a scheduled socket",
+      "waits": 47828,
+      "waits_at_cap": 35
+    },
+    {
+      "basis": "selected late-ring capture, commands attributed by final byte in a traced receive",
+      "cap_basis": "all visible slots, including terminal records and unrelated sockets",
+      "captured_command_intended_ns": [
+        11679877835,
+        11999997444
+      ],
+      "commands": 64332,
+      "commands_per_wait": 1.5930465790060173,
+      "complete_command_peer_hist": {
+        "0": 0,
+        "1": 24723,
+        "2": 10094,
+        "3": 3861,
+        "4": 1174,
+        "5": 303,
+        "6": 86,
+        "7": 25,
+        "8": 117
+      },
+      "coverage_basis": "captured command ends scheduled by intended arrival in the measured window",
+      "fraction_at_cap": 0.0028972587474927567,
+      "measured_commands": 64332,
+      "measured_coverage": 0.040229777239146176,
+      "positive_socket_hist": {
+        "1": 24723,
+        "2": 10094,
+        "3": 3861,
+        "4": 1174,
+        "5": 303,
+        "6": 86,
+        "7": 25,
+        "8": 117
+      },
+      "positive_waits_at_cap": 117,
+      "rate": 200000,
+      "scheduled_measured_commands": 1599114,
+      "seed": 90571,
+      "wait_denominator": "captured waits with a positive receive on a scheduled socket",
+      "waits": 40383,
+      "waits_at_cap": 159
+    }
+  ],
+  "difference_direction": "native minus stock",
+  "held": {
+    "loads": [
+      70700,
+      73800,
+      77100
+    ],
+    "results": [
+      {
+        "arms": {
+          "native": {
+            "integrity_counts": {
+              "failed": 0,
+              "unknown": 0,
+              "verified": 5
+            },
+            "metrics": {
+              "achieved": {
+                "mean": 70630.425,
+                "n": 5,
+                "sd": 88.81285626248038,
+                "total": 5
+              },
+              "control_cores": {
+                "mean": 0.0,
+                "n": 5,
+                "sd": 0.0,
+                "total": 5
+              },
+              "p99_us": {
+                "mean": 95.31700000000001,
+                "n": 5,
+                "sd": 2.2032075480989084,
+                "total": 5
+              },
+              "poll_cores": {
+                "mean": 0.9999741366894136,
+                "n": 5,
+                "sd": 7.442367585697367e-05,
+                "total": 5
+              },
+              "service_cores": {
+                "mean": 0.4259409723614379,
+                "n": 5,
+                "sd": 0.001811330778984494,
+                "total": 5
+              }
+            },
+            "pacing_ok": 5,
+            "qualified": 5,
+            "runs": 5
+          },
+          "stock": {
+            "integrity_counts": {
+              "failed": 0,
+              "unknown": 0,
+              "verified": 5
+            },
+            "metrics": {
+              "achieved": {
+                "mean": 70630.35,
+                "n": 5,
+                "sd": 88.75494704522109,
+                "total": 5
+              },
+              "control_cores": {
+                "mean": 0.0,
+                "n": 5,
+                "sd": 0.0,
+                "total": 5
+              },
+              "p99_us": {
+                "mean": 96.1314,
+                "n": 5,
+                "sd": 2.0113398022213924,
+                "total": 5
+              },
+              "poll_cores": {
+                "mean": 0.9999913775001693,
+                "n": 5,
+                "sd": 4.374497010899764e-05,
+                "total": 5
+              },
+              "service_cores": {
+                "mean": 0.42379028379272393,
+                "n": 5,
+                "sd": 0.0006833715114398271,
+                "total": 5
+              }
+            },
+            "pacing_ok": 4,
+            "qualified": 4,
+            "runs": 5
+          }
+        },
+        "paired": {
+          "achieved": {
+            "mean": 0.075,
+            "n": 5,
+            "sd": 0.11180339887498948,
+            "total": 5
+          },
+          "control_cores": {
+            "mean": 0.0,
+            "n": 5,
+            "sd": 0.0,
+            "total": 5
+          },
+          "p99_us": {
+            "mean": -0.8143999999999977,
+            "n": 5,
+            "sd": 3.891021562520564,
+            "total": 5
+          },
+          "poll_cores": {
+            "mean": -1.724081075569206e-05,
+            "n": 5,
+            "sd": 6.0075915745212715e-05,
+            "total": 5
+          },
+          "service_cores": {
+            "mean": 0.0021506885687139652,
+            "n": 5,
+            "sd": 0.0017696419328727551,
+            "total": 5
+          }
+        },
+        "pairs": [
+          {
+            "difference": {
+              "achieved": 0.25,
+              "control_cores": 0.0,
+              "p99_us": 2.674999999999997,
+              "poll_cores": -3.381812467839751e-06,
+              "service_cores": 0.0023901656061490195
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 70678.625,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.5076056425,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 70678.75,
+              "p99_us": 97.759,
+              "pacing": 0.9903188723626267,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 1.000010284970159,
+              "qualifies": true,
+              "rate": 70700,
+              "scheduled_ops": 565430,
+              "seed": 92051,
+              "service_cores": 0.42632158072892545,
+              "shards": 8,
+              "tag": "usr-held-r70700-s92051-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": true,
+            "seed": 92051,
+            "stock": {
+              "achieved": 70678.375,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.5076558105,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 70678.75,
+              "p99_us": 95.084,
+              "pacing": 0.9901791556868225,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 1.000013666782627,
+              "qualifies": true,
+              "rate": 70700,
+              "scheduled_ops": 565430,
+              "seed": 92051,
+              "service_cores": 0.42393141512277643,
+              "shards": 8,
+              "tag": "usr-held-r70700-s92051-n8-stock",
+              "timeouts": 0
+            }
+          },
+          {
+            "difference": {
+              "achieved": 0.0,
+              "control_cores": 0.0,
+              "p99_us": -3.1539999999999964,
+              "poll_cores": 6.736303667942423e-05,
+              "service_cores": -1.2312017841853429e-05
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 70707.125,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.007259196,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 70707.875,
+              "p99_us": 94.572,
+              "pacing": 0.990283967662725,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 1.000076297591547,
+              "qualifies": true,
+              "rate": 70700,
+              "scheduled_ops": 565663,
+              "seed": 92052,
+              "service_cores": 0.4243576008573267,
+              "shards": 8,
+              "tag": "usr-held-r70700-s92052-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": true,
+            "seed": 92052,
+            "stock": {
+              "achieved": 70707.125,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.5076487855,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 70707.875,
+              "p99_us": 97.726,
+              "pacing": 0.9900506131742751,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 1.0000089345548675,
+              "qualifies": true,
+              "rate": 70700,
+              "scheduled_ops": 565663,
+              "seed": 92052,
+              "service_cores": 0.42436991287516856,
+              "shards": 8,
+              "tag": "usr-held-r70700-s92052-n8-stock",
+              "timeouts": 0
+            }
+          },
+          {
+            "difference": {
+              "achieved": 0.0,
+              "control_cores": 0.0,
+              "p99_us": 4.106999999999999,
+              "poll_cores": -4.689511658051426e-05,
+              "service_cores": 0.0042451177387919925
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 70535.875,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.5076678925,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 70536.0,
+              "p99_us": 97.292,
+              "pacing": 0.9901911789724396,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 0.9998779473848444,
+              "qualifies": true,
+              "rate": 70700,
+              "scheduled_ops": 564288,
+              "seed": 92053,
+              "service_cores": 0.4273916471725444,
+              "shards": 8,
+              "tag": "usr-held-r70700-s92053-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": true,
+            "seed": 92053,
+            "stock": {
+              "achieved": 70535.875,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.5072948235,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 70536.0,
+              "p99_us": 93.185,
+              "pacing": 0.9901344703413859,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 0.9999248425014249,
+              "qualifies": true,
+              "rate": 70700,
+              "scheduled_ops": 564288,
+              "seed": 92053,
+              "service_cores": 0.4231465294337524,
+              "shards": 8,
+              "tag": "usr-held-r70700-s92053-n8-stock",
+              "timeouts": 0
+            }
+          },
+          {
+            "difference": {
+              "achieved": 0.0,
+              "control_cores": 0.0,
+              "p99_us": -4.2109999999999985,
+              "poll_cores": -7.827878941490951e-06,
+              "service_cores": 0.0007634347789539642
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 70531.75,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.007058552,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 70532.0,
+              "p99_us": 92.419,
+              "pacing": 0.9905610219474849,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 0.9999647506870155,
+              "qualifies": true,
+              "rate": 70700,
+              "scheduled_ops": 564256,
+              "seed": 92054,
+              "service_cores": 0.4237753797779311,
+              "shards": 8,
+              "tag": "usr-held-r70700-s92054-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": false,
+            "seed": 92054,
+            "stock": {
+              "achieved": 70531.75,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.0069457235,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r70700-s92054-n8-stock/client/group.json",
+                "runs/usr-held-r70700-s92054-n8-stock/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 70532.0,
+              "p99_us": 96.63,
+              "pacing": 0.9899549140815517,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.999972578565957,
+              "qualifies": false,
+              "rate": 70700,
+              "scheduled_ops": 564256,
+              "seed": 92054,
+              "service_cores": 0.42301194499897715,
+              "shards": 8,
+              "tag": "usr-held-r70700-s92054-n8-stock",
+              "timeouts": 0
+            }
+          },
+          {
+            "difference": {
+              "achieved": 0.125,
+              "control_cores": 0.0,
+              "p99_us": -3.48899999999999,
+              "poll_cores": -9.546228246803956e-05,
+              "service_cores": 0.0033670367375167043
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 70698.75,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.007179432,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 70698.75,
+              "p99_us": 94.543,
+              "pacing": 0.9902968581481285,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 0.9999414028135023,
+              "qualifies": true,
+              "rate": 70700,
+              "scheduled_ops": 565590,
+              "seed": 92055,
+              "service_cores": 0.42785865327046185,
+              "shards": 8,
+              "tag": "usr-held-r70700-s92055-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": true,
+            "seed": 92055,
+            "stock": {
+              "achieved": 70698.625,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.507453669,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 70698.75,
+              "p99_us": 98.032,
+              "pacing": 0.9907335702540709,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 1.0000368650959703,
+              "qualifies": true,
+              "rate": 70700,
+              "scheduled_ops": 565590,
+              "seed": 92055,
+              "service_cores": 0.42449161653294515,
+              "shards": 8,
+              "tag": "usr-held-r70700-s92055-n8-stock",
+              "timeouts": 0
+            }
+          }
+        ],
+        "rate": 70700
+      },
+      {
+        "arms": {
+          "native": {
+            "integrity_counts": {
+              "failed": 0,
+              "unknown": 0,
+              "verified": 5
+            },
+            "metrics": {
+              "achieved": {
+                "mean": 73734.75,
+                "n": 5,
+                "sd": 103.41519774675287,
+                "total": 5
+              },
+              "control_cores": {
+                "mean": 0.0,
+                "n": 5,
+                "sd": 0.0,
+                "total": 5
+              },
+              "p99_us": {
+                "mean": 95.7096,
+                "n": 5,
+                "sd": 1.7720627246234832,
+                "total": 5
+              },
+              "poll_cores": {
+                "mean": 0.9999264544772872,
+                "n": 5,
+                "sd": 5.002034318756777e-05,
+                "total": 5
+              },
+              "service_cores": {
+                "mean": 0.4352683449086064,
+                "n": 5,
+                "sd": 0.0010527858304250966,
+                "total": 5
+              }
+            },
+            "pacing_ok": 2,
+            "qualified": 2,
+            "runs": 5
+          },
+          "stock": {
+            "integrity_counts": {
+              "failed": 0,
+              "unknown": 0,
+              "verified": 5
+            },
+            "metrics": {
+              "achieved": {
+                "mean": 73734.65,
+                "n": 5,
+                "sd": 103.44414253595995,
+                "total": 5
+              },
+              "control_cores": {
+                "mean": 0.0,
+                "n": 5,
+                "sd": 0.0,
+                "total": 5
+              },
+              "p99_us": {
+                "mean": 96.17960000000001,
+                "n": 5,
+                "sd": 0.4515072535408506,
+                "total": 5
+              },
+              "poll_cores": {
+                "mean": 0.9999623322150776,
+                "n": 5,
+                "sd": 1.8988033648154953e-05,
+                "total": 5
+              },
+              "service_cores": {
+                "mean": 0.4329656213227397,
+                "n": 5,
+                "sd": 0.0020370405975439804,
+                "total": 5
+              }
+            },
+            "pacing_ok": 3,
+            "qualified": 3,
+            "runs": 5
+          }
+        },
+        "paired": {
+          "achieved": {
+            "mean": 0.1,
+            "n": 5,
+            "sd": 0.10458250331675945,
+            "total": 5
+          },
+          "control_cores": {
+            "mean": 0.0,
+            "n": 5,
+            "sd": 0.0,
+            "total": 5
+          },
+          "p99_us": {
+            "mean": -0.4700000000000074,
+            "n": 5,
+            "sd": 1.999366399637647,
+            "total": 5
+          },
+          "poll_cores": {
+            "mean": -3.58777377903019e-05,
+            "n": 5,
+            "sd": 4.5837934263291765e-05,
+            "total": 5
+          },
+          "service_cores": {
+            "mean": 0.002302723585866695,
+            "n": 5,
+            "sd": 0.0014222104799188283,
+            "total": 5
+          }
+        },
+        "pairs": [
+          {
+            "difference": {
+              "achieved": 0.125,
+              "control_cores": 0.0,
+              "p99_us": 0.6229999999999905,
+              "poll_cores": -3.237601028849291e-05,
+              "service_cores": 0.0018184144241659705
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 73790.75,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.5073132745,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 73791.0,
+              "p99_us": 96.704,
+              "pacing": 0.9901546259028879,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 0.9999231537996477,
+              "qualifies": true,
+              "rate": 73800,
+              "scheduled_ops": 590328,
+              "seed": 92051,
+              "service_cores": 0.43604722106365323,
+              "shards": 8,
+              "tag": "usr-held-r73800-s92051-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": true,
+            "seed": 92051,
+            "stock": {
+              "achieved": 73790.625,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.0070872095,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 73791.0,
+              "p99_us": 96.081,
+              "pacing": 0.990110582591373,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 0.9999555298099362,
+              "qualifies": true,
+              "rate": 73800,
+              "scheduled_ops": 590328,
+              "seed": 92051,
+              "service_cores": 0.43422880663948726,
+              "shards": 8,
+              "tag": "usr-held-r73800-s92051-n8-stock",
+              "timeouts": 0
+            }
+          },
+          {
+            "difference": {
+              "achieved": 0.0,
+              "control_cores": 0.0,
+              "p99_us": -1.5770000000000124,
+              "poll_cores": -1.7389426614222714e-06,
+              "service_cores": 0.00014629621551437433
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 73821.125,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.0071575485,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r73800-s92052-n8-native/client/group.json",
+                "runs/usr-held-r73800-s92052-n8-native/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 73821.5,
+              "p99_us": 95.32,
+              "pacing": 0.9899859796942625,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.9999507230289015,
+              "qualifies": false,
+              "rate": 73800,
+              "scheduled_ops": 590572,
+              "seed": 92052,
+              "service_cores": 0.43522236868397995,
+              "shards": 8,
+              "tag": "usr-held-r73800-s92052-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": false,
+            "seed": 92052,
+            "stock": {
+              "achieved": 73821.125,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.0070322845,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r73800-s92052-n8-stock/client/group.json",
+                "runs/usr-held-r73800-s92052-n8-stock/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 73821.5,
+              "p99_us": 96.897,
+              "pacing": 0.9899893662415421,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.999952461971563,
+              "qualifies": false,
+              "rate": 73800,
+              "scheduled_ops": 590572,
+              "seed": 92052,
+              "service_cores": 0.4350760724684656,
+              "shards": 8,
+              "tag": "usr-held-r73800-s92052-n8-stock",
+              "timeouts": 0
+            }
+          },
+          {
+            "difference": {
+              "achieved": 0.0,
+              "control_cores": 0.0,
+              "p99_us": 1.7759999999999962,
+              "poll_cores": 1.5785415331537322e-06,
+              "service_cores": 0.002557080721068361
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 73626.875,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.0070852675,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r73800-s92053-n8-native/client/group.json",
+                "runs/usr-held-r73800-s92053-n8-native/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 73626.875,
+              "p99_us": 97.675,
+              "pacing": 0.9898084089539315,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.9999558753050382,
+              "qualifies": false,
+              "rate": 73800,
+              "scheduled_ops": 589015,
+              "seed": 92053,
+              "service_cores": 0.43510951281570087,
+              "shards": 8,
+              "tag": "usr-held-r73800-s92053-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": false,
+            "seed": 92053,
+            "stock": {
+              "achieved": 73626.875,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.007096752,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r73800-s92053-n8-stock/client/group.json",
+                "runs/usr-held-r73800-s92053-n8-stock/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 73626.875,
+              "p99_us": 95.899,
+              "pacing": 0.9898118044531973,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.999954296763505,
+              "qualifies": false,
+              "rate": 73800,
+              "scheduled_ops": 589015,
+              "seed": 92053,
+              "service_cores": 0.4325524320946325,
+              "shards": 8,
+              "tag": "usr-held-r73800-s92053-n8-stock",
+              "timeouts": 0
+            }
+          },
+          {
+            "difference": {
+              "achieved": 0.25,
+              "control_cores": 0.0,
+              "p99_us": -3.3230000000000075,
+              "poll_cores": -3.46704440301604e-05,
+              "service_cores": 0.0031125757281062483
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 73617.625,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.007000867,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r73800-s92054-n8-native/client/group.json",
+                "runs/usr-held-r73800-s92054-n8-native/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 73617.75,
+              "p99_us": 92.966,
+              "pacing": 0.9895898068061032,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.9999615642976057,
+              "qualifies": false,
+              "rate": 73800,
+              "scheduled_ops": 588942,
+              "seed": 92054,
+              "service_cores": 0.43632939584735464,
+              "shards": 8,
+              "tag": "usr-held-r73800-s92054-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": false,
+            "seed": 92054,
+            "stock": {
+              "achieved": 73617.375,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.5077185325,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 73617.75,
+              "p99_us": 96.289,
+              "pacing": 0.9901789989506606,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 0.9999962347416359,
+              "qualifies": true,
+              "rate": 73800,
+              "scheduled_ops": 588942,
+              "seed": 92054,
+              "service_cores": 0.4332168201192484,
+              "shards": 8,
+              "tag": "usr-held-r73800-s92054-n8-stock",
+              "timeouts": 0
+            }
+          },
+          {
+            "difference": {
+              "achieved": 0.125,
+              "control_cores": 0.0,
+              "p99_us": 0.15099999999999625,
+              "poll_cores": -0.00011218183350458766,
+              "service_cores": 0.003879250840478521
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 73817.375,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.0068231835,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 73817.375,
+              "p99_us": 95.883,
+              "pacing": 0.9901344365063104,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 0.9998409559552431,
+              "qualifies": true,
+              "rate": 73800,
+              "scheduled_ops": 590539,
+              "seed": 92055,
+              "service_cores": 0.4336332261323431,
+              "shards": 8,
+              "tag": "usr-held-r73800-s92055-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": true,
+            "seed": 92055,
+            "stock": {
+              "achieved": 73817.25,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.0070637135,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 73817.375,
+              "p99_us": 95.732,
+              "pacing": 0.9902089447098329,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 0.9999531377887477,
+              "qualifies": true,
+              "rate": 73800,
+              "scheduled_ops": 590539,
+              "seed": 92055,
+              "service_cores": 0.4297539752918646,
+              "shards": 8,
+              "tag": "usr-held-r73800-s92055-n8-stock",
+              "timeouts": 0
+            }
+          }
+        ],
+        "rate": 73800
+      },
+      {
+        "arms": {
+          "native": {
+            "integrity_counts": {
+              "failed": 0,
+              "unknown": 0,
+              "verified": 5
+            },
+            "metrics": {
+              "achieved": {
+                "mean": 77015.425,
+                "n": 5,
+                "sd": 108.6773679866236,
+                "total": 5
+              },
+              "control_cores": {
+                "mean": 0.0,
+                "n": 5,
+                "sd": 0.0,
+                "total": 5
+              },
+              "p99_us": {
+                "mean": 96.0758,
+                "n": 5,
+                "sd": 0.9036836835973096,
+                "total": 5
+              },
+              "poll_cores": {
+                "mean": 0.9999558979549207,
+                "n": 5,
+                "sd": 1.816131206292956e-05,
+                "total": 5
+              },
+              "service_cores": {
+                "mean": 0.4444334285064779,
+                "n": 5,
+                "sd": 0.0019054144149191162,
+                "total": 5
+              }
+            },
+            "pacing_ok": 1,
+            "qualified": 1,
+            "runs": 5
+          },
+          "stock": {
+            "integrity_counts": {
+              "failed": 0,
+              "unknown": 0,
+              "verified": 5
+            },
+            "metrics": {
+              "achieved": {
+                "mean": 77015.35,
+                "n": 5,
+                "sd": 108.63159502419174,
+                "total": 5
+              },
+              "control_cores": {
+                "mean": 0.0,
+                "n": 5,
+                "sd": 0.0,
+                "total": 5
+              },
+              "p99_us": {
+                "mean": 95.43900000000001,
+                "n": 5,
+                "sd": 1.451745501112367,
+                "total": 5
+              },
+              "poll_cores": {
+                "mean": 0.9999634716214441,
+                "n": 5,
+                "sd": 5.181510799250697e-05,
+                "total": 5
+              },
+              "service_cores": {
+                "mean": 0.4436647810242521,
+                "n": 5,
+                "sd": 0.00046457278041716086,
+                "total": 5
+              }
+            },
+            "pacing_ok": 0,
+            "qualified": 0,
+            "runs": 5
+          }
+        },
+        "paired": {
+          "achieved": {
+            "mean": 0.075,
+            "n": 5,
+            "sd": 0.11180339887498948,
+            "total": 5
+          },
+          "control_cores": {
+            "mean": 0.0,
+            "n": 5,
+            "sd": 0.0,
+            "total": 5
+          },
+          "p99_us": {
+            "mean": 0.6367999999999995,
+            "n": 5,
+            "sd": 2.3124728538947226,
+            "total": 5
+          },
+          "poll_cores": {
+            "mean": -7.573666523374989e-06,
+            "n": 5,
+            "sd": 6.742913012204379e-05,
+            "total": 5
+          },
+          "service_cores": {
+            "mean": 0.0007686474822258038,
+            "n": 5,
+            "sd": 0.0022561937285732483,
+            "total": 5
+          }
+        },
+        "pairs": [
+          {
+            "difference": {
+              "achieved": 0.25,
+              "control_cores": 0.0,
+              "p99_us": 0.8410000000000082,
+              "poll_cores": -1.6874582404291516e-05,
+              "service_cores": 0.003788139736019991
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 77071.75,
+              "clean": true,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.0071116415,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "producer clean flag",
+              "integrity_sources": [],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 77072.125,
+              "p99_us": 96.444,
+              "pacing": 0.9901601908601846,
+              "pacing_ok": true,
+              "phase": "held",
+              "poll_cores": 0.9999423193862638,
+              "qualifies": true,
+              "rate": 77100,
+              "scheduled_ops": 616577,
+              "seed": 92051,
+              "service_cores": 0.4469049289087169,
+              "shards": 8,
+              "tag": "usr-held-r77100-s92051-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": false,
+            "seed": 92051,
+            "stock": {
+              "achieved": 77071.5,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.0070646585,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r77100-s92051-n8-stock/client/group.json",
+                "runs/usr-held-r77100-s92051-n8-stock/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 77072.125,
+              "p99_us": 95.603,
+              "pacing": 0.9899931395429931,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.9999591939686681,
+              "qualifies": false,
+              "rate": 77100,
+              "scheduled_ops": 616577,
+              "seed": 92051,
+              "service_cores": 0.4431167891726969,
+              "shards": 8,
+              "tag": "usr-held-r77100-s92051-n8-stock",
+              "timeouts": 0
+            }
+          },
+          {
+            "difference": {
+              "achieved": 0.125,
+              "control_cores": 0.0,
+              "p99_us": 1.6259999999999906,
+              "poll_cores": 1.8407964366140561e-06,
+              "service_cores": 2.3710683832112167e-05
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 77062.125,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.007011802,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r77100-s92052-n8-native/client/group.json",
+                "runs/usr-held-r77100-s92052-n8-native/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 77062.25,
+              "p99_us": 96.172,
+              "pacing": 0.9898977774461556,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.9999524148082775,
+              "qualifies": false,
+              "rate": 77100,
+              "scheduled_ops": 616498,
+              "seed": 92052,
+              "service_cores": 0.44383497300694286,
+              "shards": 8,
+              "tag": "usr-held-r77100-s92052-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": false,
+            "seed": 92052,
+            "stock": {
+              "achieved": 77062.0,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.0070526235,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r77100-s92052-n8-stock/client/group.json",
+                "runs/usr-held-r77100-s92052-n8-stock/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 77062.25,
+              "p99_us": 94.546,
+              "pacing": 0.9898004535294518,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.9999505740118408,
+              "qualifies": false,
+              "rate": 77100,
+              "scheduled_ops": 616498,
+              "seed": 92052,
+              "service_cores": 0.44381126232311074,
+              "shards": 8,
+              "tag": "usr-held-r77100-s92052-n8-stock",
+              "timeouts": 0
+            }
+          },
+          {
+            "difference": {
+              "achieved": 0.0,
+              "control_cores": 0.0,
+              "p99_us": -0.7819999999999965,
+              "poll_cores": -9.831140211846723e-05,
+              "service_cores": 0.001884275031561633
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 76890.625,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.0071452575,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r77100-s92053-n8-native/client/group.json",
+                "runs/usr-held-r77100-s92053-n8-native/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 76890.875,
+              "p99_us": 95.4,
+              "pacing": 0.9899337860311773,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.9999390952400276,
+              "qualifies": false,
+              "rate": 77100,
+              "scheduled_ops": 615127,
+              "seed": 92053,
+              "service_cores": 0.44570393622955373,
+              "shards": 8,
+              "tag": "usr-held-r77100-s92053-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": false,
+            "seed": 92053,
+            "stock": {
+              "achieved": 76890.625,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.507490218,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r77100-s92053-n8-stock/client/group.json",
+                "runs/usr-held-r77100-s92053-n8-stock/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 76890.875,
+              "p99_us": 96.182,
+              "pacing": 0.9896216553654774,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 1.000037406642146,
+              "qualifies": false,
+              "rate": 77100,
+              "scheduled_ops": 615127,
+              "seed": 92053,
+              "service_cores": 0.4438196611979921,
+              "shards": 8,
+              "tag": "usr-held-r77100-s92053-n8-stock",
+              "timeouts": 0
+            }
+          },
+          {
+            "difference": {
+              "achieved": 0.0,
+              "control_cores": 0.0,
+              "p99_us": -2.278000000000006,
+              "poll_cores": 9.099207913054741e-05,
+              "service_cores": -0.0022862383111015294
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 76912.125,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.006960899,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r77100-s92054-n8-native/client/group.json",
+                "runs/usr-held-r77100-s92054-n8-native/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 76912.25,
+              "p99_us": 95.032,
+              "pacing": 0.9896781722027376,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.9999843863835439,
+              "qualifies": false,
+              "rate": 77100,
+              "scheduled_ops": 615298,
+              "seed": 92054,
+              "service_cores": 0.4419953953848944,
+              "shards": 8,
+              "tag": "usr-held-r77100-s92054-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": false,
+            "seed": 92054,
+            "stock": {
+              "achieved": 76912.125,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.5075960585,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r77100-s92054-n8-stock/client/group.json",
+                "runs/usr-held-r77100-s92054-n8-stock/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 76912.25,
+              "p99_us": 97.31,
+              "pacing": 0.9898715744241002,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.9998933943044134,
+              "qualifies": false,
+              "rate": 77100,
+              "scheduled_ops": 615298,
+              "seed": 92054,
+              "service_cores": 0.44428163369599594,
+              "shards": 8,
+              "tag": "usr-held-r77100-s92054-n8-stock",
+              "timeouts": 0
+            }
+          },
+          {
+            "difference": {
+              "achieved": 0.0,
+              "control_cores": 0.0,
+              "p99_us": 3.777000000000001,
+              "poll_cores": -1.5515223661277666e-05,
+              "service_cores": 0.00043335027081681243
+            },
+            "integrity_status": "verified",
+            "native": {
+              "achieved": 77140.5,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.0070803885,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r77100-s92055-n8-native/client/group.json",
+                "runs/usr-held-r77100-s92055-n8-native/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "native",
+              "offered": 77140.5,
+              "p99_us": 97.331,
+              "pacing": 0.9896082472890375,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.9999612739564905,
+              "qualifies": false,
+              "rate": 77100,
+              "scheduled_ops": 617124,
+              "seed": 92055,
+              "service_cores": 0.4437279090022816,
+              "shards": 8,
+              "tag": "usr-held-r77100-s92055-n8-native",
+              "timeouts": 0
+            },
+            "pacing_ok": false,
+            "seed": 92055,
+            "stock": {
+              "achieved": 77140.5,
+              "clean": false,
+              "control_cores": 0.0,
+              "cpu_covered_seconds": 7.006990751,
+              "cpu_error": "",
+              "errors": 0,
+              "external_ok": true,
+              "integrity_reason": "non-pacing checks passed in matching group.json and score.json",
+              "integrity_sources": [
+                "runs/usr-held-r77100-s92055-n8-stock/client/group.json",
+                "runs/usr-held-r77100-s92055-n8-stock/score.json"
+              ],
+              "integrity_status": "verified",
+              "mode": "stock",
+              "offered": 77140.5,
+              "p99_us": 93.554,
+              "pacing": 0.9892987470913464,
+              "pacing_ok": false,
+              "phase": "held",
+              "poll_cores": 0.9999767891801518,
+              "qualifies": false,
+              "rate": 77100,
+              "scheduled_ops": 617124,
+              "seed": 92055,
+              "service_cores": 0.4432945587314648,
+              "shards": 8,
+              "tag": "usr-held-r77100-s92055-n8-stock",
+              "timeouts": 0
+            }
+          }
+        ],
+        "rate": 77100
+      }
+    ],
+    "seeds": [
+      92051,
+      92052,
+      92053,
+      92054,
+      92055
+    ],
+    "shards": 8
+  },
+  "integrity_basis": {
+    "failed": "At least one non-pacing check failed.",
+    "unknown": "A pacing miss with insufficient matching evidence to establish client completion, shard exits, physical profile, fixed workload shape, and whole-epoch validation.",
+    "verified": "Producer clean flag, or matching group and score evidence for all non-pacing checks. Per-run evidence paths are listed in integrity_sources and hashed in source_sha256."
+  },
+  "pacing_threshold": 0.99,
+  "sd": "sample standard deviation of available observations",
+  "source_sha256": {
+    "analysis/curves.csv": "63958084140f74f8b447d448302769099e4b21a70883f15abd88123908f12da0",
+    "held-plan.json": "196ae13da486914d056a4e9c064608fcb2b776eac4f8f3a44a6cc86a07e024b3",
+    "runs/usr-cal-r100000-s89401-n8-native/client/group.json": "ace4e20b650dbdf2c9af8c1523c386cfc38d8daad4cb28ca9987098bebd9e21e",
+    "runs/usr-cal-r100000-s89401-n8-native/score.json": "3df9e36d9c3fb22a0f5e7d7677243422ca8a368b309590ba5250dc11aa6d2ca7",
+    "runs/usr-cal-r100000-s89401-n8-stock/client/group.json": "776d3f9abd8c514a1669b1e8eb27da57886e25a55097af21a8df72d248f2366f",
+    "runs/usr-cal-r100000-s89401-n8-stock/score.json": "af26197ade39b4bf495d51b6a6d6274854d6b7980e04815fb23e24de62046258",
+    "runs/usr-cal-r200000-s89401-n8-native/client/group.json": "64da6a4b6345baa69d5c2178a9b2a56ac9ee4aafd1eff3bd515e6023be36a092",
+    "runs/usr-cal-r200000-s89401-n8-native/score.json": "99986ed195005b54a66d8953808eb0b8e6272f0fc86159b8d19bd5bfedea21d6",
+    "runs/usr-cal-r200000-s89401-n8-stock/client/group.json": "b83a4d0194dce4ebbc06c11e0034303b6e9201e18f4a480d042f2406fb48bf18",
+    "runs/usr-cal-r200000-s89401-n8-stock/score.json": "8941812e3fbe6aba41a9a83f15884a62eb9e7d8954043add39cffaed7d055e43",
+    "runs/usr-cal-r73800-s89401-n8-native/client/group.json": "aeaec4f3d753271e39aadad86fd5eab9b15f8fbc7fa738b03d56c4649844a381",
+    "runs/usr-cal-r73800-s89401-n8-native/score.json": "529ded236cf57fb86e308db5bee067fe32907177cf383f5d90ac2ba367a63b22",
+    "runs/usr-cal-r77100-s89401-n8-native/client/group.json": "8f3bba8e72dd522e52fb25e9f2bd2b0603eebbc6bf7d9d2f410aafa5e412d70d",
+    "runs/usr-cal-r77100-s89401-n8-native/score.json": "f45d00a692204261901cde225d871d8e9d5bbf810958b39e9a7bac3306f97883",
+    "runs/usr-cal-r77100-s89401-n8-stock/client/group.json": "f4f9e308e9d4d44d45df73e57af833e290d78806991cc58507d5f46be02bd3b7",
+    "runs/usr-cal-r77100-s89401-n8-stock/score.json": "b9ceab1c82b54828c80273147c1ec0fcf24e1616305bc6e01f5a85c7331543b3",
+    "runs/usr-cal-r84100-s89401-n8-native/client/group.json": "cd0b09c16d6414a713033a11179450f58a1189340dca3995cc14c3bc9bb09f00",
+    "runs/usr-cal-r84100-s89401-n8-native/score.json": "ba81f356ed8ea50f7e45fc8887813f354756a2c0dc5cc953480c3ebf406f471d",
+    "runs/usr-cal-r84100-s89401-n8-stock/client/group.json": "c6ac3f6526f2247f867b2052c25312428ba238cc506cd5a4756eb0d81526fe6d",
+    "runs/usr-cal-r84100-s89401-n8-stock/score.json": "0c69b6c4111bf511d2e4cafab6e12d6b5f952bc4837122bca753b04e8d464413",
+    "runs/usr-diagnostic-r100000-s90571/diagnostic.json": "ae72a74853fe631c6d3b3a4d781fcb3ca4a5fa87530bc6ce7e2b3433de9055be",
+    "runs/usr-diagnostic-r200000-s90571/diagnostic.json": "71a81f44457fc51f2b4e4b89145f6265573891e1954d542bb1205df625246150",
+    "runs/usr-diagnostic-r70700-s90571/diagnostic.json": "b313731c7cd303d46d380f678a515267fd0923ea53a1d6bf791708b250113881",
+    "runs/usr-diagnostic-r77100-s90571/diagnostic.json": "9c6711b42dbd08f1fc086bd6cd3e91712a889c1c72578ba67b59d9218ec837e6",
+    "runs/usr-held-r70700-s92054-n8-stock/client/group.json": "bf1e72fd26a5048707b7079d3c1d2b701efeb4c11c6e42c34fdabc61aa8e7108",
+    "runs/usr-held-r70700-s92054-n8-stock/score.json": "c833f9a0f93d26fc9e667b3ececbc2982420742b8f6ae96b6a009111199e2194",
+    "runs/usr-held-r73800-s92052-n8-native/client/group.json": "5e4432907b09936dd0d017ec2073ad86d4bd2012051a576737cdd0d8552e7137",
+    "runs/usr-held-r73800-s92052-n8-native/score.json": "625ecf918817cfecfd1403375a9a1830ee904da5f84a37357941da31237c918d",
+    "runs/usr-held-r73800-s92052-n8-stock/client/group.json": "30c58ef4acfcc229be4d58a7b3275e007681e43e963e551c608760faf304d100",
+    "runs/usr-held-r73800-s92052-n8-stock/score.json": "ecfdb21300c8a0a94df31fe6037a8fa8d759ee54f5c24823720d20f197d76faa",
+    "runs/usr-held-r73800-s92053-n8-native/client/group.json": "61195653eee643700c0db6bcec35e05be7d697587748ec8ac59b3735b8bec4f3",
+    "runs/usr-held-r73800-s92053-n8-native/score.json": "34cfd3e4e69527f0ebdf3890d96ed365fbf891b0fa11f5b0c95a1516a35bb4eb",
+    "runs/usr-held-r73800-s92053-n8-stock/client/group.json": "c4739310a28bd0495dd58bdd774b6bd923e542c5a79a6a18072fe4f7e2ee606e",
+    "runs/usr-held-r73800-s92053-n8-stock/score.json": "e38704d2fd83c6a7c70bebcfac77e79d3b6ecf1ef71d3ad0e39e65634fc1ee23",
+    "runs/usr-held-r73800-s92054-n8-native/client/group.json": "fc24bbcfef428ddaa69bfa352ade81aa3a865cd690bb6acced66c754069e1f62",
+    "runs/usr-held-r73800-s92054-n8-native/score.json": "2093d1387991ee3c25ec7e85911f37eab2207bdc5e5499e1a22e40a2bdd36ff8",
+    "runs/usr-held-r77100-s92051-n8-stock/client/group.json": "a422b77c8cf242fac37f5598ac6aa2f166278ff4edff48c7602c0c1aea66dd3f",
+    "runs/usr-held-r77100-s92051-n8-stock/score.json": "8756ff8bdaf93823b7edc32b704b5eaf7ddb5c3c1df697f5b75bd3caadafdc3e",
+    "runs/usr-held-r77100-s92052-n8-native/client/group.json": "6a22038f77f426f0f7d391095dc3eb3ab9dc0b0f8c03b97f15367f2fa7ac506f",
+    "runs/usr-held-r77100-s92052-n8-native/score.json": "02047154593bae5e36fd3814d5085cd72c6323b804ce2361b54d6b83ff26a176",
+    "runs/usr-held-r77100-s92052-n8-stock/client/group.json": "7f91cf9400ae32fb6ed237059034d2fafdc510ddf6b87b73595de1d6225281ed",
+    "runs/usr-held-r77100-s92052-n8-stock/score.json": "6897295f91e4c500dcfedb6f99e41edb3e111c0d79783e5a2d840436a2a0d641",
+    "runs/usr-held-r77100-s92053-n8-native/client/group.json": "9e669c89db4d004bcb69f62434c4b966066634a69fed06723097ec7e436f0f3f",
+    "runs/usr-held-r77100-s92053-n8-native/score.json": "df4c31443b20cfdc4e48a2b5897c5b70a1ad5bfde3eb583eacdd907df9e69655",
+    "runs/usr-held-r77100-s92053-n8-stock/client/group.json": "dcac48cfaea126501e7e1bc5fa2d04bcd2de2505630b93e0f1a762cef5a03bee",
+    "runs/usr-held-r77100-s92053-n8-stock/score.json": "ff01b04a32164b013efaffa61e748ac899ec4976582979781de72d2d7214992a",
+    "runs/usr-held-r77100-s92054-n8-native/client/group.json": "de827ca691e0cee32c1dd09c5e8938b030f5ff86b9e98b6f5336c51b844d9b30",
+    "runs/usr-held-r77100-s92054-n8-native/score.json": "be1d57de648b27f5ac44d7a3128cdaaee1e278c32a25b5a9fbab3b8cc1d13465",
+    "runs/usr-held-r77100-s92054-n8-stock/client/group.json": "439f9e21399a4cdc72612c1bbdfa7dff551911519690c53a76eaf94a3478490f",
+    "runs/usr-held-r77100-s92054-n8-stock/score.json": "7d75d73fba30dd741d3f2c52076ea63c0e1012800325f165cfb478056d715173",
+    "runs/usr-held-r77100-s92055-n8-native/client/group.json": "ca715e8ed41ce59b52eb810682011ecb3745860fc8845d676b3b1b8f990f648d",
+    "runs/usr-held-r77100-s92055-n8-native/score.json": "1713274ab481a5f3bbac5609ed9c263b15a7860a3f39de8ebe63a1d06fa8e06d",
+    "runs/usr-held-r77100-s92055-n8-stock/client/group.json": "bca6fdd709533955bc8883563cea545043c169e62121d6fffa9cf37d7cfcea9a",
+    "runs/usr-held-r77100-s92055-n8-stock/score.json": "45aa1d47847f03c8af0c07d6902c01a51dab92adddb9a0dcd7a169d2be837a8c"
+  }
+}

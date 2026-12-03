@@ -1,0 +1,41 @@
+{
+  "contract": {
+    "stock": "hw50be1",
+    "config_sha": "f3db9e194e35544475e62417249400913f7917677b1595cf2b7a20f5b6455e80",
+    "rate": 4000,
+    "seconds": 24,
+    "seeds": [
+      79401,
+      79402,
+      79403,
+      79404,
+      79405
+    ],
+    "threshold": 0.1,
+    "criterion": "all gates and paired 95% lower limits above zero MiB/s and at least 0.10 host-dedicated cores",
+    "reference": "host dedicated MiB/s per paired block",
+    "order": [
+      [
+        "host",
+        "guest"
+      ],
+      [
+        "guest",
+        "host"
+      ],
+      [
+        "host",
+        "guest"
+      ],
+      [
+        "guest",
+        "host"
+      ],
+      [
+        "host",
+        "guest"
+      ]
+    ]
+  },
+  "sealed_ns": 1796280479950183000
+}

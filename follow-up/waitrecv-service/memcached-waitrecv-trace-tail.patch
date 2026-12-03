@@ -1,0 +1,1151 @@
+diff --git a/Makefile.am b/Makefile.am
+index 22f43bc0a99e7865f5789ba471a12c3c9f685526..7be5bd755150ed29c81ea5b36c72f02965159653 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -141,6 +141,7 @@ memcached_debug_dtrace.o: $(memcached_debug_OBJECTS)
+ SUBDIRS = doc
+ DIST_DIRS = scripts
+ EXTRA_DIST = doc scripts t memcached.spec memcached_dtrace.d version.m4 README.md LICENSE.bipbuffer
++EXTRA_DIST += junction_wait_recv.h junction_wait_recv_test.h README.junction-wait-recv.md
+ EXTRA_DIST += vendor/Makefile vendor/lua/doc/* vendor/lua/Makefile vendor/lua/README
+ EXTRA_DIST += vendor/lua/src/*.c vendor/lua/src/*.h vendor/lua/src/Makefile
+ EXTRA_DIST += vendor/mcmc/LICENSE vendor/mcmc/Makefile vendor/mcmc/README.md vendor/mcmc/*.c vendor/mcmc/*.h
+diff --git a/Makefile.in b/Makefile.in
+index cdbc1d44a4fe94b8c41514a87b8b294b538ce787..c41e03d39a7ffb6c344b8654050950bab4e86b5e 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -686,7 +686,8 @@ EXTRA_DIST = doc scripts t memcached.spec memcached_dtrace.d \
+ 	vendor/lua/doc/* vendor/lua/Makefile vendor/lua/README \
+ 	vendor/lua/src/*.c vendor/lua/src/*.h vendor/lua/src/Makefile \
+ 	vendor/mcmc/LICENSE vendor/mcmc/Makefile vendor/mcmc/README.md \
+-	vendor/mcmc/*.c vendor/mcmc/*.h
++	vendor/mcmc/*.c vendor/mcmc/*.h \
++	junction_wait_recv.h junction_wait_recv_test.h README.junction-wait-recv.md
+ MOSTLYCLEANFILES = *.gcov *.gcno *.gcda *.tcov
+ all: $(BUILT_SOURCES) config.h
+ 	$(MAKE) $(AM_MAKEFLAGS) all-recursive
+diff --git a/README.junction-wait-recv.md b/README.junction-wait-recv.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..d8184ae5c1a04a9ee41c9152b6d2d7973373a50e
+--- /dev/null
++++ b/README.junction-wait-recv.md
+@@ -0,0 +1,72 @@
++# Memcached 1.6.24 on Junction copied wait_recv
++
++Build from the patched release with the normal `./configure && make`.
++For the experiment, run that same executable through the same patched
++Linux x86-64 Junction runtime. Use the same Memcached arguments on both runs.
++The example uses one worker and port 11211. Add identical bind and user options
++as needed.
++
++```sh
++# Ordinary libevent
++MEMCACHED_JUNCTION_WAIT_RECV=0 ./memcached -t 1 -B ascii -U 0 -W -X -p 11211
++
++# Copied wait_recv
++MEMCACHED_JUNCTION_WAIT_RECV=1 ./memcached -t 1 -B ascii -U 0 -W -X -p 11211
++```
++
++Unset or `0` selects ordinary libevent. Launch the production opt-in executable
++inside a Junction build implementing the supplied private ABI. The gateway in
++the header is a Junction process address. Calling it on bare Linux is invalid.
++
++The opt-in requires exactly one worker (`-t 1`). This serializes connection
++cleanup and reinitialization when a file descriptor is reused. Use cleartext
++TCP, ASCII protocol, and `-W -X` to disable commands that can hand connections
++to background threads. TLS, authentication, UDP, Unix sockets, proxy mode,
++external storage, the idle-connection kicker and syscall filtering are excluded.
++Socksets, registration, staged input and connection close are worker-owned.
++A failed native add or runtime ABI failure exits with an error. A TCP readiness
++error before registration closes that client and is counted separately.
++
++Each connection adds a fixed 16 KiB staging slot plus metadata and a copy
++into Memcached's normal read destinations. The worker services at most eight
++local continuations and up to eight native results per iteration. Native
++waits use a maximum 50 microsecond timeout, or zero while local work is queued.
++A nonblocking libevent iteration services control, timers and writes between
++native batches. With no native registrations or runnable continuations the
++worker blocks in libevent. Keep these integration costs in the treatment.
++
++Send SIGUSR1 to the Memcached process for graceful stop and capture its stderr
++in a file. Each worker reports successful returns by **positive distinct
++sockets** (histogram bins 0 through 8), cap hits (eight result slots, including
++terminal records), bytes, timeouts, empty polls, interrupts, socket EOF/errors,
++TCP handshake errors and libevent/control activity. Terminal-only returns and
++empty successful returns both increment bin zero. Interrupts do not increment
++the histogram. These are native receive counts. The client must separately
++parse and validate responses to establish completed operations.
++
++For diagnostic runs only, set `MEMCACHED_JUNCTION_WAIT_RECV_TRACE` to a record
++limit of 1 through 65536 per worker. The worker dumps the retained prefix at
++shutdown and counts dropped records. Sequence numbers count native waits per
++worker. Each result records the peer address and client port, the cookie
++(generation in the high 32 bits, fd in the low 32 bits), signed result and
++cumulative bytes for that connection generation. Match the peer and session to
++the client's valid transmitted byte stream. For a positive result, every GET
++final LF or SET final value CRLF ending in
++`(stream_end - result, stream_end]` completes a frame on that worker/wait.
++Group frame counts by worker and wait sequence and retain zero-frame results.
++If records were dropped, omit the final traced wait from per-return
++analysis because its batch may be incomplete. The performance setting leaves
++tracing unset or zero. It performs no trace allocation, peer lookup for
++tracing, per-result offset accounting, or trace output.
++
++## Linux functional test build
++
++In a separate build tree, use
++`CPPFLAGS=-DMEMCACHED_JUNCTION_WAIT_RECV_TEST ./configure && make`. This
++explicit compile-time interposition uses Linux epoll and nonblocking recv for
++the copied ABI calls. It supports the application's owner and buffer lifetime,
++batch cap, byte budget, deadline and terminal-record handling, and avoids the
++Junction gateway. Use both modes to exercise parsed GET/SET responses, partial
++commands and values, pipelining, backpressure, fd reuse, data followed by FIN,
++resets and graceful stop. The test build is for functional validation on Linux
++only. Use the real Junction build for any performance measurements.
+diff --git a/junction_wait_recv.h b/junction_wait_recv.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..5cbf0fe7c5a13e54c5a3f5dc3aeb5b42274cfbf9
+--- /dev/null
++++ b/junction_wait_recv.h
+@@ -0,0 +1,98 @@
++// wait_recv.h - experimental copied-buffer native Junction interface.
++#pragma once
++
++#include <stddef.h>
++#include <stdint.h>
++
++// Private prototype ABI, not Linux system-call numbers. These must agree with
++// the Junction binary loading the application. There is no Linux fallback or
++// runtime discovery: calling the native functions outside Junction is invalid.
++enum {
++  JUNCTION_WAIT_RECV_CREATE = 0,
++  JUNCTION_WAIT_RECV_ADD = 1,
++  JUNCTION_WAIT_RECV_REMOVE = 2,
++  JUNCTION_WAIT_RECV_WAIT = 3,
++  JUNCTION_WAIT_RECV_MAX_RESULTS = 8,
++  JUNCTION_WAIT_RECV_DISPATCH_SLOT = 511,
++  JUNCTION_WAIT_RECV_GATEWAY_SLOT = 453
++};
++
++struct junction_wait_recv_result {
++  uint64_t user_data;
++  // Positive: copied bytes. Zero: EOF. Negative: Linux errno for this socket.
++  int64_t result;
++};
++
++// All calls on a set, including closing it, belong to its creating thread.
++// Buffers remain valid and unchanged in address/capacity until removal. Remove
++// a socket before closing it. A socket has one reader; concurrent recv is not
++// supported. Returned data is owned by the caller and needs no release call.
++//
++// Each call returns a nonnegative value on success or a negative Linux errno;
++// errno is not modified. create returns a set fd (destroy with ordinary close),
++// add/remove return zero, and wait returns the number of result records.
++// timeout_us: -1 means infinite, 0 means poll, positive means a relative timeout.
++// wait never waits to fill a batch and returns at most one record per socket.
++// EOF/errors are reported once; the registration is then silent until removed.
++// Buffers for different registrations must not overlap, and the output record
++// array must not overlap any receive buffer. Do not access buffers during wait.
++// Register only connected TCP sockets. Fork/exec/snapshot and cross-thread
++// close/reconfiguration of an active set are outside this prototype's contract.
++
++#if defined(__linux__) && defined(__x86_64__)
++
++#if defined(__cplusplus)
++static_assert(sizeof(long) == 8 && sizeof(void *) == 8);
++static_assert(sizeof(struct junction_wait_recv_result) == 16);
++#else
++_Static_assert(sizeof(long) == 8 && sizeof(void *) == 8, "LP64 ABI required");
++_Static_assert(sizeof(struct junction_wait_recv_result) == 16,
++               "wait_recv result ABI must be 16 bytes");
++#endif
++
++static inline long junction_wait_recv_call(long op, long a1, long a2, long a3,
++                                           long a4, long a5) {
++  // Reuse the existing context gateway: it saves the entry frame, marks the
++  // thread in-kernel and handles signals on return. Junction rewires slot 453
++  // to its stack-switching entry when that mode is enabled.
++  typedef long (*entry_fn)(long, long, long, long, long, long, long);
++  const entry_fn *table = (const entry_fn *)(uintptr_t)0x200000UL;
++  return table[JUNCTION_WAIT_RECV_GATEWAY_SLOT](
++      op, a1, a2, a3, a4, a5, JUNCTION_WAIT_RECV_DISPATCH_SLOT);
++}
++
++static inline long junction_wait_recv_create(size_t byte_budget) {
++  return junction_wait_recv_call(JUNCTION_WAIT_RECV_CREATE, (long)byte_budget,
++                                  0, 0, 0, 0);
++}
++
++static inline long junction_wait_recv_add(int setfd, int sockfd, void *buffer,
++                                          size_t capacity,
++                                          uint64_t user_data) {
++  return junction_wait_recv_call(JUNCTION_WAIT_RECV_ADD, setfd, sockfd,
++                                  (long)(uintptr_t)buffer, (long)capacity,
++                                  (long)user_data);
++}
++
++static inline long junction_wait_recv_remove(int setfd, int sockfd) {
++  return junction_wait_recv_call(JUNCTION_WAIT_RECV_REMOVE, setfd, sockfd, 0,
++                                  0, 0);
++}
++
++static inline long junction_wait_recv(int setfd,
++                                      struct junction_wait_recv_result *results,
++                                      size_t max_results, int64_t timeout_us) {
++  return junction_wait_recv_call(JUNCTION_WAIT_RECV_WAIT, setfd,
++                                  (long)(uintptr_t)results, (long)max_results,
++                                  (long)timeout_us, 0);
++}
++
++#endif  // Linux x86_64 native calls; the result ABI is portable.
++
++#if defined(__cplusplus)
++// LibOS backend reached only after the context gateway. Applications should use
++// the inline interface above rather than linking this backend directly.
++extern "C" int64_t junction_wait_recv_dispatch(int64_t op, int64_t a1,
++                                              int64_t a2, int64_t a3,
++                                              int64_t a4, int64_t a5);
++#endif
+diff --git a/junction_wait_recv_test.h b/junction_wait_recv_test.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..43bb72f1010d619bc79e2583529a6d9eb579e283
+--- /dev/null
++++ b/junction_wait_recv_test.h
+@@ -0,0 +1,134 @@
++/* Test-only Linux interposition for the copied ABI used by Memcached.
++ * Included by memcached.c after the byte-identical production header. */
++#pragma once
++
++#include <poll.h>
++#include <sys/epoll.h>
++
++struct junction_recv_test_socket {
++    struct junction_recv_test_socket *next;
++    void *buffer;
++    size_t capacity;
++    uint64_t cookie;
++    int fd;
++    bool terminal;
++};
++
++static __thread struct junction_recv_test_socket *junction_recv_test_sockets;
++static __thread size_t junction_recv_test_budget;
++
++static long junction_recv_test_create(size_t budget) {
++    int fd = epoll_create1(EPOLL_CLOEXEC);
++    if (fd < 0)
++        return -errno;
++    junction_recv_test_budget = budget;
++    return fd;
++}
++
++static long junction_recv_test_add(int setfd, int fd, void *buffer,
++        size_t capacity, uint64_t cookie) {
++    struct junction_recv_test_socket *socket = calloc(1, sizeof(*socket));
++    if (socket == NULL)
++        return -ENOMEM;
++    socket->buffer = buffer;
++    socket->capacity = capacity < junction_recv_test_budget ? capacity : junction_recv_test_budget;
++    socket->cookie = cookie;
++    socket->fd = fd;
++    struct epoll_event event = {.events = EPOLLIN | EPOLLRDHUP, .data.ptr = socket};
++    if (epoll_ctl(setfd, EPOLL_CTL_ADD, fd, &event) != 0) {
++        int error = errno;
++        free(socket);
++        return -error;
++    }
++    socket->next = junction_recv_test_sockets;
++    junction_recv_test_sockets = socket;
++    return 0;
++}
++
++static long junction_recv_test_remove(int setfd, int fd) {
++    struct junction_recv_test_socket **link = &junction_recv_test_sockets;
++    while (*link != NULL && (*link)->fd != fd)
++        link = &(*link)->next;
++    struct junction_recv_test_socket *socket = *link;
++    if (socket == NULL)
++        return -ENOENT;
++    if (!socket->terminal && epoll_ctl(setfd, EPOLL_CTL_DEL, fd, NULL) != 0)
++        return -errno;
++    *link = socket->next;
++    free(socket);
++    return 0;
++}
++
++static int64_t junction_recv_test_now(void) {
++    struct timespec ts;
++    if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0)
++        return -errno;
++    return (int64_t) ts.tv_sec * 1000000000 + ts.tv_nsec;
++}
++
++static long junction_recv_test_wait(int setfd, struct junction_wait_recv_result *results,
++        size_t max_results, int64_t timeout_us) {
++    int64_t deadline = 0;
++    if (timeout_us > 0) {
++        int64_t now = junction_recv_test_now();
++        if (now < 0)
++            return (long) now;
++        deadline = now + timeout_us * 1000;
++    }
++    for (;;) {
++        struct epoll_event events[JUNCTION_WAIT_RECV_MAX_RESULTS];
++        int count = epoll_wait(setfd, events, (int) max_results, 0);
++        if (count < 0)
++            return -errno;
++        long delivered = 0;
++        for (int i = 0; i < count; i++) {
++            struct junction_recv_test_socket *socket = events[i].data.ptr;
++            ssize_t received = recv(socket->fd, socket->buffer, socket->capacity, MSG_DONTWAIT);
++            if (received < 0) {
++                int error = errno;
++                if (error == EAGAIN || error == EWOULDBLOCK)
++                    continue;
++                if (error == EINTR)
++                    return delivered ? delivered : -EINTR;
++                received = -error;
++            }
++            if (received <= 0) {
++                /* Keep the entry for explicit remove, but silence it now. */
++                if (epoll_ctl(setfd, EPOLL_CTL_DEL, socket->fd, NULL) != 0)
++                    return -errno;
++                socket->terminal = true;
++            }
++            results[delivered].user_data = socket->cookie;
++            results[delivered++].result = received;
++        }
++        if (delivered || timeout_us == 0)
++            return delivered;
++
++        struct timespec remaining;
++        if (timeout_us > 0) {
++            int64_t now = junction_recv_test_now();
++            if (now < 0)
++                return (long) now;
++            int64_t ns = deadline - now;
++            if (ns <= 0)
++                return 0;
++            remaining.tv_sec = (time_t) (ns / 1000000000);
++            remaining.tv_nsec = (long) (ns % 1000000000);
++        }
++        struct pollfd ready = {.fd = setfd, .events = POLLIN};
++        int status = ppoll(&ready, 1, timeout_us > 0 ? &remaining : NULL, NULL);
++        if (status <= 0)
++            return status == 0 ? 0 : -errno;
++    }
++}
++
++static int junction_recv_test_close(int setfd) {
++    assert(junction_recv_test_sockets == NULL);
++    return close(setfd);
++}
++
++#define junction_wait_recv_create junction_recv_test_create
++#define junction_wait_recv_add junction_recv_test_add
++#define junction_wait_recv_remove junction_recv_test_remove
++#define junction_wait_recv(...) junction_recv_test_wait(__VA_ARGS__)
++#define junction_wait_recv_close junction_recv_test_close
+diff --git a/memcached.c b/memcached.c
+index 42a9273a88794254b67354d7e15e7d97990135e9..e041e340026536c2f5cd6be6cb38562e25307e98 100644
+--- a/memcached.c
++++ b/memcached.c
+@@ -46,6 +46,19 @@
+ #include <sysexits.h>
+ #include <stddef.h>
+ 
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++#include <inttypes.h>
++#include "junction_wait_recv.h"
++#ifdef MEMCACHED_JUNCTION_WAIT_RECV_TEST
++#include "junction_wait_recv_test.h"
++#define JUNCTION_RECV_BACKEND "linux-test"
++#else
++#define junction_wait_recv_close close
++#define JUNCTION_RECV_BACKEND "junction"
++#endif
++static size_t junction_recv_trace_limit;
++#endif
++
+ #ifdef HAVE_GETOPT_LONG
+ #include <getopt.h>
+ #endif
+@@ -98,6 +111,11 @@ static void event_handler(const evutil_socket_t fd, const short which, void *arg
+ static void conn_close(conn *c);
+ static void conn_init(void);
+ static bool update_event(conn *c, const int new_flags);
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++static void junction_recv_update_event(conn *c, short flags);
++static void junction_recv_detach(conn *c);
++static void junction_recv_handle_event(conn *c, short which);
++#endif
+ static void complete_nread(conn *c);
+ 
+ static void conn_free(conn *c);
+@@ -923,6 +941,10 @@ static void conn_close(conn *c) {
+ 
+     /* delete the event, the socket and the conn */
+     event_del(&c->event);
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++    if (c->junction_recv != NULL)
++        junction_recv_detach(c);
++#endif
+ 
+     if (settings.verbose > 1)
+         fprintf(stderr, "<%d connection closed.\n", c->sfd);
+@@ -2542,6 +2564,12 @@ static enum try_read_result try_read_network(conn *c) {
+ 
+ static bool update_event(conn *c, const int new_flags) {
+     assert(c != NULL);
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++    if (c->junction_recv != NULL) {
++        junction_recv_update_event(c, new_flags);
++        return true;
++    }
++#endif
+ 
+     struct event_base *base = c->event.ev_base;
+     if (c->ev_flags == new_flags)
+@@ -3201,6 +3229,13 @@ static void drive_machine(conn *c) {
+                 pthread_mutex_lock(&c->thread->stats.mutex);
+                 c->thread->stats.conn_yields++;
+                 pthread_mutex_unlock(&c->thread->stats.mutex);
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++                if (c->junction_recv != NULL) {
++                    /* Schedule buffered work locally. Read interest also
++                     * clears any write event left after a completed send. */
++                    junction_recv_update_event(c, EV_READ | EV_PERSIST);
++                } else
++#endif
+                 if (c->rbytes > 0) {
+                     /* We have already read in data into the input buffer,
+                        so libevent will most likely not signal read events
+@@ -3458,12 +3493,546 @@ void event_handler(const evutil_socket_t fd, const short which, void *arg) {
+         return;
+     }
+ 
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++    if (c->junction_recv != NULL) {
++        junction_recv_handle_event(c, which);
++        return;
++    }
++#endif
+     drive_machine(c);
+ 
+     /* wait for next event */
+     return;
+ }
+ 
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++#define JUNCTION_RECV_BYTES 16384
++#define JUNCTION_RECV_TIMEOUT_US 50
++
++struct junction_recv_trace {
++    uint64_t wait;
++    uint64_t cookie;
++    uint64_t stream_end;
++    int64_t result;
++    struct sockaddr_storage peer;
++    socklen_t peer_len;
++};
++
++struct junction_recv_trace_peer {
++    uint64_t stream_end;
++    struct sockaddr_storage peer;
++    socklen_t peer_len;
++};
++
++struct junction_recv_conn {
++    TAILQ_ENTRY(junction_recv_conn) owned_link;
++    TAILQ_ENTRY(junction_recv_conn) ready_link;
++    conn *c;
++    uint64_t cookie;
++    size_t offset;
++    size_t end;
++    int64_t terminal;
++    short installed_flags;
++    bool connecting;
++    bool registered;
++    bool queued;
++    bool terminal_seen;
++    bool terminal_pending;
++    char bytes[JUNCTION_RECV_BYTES];
++    struct junction_recv_trace_peer trace_peer[]; /* one entry in trace mode */
++};
++
++TAILQ_HEAD(junction_recv_list, junction_recv_conn);
++
++struct junction_recv_worker {
++    struct junction_recv_list owned; /* includes connecting and suspended fds */
++    struct junction_recv_list ready;
++    unsigned int ready_count;
++    unsigned int registered;
++    uint32_t generation;
++    int setfd;
++    bool stopping;
++
++    uint64_t waits;
++    uint64_t sockets[JUNCTION_WAIT_RECV_MAX_RESULTS + 1];
++    uint64_t cap_hits;
++    uint64_t bytes;
++    uint64_t timeouts;
++    uint64_t empty_polls;
++    uint64_t interrupts;
++    uint64_t eof;
++    uint64_t errors;
++    uint64_t handshake_errors;
++    uint64_t control_polls;
++    uint64_t control_blocks;
++    uint64_t control_notifications;
++
++    struct junction_recv_trace *trace;
++    size_t trace_count;
++    uint64_t trace_dropped;
++};
++
++static void junction_recv_fatal(const char *operation, int fd, long status) {
++    fprintf(stderr, "junction_wait_recv: %s failed (fd=%d, status=%ld)\n",
++            operation, fd, status);
++    exit(EXIT_FAILURE);
++}
++
++/* c->ev_flags is logical interest. Only a pending handshake or a stock
++ * write wait is installed on the socket in libevent. */
++static bool junction_recv_install(conn *c, short flags) {
++    struct junction_recv_conn *stage = c->junction_recv;
++    if (flags == stage->installed_flags)
++        return true;
++    if (stage->installed_flags && event_del(&c->event) == -1)
++        return false;
++    stage->installed_flags = 0;
++    if (flags) {
++        event_set(&c->event, c->sfd, flags, event_handler, c);
++        if (event_base_set(c->thread->base, &c->event) == -1 ||
++                event_add(&c->event, NULL) == -1)
++            return false;
++        stage->installed_flags = flags;
++    }
++    return true;
++}
++
++static void junction_recv_update_event(conn *c, short flags) {
++    short installed = flags & (EV_WRITE | EV_PERSIST);
++    if (!(installed & EV_WRITE))
++        installed = 0;
++    if (!junction_recv_install(c, installed))
++        junction_recv_fatal("update socket event", c->sfd, -1);
++    c->ev_flags = flags;
++}
++
++static void junction_recv_suspend(struct junction_recv_worker *worker,
++        struct junction_recv_conn *stage) {
++    if (!stage->registered)
++        return;
++    long status = junction_wait_recv_remove(worker->setfd, stage->c->sfd);
++    if (status != 0)
++        junction_recv_fatal("remove", stage->c->sfd, status);
++    worker->registered--;
++    stage->registered = false;
++}
++
++static void junction_recv_arm(struct junction_recv_worker *worker,
++        struct junction_recv_conn *stage) {
++    if (stage->registered)
++        return;
++    int fd = stage->c->sfd;
++    long status = junction_wait_recv_add(worker->setfd, fd, stage->bytes,
++            sizeof(stage->bytes), stage->cookie);
++    if (status != 0) {
++        stage->c->close_reason = ERROR_CLOSE;
++        conn_close(stage->c);
++        junction_recv_fatal("add", fd, status);
++    }
++    worker->registered++;
++    stage->registered = true;
++}
++
++static void junction_recv_unqueue(struct junction_recv_worker *worker,
++        struct junction_recv_conn *stage) {
++    if (stage->queued) {
++        TAILQ_REMOVE(&worker->ready, stage, ready_link);
++        worker->ready_count--;
++        stage->queued = false;
++    }
++}
++
++static void junction_recv_detach(conn *c) {
++    struct junction_recv_conn *stage = c->junction_recv;
++    struct junction_recv_worker *worker = c->thread->junction_recv;
++    junction_recv_suspend(worker, stage);
++    junction_recv_unqueue(worker, stage);
++    TAILQ_REMOVE(&worker->owned, stage, owned_link);
++    c->junction_recv = NULL;
++    c->read = tcp_read;
++    free(stage);
++}
++
++static ssize_t junction_recv_read(conn *c, void *buf, size_t count) {
++    struct junction_recv_conn *stage = c->junction_recv;
++    if (count == 0)
++        return 0;
++    if (stage->offset < stage->end) {
++        size_t available = stage->end - stage->offset;
++        if (count > available)
++            count = available;
++        memcpy(buf, stage->bytes + stage->offset, count);
++        stage->offset += count;
++        return (ssize_t) count;
++    }
++    if (stage->terminal_pending) {
++        stage->terminal_pending = false;
++        if (stage->terminal == 0)
++            return 0;
++        errno = (int) -stage->terminal;
++        return -1;
++    }
++    errno = EAGAIN;
++    return -1;
++}
++
++void junction_recv_accept(conn *c) {
++    struct junction_recv_worker *worker = c->thread->junction_recv;
++    if (c->transport != tcp_transport || c->protocol != ascii_prot ||
++            c->state != conn_new_cmd || c->read != tcp_read ||
++            c->junction_recv != NULL)
++        junction_recv_fatal("unsupported accepted connection", c->sfd, -1);
++    if (worker->generation == UINT32_MAX)
++        junction_recv_fatal("connection generation exhausted", c->sfd, -1);
++
++    size_t size = sizeof(struct junction_recv_conn);
++    if (worker->trace != NULL)
++        size += sizeof(struct junction_recv_trace_peer);
++    struct junction_recv_conn *stage = calloc(1, size);
++    if (stage == NULL) {
++        c->close_reason = ERROR_CLOSE;
++        conn_close(c);
++        junction_recv_fatal("allocate stage", c->sfd, -ENOMEM);
++    }
++    stage->c = c;
++    stage->cookie = ((uint64_t) ++worker->generation << 32) | (uint32_t) c->sfd;
++    stage->connecting = true;
++    stage->installed_flags = c->ev_flags;
++    c->junction_recv = stage;
++    TAILQ_INSERT_TAIL(&worker->owned, stage, owned_link);
++
++    /* Caladan can accept before the final ACK. Await writability and check
++     * SO_ERROR on the owner before registering or calling the state machine. */
++    if (!junction_recv_install(c, EV_WRITE | EV_PERSIST))
++        junction_recv_fatal("install handshake event", c->sfd, -1);
++}
++
++static void junction_recv_drive(conn *c, short which);
++
++static void junction_recv_connected(conn *c) {
++    int error = 0;
++    socklen_t len = sizeof(error);
++    int status = getsockopt(c->sfd, SOL_SOCKET, SO_ERROR, &error, &len);
++    if (status == -1 && errno == EINTR)
++        return;
++    struct junction_recv_conn *stage = c->junction_recv;
++    struct junction_recv_worker *worker = c->thread->junction_recv;
++    if (status != 0 || len != sizeof(error))
++        junction_recv_fatal("inspect TCP handshake", c->sfd, status ? -errno : -EINVAL);
++    if (error != 0) {
++        worker->handshake_errors++;
++        fprintf(stderr, "junction_wait_recv: TCP handshake/readiness error (fd=%d, error=%d)\n",
++                c->sfd, error);
++        c->close_reason = ERROR_CLOSE;
++        conn_close(c);
++        return;
++    }
++    if (worker->trace != NULL) {
++        struct junction_recv_trace_peer *peer = stage->trace_peer;
++        peer->peer_len = sizeof(peer->peer);
++        if (getpeername(c->sfd, (struct sockaddr *) &peer->peer, &peer->peer_len) != 0)
++            junction_recv_fatal("identify trace peer", c->sfd, -errno);
++    }
++    if (!junction_recv_install(c, 0))
++        junction_recv_fatal("remove handshake event", c->sfd, -1);
++    stage->connecting = false;
++    c->read = junction_recv_read;
++    /* Do the initial conn_new_cmd -> conn_waiting -> conn_read stock turn
++     * before taking the first native result. */
++    junction_recv_drive(c, EV_WRITE);
++}
++
++static bool junction_recv_pending(const struct junction_recv_conn *stage) {
++    return stage->offset < stage->end || stage->terminal_pending;
++}
++
++/* Reconcile once after a whole stock drive. A normal GET that consumes the
++ * whole stage and returns to read interest keeps its existing registration. */
++static void junction_recv_drive(conn *c, short which) {
++    struct junction_recv_worker *worker = c->thread->junction_recv;
++    junction_recv_unqueue(worker, c->junction_recv);
++    c->which = which;
++    drive_machine(c);
++    struct junction_recv_conn *stage = c->junction_recv;
++    if (stage == NULL)
++        return; /* conn_close removed all references to this generation */
++    if (c->state == conn_watch || c->io_queues_submitted != 0)
++        junction_recv_fatal("connection moved off its worker", c->sfd, -1);
++
++    bool wants_read = (c->ev_flags & EV_READ) != 0;
++    bool pending = junction_recv_pending(stage);
++    /* Only a fairness yield leaves conn_new_cmd with runnable stock bytes.
++     * conn_read may retain an incomplete line, which needs fresh input. */
++    bool runnable = wants_read &&
++        (pending || (c->state == conn_new_cmd && c->rbytes > 0));
++    if (runnable) {
++        TAILQ_INSERT_TAIL(&worker->ready, stage, ready_link);
++        worker->ready_count++;
++        stage->queued = true;
++    }
++    if (runnable || !wants_read || stage->terminal_seen)
++        junction_recv_suspend(worker, stage);
++    else
++        junction_recv_arm(worker, stage);
++}
++
++static void junction_recv_handle_event(conn *c, short which) {
++    if (!(which & EV_WRITE) || (which & EV_READ))
++        junction_recv_fatal("unexpected libevent socket readiness", c->sfd, which);
++    if (c->junction_recv->connecting)
++        junction_recv_connected(c);
++    else
++        junction_recv_drive(c, which);
++}
++
++static void junction_recv_save_trace(struct junction_recv_worker *worker,
++        struct junction_recv_conn *stage, int64_t result) {
++    struct junction_recv_trace_peer *peer = stage->trace_peer;
++    if (result > 0)
++        peer->stream_end += (uint64_t) result;
++    size_t index;
++    if (worker->trace_count == junction_recv_trace_limit) {
++        index = worker->trace_dropped++ % junction_recv_trace_limit;
++    } else {
++        index = worker->trace_count++;
++    }
++    struct junction_recv_trace *record = &worker->trace[index];
++    record->wait = worker->waits;
++    record->cookie = stage->cookie;
++    record->stream_end = peer->stream_end;
++    record->result = result;
++    record->peer = peer->peer;
++    record->peer_len = peer->peer_len;
++}
++
++static void junction_recv_batch(LIBEVENT_THREAD *me, int64_t timeout) {
++    struct junction_recv_worker *worker = me->junction_recv;
++    struct junction_wait_recv_result results[JUNCTION_WAIT_RECV_MAX_RESULTS];
++    conn *batch[JUNCTION_WAIT_RECV_MAX_RESULTS];
++    unsigned int positive = 0;
++    worker->waits++;
++    long count = junction_wait_recv(worker->setfd, results,
++            JUNCTION_WAIT_RECV_MAX_RESULTS, timeout);
++    if (count == -EINTR) {
++        worker->interrupts++;
++        return;
++    }
++    if (count < 0 || count > JUNCTION_WAIT_RECV_MAX_RESULTS)
++        junction_recv_fatal("wait", worker->setfd, count);
++    if (count == 0) {
++        if (timeout > 0)
++            worker->timeouts++;
++        else
++            worker->empty_polls++;
++    }
++    if (count == JUNCTION_WAIT_RECV_MAX_RESULTS)
++        worker->cap_hits++;
++
++    /* The syscall has written the bytes into stable slots. Commit every
++     * result before driving any connection or invoking another syscall. */
++    for (long i = 0; i < count; i++) {
++        uint64_t cookie = results[i].user_data;
++        uint32_t fd = (uint32_t) cookie;
++        conn *c = fd < (uint32_t) max_fds ? conns[fd] : NULL;
++        if (c == NULL || c->thread != me || c->junction_recv == NULL ||
++                c->junction_recv->cookie != cookie)
++            junction_recv_fatal("stale or foreign result", worker->setfd, -1);
++        struct junction_recv_conn *stage = c->junction_recv;
++        int64_t result = results[i].result;
++        if (!stage->registered || stage->queued || stage->terminal_seen ||
++                junction_recv_pending(stage) || result > JUNCTION_RECV_BYTES ||
++                result < -4095 || result == -EAGAIN)
++            junction_recv_fatal("invalid or duplicate result", c->sfd, (long) result);
++        stage->offset = 0;
++        stage->end = 0;
++        if (result > 0) {
++            stage->end = (size_t) result;
++            worker->bytes += (uint64_t) result;
++            positive++;
++        } else {
++            stage->terminal = result;
++            stage->terminal_seen = true;
++            stage->terminal_pending = true;
++            if (result == 0)
++                worker->eof++;
++            else
++                worker->errors++;
++        }
++        batch[i] = c;
++    }
++    worker->sockets[positive]++;
++    if (worker->trace != NULL) {
++        for (long i = 0; i < count; i++)
++            junction_recv_save_trace(worker, batch[i]->junction_recv, results[i].result);
++    }
++    for (long i = 0; i < count; i++)
++        junction_recv_drive(batch[i], EV_READ);
++}
++
++void junction_recv_worker_init(LIBEVENT_THREAD *me) {
++    struct junction_recv_worker *worker = calloc(1, sizeof(*worker));
++    if (worker == NULL)
++        junction_recv_fatal("allocate worker state", -1, -ENOMEM);
++    if (junction_recv_trace_limit) {
++        worker->trace = calloc(junction_recv_trace_limit, sizeof(*worker->trace));
++        if (worker->trace == NULL)
++            junction_recv_fatal("allocate trace records", -1, -ENOMEM);
++    }
++    TAILQ_INIT(&worker->owned);
++    TAILQ_INIT(&worker->ready);
++    long setfd = junction_wait_recv_create(JUNCTION_RECV_BYTES);
++    if (setfd < 0 || setfd > INT_MAX)
++        junction_recv_fatal("create", -1, setfd);
++    worker->setfd = (int) setfd;
++    me->junction_recv = worker;
++}
++
++void junction_recv_worker_loop(LIBEVENT_THREAD *me) {
++    struct junction_recv_worker *worker = me->junction_recv;
++    while (!worker->stopping) {
++        if (!worker->registered && !worker->ready_count) {
++            worker->control_blocks++;
++            if (event_base_loop(me->base, EVLOOP_ONCE) != 0)
++                junction_recv_fatal("block for libevent", worker->setfd, -1);
++            continue;
++        }
++
++        unsigned int turns = worker->ready_count;
++        if (turns > JUNCTION_WAIT_RECV_MAX_RESULTS)
++            turns = JUNCTION_WAIT_RECV_MAX_RESULTS;
++        for (unsigned int i = 0; i < turns; i++)
++            junction_recv_drive(TAILQ_FIRST(&worker->ready)->c, EV_READ);
++
++        if (worker->registered) {
++            int64_t timeout = worker->ready_count ? 0 : JUNCTION_RECV_TIMEOUT_US;
++            junction_recv_batch(me, timeout);
++        }
++
++        worker->control_polls++;
++        if (event_base_loop(me->base, EVLOOP_ONCE | EVLOOP_NONBLOCK) != 0)
++            junction_recv_fatal("poll libevent", worker->setfd, -1);
++    }
++
++    /* stop_threads waits on the worker barrier before its generic close pass.
++     * Retire our entire owner list, including suspended and connecting fds. */
++    while (!TAILQ_EMPTY(&worker->owned)) {
++        conn *c = TAILQ_FIRST(&worker->owned)->c;
++        c->close_reason = SHUTDOWN_CLOSE;
++        conn_close(c);
++    }
++    int status = junction_wait_recv_close(worker->setfd);
++    if (status != 0)
++        junction_recv_fatal("close set", worker->setfd, -errno);
++}
++
++void junction_recv_control_notify(LIBEVENT_THREAD *me) {
++    me->junction_recv->control_notifications++;
++}
++
++void junction_recv_worker_stop(LIBEVENT_THREAD *me) {
++    me->junction_recv->stopping = true;
++    event_base_loopbreak(me->base);
++}
++
++void junction_recv_worker_report(LIBEVENT_THREAD *me) {
++    struct junction_recv_worker *worker = me->junction_recv;
++    flockfile(stderr);
++    fprintf(stderr, "junction_wait_recv stats backend=" JUNCTION_RECV_BACKEND
++            " worker=%d waits=%" PRIu64
++            " cap_hits=%" PRIu64 " bytes=%" PRIu64 " timeouts=%" PRIu64
++            " empty_polls=%" PRIu64 " interrupts=%" PRIu64 " eof=%" PRIu64
++            " errors=%" PRIu64 " handshake_errors=%" PRIu64
++            " control_polls=%" PRIu64 " control_blocks=%" PRIu64
++            " control_notifications=%" PRIu64 " trace_records=%zu"
++            " trace_dropped=%" PRIu64 " positive_sockets_0_to_8=",
++            me->thread_baseid, worker->waits, worker->cap_hits, worker->bytes,
++            worker->timeouts, worker->empty_polls, worker->interrupts, worker->eof,
++            worker->errors, worker->handshake_errors, worker->control_polls,
++            worker->control_blocks, worker->control_notifications, worker->trace_count,
++            worker->trace_dropped);
++    for (size_t i = 0; i <= JUNCTION_WAIT_RECV_MAX_RESULTS; i++)
++        fprintf(stderr, "%s%" PRIu64, i == 0 ? "" : ",", worker->sockets[i]);
++    fputc('\n', stderr);
++    funlockfile(stderr);
++
++    for (size_t i = 0; i < worker->trace_count; i++) {
++        size_t first = worker->trace_dropped % worker->trace_count;
++        struct junction_recv_trace *record = &worker->trace[(first + i) % worker->trace_count];
++        char host[NI_MAXHOST], port[NI_MAXSERV];
++        if (getnameinfo((struct sockaddr *) &record->peer, record->peer_len,
++                    host, sizeof(host), port, sizeof(port),
++                    NI_NUMERICHOST | NI_NUMERICSERV) != 0)
++            junction_recv_fatal("format trace peer", -1, -1);
++        fprintf(stderr, "junction_wait_recv trace worker=%d wait=%" PRIu64
++                " cookie=%" PRIu64 " peer=%s peer_port=%s result=%" PRId64
++                " stream_end=%" PRIu64 "\n", me->thread_baseid, record->wait,
++                record->cookie, host, port, record->result, record->stream_end);
++    }
++    free(worker->trace);
++    free(worker);
++    me->junction_recv = NULL;
++}
++#endif
++
++/* Check configuration before workers enter the private Junction gateway. */
++static void junction_recv_configure(bool protocol_specified) {
++    const char *enabled = getenv("MEMCACHED_JUNCTION_WAIT_RECV");
++    const char *trace = getenv("MEMCACHED_JUNCTION_WAIT_RECV_TRACE");
++    if (enabled != NULL && strcmp(enabled, "0") != 0 && strcmp(enabled, "1") != 0) {
++        fprintf(stderr, "MEMCACHED_JUNCTION_WAIT_RECV must be 0 or 1\n");
++        exit(EX_USAGE);
++    }
++    settings.junction_wait_recv = enabled != NULL && strcmp(enabled, "1") == 0;
++    if (trace != NULL && strcmp(trace, "0") != 0 && !settings.junction_wait_recv) {
++        fprintf(stderr, "MEMCACHED_JUNCTION_WAIT_RECV_TRACE requires MEMCACHED_JUNCTION_WAIT_RECV=1\n");
++        exit(EX_USAGE);
++    }
++    if (!settings.junction_wait_recv)
++        return;
++
++#ifndef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++    (void) protocol_specified;
++    fprintf(stderr, "MEMCACHED_JUNCTION_WAIT_RECV requires Linux x86-64 Junction\n");
++    exit(EX_USAGE);
++#else
++    /* The same worker must finish reconciling a closed conn before it
++     * can handle a queued accept that reuses the fd and conn object. */
++    if (settings.num_threads != 1) {
++        fprintf(stderr, "MEMCACHED_JUNCTION_WAIT_RECV requires -t 1 (one worker)\n");
++        exit(EX_USAGE);
++    }
++
++    if (!protocol_specified || settings.binding_protocol != ascii_prot ||
++            settings.socketpath != NULL || settings.udpport != 0 ||
++            settings.watch_enabled || settings.dump_enabled || settings.sasl ||
++            settings.auth_file != NULL || settings.drop_privileges ||
++            settings.idle_timeout != 0
++#ifdef TLS
++            || settings.ssl_enabled
++#endif
++#ifdef PROXY
++            || settings.proxy_enabled
++#endif
++            ) {
++        fprintf(stderr, "MEMCACHED_JUNCTION_WAIT_RECV requires -B ascii -U 0 -W -X and "
++                "cleartext TCP without authentication, proxy, idle timeout or syscall filtering\n");
++        exit(EX_USAGE);
++    }
++
++    if (trace != NULL) {
++        char *end;
++        errno = 0;
++        unsigned long limit = strtoul(trace, &end, 10);
++        if (*trace == '\0' || trace[strspn(trace, "0123456789")] != '\0' ||
++                *end != '\0' || errno == ERANGE || limit > 65536) {
++            fprintf(stderr, "MEMCACHED_JUNCTION_WAIT_RECV_TRACE must be 0..65536\n");
++            exit(EX_USAGE);
++        }
++        junction_recv_trace_limit = (size_t) limit;
++    }
++#endif
++}
++
+ static int new_socket(struct addrinfo *ai) {
+     int sfd;
+     int flags;
+@@ -3861,6 +4430,13 @@ static int server_sockets(int port, enum network_transport transport,
+             if (h != NULL)
+                 p = h;
+ 
++            if (settings.junction_wait_recv && bproto != ascii_prot) {
++                fprintf(stderr, "MEMCACHED_JUNCTION_WAIT_RECV requires ASCII protocol on every listener\n");
++                free(list);
++                errno = EINVAL;
++                return 1;
++            }
++
+             if (strcmp(p, "*") == 0) {
+                 p = NULL;
+             }
+@@ -5868,6 +6444,14 @@ int main (int argc, char **argv) {
+         }
+     }
+ 
++    junction_recv_configure(protocol_specified);
++#ifdef EXTSTORE
++    if (settings.junction_wait_recv && storage_enabled) {
++        fprintf(stderr, "MEMCACHED_JUNCTION_WAIT_RECV does not support external storage\n");
++        exit(EX_USAGE);
++    }
++#endif
++
+     if (udp_specified && settings.udpport != 0 && !tcp_specified) {
+         settings.port = settings.udpport;
+     }
+@@ -6311,9 +6895,9 @@ int main (int argc, char **argv) {
+         break;
+     }
+ 
+-    if (stop_main_loop == GRACE_STOP) {
++    if (stop_main_loop == GRACE_STOP || settings.junction_wait_recv) {
+         stop_threads();
+-        if (settings.memory_file != NULL) {
++        if (stop_main_loop == GRACE_STOP && settings.memory_file != NULL) {
+             restart_mmap_close();
+         }
+     }
+diff --git a/memcached.h b/memcached.h
+index 3774f7eb3a62a085abac6ef5511fda7209ae5238..4fb88bc338cc079887c9c663d659e9daa2f4d70f 100644
+--- a/memcached.h
++++ b/memcached.h
+@@ -507,6 +507,7 @@ struct settings {
+     unsigned int read_buf_mem_limit; /* total megabytes allowable for net buffers */
+     bool drop_privileges;   /* Whether or not to drop unnecessary process privileges */
+     bool watch_enabled; /* allows watch commands to be dropped */
++    bool junction_wait_recv; /* opt-in copied receive for ordinary ASCII TCP */
+     bool relaxed_privileges;   /* Relax process restrictions when running testapp */
+ #ifdef EXTSTORE
+     unsigned int ext_io_threadcount; /* number of IO threads to run. */
+@@ -716,6 +717,12 @@ struct thread_notify {
+ };
+ 
+ typedef struct _mc_resp_bundle mc_resp_bundle;
++
++#if defined(__linux__) && (defined(__x86_64__) || defined(MEMCACHED_JUNCTION_WAIT_RECV_TEST))
++#define MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++struct junction_recv_worker;
++struct junction_recv_conn;
++#endif
+ typedef struct {
+     pthread_t thread_id;        /* unique ID of this thread */
+     struct event_base *base;    /* libevent handle this thread uses */
+@@ -723,6 +730,9 @@ typedef struct {
+     struct thread_notify ion;   /* for thread IO object notification */
+     pthread_mutex_t ion_lock;   /* mutex for ion_head */
+     iop_head_t ion_head;        /* queue for IO object return */
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++    struct junction_recv_worker *junction_recv;
++#endif
+     int cur_sfd;                /* client fd for logging commands */
+     int thread_baseid;          /* which "number" thread this is for data offsets */
+     struct thread_stats stats;  /* Stats generated by this thread */
+@@ -839,6 +849,9 @@ struct conn {
+     rel_time_t last_cmd_time;
+     struct event event;
+     short  ev_flags;
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++    struct junction_recv_conn *junction_recv;
++#endif
+     short  which;   /** which events were just triggered */
+ 
+     char   *rbuf;   /** buffer to read commands into */
+@@ -956,6 +969,15 @@ void conn_io_queue_return(io_pending_t *io);
+ conn *conn_new(const int sfd, const enum conn_states init_state, const int event_flags, const int read_buffer_size,
+     enum network_transport transport, struct event_base *base, void *ssl, uint64_t conntag, enum protocol bproto);
+ 
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++void junction_recv_accept(conn *c);
++void junction_recv_worker_init(LIBEVENT_THREAD *me);
++void junction_recv_worker_loop(LIBEVENT_THREAD *me);
++void junction_recv_control_notify(LIBEVENT_THREAD *me);
++void junction_recv_worker_stop(LIBEVENT_THREAD *me);
++void junction_recv_worker_report(LIBEVENT_THREAD *me);
++#endif
++
+ void conn_worker_readd(conn *c);
+ extern int daemonize(int nochdir, int noclose);
+ 
+diff --git a/thread.c b/thread.c
+index b1ece2dc29d96d80c88efe2391ae6e488b054469..f398da68e52331697a34c4c9a95d0fce1e9b2f1e 100644
+--- a/thread.c
++++ b/thread.c
+@@ -524,13 +524,27 @@ static void *worker_libevent(void *arg) {
+         drop_worker_privileges();
+     }
+ 
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++    if (settings.junction_wait_recv)
++        junction_recv_worker_init(me);
++#endif
++
+     register_thread_initialized();
+ 
+-    event_base_loop(me->base, 0);
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++    if (me->junction_recv != NULL)
++        junction_recv_worker_loop(me);
++    else
++#endif
++        event_base_loop(me->base, 0);
+ 
+     // same mechanism used to watch for all threads exiting.
+     register_thread_initialized();
+ 
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++    if (me->junction_recv != NULL)
++        junction_recv_worker_report(me);
++#endif
+     event_base_free(me->base);
+     return NULL;
+ }
+@@ -586,6 +600,10 @@ static void thread_libevent_process(evutil_socket_t fd, short which, void *arg)
+     CQ_ITEM *item;
+     conn *c;
+     uint64_t ev_count = 0; // max number of events to loop through this run.
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++    if (me->junction_recv != NULL)
++        junction_recv_control_notify(me);
++#endif
+ #ifdef HAVE_EVENTFD
+     // NOTE: unlike pipe we aren't limiting the number of events per read.
+     // However we do limit the number of queue pulls to what the count was at
+@@ -618,6 +636,10 @@ static void thread_libevent_process(evutil_socket_t fd, short which, void *arg)
+                                    item->read_buffer_size, item->transport,
+                                    me->base, item->ssl, item->conntag, item->bproto);
+                 if (c == NULL) {
++                    if (settings.junction_wait_recv) {
++                        fprintf(stderr, "junction_wait_recv: cannot initialize accepted fd %d\n", item->sfd);
++                        exit(EXIT_FAILURE);
++                    }
+                     if (IS_UDP(item->transport)) {
+                         fprintf(stderr, "Can't listen for events on UDP socket\n");
+                         exit(1);
+@@ -642,6 +664,10 @@ static void thread_libevent_process(evutil_socket_t fd, short which, void *arg)
+                         assert(c->thread && c->thread->ssl_wbuf);
+                         c->ssl_wbuf = c->thread->ssl_wbuf;
+                     }
++#endif
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++                    if (me->junction_recv != NULL)
++                        junction_recv_accept(c);
+ #endif
+                 }
+                 break;
+@@ -659,7 +685,12 @@ static void thread_libevent_process(evutil_socket_t fd, short which, void *arg)
+                 break;
+             case queue_stop:
+                 /* asked to stop */
+-                event_base_loopexit(me->base, NULL);
++#ifdef MEMCACHED_HAVE_JUNCTION_WAIT_RECV
++                if (me->junction_recv != NULL)
++                    junction_recv_worker_stop(me);
++                else
++#endif
++                    event_base_loopexit(me->base, NULL);
+                 break;
+ #ifdef PROXY
+             case queue_proxy_reload:

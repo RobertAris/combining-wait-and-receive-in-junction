@@ -1,0 +1,58 @@
+[
+  {
+    "role": "stock",
+    "case": "jf-shdiag1-stock-co",
+    "work_mib_s": 174.60145736927535,
+    "work_spans": [
+      94296718531577,
+      94304903242756
+    ],
+    "work_residency": [
+      0.904487051065638,
+      0.9258865869741311
+    ],
+    "overlap_s": 7.009497806000001,
+    "foreground_overlap_cpus": {
+      "4": 8
+    },
+    "bg_cpus": {
+      "4": 156
+    },
+    "placement_pairs": {
+      "4,4": 8
+    },
+    "sample_pair_max_separation_ms": 25.517071,
+    "poll_cpu_seconds": 26.82851797,
+    "poll_fraction": 1.00001216395814,
+    "control_cpu_ms": 0.89575,
+    "scheduler_interval_s": 26.828191633
+  },
+  {
+    "role": "candidate",
+    "case": "jf-shdiag1-candidate-co",
+    "work_mib_s": 196.43879109771893,
+    "work_spans": [
+      94342005155068,
+      94350190274672
+    ],
+    "work_residency": [
+      0.9759116132563337,
+      0.9987066290404233
+    ],
+    "overlap_s": 7.019078272000001,
+    "foreground_overlap_cpus": {
+      "2": 8
+    },
+    "bg_cpus": {
+      "4": 148
+    },
+    "placement_pairs": {
+      "2,4": 8
+    },
+    "sample_pair_max_separation_ms": 26.546518,
+    "poll_cpu_seconds": 26.821522099,
+    "poll_fraction": 0.9999457991162538,
+    "control_cpu_ms": 0.876103,
+    "scheduler_interval_s": 26.822975928
+  }
+]

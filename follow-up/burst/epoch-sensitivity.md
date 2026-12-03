@@ -1,0 +1,5 @@
+# Service-epoch sensitivity
+
+Specified on 2026-12-02 during calibration, before any held-out burst group. Two consecutive randomized blocks share one service launch per stack. Whole-epoch resampling addresses within-launch correlation. For each of the eight scheduled first-probe p99 contrasts, average its two within-block differences in each service launch. Enumerate all 3,125 ordered resamples of the five launch means with replacement. Report the mean, the nearest-rank 0.003125 and 0.996875 quantiles, all five launch means, their signs and the leave-one-launch-out range. The nominal Bonferroni family is eight. With five launches these empirical endpoints have limited resolution. Report both the original ten-block result and this sensitivity. The conclusion must also respect the original release-lag, headroom and precursor-completion gates. Endpoints are client observed. Stack-specific resampling cannot estimate an unpaired fleet effect.
+
+To test reproducibility outside the original launch cohorts, a repeat may use new seeds and a fresh service for every block. Preserve separate period estimates and avoid pooling the two periods after inspecting them.

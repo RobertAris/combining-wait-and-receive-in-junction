@@ -1,0 +1,27 @@
+{
+  "server_elf": "bb189dc6c481546e7813f33a10935aacee23416258668951f2ed63746924b224",
+  "diagnostic_elf": "034ff22cc417a7bd47245ee791af42bb6fd7f4b9aba791342ddd9160d1c51e87",
+  "diagnostic_path": "/users/jahnke/junction-dec02-stretch-329924/server/followup/waitrecv-service/034ff22cc417a7bd47245ee791af42bb6fd7f4b9aba791342ddd9160d1c51e87/memcached",
+  "diagnostic_patch": "3276d264d90b480b68feb4b0c02bbff0e24dd9e4b15743a2d2e2b3f76e24b7fe",
+  "client_elf": "c98352738593cc16aa4afa28c2ea10af8cc3d5cb678a6ffa57de1ca831d79b4b",
+  "runtime": "e7517755043732bbfe35af584157035a6639b2c960f8a18e6e93b03eeda7635a",
+  "server_path": "/users/jahnke/junction-dec02-stretch-329924/server/followup/waitrecv-service/bb189dc6c481546e7813f33a10935aacee23416258668951f2ed63746924b224/memcached",
+  "client_path": "/users/jahnke/junction-dec02-stretch-329924/client/followup/usr-bin/c98352738593cc16aa4afa28c2ea10af8cc3d5cb678a6ffa57de1ca831d79b4b/usr_client",
+  "profiles": {
+    "stock": "22fdf5cdffacf2dae76d56e94879e653c33f61aecb4823015152514e7a6d3c08",
+    "native": "bf051385ca8e00184ac5b7af80de97211cd3b2d5b57693d13643437b212bd827",
+    "diagnostic": "cd4447ea3e911c8e674e0247d0bc51f37949c4c50cd27bb531260a5e93f350a5"
+  },
+  "scripts": {
+    "stock": "host_usr_stock_22fdf5cdffacf2da.py",
+    "native": "host_usr_native_bf051385ca8e0018.py",
+    "diagnostic": "host_usr_diagnostic_cd4447ea3e911c8e.py"
+  },
+  "client_grouppath": "/users/jahnke/junction-dec02-stretch-329924/client/followup/group_usr_4cee74c7f6a9c1b6.py",
+  "client_checkmodule": "usr_checks_0a2e14045792c800",
+  "config_sha256": "a15b98027602f62ea050345677afd123b32d27eb6848c90c4524ad814acdfe33",
+  "client_code": "52595bddd8458299606eb1f532c9e19518594993c230ab06f6ec545377723fd2",
+  "client_group": "4cee74c7f6a9c1b6ae765bd129ddc9f5617c0c6b8778b02ece4488de4db8870a",
+  "app_patch": "1d3a94dc415d4f499ae95851f8c07bb1613b53c06d2b6bcdee1ae4228be2d71a",
+  "client_checks": "0a2e14045792c8007118bc2bb6aa8cecdc160a5e537c0430b5a10c3d22fcdaf8"
+}

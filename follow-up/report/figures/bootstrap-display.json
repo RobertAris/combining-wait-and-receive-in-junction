@@ -1,0 +1,186 @@
+{
+  "rows": [
+    {
+      "achieved_get_s": 4000.0,
+      "arm": "stock4",
+      "block": 1,
+      "case": "jf-cha-aff1-b1-stock4-pulse",
+      "full_us": 15756.328,
+      "protected_us": 42383.18,
+      "qualified": false,
+      "tenant_ms": [
+        154.14996,
+        147.656251,
+        144.72113,
+        144.23504,
+        148.458803,
+        150.552169
+      ],
+      "worker_mib_s": 155.8724263647039
+    },
+    {
+      "achieved_get_s": 4000.0,
+      "arm": "stock2",
+      "block": 1,
+      "case": "jf-cha-aff1-b1-stock2-pulse",
+      "full_us": 163.458,
+      "protected_us": 169.369,
+      "qualified": true,
+      "tenant_ms": [
+        147.549922,
+        145.332274,
+        143.708426,
+        141.297947,
+        139.054091,
+        139.193613
+      ],
+      "worker_mib_s": 173.3379086461434
+    },
+    {
+      "achieved_get_s": 4000.0,
+      "arm": "shared4",
+      "block": 1,
+      "case": "jf-cha-aff1-b1-shared4-pulse",
+      "full_us": 157.967,
+      "protected_us": 161.613,
+      "qualified": true,
+      "tenant_ms": [
+        270.160631,
+        274.376564,
+        253.756509,
+        268.582438,
+        264.627947,
+        274.463441
+      ],
+      "worker_mib_s": 186.7835034317424
+    },
+    {
+      "achieved_get_s": 4000.0,
+      "arm": "stock2",
+      "block": 2,
+      "case": "jf-cha-aff1-b2-stock2-pulse",
+      "full_us": 158.949,
+      "protected_us": 183.553,
+      "qualified": true,
+      "tenant_ms": [
+        150.155785,
+        147.721416,
+        141.49787,
+        143.214617,
+        142.524271,
+        140.24899
+      ],
+      "worker_mib_s": 164.34159772612705
+    },
+    {
+      "achieved_get_s": 4000.0,
+      "arm": "shared4",
+      "block": 2,
+      "case": "jf-cha-aff1-b2-shared4-pulse",
+      "full_us": 152.467,
+      "protected_us": 156.802,
+      "qualified": true,
+      "tenant_ms": [
+        269.930384,
+        270.772573,
+        258.482156,
+        271.502315,
+        261.098447,
+        266.516646
+      ],
+      "worker_mib_s": 185.43529600958317
+    },
+    {
+      "achieved_get_s": 4000.0,
+      "arm": "stock4",
+      "block": 2,
+      "case": "jf-cha-aff1-b2-stock4-pulse",
+      "full_us": 14757.665,
+      "protected_us": 41468.912,
+      "qualified": false,
+      "tenant_ms": [
+        151.252221,
+        145.763295,
+        142.944773,
+        145.854196,
+        142.773705,
+        148.013036
+      ],
+      "worker_mib_s": 156.47474672244743
+    },
+    {
+      "achieved_get_s": 4000.0,
+      "arm": "shared4",
+      "block": 3,
+      "case": "jf-cha-aff1-b3-shared4-pulse",
+      "full_us": 152.202,
+      "protected_us": 152.713,
+      "qualified": true,
+      "tenant_ms": [
+        266.549337,
+        269.463585,
+        264.775264,
+        270.790793,
+        264.512768,
+        263.913756
+      ],
+      "worker_mib_s": 185.60829571866523
+    },
+    {
+      "achieved_get_s": 4000.0,
+      "arm": "stock4",
+      "block": 3,
+      "case": "jf-cha-aff1-b3-stock4-pulse",
+      "full_us": 15204.925,
+      "protected_us": 41341.784,
+      "qualified": false,
+      "tenant_ms": [
+        150.892583,
+        150.888206,
+        146.777789,
+        143.954369,
+        143.479011,
+        151.908971
+      ],
+      "worker_mib_s": 156.39308265726982
+    },
+    {
+      "achieved_get_s": 4000.0,
+      "arm": "stock2",
+      "block": 3,
+      "case": "jf-cha-aff1-b3-stock2-pulse",
+      "full_us": 167.729,
+      "protected_us": 177.781,
+      "qualified": false,
+      "tenant_ms": [
+        147.497464,
+        144.272102,
+        137.789938,
+        143.324972,
+        140.765095,
+        143.179252
+      ],
+      "worker_mib_s": 164.8183196440501
+    },
+    {
+      "achieved_get_s": 4000.0,
+      "arm": "stock2",
+      "block": 4,
+      "case": "jf-cha-aff1-b4-stock2-pulse",
+      "full_us": 172.165,
+      "protected_us": 185.637,
+      "qualified": true,
+      "tenant_ms": [
+        150.528771,
+        143.44164,
+        141.537424,
+        143.341584,
+        138.858915,
+        142.919656
+      ],
+      "worker_mib_s": 164.02529179251454
+    }
+  ],
+  "stage": "held",
+  "verdict": "2 of five planned stock CPU 2 versus patch pairs met every admission criterion. The five-pair deployment threshold remains unverified. Acquisition stopped after 24 of 31 planned cells."
+}

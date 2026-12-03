@@ -1,0 +1,1367 @@
+{
+  "all_observed_pairs": {
+    "interaction_ded_share": {
+      "by_block": [
+        0.04091298644570337,
+        -0.04188467332247527,
+        0.042954846372158136
+      ],
+      "exact_paired_percentile95": null,
+      "maximum": 0.042954846372158136,
+      "mean": 0.013994386498462076,
+      "median": 0.04091298644570337,
+      "minimum": -0.04188467332247527,
+      "n": 3,
+      "sd": 0.04840345331527221
+    },
+    "median_response_ms": {
+      "by_block": [
+        122.31672549999999,
+        118.690244,
+        121.280123
+      ],
+      "exact_paired_percentile95": null,
+      "maximum": 122.31672549999999,
+      "mean": 120.76236416666667,
+      "median": 121.280123,
+      "minimum": 118.690244,
+      "n": 3,
+      "sd": 1.8678591152925734
+    },
+    "quiet_ded_share": {
+      "by_block": [
+        0.11573092880522617,
+        0.15899772808780813,
+        0.11240404562214083
+      ],
+      "exact_paired_percentile95": null,
+      "maximum": 0.15899772808780813,
+      "mean": 0.12904423417172506,
+      "median": 0.11573092880522617,
+      "minimum": 0.11240404562214083,
+      "n": 3,
+      "sd": 0.025993766296250602
+    },
+    "quiet_mib_s": {
+      "by_block": [
+        22.657136183933744,
+        31.125464444904395,
+        22.01253317512399
+      ],
+      "exact_paired_percentile95": null,
+      "maximum": 31.125464444904395,
+      "mean": 25.26504460132071,
+      "median": 22.657136183933744,
+      "minimum": 22.01253317512399,
+      "n": 3,
+      "sd": 5.085495926361923
+    },
+    "stressed_ded_share": {
+      "by_block": [
+        0.15664391525092955,
+        0.11711305476533285,
+        0.15535889199429898
+      ],
+      "exact_paired_percentile95": null,
+      "maximum": 0.15664391525092955,
+      "mean": 0.14303862067018713,
+      "median": 0.15535889199429898,
+      "minimum": 0.11711305476533285,
+      "n": 3,
+      "sd": 0.02246139013524602
+    },
+    "stressed_mib_s": {
+      "by_block": [
+        30.666845560342693,
+        22.926102567449334,
+        30.424552293884574
+      ],
+      "exact_paired_percentile95": null,
+      "maximum": 30.666845560342693,
+      "mean": 28.0058334738922,
+      "median": 30.424552293884574,
+      "minimum": 22.926102567449334,
+      "n": 3,
+      "sd": 4.400843790473128
+    }
+  },
+  "assessment": {
+    "all_five_qualify": false,
+    "blocks": [
+      {
+        "block": 1,
+        "dedicated_mib_s": 195.7742534155709,
+        "interaction": 0.040912986445703375,
+        "median_response_difference_ms": 122.31672549999999,
+        "pulse_mib_s": [
+          156.2943774938575,
+          186.9612230542002
+        ],
+        "qualifies": false,
+        "quiet_mib_s": [
+          174.07903269742772,
+          196.73616888136146
+        ],
+        "quiet_patch_minus_stock": 0.11573092880522617,
+        "slot_response_ms": {
+          "hw50": [
+            149.873552,
+            146.99321,
+            144.11378,
+            151.025567,
+            145.581286,
+            144.775247
+          ],
+          "shared": [
+            268.950612,
+            268.257335,
+            260.868146,
+            274.677862,
+            260.627276,
+            275.945074
+          ]
+        },
+        "stressed_patch_minus_stock": 0.15664391525092955
+      },
+      {
+        "block": 2,
+        "dedicated_mib_s": 195.7604351913446,
+        "interaction": -0.04188467332247528,
+        "median_response_difference_ms": 118.690244,
+        "pulse_mib_s": [
+          164.1596303797006,
+          187.08573294714992
+        ],
+        "qualifies": false,
+        "quiet_mib_s": [
+          166.2963012448972,
+          197.4217656898016
+        ],
+        "quiet_patch_minus_stock": 0.15899772808780813,
+        "slot_response_ms": {
+          "hw50": [
+            149.212485,
+            150.007832,
+            144.5997,
+            148.924902,
+            143.65564,
+            146.341174
+          ],
+          "shared": [
+            263.304866,
+            275.621437,
+            263.734264,
+            269.057808,
+            259.039192,
+            268.9123
+          ]
+        },
+        "stressed_patch_minus_stock": 0.11711305476533285
+      },
+      {
+        "block": 3,
+        "dedicated_mib_s": 195.8339938147926,
+        "interaction": 0.04295484637215814,
+        "median_response_difference_ms": 121.280123,
+        "pulse_mib_s": [
+          164.19920065517056,
+          194.62375294905513
+        ],
+        "qualifies": false,
+        "quiet_mib_s": [
+          174.85127094667072,
+          196.86380412179471
+        ],
+        "quiet_patch_minus_stock": 0.11240404562214083,
+        "slot_response_ms": {
+          "hw50": [
+            154.115602,
+            149.46677,
+            142.383782,
+            144.130078,
+            144.273094,
+            147.819911
+          ],
+          "shared": [
+            270.299157,
+            271.798599,
+            257.938033,
+            268.880408,
+            264.358811,
+            265.772843
+          ]
+        },
+        "stressed_patch_minus_stock": 0.15535889199429898
+      },
+      {
+        "block": 4,
+        "qualifies": false
+      },
+      {
+        "block": 5,
+        "qualifies": false
+      }
+    ],
+    "promote": false
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "cells": [
+        {
+          "case": "jf-cha-held2-b1-ded",
+          "compressed_bytes": 123778816,
+          "gate": true,
+          "operational": true,
+          "verified_bytes": 1680670720,
+          "worker_mib_s": 195.7742534155709
+        },
+        {
+          "case": "jf-cha-held2-b1-hw50-alone",
+          "full_all_p99_us": 151.456,
+          "full_first_p99_us": 139.995,
+          "full_gate": true,
+          "gate": true,
+          "operational": true
+        },
+        {
+          "case": "jf-cha-held2-b1-hw50-quiet",
+          "compressed_bytes": 110187040,
+          "full_all_p99_us": 157.564,
+          "full_first_p99_us": 142.709,
+          "full_gate": true,
+          "gate": true,
+          "operational": true,
+          "overlap_all_p99_us": 164.756,
+          "overlap_first_p99_us": 149.581,
+          "protected_gate": true,
+          "verified_bytes": 1496121344,
+          "worker_mib_s": 174.07903269742772
+        },
+        {
+          "actor_response_ms": [
+            149.873552,
+            146.99321,
+            144.11378,
+            151.025567,
+            145.581286,
+            144.775247
+          ],
+          "case": "jf-cha-held2-b1-hw50-pulse",
+          "compressed_bytes": 98873415,
+          "full_all_p99_us": 17145.568,
+          "full_first_p99_us": 16221.965,
+          "full_gate": false,
+          "gate": false,
+          "operational": true,
+          "overlap_all_p99_us": 43255.116,
+          "overlap_first_p99_us": 43292.576,
+          "protected_gate": false,
+          "sentinel_response_ms": 128.89636,
+          "verified_bytes": 1342504960,
+          "worker_mib_s": 156.2943774938575
+        },
+        {
+          "case": "jf-cha-held2-b1-shared-alone",
+          "full_all_p99_us": 123.604,
+          "full_first_p99_us": 126.736,
+          "full_gate": true,
+          "gate": true,
+          "operational": true
+        },
+        {
+          "case": "jf-cha-held2-b1-shared-quiet",
+          "compressed_bytes": 123894639,
+          "full_all_p99_us": 153.07,
+          "full_first_p99_us": 137.602,
+          "full_gate": true,
+          "gate": true,
+          "operational": true,
+          "overlap_all_p99_us": 162.718,
+          "overlap_first_p99_us": 138.236,
+          "protected_gate": true,
+          "verified_bytes": 1682243584,
+          "worker_mib_s": 196.73616888136146
+        },
+        {
+          "actor_response_ms": [
+            268.950612,
+            268.257335,
+            260.868146,
+            274.677862,
+            260.627276,
+            275.945074
+          ],
+          "case": "jf-cha-held2-b1-shared-pulse",
+          "compressed_bytes": 117552458,
+          "full_all_p99_us": 150.864,
+          "full_first_p99_us": 136.475,
+          "full_gate": true,
+          "gate": true,
+          "operational": true,
+          "overlap_all_p99_us": 149.852,
+          "overlap_first_p99_us": 137.426,
+          "protected_gate": true,
+          "sentinel_response_ms": 130.005029,
+          "verified_bytes": 1596129280,
+          "worker_mib_s": 186.9612230542002
+        }
+      ],
+      "differences": {
+        "interaction_ded_share": 0.04091298644570337,
+        "median_response_ms": 122.31672549999999,
+        "quiet_ded_share": 0.11573092880522617,
+        "quiet_mib_s": 22.657136183933744,
+        "stressed_ded_share": 0.15664391525092955,
+        "stressed_mib_s": 30.666845560342693
+      },
+      "operational": true,
+      "pulse_median_response_ms": {
+        "hw50": 146.287248,
+        "shared": 268.6039735
+      },
+      "pulse_mib_s": {
+        "hw50": 156.2943774938575,
+        "shared": 186.9612230542002
+      },
+      "qualified": false,
+      "quiet_mib_s": {
+        "hw50": 174.07903269742772,
+        "shared": 196.73616888136146
+      },
+      "stock_dedicated_mib_s": 195.7742534155709
+    },
+    {
+      "block": 2,
+      "cells": [
+        {
+          "case": "jf-cha-held2-b2-shared-quiet",
+          "compressed_bytes": 124184231,
+          "full_all_p99_us": 151.232,
+          "full_first_p99_us": 132.714,
+          "full_gate": true,
+          "gate": true,
+          "operational": true,
+          "overlap_all_p99_us": 150.892,
+          "overlap_first_p99_us": 133.101,
+          "protected_gate": true,
+          "verified_bytes": 1686175744,
+          "worker_mib_s": 197.4217656898016
+        },
+        {
+          "actor_response_ms": [
+            263.304866,
+            275.621437,
+            263.734264,
+            269.057808,
+            259.039192,
+            268.9123
+          ],
+          "case": "jf-cha-held2-b2-shared-pulse",
+          "compressed_bytes": 117629686,
+          "full_all_p99_us": 147.696,
+          "full_first_p99_us": 136.773,
+          "full_gate": true,
+          "gate": true,
+          "operational": true,
+          "overlap_all_p99_us": 149.203,
+          "overlap_first_p99_us": 135.589,
+          "protected_gate": true,
+          "sentinel_response_ms": 128.498991,
+          "verified_bytes": 1597177856,
+          "worker_mib_s": 187.08573294714992
+        },
+        {
+          "case": "jf-cha-held2-b2-shared-alone",
+          "full_all_p99_us": 130.762,
+          "full_first_p99_us": 132.614,
+          "full_gate": true,
+          "gate": true,
+          "operational": true
+        },
+        {
+          "case": "jf-cha-held2-b2-hw50-quiet",
+          "compressed_bytes": 105162504,
+          "full_all_p99_us": 162.228,
+          "full_first_p99_us": 151.075,
+          "full_gate": true,
+          "gate": true,
+          "operational": true,
+          "overlap_all_p99_us": 171.53,
+          "overlap_first_p99_us": 170.983,
+          "protected_gate": true,
+          "verified_bytes": 1427898368,
+          "worker_mib_s": 166.2963012448972
+        },
+        {
+          "actor_response_ms": [
+            149.212485,
+            150.007832,
+            144.5997,
+            148.924902,
+            143.65564,
+            146.341174
+          ],
+          "case": "jf-cha-held2-b2-hw50-pulse",
+          "compressed_bytes": 103791744,
+          "full_all_p99_us": 16811.947,
+          "full_first_p99_us": 16985.628,
+          "full_gate": false,
+          "gate": false,
+          "operational": true,
+          "overlap_all_p99_us": 43059.746,
+          "overlap_first_p99_us": 43234.94,
+          "protected_gate": false,
+          "sentinel_response_ms": 128.293348,
+          "verified_bytes": 1409286144,
+          "worker_mib_s": 164.1596303797006
+        },
+        {
+          "case": "jf-cha-held2-b2-hw50-alone",
+          "full_all_p99_us": 157.018,
+          "full_first_p99_us": 135.997,
+          "full_gate": true,
+          "gate": true,
+          "operational": true
+        },
+        {
+          "case": "jf-cha-held2-b2-ded",
+          "compressed_bytes": 123764342,
+          "gate": true,
+          "operational": true,
+          "verified_bytes": 1680474112,
+          "worker_mib_s": 195.7604351913446
+        }
+      ],
+      "differences": {
+        "interaction_ded_share": -0.04188467332247527,
+        "median_response_ms": 118.690244,
+        "quiet_ded_share": 0.15899772808780813,
+        "quiet_mib_s": 31.125464444904395,
+        "stressed_ded_share": 0.11711305476533285,
+        "stressed_mib_s": 22.926102567449334
+      },
+      "operational": true,
+      "pulse_median_response_ms": {
+        "hw50": 147.633038,
+        "shared": 266.323282
+      },
+      "pulse_mib_s": {
+        "hw50": 164.1596303797006,
+        "shared": 187.08573294714992
+      },
+      "qualified": false,
+      "quiet_mib_s": {
+        "hw50": 166.2963012448972,
+        "shared": 197.4217656898016
+      },
+      "stock_dedicated_mib_s": 195.7604351913446
+    },
+    {
+      "block": 3,
+      "cells": [
+        {
+          "case": "jf-cha-held2-b3-ded",
+          "compressed_bytes": 123754681,
+          "gate": true,
+          "operational": true,
+          "verified_bytes": 1680343040,
+          "worker_mib_s": 195.8339938147926
+        },
+        {
+          "case": "jf-cha-held2-b3-hw50-alone",
+          "full_all_p99_us": 152.881,
+          "full_first_p99_us": 136.658,
+          "full_gate": true,
+          "gate": true,
+          "operational": true
+        },
+        {
+          "actor_response_ms": [
+            154.115602,
+            149.46677,
+            142.383782,
+            144.130078,
+            144.273094,
+            147.819911
+          ],
+          "case": "jf-cha-held2-b3-hw50-pulse",
+          "compressed_bytes": 103738657,
+          "full_all_p99_us": 16916.44,
+          "full_first_p99_us": 16508.158,
+          "full_gate": false,
+          "gate": false,
+          "operational": true,
+          "overlap_all_p99_us": 43745.929,
+          "overlap_first_p99_us": 44045.819,
+          "protected_gate": false,
+          "sentinel_response_ms": 128.010216,
+          "verified_bytes": 1408565248,
+          "worker_mib_s": 164.19920065517056
+        },
+        {
+          "case": "jf-cha-held2-b3-hw50-quiet",
+          "compressed_bytes": 110471809,
+          "full_all_p99_us": 153.13,
+          "full_first_p99_us": 142.051,
+          "full_gate": true,
+          "gate": true,
+          "operational": true,
+          "overlap_all_p99_us": 152.025,
+          "overlap_first_p99_us": 145.637,
+          "protected_gate": true,
+          "verified_bytes": 1499987968,
+          "worker_mib_s": 174.85127094667072
+        },
+        {
+          "case": "jf-cha-held2-b3-shared-alone",
+          "full_all_p99_us": 151.318,
+          "full_first_p99_us": 136.106,
+          "full_gate": true,
+          "gate": true,
+          "operational": true
+        },
+        {
+          "actor_response_ms": [
+            270.299157,
+            271.798599,
+            257.938033,
+            268.880408,
+            264.358811,
+            265.772843
+          ],
+          "case": "jf-cha-held2-b3-shared-pulse",
+          "compressed_bytes": 123016195,
+          "full_all_p99_us": 154.473,
+          "full_first_p99_us": 137.951,
+          "full_gate": true,
+          "gate": true,
+          "operational": true,
+          "overlap_all_p99_us": 152.408,
+          "overlap_first_p99_us": 138.492,
+          "protected_gate": true,
+          "sentinel_response_ms": 129.689431,
+          "verified_bytes": 1670316032,
+          "worker_mib_s": 194.62375294905513
+        },
+        {
+          "case": "jf-cha-held2-b3-shared-quiet",
+          "compressed_bytes": 123701567,
+          "full_all_p99_us": 155.247,
+          "full_first_p99_us": 154.945,
+          "full_gate": true,
+          "gate": true,
+          "operational": true,
+          "overlap_all_p99_us": 154.04,
+          "overlap_first_p99_us": 154.964,
+          "protected_gate": true,
+          "verified_bytes": 1679622144,
+          "worker_mib_s": 196.86380412179471
+        }
+      ],
+      "differences": {
+        "interaction_ded_share": 0.042954846372158136,
+        "median_response_ms": 121.280123,
+        "quiet_ded_share": 0.11240404562214083,
+        "quiet_mib_s": 22.01253317512399,
+        "stressed_ded_share": 0.15535889199429898,
+        "stressed_mib_s": 30.424552293884574
+      },
+      "operational": true,
+      "pulse_median_response_ms": {
+        "hw50": 146.04650249999997,
+        "shared": 267.3266255
+      },
+      "pulse_mib_s": {
+        "hw50": 164.19920065517056,
+        "shared": 194.62375294905513
+      },
+      "qualified": false,
+      "quiet_mib_s": {
+        "hw50": 174.85127094667072,
+        "shared": 196.86380412179471
+      },
+      "stock_dedicated_mib_s": 195.8339938147926
+    },
+    {
+      "block": 4,
+      "cells": [
+        {
+          "case": "jf-cha-held2-b4-shared-pulse",
+          "error": "recorded acquisition failure: guest time, completed work or live worker placement",
+          "gate": false,
+          "operational": false
+        },
+        {
+          "case": "jf-cha-held2-b4-shared-quiet",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        },
+        {
+          "case": "jf-cha-held2-b4-shared-alone",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        },
+        {
+          "case": "jf-cha-held2-b4-hw50-pulse",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        },
+        {
+          "case": "jf-cha-held2-b4-hw50-quiet",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        },
+        {
+          "case": "jf-cha-held2-b4-hw50-alone",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        },
+        {
+          "case": "jf-cha-held2-b4-ded",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        }
+      ],
+      "operational": false,
+      "qualified": false
+    },
+    {
+      "block": 5,
+      "cells": [
+        {
+          "case": "jf-cha-held2-b5-ded",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        },
+        {
+          "case": "jf-cha-held2-b5-hw50-alone",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        },
+        {
+          "case": "jf-cha-held2-b5-hw50-quiet",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        },
+        {
+          "case": "jf-cha-held2-b5-hw50-pulse",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        },
+        {
+          "case": "jf-cha-held2-b5-shared-alone",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        },
+        {
+          "case": "jf-cha-held2-b5-shared-quiet",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        },
+        {
+          "case": "jf-cha-held2-b5-shared-pulse",
+          "error": "missing acquisition cell",
+          "gate": false,
+          "operational": false
+        }
+      ],
+      "operational": false,
+      "qualified": false
+    }
+  ],
+  "complete_slo_pass": false,
+  "deployment_claim": false,
+  "input_verdict_sha256": "c3df3aa50553563598af45e418dd4e540f5939fff3ee4825bd9c1ac0d2ee658a",
+  "manifest_sha256": "d26dde2ec927933818322c90b706bc74f20853527f2ff9aee4c94538e94a00b0",
+  "operational_pass": false,
+  "outcome_failures": {
+    "hw50/alone": 2,
+    "hw50/dedicated": 2,
+    "hw50/pulse": 5,
+    "hw50/quiet": 2,
+    "shared/alone": 2,
+    "shared/pulse": 2,
+    "shared/quiet": 2
+  },
+  "plan_sha256": "2c7b8d90b2e98f6d0f60cd1ba962fb12c5ab65f69faa9af4f5e1015f11d860e2",
+  "qualifiers": {
+    "hw50/alone": {
+      "full_slo": 3,
+      "metrics": {
+        "full_achieved_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "full_all_p99_us": {
+          "maximum": 157.018,
+          "mean": 153.785,
+          "median": 152.881,
+          "minimum": 151.456,
+          "n": 3,
+          "sd": 2.8890955332075863
+        },
+        "full_first_p99_us": {
+          "maximum": 139.995,
+          "mean": 137.55,
+          "median": 136.658,
+          "minimum": 135.997,
+          "n": 3,
+          "sd": 2.143069994190577
+        },
+        "full_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "full_first_write_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        }
+      },
+      "operational": 3,
+      "planned": 5,
+      "protected_slo": null,
+      "qualified": 3
+    },
+    "hw50/pulse": {
+      "full_slo": 0,
+      "metrics": {
+        "block_median_slot_response_ms": {
+          "maximum": 147.633038,
+          "mean": 146.65559616666667,
+          "median": 146.287248,
+          "minimum": 146.04650249999997,
+          "n": 3,
+          "sd": 0.8550052643727384
+        },
+        "full_achieved_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "full_all_p99_us": {
+          "maximum": 17145.568,
+          "mean": 16957.985,
+          "median": 16916.44,
+          "minimum": 16811.947,
+          "n": 3,
+          "sd": 170.64651528525246
+        },
+        "full_first_p99_us": {
+          "maximum": 16985.628,
+          "mean": 16571.917,
+          "median": 16508.158,
+          "minimum": 16221.965,
+          "n": 3,
+          "sd": 385.8033202980506
+        },
+        "full_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 99.99722222222222,
+          "median": 100.0,
+          "minimum": 99.99166666666667,
+          "n": 3,
+          "sd": 0.004811252243242505
+        },
+        "full_first_write_pacing_pct": {
+          "maximum": 99.98333333333333,
+          "mean": 99.98055555555555,
+          "median": 99.98333333333333,
+          "minimum": 99.97500000000001,
+          "n": 3,
+          "sd": 0.004811252243242505
+        },
+        "overlap_achieved_rps": {
+          "maximum": 4000.0,
+          "mean": 4000.0,
+          "median": 4000.0,
+          "minimum": 4000.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "overlap_all_p99_us": {
+          "maximum": 43745.929,
+          "mean": 43353.597,
+          "median": 43255.116,
+          "minimum": 43059.746,
+          "n": 3,
+          "sd": 353.53310720920985
+        },
+        "overlap_first_p99_us": {
+          "maximum": 44045.819,
+          "mean": 43524.445,
+          "median": 43292.576,
+          "minimum": 43234.94,
+          "n": 3,
+          "sd": 452.4418338648635
+        },
+        "overlap_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 99.9914486061228,
+          "median": 100.0,
+          "minimum": 99.97434581836839,
+          "n": 3,
+          "sd": 0.01481144867084884
+        },
+        "overlap_first_write_pacing_pct": {
+          "maximum": 99.94873109459112,
+          "mean": 99.94015778193263,
+          "median": 99.94870479610157,
+          "minimum": 99.92303745510517,
+          "n": 3,
+          "sd": 0.014826643784471518
+        },
+        "protected_reference_achieved_rps": {
+          "maximum": 4000.0,
+          "mean": 4000.0,
+          "median": 4000.0,
+          "minimum": 4000.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "protected_reference_all_p99_us": {
+          "maximum": 152.567,
+          "mean": 151.96733333333333,
+          "median": 152.483,
+          "minimum": 150.852,
+          "n": 3,
+          "sd": 0.9668197005302155
+        },
+        "protected_reference_first_p99_us": {
+          "maximum": 140.254,
+          "mean": 137.20966666666666,
+          "median": 137.224,
+          "minimum": 134.151,
+          "n": 3,
+          "sd": 3.0515252470417598
+        },
+        "protected_reference_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "protected_reference_first_write_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "sentinel_response_ms": {
+          "maximum": 128.89636,
+          "mean": 128.39997466666668,
+          "median": 128.293348,
+          "minimum": 128.010216,
+          "n": 3,
+          "sd": 0.45259223559106776
+        },
+        "slot_response_ms": {
+          "maximum": 154.115602,
+          "mean": 147.07186733333333,
+          "median": 146.667192,
+          "minimum": 142.383782,
+          "n": 18,
+          "sd": 3.153529054971009
+        }
+      },
+      "operational": 3,
+      "planned": 5,
+      "protected_slo": 0,
+      "qualified": 0
+    },
+    "hw50/quiet": {
+      "full_slo": 3,
+      "metrics": {
+        "full_achieved_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "full_all_p99_us": {
+          "maximum": 162.228,
+          "mean": 157.64066666666668,
+          "median": 157.564,
+          "minimum": 153.13,
+          "n": 3,
+          "sd": 4.5494845129237875
+        },
+        "full_first_p99_us": {
+          "maximum": 151.075,
+          "mean": 145.27833333333334,
+          "median": 142.709,
+          "minimum": 142.051,
+          "n": 3,
+          "sd": 5.030829885151484
+        },
+        "full_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "full_first_write_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 99.99722222222222,
+          "median": 100.0,
+          "minimum": 99.99166666666667,
+          "n": 3,
+          "sd": 0.004811252243242505
+        },
+        "overlap_achieved_rps": {
+          "maximum": 4000.0,
+          "mean": 3999.9690040852065,
+          "median": 4000.0,
+          "minimum": 3999.9070122556195,
+          "n": 3,
+          "sd": 0.053686499249406154
+        },
+        "overlap_all_p99_us": {
+          "maximum": 171.53,
+          "mean": 162.77033333333333,
+          "median": 164.756,
+          "minimum": 152.025,
+          "n": 3,
+          "sd": 9.902949577440717
+        },
+        "overlap_first_p99_us": {
+          "maximum": 170.983,
+          "mean": 155.40033333333332,
+          "median": 149.581,
+          "minimum": 145.637,
+          "n": 3,
+          "sd": 13.638306688637467
+        },
+        "overlap_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "overlap_first_write_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 99.99145518243185,
+          "median": 100.0,
+          "minimum": 99.97436554729556,
+          "n": 3,
+          "sd": 0.014800058169435807
+        },
+        "protected_reference_achieved_rps": {
+          "maximum": 4000.0,
+          "mean": 3999.964205402277,
+          "median": 4000.0,
+          "minimum": 3999.892616206831,
+          "n": 3,
+          "sd": 0.061998061892720786
+        },
+        "protected_reference_all_p99_us": {
+          "maximum": 152.553,
+          "mean": 151.96266666666668,
+          "median": 152.483,
+          "minimum": 150.852,
+          "n": 3,
+          "sd": 0.9625021212097818
+        },
+        "protected_reference_first_p99_us": {
+          "maximum": 140.254,
+          "mean": 137.17066666666668,
+          "median": 137.196,
+          "minimum": 134.062,
+          "n": 3,
+          "sd": 3.0960777337355836
+        },
+        "protected_reference_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "protected_reference_first_write_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        }
+      },
+      "operational": 3,
+      "planned": 5,
+      "protected_slo": 3,
+      "qualified": 3
+    },
+    "shared/alone": {
+      "full_slo": 3,
+      "metrics": {
+        "full_achieved_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "full_all_p99_us": {
+          "maximum": 151.318,
+          "mean": 135.228,
+          "median": 130.762,
+          "minimum": 123.604,
+          "n": 3,
+          "sd": 14.38663671606398
+        },
+        "full_first_p99_us": {
+          "maximum": 136.106,
+          "mean": 131.81866666666667,
+          "median": 132.614,
+          "minimum": 126.736,
+          "n": 3,
+          "sd": 4.735360739514286
+        },
+        "full_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "full_first_write_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 99.99722222222222,
+          "median": 100.0,
+          "minimum": 99.99166666666667,
+          "n": 3,
+          "sd": 0.004811252243242505
+        }
+      },
+      "operational": 3,
+      "planned": 5,
+      "protected_slo": null,
+      "qualified": 3
+    },
+    "shared/pulse": {
+      "full_slo": 3,
+      "metrics": {
+        "block_median_slot_response_ms": {
+          "maximum": 268.6039735,
+          "mean": 267.4179603333333,
+          "median": 267.3266255,
+          "minimum": 266.323282,
+          "n": 3,
+          "sd": 1.1430857222352455
+        },
+        "full_achieved_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "full_all_p99_us": {
+          "maximum": 154.473,
+          "mean": 151.011,
+          "median": 150.864,
+          "minimum": 147.696,
+          "n": 3,
+          "sd": 3.3908905909804954
+        },
+        "full_first_p99_us": {
+          "maximum": 137.951,
+          "mean": 137.06633333333332,
+          "median": 136.773,
+          "minimum": 136.475,
+          "n": 3,
+          "sd": 0.780498131537374
+        },
+        "full_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "full_first_write_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "overlap_achieved_rps": {
+          "maximum": 4000.0,
+          "mean": 4000.0,
+          "median": 4000.0,
+          "minimum": 4000.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "overlap_all_p99_us": {
+          "maximum": 152.408,
+          "mean": 150.48766666666666,
+          "median": 149.852,
+          "minimum": 149.203,
+          "n": 3,
+          "sd": 1.694420353198492
+        },
+        "overlap_first_p99_us": {
+          "maximum": 138.492,
+          "mean": 137.16899999999998,
+          "median": 137.426,
+          "minimum": 135.589,
+          "n": 3,
+          "sd": 1.4684648446592061
+        },
+        "overlap_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "overlap_first_write_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "protected_reference_achieved_rps": {
+          "maximum": 4000.0,
+          "mean": 4000.0,
+          "median": 4000.0,
+          "minimum": 4000.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "protected_reference_all_p99_us": {
+          "maximum": 151.259,
+          "mean": 135.05166666666665,
+          "median": 130.843,
+          "minimum": 123.053,
+          "n": 3,
+          "sd": 14.566374474567555
+        },
+        "protected_reference_first_p99_us": {
+          "maximum": 135.559,
+          "mean": 131.344,
+          "median": 132.733,
+          "minimum": 125.74,
+          "n": 3,
+          "sd": 5.054718686534398
+        },
+        "protected_reference_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "protected_reference_first_write_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 99.99145518243185,
+          "median": 100.0,
+          "minimum": 99.97436554729556,
+          "n": 3,
+          "sd": 0.014800058169435807
+        },
+        "sentinel_response_ms": {
+          "maximum": 130.005029,
+          "mean": 129.397817,
+          "median": 129.689431,
+          "minimum": 128.498991,
+          "n": 3,
+          "sd": 0.7942396729627763
+        },
+        "slot_response_ms": {
+          "maximum": 275.945074,
+          "mean": 267.11355683333335,
+          "median": 268.5688715,
+          "minimum": 257.938033,
+          "n": 18,
+          "sd": 5.532210169380566
+        }
+      },
+      "operational": 3,
+      "planned": 5,
+      "protected_slo": 3,
+      "qualified": 3
+    },
+    "shared/quiet": {
+      "full_slo": 3,
+      "metrics": {
+        "full_achieved_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "full_all_p99_us": {
+          "maximum": 155.247,
+          "mean": 153.183,
+          "median": 153.07,
+          "minimum": 151.232,
+          "n": 3,
+          "sd": 2.0098838274885518
+        },
+        "full_first_p99_us": {
+          "maximum": 154.945,
+          "mean": 141.75366666666667,
+          "median": 137.602,
+          "minimum": 132.714,
+          "n": 3,
+          "sd": 11.68253364357806
+        },
+        "full_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "full_first_write_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "overlap_achieved_rps": {
+          "maximum": 4000.0,
+          "mean": 4000.0,
+          "median": 4000.0,
+          "minimum": 4000.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "overlap_all_p99_us": {
+          "maximum": 162.718,
+          "mean": 155.88333333333333,
+          "median": 154.04,
+          "minimum": 150.892,
+          "n": 3,
+          "sd": 6.124702224054104
+        },
+        "overlap_first_p99_us": {
+          "maximum": 154.964,
+          "mean": 142.10033333333334,
+          "median": 138.236,
+          "minimum": 133.101,
+          "n": 3,
+          "sd": 11.432300570459708
+        },
+        "overlap_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "overlap_first_write_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "protected_reference_achieved_rps": {
+          "maximum": 4000.0,
+          "mean": 4000.0,
+          "median": 4000.0,
+          "minimum": 4000.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "protected_reference_all_p99_us": {
+          "maximum": 151.387,
+          "mean": 135.09433333333334,
+          "median": 130.843,
+          "minimum": 123.053,
+          "n": 3,
+          "sd": 14.637597662640323
+        },
+        "protected_reference_first_p99_us": {
+          "maximum": 135.643,
+          "mean": 131.414,
+          "median": 132.733,
+          "minimum": 125.866,
+          "n": 3,
+          "sd": 5.020184558360381
+        },
+        "protected_reference_first_release_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 100.0,
+          "median": 100.0,
+          "minimum": 100.0,
+          "n": 3,
+          "sd": 0.0
+        },
+        "protected_reference_first_write_pacing_pct": {
+          "maximum": 100.0,
+          "mean": 99.99141336081058,
+          "median": 100.0,
+          "minimum": 99.97424008243173,
+          "n": 3,
+          "sd": 0.01487249534234076
+        }
+      },
+      "operational": 3,
+      "planned": 5,
+      "protected_slo": 3,
+      "qualified": 3
+    }
+  },
+  "schema": 1,
+  "stage": "held",
+  "study": "tenant-churn"
+}

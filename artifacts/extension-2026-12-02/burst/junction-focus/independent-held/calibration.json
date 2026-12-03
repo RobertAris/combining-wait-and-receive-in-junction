@@ -1,0 +1,970 @@
+{
+  "entries": [
+    {
+      "block": 7,
+      "role": "stock",
+      "seed": 77707,
+      "order": "AB",
+      "schedule_sha256": "21d12e57ac71729f20421ed14e8c00f7cee7bbf7b741c6b6b04f4fa6b7b4d013",
+      "qualified": true,
+      "co": {
+        "units": 21802,
+        "verified_bytes": 1428815872,
+        "compressed_bytes": 105230102,
+        "host_mib_s": 166.49660013667597,
+        "guest_mib_s": 170.32471850562987,
+        "earlier_observation_mib_s": 166.49660013667597,
+        "observed_exit": "waitid",
+        "earlier_observation_seconds": 8.18410105,
+        "guest_cpu_seconds": 7.105024,
+        "interval": [
+          93802517725189,
+          93810701826239
+        ],
+        "live_interval": [
+          93802669426135,
+          93810651717178
+        ],
+        "launch_wall": 1796278155.0614316,
+        "archive_sha256": "80e1c2966094519ef6af9a4017c46658e93059444b3ff970db3bdaa49ffe9fcd",
+        "scheduler_pid": 803129,
+        "cpus": {
+          "4": 156
+        }
+      },
+      "dedicated": {
+        "units": 25636,
+        "verified_bytes": 1680080896,
+        "compressed_bytes": 123735371,
+        "host_mib_s": 195.78106993666904,
+        "guest_mib_s": 200.2782207919105,
+        "earlier_observation_mib_s": 195.78106993666904,
+        "observed_exit": "waitid",
+        "earlier_observation_seconds": 8.183886218,
+        "guest_cpu_seconds": 8.00012,
+        "interval": [
+          93749883224014,
+          93758067110232
+        ],
+        "live_interval": [
+          93750085662098,
+          93758017005860
+        ],
+        "launch_wall": 1796278102.42693,
+        "archive_sha256": "49c829ea7dfdae5fb32f253fccccdfa82f26a554945ae57ca7c78d93e96bcbb6",
+        "scheduler_pid": 803129,
+        "cpus": {
+          "4": 155
+        }
+      },
+      "request_metrics": {
+        "alone": {
+          "case": "jf-sharecal-b7-hw50be1-alone",
+          "full": {
+            "n": 96000,
+            "first_n": 12000,
+            "first_p99_us": 135.832,
+            "all_p99_us": 156.426,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "overlap": {
+            "n": 31392,
+            "first_n": 3924,
+            "first_p99_us": 135.545,
+            "all_p99_us": 156.836,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "origin": 93767523941564,
+          "start_wall_ns": 1796278116647049297,
+          "max_completion_ns": 93791522731822
+        },
+        "co": {
+          "case": "jf-sharecal-b7-hw50be1-co",
+          "full": {
+            "n": 96000,
+            "first_n": 12000,
+            "first_p99_us": 177.788,
+            "all_p99_us": 161.916,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "overlap": {
+            "n": 31392,
+            "first_n": 3924,
+            "first_p99_us": 188.21,
+            "all_p99_us": 170.162,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "origin": 93798562733512,
+          "start_wall_ns": 1796278147685841025,
+          "max_completion_ns": 93822561516239
+        }
+      },
+      "placement": {
+        "foreground_overlap_cpus": {
+          "4": 8
+        },
+        "archive_sha256": "07d64d4a34f1c9aa2aeb9cf72ead4a148ef4f590227ba8dac6f2fbdd41c45c1c"
+      },
+      "overlap_bounds_client_ns": [
+        93804156363231,
+        93812004596040,
+        93812005597042
+      ],
+      "common_service_host_interval_ns": [
+        93797200658069,
+        93821083115861
+      ],
+      "dedicated_order_margin_ns": 7977389121
+    },
+    {
+      "block": 7,
+      "role": "candidate",
+      "seed": 77707,
+      "order": "AB",
+      "schedule_sha256": "21d12e57ac71729f20421ed14e8c00f7cee7bbf7b741c6b6b04f4fa6b7b4d013",
+      "qualified": true,
+      "co": {
+        "units": 25637,
+        "verified_bytes": 1680146432,
+        "compressed_bytes": 123740202,
+        "host_mib_s": 195.6905591114872,
+        "guest_mib_s": 200.2867091311677,
+        "earlier_observation_mib_s": 196.90071161780426,
+        "observed_exit": "proc_stat",
+        "earlier_observation_seconds": 8.13766739,
+        "guest_cpu_seconds": 8.000093,
+        "interval": [
+          93892317063743,
+          93900505054555
+        ],
+        "live_interval": [
+          93892472175812,
+          93900401312216
+        ],
+        "launch_wall": 1796278244.8607697,
+        "archive_sha256": "3a401470098c85cc60692600a1e1e3f94c3384c3b8a3fe608c6ed34c26248d80",
+        "scheduler_pid": 803515,
+        "cpus": {
+          "4": 148
+        }
+      },
+      "dedicated": {
+        "units": 25737,
+        "verified_bytes": 1686700032,
+        "compressed_bytes": 124222863,
+        "host_mib_s": 195.6843508756687,
+        "guest_mib_s": 201.06495914546275,
+        "earlier_observation_mib_s": 196.8873100284996,
+        "observed_exit": "proc_stat",
+        "earlier_observation_seconds": 8.169965346,
+        "guest_cpu_seconds": 8.000213,
+        "interval": [
+          93835826673014,
+          93844046862788
+        ],
+        "live_interval": [
+          93836031212331,
+          93843943217689
+        ],
+        "launch_wall": 1796278188.3703792,
+        "archive_sha256": "4a1eb654d32f50844af9060c4b7ce54ef8e14e9163c16eb17e9f89507856689e",
+        "scheduler_pid": 803515,
+        "cpus": {
+          "2": 148
+        }
+      },
+      "request_metrics": {
+        "alone": {
+          "case": "jf-sharecal-b7-sharedbe1-alone",
+          "full": {
+            "n": 96000,
+            "first_n": 12000,
+            "first_p99_us": 135.894,
+            "all_p99_us": 151.793,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "overlap": {
+            "n": 31176,
+            "first_n": 3897,
+            "first_p99_us": 135.477,
+            "all_p99_us": 153.078,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "origin": 93852965819943,
+          "start_wall_ns": 1796278202088927536,
+          "max_completion_ns": 93876964555220
+        },
+        "co": {
+          "case": "jf-sharecal-b7-sharedbe1-co",
+          "full": {
+            "n": 96000,
+            "first_n": 12000,
+            "first_p99_us": 137.491,
+            "all_p99_us": 157.638,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "overlap": {
+            "n": 31176,
+            "first_n": 3897,
+            "first_p99_us": 135.271,
+            "all_p99_us": 157.153,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "origin": 93888331375477,
+          "start_wall_ns": 1796278237454483000,
+          "max_completion_ns": 93912330187169
+        }
+      },
+      "placement": {
+        "foreground_overlap_cpus": {
+          "2": 8
+        },
+        "archive_sha256": "5f1ac19834c24300a6722d1505754728b96b546e92ebad72976d009be87c2b1d"
+      },
+      "overlap_bounds_client_ns": [
+        93893958555525,
+        93901753279572,
+        93901754280573
+      ],
+      "common_service_host_interval_ns": [
+        93886969612239,
+        93910852055337
+      ],
+      "dedicated_order_margin_ns": 7439465635
+    },
+    {
+      "block": 8,
+      "role": "stock",
+      "seed": 77708,
+      "order": "AB",
+      "schedule_sha256": "210b182671cb9d1c466519e42edf9f3dd9d351a58a3a5e8204c4b3a29fb061a6",
+      "qualified": true,
+      "co": {
+        "units": 21820,
+        "verified_bytes": 1429995520,
+        "compressed_bytes": 105316959,
+        "host_mib_s": 166.690300142706,
+        "guest_mib_s": 170.4593747343896,
+        "earlier_observation_mib_s": 166.690300142706,
+        "observed_exit": "waitid",
+        "earlier_observation_seconds": 8.181339879,
+        "guest_cpu_seconds": 7.079625,
+        "interval": [
+          93939379616977,
+          93947560956856
+        ],
+        "live_interval": [
+          93939531620226,
+          93947510819462
+        ],
+        "launch_wall": 1796278291.9233234,
+        "archive_sha256": "30951e7765eb78c8336525381eee980904a8e7e26a40a45a0d86d0a5599f6f9d",
+        "scheduler_pid": 803914,
+        "cpus": {
+          "4": 156
+        }
+      },
+      "dedicated": {
+        "units": 25547,
+        "verified_bytes": 1674248192,
+        "compressed_bytes": 123305797,
+        "host_mib_s": 195.0862949801509,
+        "guest_mib_s": 199.58321817865232,
+        "earlier_observation_mib_s": 195.0862949801509,
+        "observed_exit": "waitid",
+        "earlier_observation_seconds": 8.184519062,
+        "guest_cpu_seconds": 8.000109,
+        "interval": [
+          93999441232153,
+          94007625751215
+        ],
+        "live_interval": [
+          93999643519421,
+          94007575630733
+        ],
+        "launch_wall": 1796278351.9849381,
+        "archive_sha256": "07047730f1a5658bc6898acc467df894549090595945294ace38367b63858734",
+        "scheduler_pid": 803914,
+        "cpus": {
+          "4": 155
+        }
+      },
+      "request_metrics": {
+        "co": {
+          "case": "jf-sharecal-b8-hw50be1-co",
+          "full": {
+            "n": 96000,
+            "first_n": 12000,
+            "first_p99_us": 149.289,
+            "all_p99_us": 162.434,
+            "release_pacing": 1.0,
+            "write_pacing": 0.9999166666666667,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "overlap": {
+            "n": 31383,
+            "first_n": 3923,
+            "first_p99_us": 166.012,
+            "all_p99_us": 180.147,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "origin": 93935390065249,
+          "start_wall_ns": 1796278284513172732,
+          "max_completion_ns": 93959388886927
+        },
+        "alone": {
+          "case": "jf-sharecal-b8-hw50be1-alone",
+          "full": {
+            "n": 96000,
+            "first_n": 12000,
+            "first_p99_us": 137.48,
+            "all_p99_us": 162.605,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "overlap": {
+            "n": 31383,
+            "first_n": 3923,
+            "first_p99_us": 138.126,
+            "all_p99_us": 157.942,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "origin": 93971056697635,
+          "start_wall_ns": 1796278320179805278,
+          "max_completion_ns": 93995055507021
+        }
+      },
+      "placement": {
+        "foreground_overlap_cpus": {
+          "4": 8
+        },
+        "archive_sha256": "6e1c0a855b82400a7629060ec9c1ea2d1c2867dc12d3280e30a8b1eb1708c3d3"
+      },
+      "overlap_bounds_client_ns": [
+        93941017885346,
+        93948862721235,
+        93948863722236
+      ],
+      "common_service_host_interval_ns": [
+        93934028230193,
+        93957910708147
+      ],
+      "dedicated_order_margin_ns": 5749645186
+    },
+    {
+      "block": 8,
+      "role": "candidate",
+      "seed": 77708,
+      "order": "AB",
+      "schedule_sha256": "210b182671cb9d1c466519e42edf9f3dd9d351a58a3a5e8204c4b3a29fb061a6",
+      "qualified": true,
+      "co": {
+        "units": 26935,
+        "verified_bytes": 1765212160,
+        "compressed_bytes": 130005149,
+        "host_mib_s": 205.589367449439,
+        "guest_mib_s": 210.42526856936004,
+        "earlier_observation_mib_s": 206.8602751825738,
+        "observed_exit": "proc_stat",
+        "earlier_observation_seconds": 8.13804148,
+        "guest_cpu_seconds": 8.000168,
+        "interval": [
+          94031116476296,
+          94039304825338
+        ],
+        "live_interval": [
+          94031271255773,
+          94039200839373
+        ],
+        "launch_wall": 1796278383.660182,
+        "archive_sha256": "6a39cbe6275e56242082e842a2d3e00383c84b504680d979596745268560156e",
+        "scheduler_pid": 804321,
+        "cpus": {
+          "4": 148
+        }
+      },
+      "dedicated": {
+        "units": 25613,
+        "verified_bytes": 1678573568,
+        "compressed_bytes": 123624349,
+        "host_mib_s": 194.73686204029428,
+        "guest_mib_s": 200.09943644348778,
+        "earlier_observation_mib_s": 195.93396894973597,
+        "observed_exit": "proc_stat",
+        "earlier_observation_seconds": 8.170163186,
+        "guest_cpu_seconds": 8.000086,
+        "interval": [
+          94085011745809,
+          94093232133481
+        ],
+        "live_interval": [
+          94085216319667,
+          94093128463468
+        ],
+        "launch_wall": 1796278437.5554519,
+        "archive_sha256": "74225a6f7589c92a4af9e09629bfc8871e68e0f5aa2880536ae86809ff0b03ad",
+        "scheduler_pid": 804321,
+        "cpus": {
+          "2": 148
+        }
+      },
+      "request_metrics": {
+        "co": {
+          "case": "jf-sharecal-b8-sharedbe1-co",
+          "full": {
+            "n": 96000,
+            "first_n": 12000,
+            "first_p99_us": 137.235,
+            "all_p99_us": 151.302,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "overlap": {
+            "n": 31184,
+            "first_n": 3898,
+            "first_p99_us": 135.017,
+            "all_p99_us": 149.642,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "origin": 94027070401169,
+          "start_wall_ns": 1796278376193508652,
+          "max_completion_ns": 94051069219549
+        },
+        "alone": {
+          "case": "jf-sharecal-b8-sharedbe1-alone",
+          "full": {
+            "n": 96000,
+            "first_n": 12000,
+            "first_p99_us": 136.144,
+            "all_p99_us": 151.527,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "overlap": {
+            "n": 31184,
+            "first_n": 3898,
+            "first_p99_us": 135.97,
+            "all_p99_us": 154.323,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "origin": 94058429720212,
+          "start_wall_ns": 1796278407552827726,
+          "max_completion_ns": 94082428452351
+        }
+      },
+      "placement": {
+        "foreground_overlap_cpus": {
+          "2": 8
+        },
+        "archive_sha256": "5f703af84bf7e36516df658523f6f84caa73749d2d62e3068faf52af4ac4bcf9"
+      },
+      "overlap_bounds_client_ns": [
+        94032757496517,
+        94040553482277,
+        94040554483278
+      ],
+      "common_service_host_interval_ns": [
+        94025708096938,
+        94049591785353
+      ],
+      "dedicated_order_margin_ns": 3946967482
+    },
+    {
+      "block": 9,
+      "role": "stock",
+      "seed": 77709,
+      "order": "AB",
+      "schedule_sha256": "dba17ea70f664604515e8d342fc6ff8799033ce383afd3b16765679365288233",
+      "qualified": true,
+      "co": {
+        "units": 21781,
+        "verified_bytes": 1427439616,
+        "compressed_bytes": 105128729,
+        "host_mib_s": 166.3098221437642,
+        "guest_mib_s": 170.15953200246042,
+        "earlier_observation_mib_s": 166.3098221437642,
+        "observed_exit": "waitid",
+        "earlier_observation_seconds": 8.185400492,
+        "guest_cpu_seconds": 7.083162,
+        "interval": [
+          94157932644186,
+          94166118044678
+        ],
+        "live_interval": [
+          94158084539001,
+          94166067898408
+        ],
+        "launch_wall": 1796278510.4763505,
+        "archive_sha256": "4624c4cae51d866e710d07b94f879e89c2841c16ab1b8226d2dfce1523c78140",
+        "scheduler_pid": 804716,
+        "cpus": {
+          "4": 156
+        }
+      },
+      "dedicated": {
+        "units": 25664,
+        "verified_bytes": 1681915904,
+        "compressed_bytes": 123870504,
+        "host_mib_s": 196.03088865800984,
+        "guest_mib_s": 200.49348396177123,
+        "earlier_observation_mib_s": 196.03088865800984,
+        "observed_exit": "waitid",
+        "earlier_observation_seconds": 8.182383965,
+        "guest_cpu_seconds": 8.00026,
+        "interval": [
+          94105984103237,
+          94114166487202
+        ],
+        "live_interval": [
+          94106186460205,
+          94114116381929
+        ],
+        "launch_wall": 1796278458.5278096,
+        "archive_sha256": "bf5e556307836b80dbd028f1f919185857c8716842e9e2cc74c264ad674f052e",
+        "scheduler_pid": 804716,
+        "cpus": {
+          "4": 155
+        }
+      },
+      "request_metrics": {
+        "alone": {
+          "case": "jf-sharecal-b9-hw50be1-alone",
+          "full": {
+            "n": 96000,
+            "first_n": 12000,
+            "first_p99_us": 138.15,
+            "all_p99_us": 152.669,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "overlap": {
+            "n": 31392,
+            "first_n": 3924,
+            "first_p99_us": 136.989,
+            "all_p99_us": 150.88,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "origin": 94122935160166,
+          "start_wall_ns": 1796278472058267609,
+          "max_completion_ns": 94146933991136
+        },
+        "co": {
+          "case": "jf-sharecal-b9-hw50be1-co",
+          "full": {
+            "n": 96000,
+            "first_n": 12000,
+            "first_p99_us": 159.705,
+            "all_p99_us": 160.481,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "overlap": {
+            "n": 31392,
+            "first_n": 3924,
+            "first_p99_us": 169.132,
+            "all_p99_us": 168.184,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "origin": 94153962866457,
+          "start_wall_ns": 1796278503085974120,
+          "max_completion_ns": 94177961681820
+        }
+      },
+      "placement": {
+        "foreground_overlap_cpus": {
+          "4": 8
+        },
+        "archive_sha256": "ae7c30388908f237b89901b6b086775ec03ef8fad97576a1a6fa865dfb44423c"
+      },
+      "overlap_bounds_client_ns": [
+        94159571993114,
+        94167420312423,
+        94167421313423
+      ],
+      "common_service_host_interval_ns": [
+        94152600130042,
+        94176484064293
+      ],
+      "dedicated_order_margin_ns": 7289646216
+    },
+    {
+      "block": 9,
+      "role": "candidate",
+      "seed": 77709,
+      "order": "AB",
+      "schedule_sha256": "dba17ea70f664604515e8d342fc6ff8799033ce383afd3b16765679365288233",
+      "qualified": true,
+      "co": {
+        "units": 25661,
+        "verified_bytes": 1681719296,
+        "compressed_bytes": 123856027,
+        "host_mib_s": 195.78603905143265,
+        "guest_mib_s": 200.4749587003304,
+        "earlier_observation_mib_s": 196.9937368471663,
+        "observed_exit": "proc_stat",
+        "earlier_observation_seconds": 8.141439041,
+        "guest_cpu_seconds": 8.000063,
+        "interval": [
+          94243526114270,
+          94251717773429
+        ],
+        "live_interval": [
+          94243681205520,
+          94251614114717
+        ],
+        "launch_wall": 1796278596.0698202,
+        "archive_sha256": "1ec9c0362f3a2c245def29d7dd33e9e7692bec379562c37525a3b5b94634423b",
+        "scheduler_pid": 805106,
+        "cpus": {
+          "4": 148
+        }
+      },
+      "dedicated": {
+        "units": 25726,
+        "verified_bytes": 1685979136,
+        "compressed_bytes": 124169755,
+        "host_mib_s": 196.74548638833267,
+        "guest_mib_s": 200.98357106571575,
+        "earlier_observation_mib_s": 196.74548638833267,
+        "observed_exit": "proc_stat",
+        "earlier_observation_seconds": 8.172360289,
+        "guest_cpu_seconds": 8.000032,
+        "interval": [
+          94191300041919,
+          94199472402208
+        ],
+        "live_interval": [
+          94191504322337,
+          94199420139105
+        ],
+        "launch_wall": 1796278543.8437483,
+        "archive_sha256": "e1b79d80d87118c84dfcdb4521a3a5e22e041ab63fbde6862410cf3d2ab5644c",
+        "scheduler_pid": 805106,
+        "cpus": {
+          "2": 148
+        }
+      },
+      "request_metrics": {
+        "alone": {
+          "case": "jf-sharecal-b9-sharedbe1-alone",
+          "full": {
+            "n": 96000,
+            "first_n": 12000,
+            "first_p99_us": 136.58,
+            "all_p99_us": 151.765,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "overlap": {
+            "n": 31192,
+            "first_n": 3899,
+            "first_p99_us": 135.925,
+            "all_p99_us": 152.888,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "origin": 94208400844916,
+          "start_wall_ns": 1796278557523952420,
+          "max_completion_ns": 94232399573624
+        },
+        "co": {
+          "case": "jf-sharecal-b9-sharedbe1-co",
+          "full": {
+            "n": 96000,
+            "first_n": 12000,
+            "first_p99_us": 135.974,
+            "all_p99_us": 152.906,
+            "release_pacing": 1.0,
+            "write_pacing": 0.9998333333333334,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "overlap": {
+            "n": 31192,
+            "first_n": 3899,
+            "first_p99_us": 134.91,
+            "all_p99_us": 152.528,
+            "release_pacing": 1.0,
+            "write_pacing": 1.0,
+            "failed": 0,
+            "achieved_rps": 4000.0,
+            "gate": true
+          },
+          "origin": 94239372689991,
+          "start_wall_ns": 1796278588495797524,
+          "max_completion_ns": 94263371512634
+        }
+      },
+      "placement": {
+        "foreground_overlap_cpus": {
+          "2": 8
+        },
+        "archive_sha256": "8f8d7b64df2dd20916b33d348c0bc8312f929688604c6911e9b671e06f756c11"
+      },
+      "overlap_bounds_client_ns": [
+        94245167824384,
+        94252966649551,
+        94252967650553
+      ],
+      "common_service_host_interval_ns": [
+        94238010482443,
+        94261893564017
+      ],
+      "dedicated_order_margin_ns": 7449076175
+    }
+  ],
+  "inference": {
+    "pairs": [
+      {
+        "block": 7,
+        "order": "AB",
+        "seed": 77707,
+        "stock_mib_s": 166.49660013667597,
+        "candidate_mib_s": 195.6905591114872,
+        "stock_dedicated_mib_s": 195.78106993666904,
+        "candidate_dedicated_mib_s": 195.6843508756687,
+        "stock_fraction": 0.8504223630534558,
+        "candidate_fraction": 0.9995376936840159,
+        "absolute": 29.19395897481124,
+        "delta": 0.14911533063056023,
+        "stock_qualifies": true,
+        "candidate_qualifies": true
+      },
+      {
+        "block": 8,
+        "order": "AB",
+        "seed": 77708,
+        "stock_mib_s": 166.690300142706,
+        "candidate_mib_s": 205.589367449439,
+        "stock_dedicated_mib_s": 195.0862949801509,
+        "candidate_dedicated_mib_s": 194.73686204029428,
+        "stock_fraction": 0.8544439277995717,
+        "candidate_fraction": 1.0538380846812265,
+        "absolute": 38.899067306733,
+        "delta": 0.19939415688165482,
+        "stock_qualifies": true,
+        "candidate_qualifies": true
+      },
+      {
+        "block": 9,
+        "order": "AB",
+        "seed": 77709,
+        "stock_mib_s": 166.3098221437642,
+        "candidate_mib_s": 195.78603905143265,
+        "stock_dedicated_mib_s": 196.03088865800984,
+        "candidate_dedicated_mib_s": 196.74548638833267,
+        "stock_fraction": 0.8483857992089389,
+        "candidate_fraction": 0.9987509641554279,
+        "absolute": 29.47621690766846,
+        "delta": 0.15036516494648894,
+        "stock_qualifies": true,
+        "candidate_qualifies": true
+      }
+    ],
+    "mean_delta": 0.166291550819568,
+    "paired_percentile_ci": [
+      0.14911533063056023,
+      0.19939415688165482
+    ],
+    "mean_absolute_mib_s": 32.5230810630709,
+    "sign_p": 0.25,
+    "passing_pairs": 3,
+    "deployment_positive": false
+  },
+  "earlier_exit_sensitivity": {
+    "pairs": [
+      {
+        "block": 7,
+        "order": "AB",
+        "seed": 77707,
+        "stock_mib_s": 166.49660013667597,
+        "candidate_mib_s": 196.90071161780426,
+        "stock_dedicated_mib_s": 195.78106993666904,
+        "candidate_dedicated_mib_s": 196.8873100284996,
+        "stock_fraction": 0.8504223630534558,
+        "candidate_fraction": 1.0057188454506731,
+        "absolute": 30.404111481128297,
+        "delta": 0.15529648239721733,
+        "stock_qualifies": true,
+        "candidate_qualifies": true
+      },
+      {
+        "block": 8,
+        "order": "AB",
+        "seed": 77708,
+        "stock_mib_s": 166.690300142706,
+        "candidate_mib_s": 206.8602751825738,
+        "stock_dedicated_mib_s": 195.0862949801509,
+        "candidate_dedicated_mib_s": 195.93396894973597,
+        "stock_fraction": 0.8544439277995717,
+        "candidate_fraction": 1.0603526772786414,
+        "absolute": 40.16997503986778,
+        "delta": 0.20590874947906967,
+        "stock_qualifies": true,
+        "candidate_qualifies": true
+      },
+      {
+        "block": 9,
+        "order": "AB",
+        "seed": 77709,
+        "stock_mib_s": 166.3098221437642,
+        "candidate_mib_s": 196.9937368471663,
+        "stock_dedicated_mib_s": 196.03088865800984,
+        "candidate_dedicated_mib_s": 196.74548638833267,
+        "stock_fraction": 0.8483857992089389,
+        "candidate_fraction": 1.0049117166980568,
+        "absolute": 30.68391470340211,
+        "delta": 0.15652591748911793,
+        "stock_qualifies": true,
+        "candidate_qualifies": true
+      }
+    ],
+    "mean_delta": 0.1725770497884683,
+    "paired_percentile_ci": [
+      0.15529648239721733,
+      0.20590874947906967
+    ],
+    "mean_absolute_mib_s": 33.7526670747994,
+    "sign_p": 0.25,
+    "passing_pairs": 3,
+    "deployment_positive": false
+  },
+  "guest_window_sensitivity": {
+    "pairs": [
+      {
+        "block": 7,
+        "order": "AB",
+        "seed": 77707,
+        "stock_mib_s": 170.32471850562987,
+        "candidate_mib_s": 200.2867091311677,
+        "stock_dedicated_mib_s": 200.2782207919105,
+        "candidate_dedicated_mib_s": 201.06495914546275,
+        "stock_fraction": 0.8504405413237499,
+        "candidate_fraction": 1.000042382737492,
+        "absolute": 29.961990625537823,
+        "delta": 0.1496018414137421,
+        "stock_qualifies": true,
+        "candidate_qualifies": true
+      },
+      {
+        "block": 8,
+        "order": "AB",
+        "seed": 77708,
+        "stock_mib_s": 170.4593747343896,
+        "candidate_mib_s": 210.42526856936004,
+        "stock_dedicated_mib_s": 199.58321817865232,
+        "candidate_dedicated_mib_s": 200.09943644348778,
+        "stock_fraction": 0.8540766918679847,
+        "candidate_fraction": 1.0543234571004998,
+        "absolute": 39.965893834970444,
+        "delta": 0.20024676523251517,
+        "stock_qualifies": true,
+        "candidate_qualifies": true
+      },
+      {
+        "block": 9,
+        "order": "AB",
+        "seed": 77709,
+        "stock_mib_s": 170.15953200246042,
+        "candidate_mib_s": 200.4749587003304,
+        "stock_dedicated_mib_s": 200.49348396177123,
+        "candidate_dedicated_mib_s": 200.98357106571575,
+        "stock_fraction": 0.8487035520561123,
+        "candidate_fraction": 0.9999076016782452,
+        "absolute": 30.31542669786998,
+        "delta": 0.151204049622133,
+        "stock_qualifies": true,
+        "candidate_qualifies": true
+      }
+    ],
+    "mean_delta": 0.16701755208946342,
+    "paired_percentile_ci": [
+      0.1496018414137421,
+      0.20024676523251517
+    ],
+    "mean_absolute_mib_s": 33.41443705279275,
+    "sign_p": 0.25,
+    "passing_pairs": 3,
+    "deployment_positive": false
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "block": 1,
+    "case": "jf-cha-held2-b1-hw50-quiet",
+    "condition": "quiet",
+    "dedicated_mib_s": 195.7742534155709,
+    "mib_s": 174.07903269742772,
+    "mode": "hw50",
+    "qualified": true,
+    "whole_p99_us": 164.756
+  },
+  {
+    "block": 2,
+    "case": "jf-cha-held2-b2-hw50-quiet",
+    "condition": "quiet",
+    "dedicated_mib_s": 195.7604351913446,
+    "mib_s": 166.2963012448972,
+    "mode": "hw50",
+    "qualified": true,
+    "whole_p99_us": 171.53
+  },
+  {
+    "block": 3,
+    "case": "jf-cha-held2-b3-hw50-quiet",
+    "condition": "quiet",
+    "dedicated_mib_s": 195.8339938147926,
+    "mib_s": 174.85127094667072,
+    "mode": "hw50",
+    "qualified": true,
+    "whole_p99_us": 152.025
+  },
+  {
+    "block": 1,
+    "case": "jf-cha-held2-b1-hw50-pulse",
+    "condition": "pulse",
+    "dedicated_mib_s": 195.7742534155709,
+    "mib_s": 156.2943774938575,
+    "mode": "hw50",
+    "qualified": false,
+    "whole_p99_us": 43255.116
+  },
+  {
+    "block": 2,
+    "case": "jf-cha-held2-b2-hw50-pulse",
+    "condition": "pulse",
+    "dedicated_mib_s": 195.7604351913446,
+    "mib_s": 164.1596303797006,
+    "mode": "hw50",
+    "qualified": false,
+    "whole_p99_us": 43059.746
+  },
+  {
+    "block": 3,
+    "case": "jf-cha-held2-b3-hw50-pulse",
+    "condition": "pulse",
+    "dedicated_mib_s": 195.8339938147926,
+    "mib_s": 164.19920065517056,
+    "mode": "hw50",
+    "qualified": false,
+    "whole_p99_us": 43745.929
+  },
+  {
+    "block": 1,
+    "case": "jf-cha-held2-b1-shared-quiet",
+    "condition": "quiet",
+    "dedicated_mib_s": 195.7742534155709,
+    "mib_s": 196.73616888136146,
+    "mode": "shared",
+    "qualified": true,
+    "whole_p99_us": 162.718
+  },
+  {
+    "block": 2,
+    "case": "jf-cha-held2-b2-shared-quiet",
+    "condition": "quiet",
+    "dedicated_mib_s": 195.7604351913446,
+    "mib_s": 197.4217656898016,
+    "mode": "shared",
+    "qualified": true,
+    "whole_p99_us": 150.892
+  },
+  {
+    "block": 3,
+    "case": "jf-cha-held2-b3-shared-quiet",
+    "condition": "quiet",
+    "dedicated_mib_s": 195.8339938147926,
+    "mib_s": 196.86380412179471,
+    "mode": "shared",
+    "qualified": true,
+    "whole_p99_us": 154.04
+  },
+  {
+    "block": 1,
+    "case": "jf-cha-held2-b1-shared-pulse",
+    "condition": "pulse",
+    "dedicated_mib_s": 195.7742534155709,
+    "mib_s": 186.9612230542002,
+    "mode": "shared",
+    "qualified": true,
+    "whole_p99_us": 149.852
+  },
+  {
+    "block": 2,
+    "case": "jf-cha-held2-b2-shared-pulse",
+    "condition": "pulse",
+    "dedicated_mib_s": 195.7604351913446,
+    "mib_s": 187.08573294714992,
+    "mode": "shared",
+    "qualified": true,
+    "whole_p99_us": 149.203
+  },
+  {
+    "block": 3,
+    "case": "jf-cha-held2-b3-shared-pulse",
+    "condition": "pulse",
+    "dedicated_mib_s": 195.8339938147926,
+    "mib_s": 194.62375294905513,
+    "mode": "shared",
+    "qualified": true,
+    "whole_p99_us": 152.408
+  }
+]

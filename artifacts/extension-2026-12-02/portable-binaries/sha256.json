@@ -1,0 +1,74 @@
+{
+  "server/native/build/junction/junction_run": {
+    "sha256": "e7517755043732bbfe35af584157035a6639b2c960f8a18e6e93b03eeda7635a",
+    "bytes": 61880792,
+    "remote": "/users/jahnke/junction-dec02-stretch-329924/server/native/build/junction/junction_run",
+    "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591"
+  },
+  "server/native/build/junction/junction_run-saved-dec01": {
+    "sha256": "5387a26dcc6da22949afe81100daed02178c512e0864c0a447d9cd14cb2699a9",
+    "bytes": 61807984,
+    "remote": "/users/jahnke/junction-dec02-stretch-329924/server/native/build/junction/junction_run-saved-dec01",
+    "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591"
+  },
+  "server/bench/echo-server": {
+    "sha256": "bef1457835dff75ea00b46cd46d20caa56e735868906332a5843d057cdfbe4eb",
+    "bytes": 78320,
+    "remote": "/users/jahnke/junction-dec02-stretch-329924/server/bench/echo-server",
+    "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591"
+  },
+  "server/bench/echo-server-frame": {
+    "sha256": "7e043581d6db7f8e4861c0040a0f3ba1ee2a031d6bce5ea5f9c936e8ada2d25d",
+    "bytes": 78064,
+    "remote": "/users/jahnke/junction-dec02-stretch-329924/server/bench/echo-server-frame",
+    "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591"
+  },
+  "server/bench/echo-server-diagnostic": {
+    "sha256": "5c79529430577731a9ec2c25f076fea9a6cfb51511be9771b07a6a272ed73a85",
+    "bytes": 80640,
+    "remote": "/users/jahnke/junction-dec02-stretch-329924/server/bench/echo-server-diagnostic",
+    "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591"
+  },
+  "server/bench/test-guest-borrow": {
+    "sha256": "607dd481d966988a8e49ff30a06df9c0f5c7c0cd99fd29424be199ff36d69af9",
+    "bytes": 54584,
+    "remote": "/users/jahnke/junction-dec02-stretch-329924/server/bench/test-guest-borrow",
+    "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591"
+  },
+  "server/directpath-qs.config": {
+    "sha256": "e7e646bb0809288b8431c7eed915f9c4b9aa7907ef20fe6882afa0750386fe1b",
+    "bytes": 209,
+    "remote": "/users/jahnke/junction-dec02-stretch-329924/server/directpath-qs.config",
+    "boot": "55c9e9ad-ad82-4822-b0e4-807c6e312591"
+  },
+  "client/sharded/libshard.so": {
+    "sha256": "bfeccaa29926a0b90500007d98185be9e46315c31fb1345ff5e789db633304af",
+    "bytes": 20328,
+    "remote": "/users/jahnke/junction-dec02-stretch-329924/client/sharded/libshard.so",
+    "boot": "02ba7db3-2e78-4005-91de-e9711f73217c"
+  },
+  "client/sharded/client.py": {
+    "sha256": "658f83a2a5f2124a71309921a18e8d0c282919d973969f19997c53878e80239b",
+    "bytes": 18738,
+    "remote": "/users/jahnke/junction-dec02-stretch-329924/client/sharded/client.py",
+    "boot": "02ba7db3-2e78-4005-91de-e9711f73217c"
+  },
+  "client/sharded/build_engine.py": {
+    "sha256": "65e064288ffd565ad6dc007b802a839e48c016590857cfe08f2b244d8eda4445",
+    "bytes": 8925,
+    "remote": "/users/jahnke/junction-dec02-stretch-329924/client/sharded/build_engine.py",
+    "boot": "02ba7db3-2e78-4005-91de-e9711f73217c"
+  },
+  "client/sharded/source/phase_engine.c": {
+    "sha256": "9064a06f7f6fa5d4adad1f85402328ac7b310107a9a72b6e580201726e72d232",
+    "bytes": 24341,
+    "remote": "/users/jahnke/junction-dec02-stretch-329924/client/sharded/source/phase_engine.c",
+    "boot": "02ba7db3-2e78-4005-91de-e9711f73217c"
+  },
+  "client/sharded/source/phase_engine.h": {
+    "sha256": "7ff12ee21c96beda9f36e5e4d89571800b1012e1e35aabb8e1d85a326cebc6a1",
+    "bytes": 1333,
+    "remote": "/users/jahnke/junction-dec02-stretch-329924/client/sharded/source/phase_engine.h",
+    "boot": "02ba7db3-2e78-4005-91de-e9711f73217c"
+  }
+}

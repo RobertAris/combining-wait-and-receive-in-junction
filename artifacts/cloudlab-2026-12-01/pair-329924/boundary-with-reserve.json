@@ -1,0 +1,1588 @@
+{
+  "route": "linux-path-20261202T194023454428Z.json",
+  "groups": [
+    {
+      "registered": 256,
+      "active": 64,
+      "size": 64,
+      "supplemental": [
+        {
+          "study": "qs-boundary-extend-s64-a64-q96000",
+          "id": "b1-r256-a64-s64-q96000-direct",
+          "rate": 96000,
+          "size": 64,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 96000,
+              "completions": 95988,
+              "end_backlog": 12,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 96000,
+              "completions": 96004,
+              "end_backlog": 8,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 96000,
+              "completions": 95998,
+              "end_backlog": 10,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 96000,
+              "completions": 96000,
+              "end_backlog": 10,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 96000,
+              "completions": 96001,
+              "end_backlog": 9,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 9,
+          "sustained_overload": false,
+          "achieved_rps": 95995.6446200062,
+          "p99_us": 225.697,
+          "p99_shift_us": 29.078,
+          "release_lag_p999_us": 83.511,
+          "timely": false,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-extend-s64-a64-q128000",
+          "id": "b1-r256-a64-s64-q128000-direct",
+          "rate": 128000,
+          "size": 64,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 128000,
+              "completions": 127824,
+              "end_backlog": 176,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 128000,
+              "completions": 128007,
+              "end_backlog": 169,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 128000,
+              "completions": 127994,
+              "end_backlog": 175,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 128000,
+              "completions": 128006,
+              "end_backlog": 169,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 128000,
+              "completions": 128027,
+              "end_backlog": 142,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 142,
+          "sustained_overload": false,
+          "achieved_rps": 127979.20220223347,
+          "p99_us": 2094.252,
+          "p99_shift_us": 609.974,
+          "release_lag_p999_us": 767.998,
+          "timely": false,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-extend-s64-a64-q192000",
+          "id": "b1-r256-a64-s64-q192000-direct",
+          "rate": 192000,
+          "size": 64,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 192000,
+              "completions": 140032,
+              "end_backlog": 51968,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 192000,
+              "completions": 140292,
+              "end_backlog": 103676,
+              "interior_shortfall": true
+            },
+            {
+              "second": 2,
+              "intended": 192000,
+              "completions": 140228,
+              "end_backlog": 155448,
+              "interior_shortfall": true
+            },
+            {
+              "second": 3,
+              "intended": 192000,
+              "completions": 140100,
+              "end_backlog": 207348,
+              "interior_shortfall": true
+            },
+            {
+              "second": 4,
+              "intended": 192000,
+              "completions": 140172,
+              "end_backlog": 259176,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 259176,
+          "sustained_overload": true,
+          "achieved_rps": 140162.82403113408,
+          "p99_us": 1832675.375,
+          "p99_shift_us": 1829026.17,
+          "release_lag_p999_us": 1846015.23,
+          "timely": false,
+          "sustainable": false
+        }
+      ],
+      "repeats": [
+        {
+          "study": "qs-boundary-repeat-s64-a64-q128000-192000",
+          "id": "b1-r256-a64-s64-q128000-direct",
+          "rate": 128000,
+          "size": 64,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 128000,
+              "completions": 127823,
+              "end_backlog": 177,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 128000,
+              "completions": 128013,
+              "end_backlog": 164,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 128000,
+              "completions": 128002,
+              "end_backlog": 162,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 128000,
+              "completions": 128004,
+              "end_backlog": 158,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 128000,
+              "completions": 128010,
+              "end_backlog": 148,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 148,
+          "sustained_overload": false,
+          "achieved_rps": 127979.82001400038,
+          "p99_us": 3524.767,
+          "p99_shift_us": 870.461,
+          "release_lag_p999_us": 1449.782,
+          "timely": false,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-repeat-s64-a64-q128000-192000",
+          "id": "b1-r256-a64-s64-q192000-direct",
+          "rate": 192000,
+          "size": 64,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 192000,
+              "completions": 154976,
+              "end_backlog": 37024,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 192000,
+              "completions": 155716,
+              "end_backlog": 73308,
+              "interior_shortfall": true
+            },
+            {
+              "second": 2,
+              "intended": 192000,
+              "completions": 155400,
+              "end_backlog": 109908,
+              "interior_shortfall": true
+            },
+            {
+              "second": 3,
+              "intended": 192000,
+              "completions": 155196,
+              "end_backlog": 146712,
+              "interior_shortfall": true
+            },
+            {
+              "second": 4,
+              "intended": 192000,
+              "completions": 154860,
+              "end_backlog": 183852,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 183852,
+          "sustained_overload": true,
+          "achieved_rps": 155251.75727814515,
+          "p99_us": 1172646.945,
+          "p99_shift_us": 1167846.489,
+          "release_lag_p999_us": 1180978.174,
+          "timely": false,
+          "sustainable": false
+        },
+        {
+          "study": "qs-boundary-repeat-s64-a64-q128000-192000",
+          "id": "b2-r256-a64-s64-q128000-direct",
+          "rate": 128000,
+          "size": 64,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 128000,
+              "completions": 127827,
+              "end_backlog": 173,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 128000,
+              "completions": 128008,
+              "end_backlog": 165,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 128000,
+              "completions": 127985,
+              "end_backlog": 180,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 128000,
+              "completions": 128001,
+              "end_backlog": 179,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 128000,
+              "completions": 128007,
+              "end_backlog": 172,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 172,
+          "sustained_overload": false,
+          "achieved_rps": 127974.51349171459,
+          "p99_us": 2020.822,
+          "p99_shift_us": 591.377,
+          "release_lag_p999_us": 744.648,
+          "timely": false,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-repeat-s64-a64-q128000-192000",
+          "id": "b2-r256-a64-s64-q192000-direct",
+          "rate": 192000,
+          "size": 64,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 192000,
+              "completions": 149957,
+              "end_backlog": 42043,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 192000,
+              "completions": 150476,
+              "end_backlog": 83567,
+              "interior_shortfall": true
+            },
+            {
+              "second": 2,
+              "intended": 192000,
+              "completions": 150380,
+              "end_backlog": 125187,
+              "interior_shortfall": true
+            },
+            {
+              "second": 3,
+              "intended": 192000,
+              "completions": 150624,
+              "end_backlog": 166563,
+              "interior_shortfall": true
+            },
+            {
+              "second": 4,
+              "intended": 192000,
+              "completions": 151016,
+              "end_backlog": 207547,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 207547,
+          "sustained_overload": true,
+          "achieved_rps": 150650.55646357842,
+          "p99_us": 1360350.5,
+          "p99_shift_us": 1356967.756,
+          "release_lag_p999_us": 1369747.688,
+          "timely": false,
+          "sustainable": false
+        }
+      ],
+      "lower": 128000,
+      "adverse": 192000,
+      "initial": [
+        {
+          "study": "qs-boundary-extend-s64-a64-q128000",
+          "id": "b1-r256-a64-s64-q128000-direct",
+          "rate": 128000,
+          "size": 64,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 128000,
+              "completions": 127824,
+              "end_backlog": 176,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 128000,
+              "completions": 128007,
+              "end_backlog": 169,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 128000,
+              "completions": 127994,
+              "end_backlog": 175,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 128000,
+              "completions": 128006,
+              "end_backlog": 169,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 128000,
+              "completions": 128027,
+              "end_backlog": 142,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 142,
+          "sustained_overload": false,
+          "achieved_rps": 127979.20220223347,
+          "p99_us": 2094.252,
+          "p99_shift_us": 609.974,
+          "release_lag_p999_us": 767.998,
+          "timely": false,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-extend-s64-a64-q192000",
+          "id": "b1-r256-a64-s64-q192000-direct",
+          "rate": 192000,
+          "size": 64,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 192000,
+              "completions": 140032,
+              "end_backlog": 51968,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 192000,
+              "completions": 140292,
+              "end_backlog": 103676,
+              "interior_shortfall": true
+            },
+            {
+              "second": 2,
+              "intended": 192000,
+              "completions": 140228,
+              "end_backlog": 155448,
+              "interior_shortfall": true
+            },
+            {
+              "second": 3,
+              "intended": 192000,
+              "completions": 140100,
+              "end_backlog": 207348,
+              "interior_shortfall": true
+            },
+            {
+              "second": 4,
+              "intended": 192000,
+              "completions": 140172,
+              "end_backlog": 259176,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 259176,
+          "sustained_overload": true,
+          "achieved_rps": 140162.82403113408,
+          "p99_us": 1832675.375,
+          "p99_shift_us": 1829026.17,
+          "release_lag_p999_us": 1846015.23,
+          "timely": false,
+          "sustainable": false
+        }
+      ],
+      "status": "bounded comparison",
+      "control": "controls/bound-s64-q192000-a64/qualification-64-c-poll-v1.json",
+      "control_eligible": false,
+      "control_measure_seconds": 5,
+      "matched_compiled_library": true,
+      "timely_client_release_by_origin": false,
+      "lower_repeated_stable": true,
+      "adverse_repeated_loss_and_growth": true,
+      "meets_server_boundary_criteria": false
+    },
+    {
+      "registered": 256,
+      "active": 64,
+      "size": 4096,
+      "supplemental": [
+        {
+          "study": "qs-boundary-extend-s4096-a64-q96000",
+          "id": "b1-r256-a64-s4096-q96000-direct",
+          "rate": 96000,
+          "size": 4096,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 96000,
+              "completions": 95750,
+              "end_backlog": 250,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 96000,
+              "completions": 95999,
+              "end_backlog": 251,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 96000,
+              "completions": 96001,
+              "end_backlog": 250,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 96000,
+              "completions": 96004,
+              "end_backlog": 246,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 96000,
+              "completions": 95997,
+              "end_backlog": 249,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 249,
+          "sustained_overload": false,
+          "achieved_rps": 95961.01973175138,
+          "p99_us": 11379.181,
+          "p99_shift_us": 6695.204,
+          "release_lag_p999_us": 9714.962,
+          "timely": false,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-extend-s4096-a64-q128000",
+          "id": "b1-r256-a64-s4096-q128000-direct",
+          "rate": 128000,
+          "size": 4096,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 128000,
+              "completions": 114657,
+              "end_backlog": 13343,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 128000,
+              "completions": 121220,
+              "end_backlog": 20123,
+              "interior_shortfall": true
+            },
+            {
+              "second": 2,
+              "intended": 128000,
+              "completions": 121424,
+              "end_backlog": 26699,
+              "interior_shortfall": true
+            },
+            {
+              "second": 3,
+              "intended": 128000,
+              "completions": 122340,
+              "end_backlog": 32359,
+              "interior_shortfall": true
+            },
+            {
+              "second": 4,
+              "intended": 128000,
+              "completions": 122204,
+              "end_backlog": 38155,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 38155,
+          "sustained_overload": true,
+          "achieved_rps": 120504.74861520772,
+          "p99_us": 309803.332,
+          "p99_shift_us": 304747.194,
+          "release_lag_p999_us": 309184.576,
+          "timely": false,
+          "sustainable": false
+        }
+      ],
+      "repeats": [
+        {
+          "study": "qs-boundary-repeat-s4096-a64-q96000-128000",
+          "id": "b1-r256-a64-s4096-q96000-direct",
+          "rate": 96000,
+          "size": 4096,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 96000,
+              "completions": 95736,
+              "end_backlog": 264,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 96000,
+              "completions": 95997,
+              "end_backlog": 267,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 96000,
+              "completions": 96000,
+              "end_backlog": 267,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 96000,
+              "completions": 96017,
+              "end_backlog": 250,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 96000,
+              "completions": 95987,
+              "end_backlog": 263,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 263,
+          "sustained_overload": false,
+          "achieved_rps": 95960.2116527936,
+          "p99_us": 14171.761,
+          "p99_shift_us": 9375.071,
+          "release_lag_p999_us": 12729.693,
+          "timely": false,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-repeat-s4096-a64-q96000-128000",
+          "id": "b1-r256-a64-s4096-q128000-direct",
+          "rate": 128000,
+          "size": 4096,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 128000,
+              "completions": 113457,
+              "end_backlog": 14543,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 128000,
+              "completions": 119676,
+              "end_backlog": 22867,
+              "interior_shortfall": true
+            },
+            {
+              "second": 2,
+              "intended": 128000,
+              "completions": 118876,
+              "end_backlog": 31991,
+              "interior_shortfall": true
+            },
+            {
+              "second": 3,
+              "intended": 128000,
+              "completions": 112740,
+              "end_backlog": 47251,
+              "interior_shortfall": true
+            },
+            {
+              "second": 4,
+              "intended": 128000,
+              "completions": 112872,
+              "end_backlog": 62379,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 62379,
+          "sustained_overload": true,
+          "achieved_rps": 115300.71791202918,
+          "p99_us": 545296.766,
+          "p99_shift_us": 540249.685,
+          "release_lag_p999_us": 547953.406,
+          "timely": false,
+          "sustainable": false
+        },
+        {
+          "study": "qs-boundary-repeat-s4096-a64-q96000-128000",
+          "id": "b2-r256-a64-s4096-q128000-direct",
+          "rate": 128000,
+          "size": 4096,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 128000,
+              "completions": 113662,
+              "end_backlog": 14338,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 128000,
+              "completions": 119592,
+              "end_backlog": 22746,
+              "interior_shortfall": true
+            },
+            {
+              "second": 2,
+              "intended": 128000,
+              "completions": 119828,
+              "end_backlog": 30918,
+              "interior_shortfall": true
+            },
+            {
+              "second": 3,
+              "intended": 128000,
+              "completions": 119780,
+              "end_backlog": 39138,
+              "interior_shortfall": true
+            },
+            {
+              "second": 4,
+              "intended": 128000,
+              "completions": 120052,
+              "end_backlog": 47086,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 47086,
+          "sustained_overload": true,
+          "achieved_rps": 118719.9150703846,
+          "p99_us": 388577.552,
+          "p99_shift_us": 383137.793,
+          "release_lag_p999_us": 388636.318,
+          "timely": false,
+          "sustainable": false
+        },
+        {
+          "study": "qs-boundary-repeat-s4096-a64-q96000-128000",
+          "id": "b2-r256-a64-s4096-q96000-direct",
+          "rate": 96000,
+          "size": 4096,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 96000,
+              "completions": 95728,
+              "end_backlog": 272,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 96000,
+              "completions": 95995,
+              "end_backlog": 277,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 96000,
+              "completions": 95996,
+              "end_backlog": 281,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 96000,
+              "completions": 96013,
+              "end_backlog": 268,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 96000,
+              "completions": 95993,
+              "end_backlog": 275,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 275,
+          "sustained_overload": false,
+          "achieved_rps": 95959.69936364364,
+          "p99_us": 8415.406,
+          "p99_shift_us": 3837.707,
+          "release_lag_p999_us": 6072.191,
+          "timely": false,
+          "sustainable": true
+        }
+      ],
+      "lower": 96000,
+      "adverse": 128000,
+      "initial": [
+        {
+          "study": "qs-boundary-extend-s4096-a64-q96000",
+          "id": "b1-r256-a64-s4096-q96000-direct",
+          "rate": 96000,
+          "size": 4096,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 96000,
+              "completions": 95750,
+              "end_backlog": 250,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 96000,
+              "completions": 95999,
+              "end_backlog": 251,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 96000,
+              "completions": 96001,
+              "end_backlog": 250,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 96000,
+              "completions": 96004,
+              "end_backlog": 246,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 96000,
+              "completions": 95997,
+              "end_backlog": 249,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 249,
+          "sustained_overload": false,
+          "achieved_rps": 95961.01973175138,
+          "p99_us": 11379.181,
+          "p99_shift_us": 6695.204,
+          "release_lag_p999_us": 9714.962,
+          "timely": false,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-extend-s4096-a64-q128000",
+          "id": "b1-r256-a64-s4096-q128000-direct",
+          "rate": 128000,
+          "size": 4096,
+          "active": 64,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 128000,
+              "completions": 114657,
+              "end_backlog": 13343,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 128000,
+              "completions": 121220,
+              "end_backlog": 20123,
+              "interior_shortfall": true
+            },
+            {
+              "second": 2,
+              "intended": 128000,
+              "completions": 121424,
+              "end_backlog": 26699,
+              "interior_shortfall": true
+            },
+            {
+              "second": 3,
+              "intended": 128000,
+              "completions": 122340,
+              "end_backlog": 32359,
+              "interior_shortfall": true
+            },
+            {
+              "second": 4,
+              "intended": 128000,
+              "completions": 122204,
+              "end_backlog": 38155,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 38155,
+          "sustained_overload": true,
+          "achieved_rps": 120504.74861520772,
+          "p99_us": 309803.332,
+          "p99_shift_us": 304747.194,
+          "release_lag_p999_us": 309184.576,
+          "timely": false,
+          "sustainable": false
+        }
+      ],
+      "status": "bounded comparison",
+      "control": "controls/bound-s4096-q128000-a64/qualification-4096-c-poll-v1.json",
+      "control_eligible": false,
+      "control_measure_seconds": 5,
+      "matched_compiled_library": false,
+      "timely_client_release_by_origin": false,
+      "lower_repeated_stable": true,
+      "adverse_repeated_loss_and_growth": true,
+      "meets_server_boundary_criteria": false
+    },
+    {
+      "registered": 256,
+      "active": 1,
+      "size": 64,
+      "supplemental": [
+        {
+          "study": "qs-boundary-extend-s64-a1-q96000",
+          "id": "b1-r256-a1-s64-q96000-direct",
+          "rate": 96000,
+          "size": 64,
+          "active": 1,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 96000,
+              "completions": 95972,
+              "end_backlog": 28,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 96000,
+              "completions": 95992,
+              "end_backlog": 36,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 96000,
+              "completions": 96011,
+              "end_backlog": 25,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 96000,
+              "completions": 95971,
+              "end_backlog": 54,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 96000,
+              "completions": 95991,
+              "end_backlog": 63,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 63,
+          "sustained_overload": false,
+          "achieved_rps": 95993.78758924734,
+          "p99_us": 727.777,
+          "p99_shift_us": 21.971,
+          "release_lag_p999_us": 82.778,
+          "timely": true,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-extend-s64-a1-q128000",
+          "id": "b1-r256-a1-s64-q128000-direct",
+          "rate": 128000,
+          "size": 64,
+          "active": 1,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 128000,
+              "completions": 127950,
+              "end_backlog": 50,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 128000,
+              "completions": 127997,
+              "end_backlog": 53,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 128000,
+              "completions": 127900,
+              "end_backlog": 153,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 128000,
+              "completions": 128106,
+              "end_backlog": 47,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 128000,
+              "completions": 128012,
+              "end_backlog": 35,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 35,
+          "sustained_overload": false,
+          "achieved_rps": 127992.69781180152,
+          "p99_us": 1505.218,
+          "p99_shift_us": 69.601,
+          "release_lag_p999_us": 216.487,
+          "timely": true,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-extend-s64-a1-q192000",
+          "id": "b1-r256-a1-s64-q192000-direct",
+          "rate": 192000,
+          "size": 64,
+          "active": 1,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 192000,
+              "completions": 191932,
+              "end_backlog": 68,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 192000,
+              "completions": 192037,
+              "end_backlog": 31,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 192000,
+              "completions": 191973,
+              "end_backlog": 58,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 192000,
+              "completions": 192016,
+              "end_backlog": 42,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 192000,
+              "completions": 192013,
+              "end_backlog": 29,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 29,
+          "sustained_overload": false,
+          "achieved_rps": 191992.37314137543,
+          "p99_us": 3057.821,
+          "p99_shift_us": 63.716,
+          "release_lag_p999_us": 175.257,
+          "timely": true,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-extend-s64-a1-q256000",
+          "id": "b1-r256-a1-s64-q256000-direct",
+          "rate": 256000,
+          "size": 64,
+          "active": 1,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 256000,
+              "completions": 255952,
+              "end_backlog": 48,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 256000,
+              "completions": 255947,
+              "end_backlog": 101,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 256000,
+              "completions": 256036,
+              "end_backlog": 65,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 256000,
+              "completions": 255833,
+              "end_backlog": 232,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 256000,
+              "completions": 256175,
+              "end_backlog": 57,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 57,
+          "sustained_overload": false,
+          "achieved_rps": 255984.50336372608,
+          "p99_us": 984.292,
+          "p99_shift_us": 77.439,
+          "release_lag_p999_us": 151.381,
+          "timely": false,
+          "sustainable": true
+        }
+      ],
+      "repeats": [],
+      "lower": 256000,
+      "adverse": null,
+      "status": "tested range only"
+    },
+    {
+      "registered": 256,
+      "active": 1,
+      "size": 4096,
+      "supplemental": [
+        {
+          "study": "qs-boundary-extend-s4096-a1-q96000",
+          "id": "b1-r256-a1-s4096-q96000-direct",
+          "rate": 96000,
+          "size": 4096,
+          "active": 1,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 96000,
+              "completions": 95980,
+              "end_backlog": 20,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 96000,
+              "completions": 96003,
+              "end_backlog": 17,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 96000,
+              "completions": 95998,
+              "end_backlog": 19,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 96000,
+              "completions": 96005,
+              "end_backlog": 14,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 96000,
+              "completions": 95998,
+              "end_backlog": 16,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 16,
+          "sustained_overload": false,
+          "achieved_rps": 95994.81597275406,
+          "p99_us": 274.175,
+          "p99_shift_us": 14.367,
+          "release_lag_p999_us": 74.634,
+          "timely": false,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-extend-s4096-a1-q128000",
+          "id": "b1-r256-a1-s4096-q128000-direct",
+          "rate": 128000,
+          "size": 4096,
+          "active": 1,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": false,
+          "reason": "execution.json: server_exit must be zero in each reported field; execution.json: client_exit must be zero in each reported field; execution.json: errors reports a failure; execution.json: complete must be true; execution.json: client SSH command must report success; client/summary.json: complete must be true; client/summary.json: expected an empty errors list; client/summary.json: warmup: status_counts reports failure statuses ['overload']; client/summary.json: warmup: sent differs from the scheduled count; client/summary.json: warmup: validated differs from the scheduled count; client/summary.json: measure: status_counts reports failure statuses ['unscheduled']; client/summary.json: measure: sent differs from the scheduled count; client/summary.json: measure: validated differs from the scheduled count; client/summary.json: measure: invalid elapsed_ns; client/summary.json: measure: invalid thread_cpu_ns; client/summary.json: measure: invalid max_outstanding_per_connection; client/requests.csv:866: invalid literal for int() with base 10: ''; client/requests.csv: 255673/256000 validated warmup rows; client/requests.csv: 0/640000 validated measure rows; server/server.log: missing guest JSON record; server/host.json: errors reports a failure; server/host.json: complete must be true; server/host.json: invalid host CPU counters",
+          "sustainable": false
+        }
+      ],
+      "repeats": [
+        {
+          "study": "qs-boundary-repeat-s4096-a1-q96000-128000",
+          "id": "b1-r256-a1-s4096-q96000-direct",
+          "rate": 96000,
+          "size": 4096,
+          "active": 1,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 96000,
+              "completions": 95980,
+              "end_backlog": 20,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 96000,
+              "completions": 95999,
+              "end_backlog": 21,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 96000,
+              "completions": 96003,
+              "end_backlog": 18,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 96000,
+              "completions": 96003,
+              "end_backlog": 15,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 96000,
+              "completions": 95989,
+              "end_backlog": 26,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 26,
+          "sustained_overload": false,
+          "achieved_rps": 95994.09772610603,
+          "p99_us": 293.199,
+          "p99_shift_us": 14.466,
+          "release_lag_p999_us": 79.183,
+          "timely": true,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-repeat-s4096-a1-q96000-128000",
+          "id": "b1-r256-a1-s4096-q128000-direct",
+          "rate": 128000,
+          "size": 4096,
+          "active": 1,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": false,
+          "reason": "execution.json: server_exit must be zero in each reported field; execution.json: client_exit must be zero in each reported field; execution.json: errors reports a failure; execution.json: complete must be true; execution.json: client SSH command must report success; client/summary.json: complete must be true; client/summary.json: expected an empty errors list; client/summary.json: warmup: status_counts reports failure statuses ['overload']; client/summary.json: warmup: sent differs from the scheduled count; client/summary.json: warmup: validated differs from the scheduled count; client/summary.json: measure: status_counts reports failure statuses ['unscheduled']; client/summary.json: measure: sent differs from the scheduled count; client/summary.json: measure: validated differs from the scheduled count; client/summary.json: measure: invalid elapsed_ns; client/summary.json: measure: invalid thread_cpu_ns; client/summary.json: measure: invalid max_outstanding_per_connection; client/requests.csv:613: invalid literal for int() with base 10: ''; client/requests.csv: 255449/256000 validated warmup rows; client/requests.csv: 0/640000 validated measure rows; server/server.log: missing guest JSON record; server/host.json: errors reports a failure; server/host.json: complete must be true; server/host.json: invalid host CPU counters",
+          "sustainable": false
+        },
+        {
+          "study": "qs-boundary-repeat-s4096-a1-q96000-128000",
+          "id": "b2-r256-a1-s4096-q128000-direct",
+          "rate": 128000,
+          "size": 4096,
+          "active": 1,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": false,
+          "reason": "execution.json: server_exit must be zero in each reported field; execution.json: client_exit must be zero in each reported field; execution.json: errors reports a failure; execution.json: complete must be true; execution.json: client SSH command must report success; client/summary.json: complete must be true; client/summary.json: expected an empty errors list; client/summary.json: warmup: status_counts reports failure statuses ['overload']; client/summary.json: warmup: sent differs from the scheduled count; client/summary.json: warmup: validated differs from the scheduled count; client/summary.json: measure: status_counts reports failure statuses ['unscheduled']; client/summary.json: measure: sent differs from the scheduled count; client/summary.json: measure: validated differs from the scheduled count; client/summary.json: measure: invalid elapsed_ns; client/summary.json: measure: invalid thread_cpu_ns; client/summary.json: measure: invalid max_outstanding_per_connection; client/requests.csv:887: invalid literal for int() with base 10: ''; client/requests.csv: 255496/256000 validated warmup rows; client/requests.csv: 0/640000 validated measure rows; server/server.log: missing guest JSON record; server/host.json: errors reports a failure; server/host.json: complete must be true; server/host.json: invalid host CPU counters",
+          "sustainable": false
+        },
+        {
+          "study": "qs-boundary-repeat-s4096-a1-q96000-128000",
+          "id": "b2-r256-a1-s4096-q96000-direct",
+          "rate": 96000,
+          "size": 4096,
+          "active": 1,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 96000,
+              "completions": 95973,
+              "end_backlog": 27,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 96000,
+              "completions": 96004,
+              "end_backlog": 23,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 96000,
+              "completions": 96009,
+              "end_backlog": 14,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 96000,
+              "completions": 96004,
+              "end_backlog": 10,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 96000,
+              "completions": 95987,
+              "end_backlog": 23,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 23,
+          "sustained_overload": false,
+          "achieved_rps": 95996.30110892419,
+          "p99_us": 295.669,
+          "p99_shift_us": 13.218,
+          "release_lag_p999_us": 87.752,
+          "timely": true,
+          "sustainable": true
+        }
+      ],
+      "lower": 96000,
+      "adverse": 128000,
+      "initial": [
+        {
+          "study": "qs-boundary-extend-s4096-a1-q96000",
+          "id": "b1-r256-a1-s4096-q96000-direct",
+          "rate": 96000,
+          "size": 4096,
+          "active": 1,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": true,
+          "reason": "",
+          "bins": [
+            {
+              "second": 0,
+              "intended": 96000,
+              "completions": 95980,
+              "end_backlog": 20,
+              "interior_shortfall": false
+            },
+            {
+              "second": 1,
+              "intended": 96000,
+              "completions": 96003,
+              "end_backlog": 17,
+              "interior_shortfall": false
+            },
+            {
+              "second": 2,
+              "intended": 96000,
+              "completions": 95998,
+              "end_backlog": 19,
+              "interior_shortfall": false
+            },
+            {
+              "second": 3,
+              "intended": 96000,
+              "completions": 96005,
+              "end_backlog": 14,
+              "interior_shortfall": false
+            },
+            {
+              "second": 4,
+              "intended": 96000,
+              "completions": 95998,
+              "end_backlog": 16,
+              "interior_shortfall": false
+            }
+          ],
+          "completions_after_schedule": 16,
+          "sustained_overload": false,
+          "achieved_rps": 95994.81597275406,
+          "p99_us": 274.175,
+          "p99_shift_us": 14.367,
+          "release_lag_p999_us": 74.634,
+          "timely": false,
+          "sustainable": true
+        },
+        {
+          "study": "qs-boundary-extend-s4096-a1-q128000",
+          "id": "b1-r256-a1-s4096-q128000-direct",
+          "rate": 128000,
+          "size": 4096,
+          "active": 1,
+          "registered": 256,
+          "attempted": true,
+          "endpoints_observed": true,
+          "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+          "valid": false,
+          "reason": "execution.json: server_exit must be zero in each reported field; execution.json: client_exit must be zero in each reported field; execution.json: errors reports a failure; execution.json: complete must be true; execution.json: client SSH command must report success; client/summary.json: complete must be true; client/summary.json: expected an empty errors list; client/summary.json: warmup: status_counts reports failure statuses ['overload']; client/summary.json: warmup: sent differs from the scheduled count; client/summary.json: warmup: validated differs from the scheduled count; client/summary.json: measure: status_counts reports failure statuses ['unscheduled']; client/summary.json: measure: sent differs from the scheduled count; client/summary.json: measure: validated differs from the scheduled count; client/summary.json: measure: invalid elapsed_ns; client/summary.json: measure: invalid thread_cpu_ns; client/summary.json: measure: invalid max_outstanding_per_connection; client/requests.csv:866: invalid literal for int() with base 10: ''; client/requests.csv: 255673/256000 validated warmup rows; client/requests.csv: 0/640000 validated measure rows; server/server.log: missing guest JSON record; server/host.json: errors reports a failure; server/host.json: complete must be true; server/host.json: invalid host CPU counters",
+          "sustainable": false
+        }
+      ],
+      "status": "bounded comparison",
+      "control": "controls/bound-s4096-q128000-a1/qualification-4096-c-poll-v1.json",
+      "control_eligible": false,
+      "control_measure_seconds": 5,
+      "matched_compiled_library": false,
+      "timely_client_release_by_origin": false,
+      "lower_repeated_stable": true,
+      "adverse_repeated_loss_and_growth": false,
+      "meets_server_boundary_criteria": false
+    }
+  ]
+}

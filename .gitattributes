@@ -1,0 +1,4 @@
+# Scientific CSVs retain the recorded line endings used in published hashes.
+artifacts/**/*.csv -text whitespace=cr-at-eol
+# The space on a unified diff's blank context line is significant.
+*.patch -text -whitespace

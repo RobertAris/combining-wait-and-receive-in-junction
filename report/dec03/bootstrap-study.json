@@ -1,0 +1,10 @@
+{
+  "stage": "held",
+  "stamp": "jf-cha-aff1",
+  "primary": "held-replay.json",
+  "second": "held-independent.json",
+  "primary_sha256": "d5b5d7da4150a993c6f9629e4f6e0c2de5a54aac04078cc1c432922eb9eb29e8",
+  "second_sha256": "98393fdef7e67c9f9391ba9e1a83a80ce334bf1786c754481592b26426bbf627",
+  "plan_sha256": "d7154462621da929a96e69385868ef7604218a5a10965b1d637bffca00522d93",
+  "manifest_sha256": "4f7be38a475124c3ad02bf1726563d65eba61c7f3ea6f9148ff00ee58de75ffb"
+}

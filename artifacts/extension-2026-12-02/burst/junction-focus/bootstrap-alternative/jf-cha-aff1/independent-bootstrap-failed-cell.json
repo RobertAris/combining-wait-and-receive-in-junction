@@ -1,0 +1,78 @@
+{
+  "case": "jf-cha-aff1-b4-shared4-pulse",
+  "declared_failure": "RuntimeError: IAS guest failed: jf-cha-aff1-b4-shared4-pulse",
+  "guest_archive_sha256": "1a00ee1165a6ca11dad86afa00a3641df2ea78367f72af6cc8a9c0912505ed48",
+  "guest_child_returncode": 0,
+  "guest_error": "[Errno 2] No such file or directory: '/proc/954896/exe'",
+  "guest_live_samples": 148,
+  "guest_ok": false,
+  "guest_reason": "live_verification_failed",
+  "guest_work": {
+    "compressed_bytes": 117509012,
+    "guest_sample_span_ns": 8000234000,
+    "guest_thread_cpu_span_ns": 7994384000,
+    "rows": 783,
+    "sha256": "41c38e35e790e20de505566f5673bf051af7a68ce779a32013e327f2045f783c",
+    "units": 24346,
+    "verified_bytes": 1595539456,
+    "zlib_version": "1.3"
+  },
+  "held_manifest_sha256": "4f7be38a475124c3ad02bf1726563d65eba61c7f3ea6f9148ff00ee58de75ffb",
+  "pulse_archive_sha256": "ee520ab77141306ce9ef650bcd7287a95d558f9821111d3986fd7562245f4a3b",
+  "pulses": [
+    {
+      "exit_host_ns": 114095534978606,
+      "intended_host_ns": 114095262573244,
+      "number": 1,
+      "ok": true,
+      "returncode": 0,
+      "start_host_ns": 114095276445011
+    },
+    {
+      "exit_host_ns": 114096521595567,
+      "intended_host_ns": 114096262573244,
+      "number": 2,
+      "ok": true,
+      "returncode": 0,
+      "start_host_ns": 114096275639781
+    },
+    {
+      "exit_host_ns": 114097521838418,
+      "intended_host_ns": 114097262573244,
+      "number": 3,
+      "ok": true,
+      "returncode": 0,
+      "start_host_ns": 114097275332443
+    },
+    {
+      "exit_host_ns": 114098530875060,
+      "intended_host_ns": 114098262573244,
+      "number": 4,
+      "ok": true,
+      "returncode": 0,
+      "start_host_ns": 114098275794434
+    },
+    {
+      "exit_host_ns": 114099519036320,
+      "intended_host_ns": 114099262573244,
+      "number": 5,
+      "ok": true,
+      "returncode": 0,
+      "start_host_ns": 114099276993233
+    },
+    {
+      "exit_host_ns": 114100527545575,
+      "intended_host_ns": 114100262573244,
+      "number": 6,
+      "ok": true,
+      "returncode": 0,
+      "start_host_ns": 114100275283983
+    }
+  ],
+  "sentinel_directory": false,
+  "study": "bootstrap-alternative",
+  "worker_supervisor": {
+    "remote_directory": true,
+    "status": 1
+  }
+}

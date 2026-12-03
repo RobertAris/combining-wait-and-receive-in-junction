@@ -1,0 +1,1486 @@
+{
+  "utc": "2026-12-02T18:40:50.070102+00:00",
+  "attempted": 12,
+  "accepted": 12,
+  "catalog_sha256": "778a2313d305d9421a36de911a5386a95a1f9444eba2f4e7987286259294c10c",
+  "collection_sha256": "c3e24d7b1ff29396b795af8299e16683032589ddf824a1f69115696572939419",
+  "replay_sha256": "1fbd2fb7fce926102ed37b0a2a23a4e714c76aeff6d8e34dfe6ef5168e571a4b",
+  "producer_mirror_files": 84,
+  "capture_mirror_files": 288,
+  "rows": [
+    {
+      "size": 64,
+      "registered": 64,
+      "active": 8,
+      "rate": 1750,
+      "variants": {
+        "direct": {
+          "network_samples": 161,
+          "network_period": 32200483,
+          "total_samples": 1276,
+          "total_period": 255203828,
+          "unknown_period": 23200348,
+          "non_user_period": 22400336,
+          "share": 0.12617554858934169,
+          "unknown_period_share": 0.09090909090909091,
+          "non_user_period_share": 0.0877742946708464
+        },
+        "wrapper": {
+          "network_samples": 150,
+          "network_period": 30000450,
+          "total_samples": 1295,
+          "total_period": 259003885,
+          "unknown_period": 22200333,
+          "non_user_period": 21000315,
+          "share": 0.11583011583011583,
+          "unknown_period_share": 0.08571428571428572,
+          "non_user_period_share": 0.08108108108108109
+        },
+        "native": {
+          "network_samples": 128,
+          "network_period": 25600384,
+          "total_samples": 1255,
+          "total_period": 251003765,
+          "unknown_period": 43800657,
+          "non_user_period": 42800642,
+          "share": 0.10199203187250996,
+          "unknown_period_share": 0.1745019920318725,
+          "non_user_period_share": 0.17051792828685258
+        }
+      }
+    },
+    {
+      "size": 64,
+      "registered": 256,
+      "active": 64,
+      "rate": 3000,
+      "variants": {
+        "direct": {
+          "network_samples": 287,
+          "network_period": 57400861,
+          "total_samples": 2181,
+          "total_period": 436206543,
+          "unknown_period": 61600924,
+          "non_user_period": 58800882,
+          "share": 0.1315910132966529,
+          "unknown_period_share": 0.14121962402567628,
+          "non_user_period_share": 0.13480055020632736
+        },
+        "wrapper": {
+          "network_samples": 289,
+          "network_period": 57800867,
+          "total_samples": 2197,
+          "total_period": 439406591,
+          "unknown_period": 80001200,
+          "non_user_period": 76801152,
+          "share": 0.13154301319981793,
+          "unknown_period_share": 0.18206645425580337,
+          "non_user_period_share": 0.17478379608557124
+        },
+        "native": {
+          "network_samples": 256,
+          "network_period": 51200768,
+          "total_samples": 2148,
+          "total_period": 429606444,
+          "unknown_period": 69001035,
+          "non_user_period": 66400996,
+          "share": 0.1191806331471136,
+          "unknown_period_share": 0.16061452513966482,
+          "non_user_period_share": 0.15456238361266295
+        }
+      }
+    },
+    {
+      "size": 4096,
+      "registered": 64,
+      "active": 8,
+      "rate": 6000,
+      "variants": {
+        "wrapper": {
+          "network_samples": 1951,
+          "network_period": 390205853,
+          "total_samples": 9730,
+          "total_period": 1946029190,
+          "unknown_period": 534408016,
+          "non_user_period": 145202178,
+          "share": 0.20051387461459405,
+          "unknown_period_share": 0.27461459403905447,
+          "non_user_period_share": 0.07461459403905447
+        },
+        "direct": {
+          "network_samples": 2041,
+          "network_period": 408206123,
+          "total_samples": 9699,
+          "total_period": 1939829097,
+          "unknown_period": 529407941,
+          "non_user_period": 143002145,
+          "share": 0.21043406536756368,
+          "unknown_period_share": 0.2729147334776781,
+          "non_user_period_share": 0.07371894009691721
+        },
+        "native": {
+          "network_samples": 1452,
+          "network_period": 290404356,
+          "total_samples": 9679,
+          "total_period": 1935829037,
+          "unknown_period": 525407881,
+          "non_user_period": 125801887,
+          "share": 0.15001549746874676,
+          "unknown_period_share": 0.27141233598512243,
+          "non_user_period_share": 0.06498605227812791
+        }
+      }
+    },
+    {
+      "size": 4096,
+      "registered": 256,
+      "active": 64,
+      "rate": 32000,
+      "variants": {
+        "wrapper": {
+          "network_samples": 8655,
+          "network_period": 1731025965,
+          "total_samples": 43500,
+          "total_period": 8700130500,
+          "unknown_period": 2677040155,
+          "non_user_period": 1119416791,
+          "share": 0.1989655172413793,
+          "unknown_period_share": 0.30770114942528737,
+          "non_user_period_share": 0.12866666666666668
+        },
+        "direct": {
+          "network_samples": 8416,
+          "network_period": 1683225248,
+          "total_samples": 42776,
+          "total_period": 8555328328,
+          "unknown_period": 2591438871,
+          "non_user_period": 1113816707,
+          "share": 0.19674583878810548,
+          "unknown_period_share": 0.302903497288199,
+          "non_user_period_share": 0.13018982607069385
+        },
+        "native": {
+          "network_samples": 8412,
+          "network_period": 1682425236,
+          "total_samples": 43549,
+          "total_period": 8709930647,
+          "unknown_period": 2685640284,
+          "non_user_period": 1123016845,
+          "share": 0.19316172587200625,
+          "unknown_period_share": 0.30834232703391584,
+          "non_user_period_share": 0.12893522239316632
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "study": "qs-profile-period-middle",
+      "case": {
+        "id": "b1-r64-a8-s64-q1750-direct",
+        "block": 1,
+        "variant": "direct",
+        "registered": 64,
+        "active": 8,
+        "size": 64,
+        "rate": 1750,
+        "warmup": 8750,
+        "count": 21000
+      },
+      "started": "2026-12-02T18:20:45.276562+00:00",
+      "finished": "2026-12-02T18:21:15.294647+00:00",
+      "bounds": [
+        51305244294821,
+        51316875053193
+      ],
+      "elf_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+      "capture_mirror_sha256": {
+        "attach.log": "55d481fcc1cb60a62e594df5c75eada39756f561b90556b5cfbdef49fd6233a7",
+        "boot-id": "cd1c11268173639b5336972107725b5481fa821ca46d3ae07e94a7471d3e1e52",
+        "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ids": "766f180fe000ce98d350272d0c7d2a4a89d14b4184dfe21c50f331ab7c6851ec",
+        "iokernel.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "iokernel.capture.log": "5e6f1667f71240a5f91be1503ccffedd0c408bd1abe0e392e2ac522311972a9c",
+        "iokernel.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.events.txt": "360ea1e199a6b94aa28b3a7c322a6bcf0263dd91f67e735f2e5cb6834e8c1649",
+        "iokernel.full-report.txt": "22d0b30e69197e4bbdafbabe33927ffed0a479342a8f6c36750ae83a506fa0a1",
+        "iokernel.header.txt": "e5bab57b545f632450b618f7bf8ce213eda389a18dec19e8a67a6645e1c11a84",
+        "iokernel.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.perf.data": "79b30e86ee5e9ca6e5888ad2812ebb32a5dd4c07013db6d10977e0f4ceb13ee2",
+        "iokernel.samples.txt": "695c2576c4efd5252a3c7000193129dc6e322c67c7d74acf471ae208bac38f1c",
+        "processes.json": "e75c328cd3eac963269b1f56dc4d18eaf61593c161079aebb8beea8a0d0bc610",
+        "runtime.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "runtime.capture.log": "6c5978618b0e6c49fbb6081e125f0cba2cff0c923875044d877fdd37179dd1a8",
+        "runtime.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.events.txt": "60101c0eb233c254e7c8fdbed57d4064335598c6b4dea1834423b3b19855abbd",
+        "runtime.full-report.txt": "a55cf107d47ea837681c9a80d2aef95adf9b7033315bf5a1b71f024b05e90c4c",
+        "runtime.header.txt": "c6345761b2373032f2c9157fd58534a6cb0492a6f9c2458bfbaac6e363abda4f",
+        "runtime.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.perf.data": "7af9b327f456bf971ad90b4986ba6ecd3426813a60884be82a2dd88c544cdd42",
+        "runtime.samples.txt": "7f7a61e645af29dfd011f9414c0c2501759279f95273df30a82e2a265d926348",
+        "time-namespace": "a4f4417c3fcb6187539627ed27d186fc669f8d750ec81843dd40cc46485e65d2"
+      },
+      "producer_copies": 7,
+      "roles": {
+        "runtime": {
+          "attributes": {
+            "period_or_frequency": 200003,
+            "frequency_mode": false,
+            "clock_id": 1,
+            "recorded_samples": 1879
+          },
+          "interior": {
+            "period": 255203828,
+            "unknown_period": 23200348,
+            "non_user_period": 22400336,
+            "unknown_samples": 116,
+            "non_user_samples": 112,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 120601809,
+            "outside_samples": 603,
+            "samples": 1276
+          },
+          "ticks": {
+            "utime": 0,
+            "stime": 24
+          }
+        },
+        "iokernel": {
+          "attributes": {
+            "period_or_frequency": 499,
+            "frequency_mode": true,
+            "clock_id": 1,
+            "recorded_samples": 12975
+          },
+          "interior": {
+            "period": 37938331541,
+            "unknown_period": 45774501,
+            "non_user_period": 45774501,
+            "unknown_samples": 7,
+            "non_user_samples": 7,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 46884043235,
+            "outside_samples": 7173,
+            "samples": 5802
+          },
+          "ticks": {
+            "utime": 1158,
+            "stime": 0
+          }
+        }
+      },
+      "network": {
+        "network_samples": 161,
+        "network_period": 32200483,
+        "total_samples": 1276,
+        "total_period": 255203828,
+        "unknown_period": 23200348,
+        "non_user_period": 22400336,
+        "share": 0.12617554858934169,
+        "unknown_period_share": 0.09090909090909091,
+        "non_user_period_share": 0.0877742946708464
+      }
+    },
+    {
+      "study": "qs-profile-period-middle",
+      "case": {
+        "id": "b1-r64-a8-s64-q1750-wrapper",
+        "block": 1,
+        "variant": "wrapper",
+        "registered": 64,
+        "active": 8,
+        "size": 64,
+        "rate": 1750,
+        "warmup": 8750,
+        "count": 21000
+      },
+      "started": "2026-12-02T18:21:29.961941+00:00",
+      "finished": "2026-12-02T18:21:59.546645+00:00",
+      "bounds": [
+        51349776464534,
+        51361573949989
+      ],
+      "elf_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+      "capture_mirror_sha256": {
+        "attach.log": "843df7d27a7c3d46266868c864f2c22a48fae60f68ee654ae0e83a669bce7488",
+        "boot-id": "cd1c11268173639b5336972107725b5481fa821ca46d3ae07e94a7471d3e1e52",
+        "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ids": "462e7d2b598d4f0bbc7e9c2405fe7a88524b67d6726943bb44c2388844f8dae3",
+        "iokernel.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "iokernel.capture.log": "c2dca4074d79fc865ff96444991c76f64e6cb2f873eacf6c514193b962807416",
+        "iokernel.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.events.txt": "360ea1e199a6b94aa28b3a7c322a6bcf0263dd91f67e735f2e5cb6834e8c1649",
+        "iokernel.full-report.txt": "c3963bbdd68b03258c5b4798b082e30a8305b6130f32c02de12a619a802a8e78",
+        "iokernel.header.txt": "3d1a0c666c9ea5d1f0ba0f13081f663656da393596b49ceb8d46a583472a7137",
+        "iokernel.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.perf.data": "20269670bae0277410cd551fc290284bbad3e094188784687bb87d6cfa18c6e8",
+        "iokernel.samples.txt": "f02ec5e71b18f7f1d9c2091581bffab4b1cdf8ebe505dfdbe9592538e81c4463",
+        "processes.json": "61b966c4e4c4cb0b5c1358d0952347374e7432e0833a30a55142c68fccc3c958",
+        "runtime.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "runtime.capture.log": "5b8fed7628d36d3be3c5f529fa805c1f7baa61efd36458018bd48148a91155d9",
+        "runtime.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.events.txt": "60101c0eb233c254e7c8fdbed57d4064335598c6b4dea1834423b3b19855abbd",
+        "runtime.full-report.txt": "fdffaadf71fe6644f38171fe98c78c6f3b3bdf1675f93494a26fd4df04bab419",
+        "runtime.header.txt": "42999cc2db69d1848270abf58020fba03defc23dfe074ee10a940377fd190f42",
+        "runtime.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.perf.data": "75dcf32b3262b6ebb7f55cedd78138d4b9836029447d992da76178ff4c6d0bcb",
+        "runtime.samples.txt": "2142eeecd64ae29464b2f1230706efea98fd07ecacdcc9c5a7f7130fcef60398",
+        "time-namespace": "a4f4417c3fcb6187539627ed27d186fc669f8d750ec81843dd40cc46485e65d2"
+      },
+      "producer_copies": 7,
+      "roles": {
+        "runtime": {
+          "attributes": {
+            "period_or_frequency": 200003,
+            "frequency_mode": false,
+            "clock_id": 1,
+            "recorded_samples": 1884
+          },
+          "interior": {
+            "period": 259003885,
+            "unknown_period": 22200333,
+            "non_user_period": 21000315,
+            "unknown_samples": 111,
+            "non_user_samples": 105,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 117801767,
+            "outside_samples": 589,
+            "samples": 1295
+          },
+          "ticks": {
+            "utime": 23,
+            "stime": 0
+          }
+        },
+        "iokernel": {
+          "attributes": {
+            "period_or_frequency": 499,
+            "frequency_mode": true,
+            "clock_id": 1,
+            "recorded_samples": 12975
+          },
+          "interior": {
+            "period": 38486025769,
+            "unknown_period": 26156614,
+            "non_user_period": 26156614,
+            "unknown_samples": 4,
+            "non_user_samples": 4,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 46338290410,
+            "outside_samples": 7089,
+            "samples": 5886
+          },
+          "ticks": {
+            "utime": 1174,
+            "stime": 0
+          }
+        }
+      },
+      "network": {
+        "network_samples": 150,
+        "network_period": 30000450,
+        "total_samples": 1295,
+        "total_period": 259003885,
+        "unknown_period": 22200333,
+        "non_user_period": 21000315,
+        "share": 0.11583011583011583,
+        "unknown_period_share": 0.08571428571428572,
+        "non_user_period_share": 0.08108108108108109
+      }
+    },
+    {
+      "study": "qs-profile-period-middle",
+      "case": {
+        "id": "b1-r64-a8-s64-q1750-native",
+        "block": 1,
+        "variant": "native",
+        "registered": 64,
+        "active": 8,
+        "size": 64,
+        "rate": 1750,
+        "warmup": 8750,
+        "count": 21000
+      },
+      "started": "2026-12-02T18:22:08.048908+00:00",
+      "finished": "2026-12-02T18:22:42.792820+00:00",
+      "bounds": [
+        51388048018133,
+        51399600908652
+      ],
+      "elf_sha256": "5387a26dcc6da22949afe81100daed02178c512e0864c0a447d9cd14cb2699a9",
+      "capture_mirror_sha256": {
+        "attach.log": "0a0d60c5593bfe852e1111a3727506000d9943979c78cc201f3fe4fd47f1f10c",
+        "boot-id": "cd1c11268173639b5336972107725b5481fa821ca46d3ae07e94a7471d3e1e52",
+        "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ids": "0809149cb506ea3c741f8765506f0ced587223854e53747395e64fd1473c606a",
+        "iokernel.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "iokernel.capture.log": "93b365651b88d86cec629a1565e39d7f6ed4ad0e3ddde1340101f70ab43c2c2f",
+        "iokernel.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.events.txt": "360ea1e199a6b94aa28b3a7c322a6bcf0263dd91f67e735f2e5cb6834e8c1649",
+        "iokernel.full-report.txt": "af7787d41135b4b45f24914be7414b312f180a57e6f0e71edcc3bd8b709a804e",
+        "iokernel.header.txt": "366924be753326625a6dba39a303eed4cc3f0cea8548c05561fd95daec994406",
+        "iokernel.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.perf.data": "95a891587e48b26a14a1cee2df6302b00a64d7fa3a195ab5e98077cea6193571",
+        "iokernel.samples.txt": "2e0543e288fae6a0e7bc0b6a4c97f552d40ec4a883a0cda4a699a056ff4a8c2a",
+        "processes.json": "c529399a7ac74d7074988a97b650134882cb2e88d62b744f7d38d877bfa6b9df",
+        "runtime.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "runtime.capture.log": "d0d8de590d95bbb275bd9eef5bbf880a289939e6ed252feb2a5ab9f077de9759",
+        "runtime.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.events.txt": "60101c0eb233c254e7c8fdbed57d4064335598c6b4dea1834423b3b19855abbd",
+        "runtime.full-report.txt": "249d7eb78328b6b36e093aae1eb24680d0e0eb80e2f2781c6e2ab19802d19673",
+        "runtime.header.txt": "824e7724ab454235dfbf3f60fb9130d03a98901eca098751361d768f8ebc2a20",
+        "runtime.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.perf.data": "9c3dd6003765855a0eb24270f80a09561add419f858c25879454c3ed64225431",
+        "runtime.samples.txt": "6aef91201f4f0d8e3587eb3712d2767efcf3001f325bc7cae1a3afa41576019b",
+        "time-namespace": "a4f4417c3fcb6187539627ed27d186fc669f8d750ec81843dd40cc46485e65d2"
+      },
+      "producer_copies": 7,
+      "roles": {
+        "runtime": {
+          "attributes": {
+            "period_or_frequency": 200003,
+            "frequency_mode": false,
+            "clock_id": 1,
+            "recorded_samples": 1865
+          },
+          "interior": {
+            "period": 251003765,
+            "unknown_period": 43800657,
+            "non_user_period": 42800642,
+            "unknown_samples": 219,
+            "non_user_samples": 214,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 122001830,
+            "outside_samples": 610,
+            "samples": 1255
+          },
+          "ticks": {
+            "utime": 5,
+            "stime": 18
+          }
+        },
+        "iokernel": {
+          "attributes": {
+            "period_or_frequency": 499,
+            "frequency_mode": true,
+            "clock_id": 1,
+            "recorded_samples": 12975
+          },
+          "interior": {
+            "period": 37689216564,
+            "unknown_period": 13084404,
+            "non_user_period": 13084404,
+            "unknown_samples": 2,
+            "non_user_samples": 2,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 47136158778,
+            "outside_samples": 7211,
+            "samples": 5764
+          },
+          "ticks": {
+            "utime": 1154,
+            "stime": 0
+          }
+        }
+      },
+      "network": {
+        "network_samples": 128,
+        "network_period": 25600384,
+        "total_samples": 1255,
+        "total_period": 251003765,
+        "unknown_period": 43800657,
+        "non_user_period": 42800642,
+        "share": 0.10199203187250996,
+        "unknown_period_share": 0.1745019920318725,
+        "non_user_period_share": 0.17051792828685258
+      }
+    },
+    {
+      "study": "qs-profile-period-middle",
+      "case": {
+        "id": "b1-r64-a8-s4096-q6000-wrapper",
+        "block": 1,
+        "variant": "wrapper",
+        "registered": 64,
+        "active": 8,
+        "size": 4096,
+        "rate": 6000,
+        "warmup": 30000,
+        "count": 72000
+      },
+      "started": "2026-12-02T18:22:48.137758+00:00",
+      "finished": "2026-12-02T18:23:18.267502+00:00",
+      "bounds": [
+        51427505575183,
+        51439210556333
+      ],
+      "elf_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+      "capture_mirror_sha256": {
+        "attach.log": "0651039080ce37d987f6896c3d4647e846ab0bfd41035f529b9b14184dc6bc4d",
+        "boot-id": "cd1c11268173639b5336972107725b5481fa821ca46d3ae07e94a7471d3e1e52",
+        "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ids": "b63fa568b19f3bb89548d97065870dbc1f5af8a388636ca8f837d93ee2ab05b9",
+        "iokernel.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "iokernel.capture.log": "e5824588ba16f5dd1997ed981483d865107d8b6a2de4099e52a98908bcb37e56",
+        "iokernel.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.events.txt": "360ea1e199a6b94aa28b3a7c322a6bcf0263dd91f67e735f2e5cb6834e8c1649",
+        "iokernel.full-report.txt": "7add6957bcfcc85d337bb94236e8342152d3531bfefb162d3b082cb4d5d2d267",
+        "iokernel.header.txt": "4bc37b7959ea22871ee08be02e389a9975bc21726c889a8739bbde3321e6ff79",
+        "iokernel.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.perf.data": "d2091c90e172c751c4e525f0c01b0bdc8b246377067d674bedc727b17e1405ea",
+        "iokernel.samples.txt": "5fad47b349ce8bb6f566cb6fd21b6203374a517f7e0daf2c00e9b3c3d1d05f84",
+        "processes.json": "4114aff86f2f38a298ef146461e16a8ab5f4ba53e6f8d57860e401255ebddaa7",
+        "runtime.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "runtime.capture.log": "975fb888224d57a5052b0518e1ede60b12d586a1fd58b4bf04a6ca9e260b41db",
+        "runtime.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.events.txt": "60101c0eb233c254e7c8fdbed57d4064335598c6b4dea1834423b3b19855abbd",
+        "runtime.full-report.txt": "0f9f0db45abb42417890b0504381df45dc75b8b401014c82ffde49a252219111",
+        "runtime.header.txt": "9201a0ace98f3159a6652555a28261c6b32a7eeb04262a721f0f998f27aa6d87",
+        "runtime.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.perf.data": "92d50279aeac2325ac808e4496c474ecd8e661f401db3cf3a4201a7c96341436",
+        "runtime.samples.txt": "c4dfbff268843b75623e61dc93f4a4353c2ab6a51d45d830c6cdd6af828f2415",
+        "time-namespace": "a4f4417c3fcb6187539627ed27d186fc669f8d750ec81843dd40cc46485e65d2"
+      },
+      "producer_copies": 7,
+      "roles": {
+        "runtime": {
+          "attributes": {
+            "period_or_frequency": 200003,
+            "frequency_mode": false,
+            "clock_id": 1,
+            "recorded_samples": 14148
+          },
+          "interior": {
+            "period": 1946029190,
+            "unknown_period": 534408016,
+            "non_user_period": 145202178,
+            "unknown_samples": 2672,
+            "non_user_samples": 726,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 883613254,
+            "outside_samples": 4418,
+            "samples": 9730
+          },
+          "ticks": {
+            "utime": 32,
+            "stime": 123
+          }
+        },
+        "iokernel": {
+          "attributes": {
+            "period_or_frequency": 499,
+            "frequency_mode": true,
+            "clock_id": 1,
+            "recorded_samples": 12975
+          },
+          "interior": {
+            "period": 38167846465,
+            "unknown_period": 39193238,
+            "non_user_period": 39193238,
+            "unknown_samples": 6,
+            "non_user_samples": 6,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 46639758122,
+            "outside_samples": 7136,
+            "samples": 5839
+          },
+          "ticks": {
+            "utime": 1166,
+            "stime": 0
+          }
+        }
+      },
+      "network": {
+        "network_samples": 1951,
+        "network_period": 390205853,
+        "total_samples": 9730,
+        "total_period": 1946029190,
+        "unknown_period": 534408016,
+        "non_user_period": 145202178,
+        "share": 0.20051387461459405,
+        "unknown_period_share": 0.27461459403905447,
+        "non_user_period_share": 0.07461459403905447
+      }
+    },
+    {
+      "study": "qs-profile-period-middle",
+      "case": {
+        "id": "b1-r64-a8-s4096-q6000-direct",
+        "block": 1,
+        "variant": "direct",
+        "registered": 64,
+        "active": 8,
+        "size": 4096,
+        "rate": 6000,
+        "warmup": 30000,
+        "count": 72000
+      },
+      "started": "2026-12-02T18:23:26.610097+00:00",
+      "finished": "2026-12-02T18:23:59.181766+00:00",
+      "bounds": [
+        51466371558020,
+        51478020398915
+      ],
+      "elf_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+      "capture_mirror_sha256": {
+        "attach.log": "2232b086b1d57645da4643210b8de3bf78ea4cd36f33850c83a4f37a684f96b5",
+        "boot-id": "cd1c11268173639b5336972107725b5481fa821ca46d3ae07e94a7471d3e1e52",
+        "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ids": "c8f9eeca31f5798f8079aba748132f8219579ccfd57140ef60ba48992b5bd2b9",
+        "iokernel.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "iokernel.capture.log": "746a55f87db1b39de16db491272322e196a2e8244e8203e0b9e5a7bd2f70a04b",
+        "iokernel.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.events.txt": "360ea1e199a6b94aa28b3a7c322a6bcf0263dd91f67e735f2e5cb6834e8c1649",
+        "iokernel.full-report.txt": "ad778caac2dd5e68acff09cbd406e01c168900227f18928c646264e10159fc64",
+        "iokernel.header.txt": "544c531cdb3e73bbc90ae9260e15a00051e87e488a712fbdfa7e1508f3d21abd",
+        "iokernel.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.perf.data": "3c8e6c5e153bdb71c6694c85c159915633f99dc22ba32f09b733ff0d382fe4ea",
+        "iokernel.samples.txt": "d0b27d2b7baa2a499dee27072305637f7b4904c7b5cb37a517fa74e986bb4e6a",
+        "processes.json": "212b74657dfd5ccbf38ed747d117dcee20f1a7c1e4a2e3ff00799e34b822c220",
+        "runtime.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "runtime.capture.log": "42235aac01343ad254e62e90e7ccbf35c4909b7703f639ba0df9f070c5f77550",
+        "runtime.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.events.txt": "60101c0eb233c254e7c8fdbed57d4064335598c6b4dea1834423b3b19855abbd",
+        "runtime.full-report.txt": "5f84f2073bc95a92f0fe4150e76f1f4616a9527b7e4467b6de390d0842d20358",
+        "runtime.header.txt": "f85b089412086b0d71dfad0a1c72d81e171b3fed0a3a7adcc8af7565f37ee9a2",
+        "runtime.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.perf.data": "c2cfda286a7535d7f8ea462d2859bdef716f20627c90011d06da24e704980f00",
+        "runtime.samples.txt": "b3e1964910505986776f6cbfbe3e91fd7fdbc767a43ddf5fbfc1dafd3551471d",
+        "time-namespace": "a4f4417c3fcb6187539627ed27d186fc669f8d750ec81843dd40cc46485e65d2"
+      },
+      "producer_copies": 7,
+      "roles": {
+        "runtime": {
+          "attributes": {
+            "period_or_frequency": 200003,
+            "frequency_mode": false,
+            "clock_id": 1,
+            "recorded_samples": 14171
+          },
+          "interior": {
+            "period": 1939829097,
+            "unknown_period": 529407941,
+            "non_user_period": 143002145,
+            "unknown_samples": 2647,
+            "non_user_samples": 715,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 894413416,
+            "outside_samples": 4472,
+            "samples": 9699
+          },
+          "ticks": {
+            "utime": 33,
+            "stime": 122
+          }
+        },
+        "iokernel": {
+          "attributes": {
+            "period_or_frequency": 499,
+            "frequency_mode": true,
+            "clock_id": 1,
+            "recorded_samples": 12976
+          },
+          "interior": {
+            "period": 37989658267,
+            "unknown_period": 26153067,
+            "non_user_period": 26153067,
+            "unknown_samples": 4,
+            "non_user_samples": 4,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 46833813501,
+            "outside_samples": 7165,
+            "samples": 5811
+          },
+          "ticks": {
+            "utime": 1163,
+            "stime": 0
+          }
+        }
+      },
+      "network": {
+        "network_samples": 2041,
+        "network_period": 408206123,
+        "total_samples": 9699,
+        "total_period": 1939829097,
+        "unknown_period": 529407941,
+        "non_user_period": 143002145,
+        "share": 0.21043406536756368,
+        "unknown_period_share": 0.2729147334776781,
+        "non_user_period_share": 0.07371894009691721
+      }
+    },
+    {
+      "study": "qs-profile-period-middle",
+      "case": {
+        "id": "b1-r64-a8-s4096-q6000-native",
+        "block": 1,
+        "variant": "native",
+        "registered": 64,
+        "active": 8,
+        "size": 4096,
+        "rate": 6000,
+        "warmup": 30000,
+        "count": 72000
+      },
+      "started": "2026-12-02T18:24:05.417389+00:00",
+      "finished": "2026-12-02T18:24:38.060347+00:00",
+      "bounds": [
+        51505440480236,
+        51517214276309
+      ],
+      "elf_sha256": "5387a26dcc6da22949afe81100daed02178c512e0864c0a447d9cd14cb2699a9",
+      "capture_mirror_sha256": {
+        "attach.log": "0378f3bc1b9baae0c49a1b084f94416d481ea75042434ca2641099dcd688b2c7",
+        "boot-id": "cd1c11268173639b5336972107725b5481fa821ca46d3ae07e94a7471d3e1e52",
+        "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ids": "e9a6cca558b6d007bb8e6821ce6586c30fd6cfa6859295d8b31966d235e6112f",
+        "iokernel.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "iokernel.capture.log": "6e3857676f1b62d7648fceea058f339ad89443e0e30039bc69eee3b8d3e1e863",
+        "iokernel.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.events.txt": "360ea1e199a6b94aa28b3a7c322a6bcf0263dd91f67e735f2e5cb6834e8c1649",
+        "iokernel.full-report.txt": "7b46ef8b77f00af6e5e0ed527a4e470ee68531aa51f3282b4a65575a20154a3a",
+        "iokernel.header.txt": "ee7f609c8d10202657020fd5f27554fabe588060c4be7cc66b6731f57a3aadd5",
+        "iokernel.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.perf.data": "95a53e7798d96170bf1e962fd347d7107a2e3140fa0851aa94587af8b4ea1c72",
+        "iokernel.samples.txt": "f6512cacf36418ccef3706f19bc9c54ad92cc196c5aad63496d83df8a8ff866c",
+        "processes.json": "7c399c49b6ba940c8aefd2cf20cafd885d6c7b8d7d89fdadfdaccd21d072de96",
+        "runtime.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "runtime.capture.log": "f987c7be325cdba91c66491e41f4ec10311c9513ad03d410c020150820bd8e9e",
+        "runtime.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.events.txt": "60101c0eb233c254e7c8fdbed57d4064335598c6b4dea1834423b3b19855abbd",
+        "runtime.full-report.txt": "efb40c7146ff0b7fa00b11ef8eb0978433307723357ae074bcce79c644c5f0df",
+        "runtime.header.txt": "298090b68b86045cbdbaf506a2e84e3fe6f7f14ac6f2625cf1fb527eb7c91e1e",
+        "runtime.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.perf.data": "837e52e081d9aa5c54353b410aa5baca8a8a8fc2b39e285089378f514f020d70",
+        "runtime.samples.txt": "7faf648b3428e888ea2d8fb759525706fc0dcaf5901283d1d5057b5ea1ae23ff",
+        "time-namespace": "a4f4417c3fcb6187539627ed27d186fc669f8d750ec81843dd40cc46485e65d2"
+      },
+      "producer_copies": 7,
+      "roles": {
+        "runtime": {
+          "attributes": {
+            "period_or_frequency": 200003,
+            "frequency_mode": false,
+            "clock_id": 1,
+            "recorded_samples": 13997
+          },
+          "interior": {
+            "period": 1935829037,
+            "unknown_period": 525407881,
+            "non_user_period": 125801887,
+            "unknown_samples": 2627,
+            "non_user_samples": 629,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 863612954,
+            "outside_samples": 4318,
+            "samples": 9679
+          },
+          "ticks": {
+            "utime": 106,
+            "stime": 49
+          }
+        },
+        "iokernel": {
+          "attributes": {
+            "period_or_frequency": 499,
+            "frequency_mode": true,
+            "clock_id": 1,
+            "recorded_samples": 12975
+          },
+          "interior": {
+            "period": 38396520935,
+            "unknown_period": 26164311,
+            "non_user_period": 26164311,
+            "unknown_samples": 4,
+            "non_user_samples": 4,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 46408311502,
+            "outside_samples": 7101,
+            "samples": 5874
+          },
+          "ticks": {
+            "utime": 1171,
+            "stime": 0
+          }
+        }
+      },
+      "network": {
+        "network_samples": 1452,
+        "network_period": 290404356,
+        "total_samples": 9679,
+        "total_period": 1935829037,
+        "unknown_period": 525407881,
+        "non_user_period": 125801887,
+        "share": 0.15001549746874676,
+        "unknown_period_share": 0.27141233598512243,
+        "non_user_period_share": 0.06498605227812791
+      }
+    },
+    {
+      "study": "qs-profile-period-high",
+      "case": {
+        "id": "b1-r256-a64-s64-q3000-direct",
+        "block": 1,
+        "variant": "direct",
+        "registered": 256,
+        "active": 64,
+        "size": 64,
+        "rate": 3000,
+        "warmup": 15000,
+        "count": 36000
+      },
+      "started": "2026-12-02T18:25:37.907414+00:00",
+      "finished": "2026-12-02T18:26:14.464846+00:00",
+      "bounds": [
+        51597968547285,
+        51609628055736
+      ],
+      "elf_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+      "capture_mirror_sha256": {
+        "attach.log": "a58e5883c0544c5125d33dbf60d40115911fcf3bb2c88ae21072536336059863",
+        "boot-id": "cd1c11268173639b5336972107725b5481fa821ca46d3ae07e94a7471d3e1e52",
+        "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ids": "5a224eb658a03b29866791c156b9330074bbee2124f9456120f54d9887d9e564",
+        "iokernel.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "iokernel.capture.log": "1966697cb25891f11dd3f867b4e562052bc5832e69ed39dd6671b596e676fb10",
+        "iokernel.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.events.txt": "360ea1e199a6b94aa28b3a7c322a6bcf0263dd91f67e735f2e5cb6834e8c1649",
+        "iokernel.full-report.txt": "dfc17aed20c9e7ca46703cb89a54ee9439ebea9352693803451c5f273172c988",
+        "iokernel.header.txt": "f0e1f61e672132362290c4678c406354f4595368879f2a56fba75cd837fbd536",
+        "iokernel.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.perf.data": "96d6c7beeb32adb884b601b470c12b61ff99ad3931cac6cdfd04034d2471e116",
+        "iokernel.samples.txt": "6b28b1ca6c2a3270d0c6be2884bbe73a55f23d585b7c5d2a1a1fcaf6a20c026c",
+        "processes.json": "8753dc8f8fca2a363881470b4762daf89c651faa2cbc611cca96f2c3c3b6609d",
+        "runtime.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "runtime.capture.log": "3abe60313694a57b0ee5f119b0d4c58a070d1c3964778723d7aac9108b63a6ff",
+        "runtime.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.events.txt": "60101c0eb233c254e7c8fdbed57d4064335598c6b4dea1834423b3b19855abbd",
+        "runtime.full-report.txt": "d23a2865368a66e3e2b40c01dfa02227f66ed2c683b17998b713a13853f42a58",
+        "runtime.header.txt": "1dfd544dfff1ce67a9a502951bb07528a9b5c8bcf0aaa88f474db6f91a66dff6",
+        "runtime.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.perf.data": "1c218de286523d5b5a3627a91a4a0372d1a5b2200950ef6fd217c81ec463ac0b",
+        "runtime.samples.txt": "c8705012e42af411c25bd62aaabe3da4e114956d40b38ea8fa661c65045f00d9",
+        "time-namespace": "a4f4417c3fcb6187539627ed27d186fc669f8d750ec81843dd40cc46485e65d2"
+      },
+      "producer_copies": 7,
+      "roles": {
+        "runtime": {
+          "attributes": {
+            "period_or_frequency": 200003,
+            "frequency_mode": false,
+            "clock_id": 1,
+            "recorded_samples": 3249
+          },
+          "interior": {
+            "period": 436206543,
+            "unknown_period": 61600924,
+            "non_user_period": 58800882,
+            "unknown_samples": 308,
+            "non_user_samples": 294,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 213603204,
+            "outside_samples": 1068,
+            "samples": 2181
+          },
+          "ticks": {
+            "utime": 10,
+            "stime": 28
+          }
+        },
+        "iokernel": {
+          "attributes": {
+            "period_or_frequency": 499,
+            "frequency_mode": true,
+            "clock_id": 1,
+            "recorded_samples": 12977
+          },
+          "interior": {
+            "period": 38026311984,
+            "unknown_period": 32690694,
+            "non_user_period": 32690694,
+            "unknown_samples": 5,
+            "non_user_samples": 5,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 46788439523,
+            "outside_samples": 7161,
+            "samples": 5816
+          },
+          "ticks": {
+            "utime": 1162,
+            "stime": 0
+          }
+        }
+      },
+      "network": {
+        "network_samples": 287,
+        "network_period": 57400861,
+        "total_samples": 2181,
+        "total_period": 436206543,
+        "unknown_period": 61600924,
+        "non_user_period": 58800882,
+        "share": 0.1315910132966529,
+        "unknown_period_share": 0.14121962402567628,
+        "non_user_period_share": 0.13480055020632736
+      }
+    },
+    {
+      "study": "qs-profile-period-high",
+      "case": {
+        "id": "b1-r256-a64-s64-q3000-wrapper",
+        "block": 1,
+        "variant": "wrapper",
+        "registered": 256,
+        "active": 64,
+        "size": 64,
+        "rate": 3000,
+        "warmup": 15000,
+        "count": 36000
+      },
+      "started": "2026-12-02T18:26:19.899469+00:00",
+      "finished": "2026-12-02T18:26:49.663465+00:00",
+      "bounds": [
+        51639786641735,
+        51651557040433
+      ],
+      "elf_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+      "capture_mirror_sha256": {
+        "attach.log": "2c099d18eab2a1d6526f2602b68874d611e99706758b47b3c6ef0c1558e7bc0d",
+        "boot-id": "cd1c11268173639b5336972107725b5481fa821ca46d3ae07e94a7471d3e1e52",
+        "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ids": "07ef21d46dcde25db6052b3eb605aac562a0233eeada6669c516f4e85953cf43",
+        "iokernel.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "iokernel.capture.log": "fcb9c198b79f5e833a0a8e0b2c1dda5ce7ee018478bcd528a67d21440dfdcc56",
+        "iokernel.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.events.txt": "360ea1e199a6b94aa28b3a7c322a6bcf0263dd91f67e735f2e5cb6834e8c1649",
+        "iokernel.full-report.txt": "7c226e60cd41afb01d19fb7cb56752ee098f2c0d824478e5ae34855104316409",
+        "iokernel.header.txt": "9dba664899582e48869d7bb02f4600ca2eed72ecc042fcfc4bd0e691949c2f66",
+        "iokernel.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.perf.data": "8c8d1984b45ef20eed40068faad7e04f7a212212e25ef61aa652ffd3e3961765",
+        "iokernel.samples.txt": "929f958eb559fcf182a20cc41c1e4090515beda5bc4a28f3ea34b3eadb7ab13d",
+        "processes.json": "2c358a3be3cd0a06649d5a9ae95b08d0ccf2b1cb69e7dc62f8228cb7add3ae1f",
+        "runtime.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "runtime.capture.log": "226288ca4fd71190cc1ade56f14d5711c34abaa5c8381a356a2dc5796691d743",
+        "runtime.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.events.txt": "60101c0eb233c254e7c8fdbed57d4064335598c6b4dea1834423b3b19855abbd",
+        "runtime.full-report.txt": "29d09b462b9e9441bb199bf82416f0e13bfa69e65dd510a0a35b4f5c5e8f4913",
+        "runtime.header.txt": "8845865edeb8c37c4183d8acd361fc73ebbfd433634ea21ac47b6b02ec7133f1",
+        "runtime.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.perf.data": "017d1dabd1badcfe75376c348591fdc1d4db6a212a4c23df91cc5455be6c7406",
+        "runtime.samples.txt": "f7de085b16b24863489c547931eb866c452824f3bf9b132f2d6eb509fc9a02c6",
+        "time-namespace": "a4f4417c3fcb6187539627ed27d186fc669f8d750ec81843dd40cc46485e65d2"
+      },
+      "producer_copies": 7,
+      "roles": {
+        "runtime": {
+          "attributes": {
+            "period_or_frequency": 200003,
+            "frequency_mode": false,
+            "clock_id": 1,
+            "recorded_samples": 3239
+          },
+          "interior": {
+            "period": 439406591,
+            "unknown_period": 80001200,
+            "non_user_period": 76801152,
+            "unknown_samples": 400,
+            "non_user_samples": 384,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 208403126,
+            "outside_samples": 1042,
+            "samples": 2197
+          },
+          "ticks": {
+            "utime": 6,
+            "stime": 32
+          }
+        },
+        "iokernel": {
+          "attributes": {
+            "period_or_frequency": 499,
+            "frequency_mode": true,
+            "clock_id": 1,
+            "recorded_samples": 12975
+          },
+          "interior": {
+            "period": 38384059448,
+            "unknown_period": 26154054,
+            "non_user_period": 26154054,
+            "unknown_samples": 4,
+            "non_user_samples": 4,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 46427397295,
+            "outside_samples": 7104,
+            "samples": 5871
+          },
+          "ticks": {
+            "utime": 1175,
+            "stime": 0
+          }
+        }
+      },
+      "network": {
+        "network_samples": 289,
+        "network_period": 57800867,
+        "total_samples": 2197,
+        "total_period": 439406591,
+        "unknown_period": 80001200,
+        "non_user_period": 76801152,
+        "share": 0.13154301319981793,
+        "unknown_period_share": 0.18206645425580337,
+        "non_user_period_share": 0.17478379608557124
+      }
+    },
+    {
+      "study": "qs-profile-period-high",
+      "case": {
+        "id": "b1-r256-a64-s64-q3000-native",
+        "block": 1,
+        "variant": "native",
+        "registered": 256,
+        "active": 64,
+        "size": 64,
+        "rate": 3000,
+        "warmup": 15000,
+        "count": 36000
+      },
+      "started": "2026-12-02T18:26:58.619306+00:00",
+      "finished": "2026-12-02T18:27:28.591849+00:00",
+      "bounds": [
+        51678648190778,
+        51690424668406
+      ],
+      "elf_sha256": "5387a26dcc6da22949afe81100daed02178c512e0864c0a447d9cd14cb2699a9",
+      "capture_mirror_sha256": {
+        "attach.log": "279d712957b9252915ebf2b396706a81ab4d83984afa0c54d5591184c3de9440",
+        "boot-id": "cd1c11268173639b5336972107725b5481fa821ca46d3ae07e94a7471d3e1e52",
+        "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ids": "125411f80c26acfa5cc60e3f83a2a262d6d9049dcc2010e9e54c37344a7e7973",
+        "iokernel.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "iokernel.capture.log": "9c37ccf4b87f55261f53ee41955af57ddd1047a295f4e8d5876d55fd4e83f09c",
+        "iokernel.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.events.txt": "360ea1e199a6b94aa28b3a7c322a6bcf0263dd91f67e735f2e5cb6834e8c1649",
+        "iokernel.full-report.txt": "9393f5ff3fedbd71daa38586c1784cb73fff31351a90960f6eb17c8a63c9c88f",
+        "iokernel.header.txt": "8535df60cbc8f37440ec3647a6e1ebbcb9d3f3489d54fa39bc15f4d7460a7d39",
+        "iokernel.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.perf.data": "b332dc7642e0900b87c94970842cfb3a3e9edd9fec54367d4100ff16858e124c",
+        "iokernel.samples.txt": "045922507c72e058072c6aa528b3c62bfb995b2653905d46cd7b89e7dc766b96",
+        "processes.json": "89baf7d030c92a824687687bb44c0b9ac80a17c3940862c775d7ce063b4b4813",
+        "runtime.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "runtime.capture.log": "e56f43aca244a96215e34586e1052f6d6119fab64a4e247703c61d0d6929731f",
+        "runtime.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.events.txt": "60101c0eb233c254e7c8fdbed57d4064335598c6b4dea1834423b3b19855abbd",
+        "runtime.full-report.txt": "6527591de6c6383b1da66eaf7c08ad2e76a2704f429de985683e90c8a9911ae2",
+        "runtime.header.txt": "e90eff64ba6ec73420fadddd8fed78e0965bd3622d9a17d876f8d9ac2d58bb7d",
+        "runtime.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.perf.data": "794d7049d95b2faa19e54f81788d0fd5cd3840115e476d7739b325e1fde9da27",
+        "runtime.samples.txt": "09c2a869b1ebc6946d69af685af30d570629e243457534a6a3d576e5efe18f49",
+        "time-namespace": "a4f4417c3fcb6187539627ed27d186fc669f8d750ec81843dd40cc46485e65d2"
+      },
+      "producer_copies": 7,
+      "roles": {
+        "runtime": {
+          "attributes": {
+            "period_or_frequency": 200003,
+            "frequency_mode": false,
+            "clock_id": 1,
+            "recorded_samples": 3169
+          },
+          "interior": {
+            "period": 429606444,
+            "unknown_period": 69001035,
+            "non_user_period": 66400996,
+            "unknown_samples": 345,
+            "non_user_samples": 332,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 204203063,
+            "outside_samples": 1021,
+            "samples": 2148
+          },
+          "ticks": {
+            "utime": 4,
+            "stime": 33
+          }
+        },
+        "iokernel": {
+          "attributes": {
+            "period_or_frequency": 499,
+            "frequency_mode": true,
+            "clock_id": 1,
+            "recorded_samples": 12975
+          },
+          "interior": {
+            "period": 38407753104,
+            "unknown_period": 39270903,
+            "non_user_period": 39270903,
+            "unknown_samples": 6,
+            "non_user_samples": 6,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 46406074893,
+            "outside_samples": 7101,
+            "samples": 5874
+          },
+          "ticks": {
+            "utime": 1175,
+            "stime": 0
+          }
+        }
+      },
+      "network": {
+        "network_samples": 256,
+        "network_period": 51200768,
+        "total_samples": 2148,
+        "total_period": 429606444,
+        "unknown_period": 69001035,
+        "non_user_period": 66400996,
+        "share": 0.1191806331471136,
+        "unknown_period_share": 0.16061452513966482,
+        "non_user_period_share": 0.15456238361266295
+      }
+    },
+    {
+      "study": "qs-profile-period-high",
+      "case": {
+        "id": "b1-r256-a64-s4096-q32000-wrapper",
+        "block": 1,
+        "variant": "wrapper",
+        "registered": 256,
+        "active": 64,
+        "size": 4096,
+        "rate": 32000,
+        "warmup": 160000,
+        "count": 384000
+      },
+      "started": "2026-12-02T18:27:37.483837+00:00",
+      "finished": "2026-12-02T18:28:24.629017+00:00",
+      "bounds": [
+        51717275647289,
+        51729045876509
+      ],
+      "elf_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+      "capture_mirror_sha256": {
+        "attach.log": "f1de5cb78c9507da0f4ba085e71ecf4509286aecf9c7eab14ed9f57cb60d9d12",
+        "boot-id": "cd1c11268173639b5336972107725b5481fa821ca46d3ae07e94a7471d3e1e52",
+        "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ids": "9b6bf24b230d122f2411850c32bea6652fda68063aad465199003f745f00fa69",
+        "iokernel.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "iokernel.capture.log": "fd84e519882106feabf0597ade67121875c132a9851303b71c17c42781f05308",
+        "iokernel.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.events.txt": "360ea1e199a6b94aa28b3a7c322a6bcf0263dd91f67e735f2e5cb6834e8c1649",
+        "iokernel.full-report.txt": "202f1463ed436aef40584ba1616c12eb225358161fe7ac43d2581998d6661ed3",
+        "iokernel.header.txt": "7dd658b598df4de78a04e2686655af5001489f6e1334589383d1a1636110444a",
+        "iokernel.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.perf.data": "455723f8323222ca8885563166dc52df010bea6bbb3a79f55b09b34ccbaad648",
+        "iokernel.samples.txt": "a929e1333a0d5ef9bd6ed2e08ce3fcc8fa0b5907029cb9daa2c9d27080b12122",
+        "processes.json": "ad67e40045f9e01996ef4d90b8d80d09fdf05e37643598099dcae7cadb55c4ef",
+        "runtime.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "runtime.capture.log": "669db68cf25fe60be02b0546cc10a3999b0b66d89d597f9dfdae212c05d2bd59",
+        "runtime.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.events.txt": "60101c0eb233c254e7c8fdbed57d4064335598c6b4dea1834423b3b19855abbd",
+        "runtime.full-report.txt": "7f7fd51924a66b714dc520cca29c0b689d4e511d73e002d3e9a3108ed7606d0e",
+        "runtime.header.txt": "51fde767a8b00a9c7daa28eb45b7b48ebecb844fa4fd0463118579995a61efad",
+        "runtime.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.perf.data": "2aa22c3a4a11cce0c03e5d93b6aecf4ca1b59c25354415d1ec18fa41d3cc650e",
+        "runtime.samples.txt": "16e7fc410b1880e7396c52ac53281d87a542350074ab4d057ee29dc02ff99ba2",
+        "time-namespace": "a4f4417c3fcb6187539627ed27d186fc669f8d750ec81843dd40cc46485e65d2"
+      },
+      "producer_copies": 7,
+      "roles": {
+        "runtime": {
+          "attributes": {
+            "period_or_frequency": 200003,
+            "frequency_mode": false,
+            "clock_id": 1,
+            "recorded_samples": 62902
+          },
+          "interior": {
+            "period": 8700130500,
+            "unknown_period": 2677040155,
+            "non_user_period": 1119416791,
+            "unknown_samples": 13385,
+            "non_user_samples": 5597,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 3880458206,
+            "outside_samples": 19402,
+            "samples": 43500
+          },
+          "ticks": {
+            "utime": 366,
+            "stime": 237
+          }
+        },
+        "iokernel": {
+          "attributes": {
+            "period_or_frequency": 499,
+            "frequency_mode": true,
+            "clock_id": 1,
+            "recorded_samples": 12976
+          },
+          "interior": {
+            "period": 38404267610,
+            "unknown_period": 26171867,
+            "non_user_period": 26171867,
+            "unknown_samples": 4,
+            "non_user_samples": 4,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 46432926863,
+            "outside_samples": 7104,
+            "samples": 5872
+          },
+          "ticks": {
+            "utime": 1175,
+            "stime": 0
+          }
+        }
+      },
+      "network": {
+        "network_samples": 8655,
+        "network_period": 1731025965,
+        "total_samples": 43500,
+        "total_period": 8700130500,
+        "unknown_period": 2677040155,
+        "non_user_period": 1119416791,
+        "share": 0.1989655172413793,
+        "unknown_period_share": 0.30770114942528737,
+        "non_user_period_share": 0.12866666666666668
+      }
+    },
+    {
+      "study": "qs-profile-period-high",
+      "case": {
+        "id": "b1-r256-a64-s4096-q32000-direct",
+        "block": 1,
+        "variant": "direct",
+        "registered": 256,
+        "active": 64,
+        "size": 4096,
+        "rate": 32000,
+        "warmup": 160000,
+        "count": 384000
+      },
+      "started": "2026-12-02T18:28:32.367598+00:00",
+      "finished": "2026-12-02T18:29:17.822705+00:00",
+      "bounds": [
+        51772581326198,
+        51784046250664
+      ],
+      "elf_sha256": "eaf203630148a39939924356d03314f597a54ac35ebd4148575619060d839d03",
+      "capture_mirror_sha256": {
+        "attach.log": "20bdd572a6f492b8812df98f333e0c8cc6857ebad315df4e925303ff1ce70d73",
+        "boot-id": "cd1c11268173639b5336972107725b5481fa821ca46d3ae07e94a7471d3e1e52",
+        "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ids": "aa318ce7fb1d5b73dc94c888139c762df7c2e6e88b1b599db5647a2a577d7d4b",
+        "iokernel.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "iokernel.capture.log": "8a576e1bef2b8b131140b86e479ecc0087c65b353f1ac0c5513ee714fcfff8df",
+        "iokernel.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.events.txt": "360ea1e199a6b94aa28b3a7c322a6bcf0263dd91f67e735f2e5cb6834e8c1649",
+        "iokernel.full-report.txt": "8655e7c334a1512630bce7f12aa269628e6474a1a68bf2f585ae035e6bb5a8a7",
+        "iokernel.header.txt": "7bd2aeafad837852203a546a515fcb1173e6d6611ce8e75edfa9ac5b585a8067",
+        "iokernel.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.perf.data": "f19dcff52e18e7fe4355596f619d20bafafe086bf01e0dfa495f9904f62ece86",
+        "iokernel.samples.txt": "332b7391c68b88fa272414d4713a906c8dbfe5b5cc21d45f35a470b3edaeeecc",
+        "processes.json": "f97106a05e617e470aa2d82560e5b7045a702cc9c956c7b7969664833b39962a",
+        "runtime.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "runtime.capture.log": "6e7bb5634339d23518dc7092a01b84361e984555d9632c8849dbb260aa17e130",
+        "runtime.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.events.txt": "60101c0eb233c254e7c8fdbed57d4064335598c6b4dea1834423b3b19855abbd",
+        "runtime.full-report.txt": "eb1ba7a8895fc276eda731ddee848a9ce5ba50f1f139b4d298b9bbed5700faff",
+        "runtime.header.txt": "11ea7c93d8fddf1641ef0daac9ab8cd3f2d80726d136e6170f45171ee0f6ec7c",
+        "runtime.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.perf.data": "48f0a0b80395ee08da522e3efc670e32318e9f18c8f80b4253bc3bda54d9b834",
+        "runtime.samples.txt": "31c25121116a6e675a9ca0f3cc22d74cb30f7f511b39d20e56288feda1da8c33",
+        "time-namespace": "a4f4417c3fcb6187539627ed27d186fc669f8d750ec81843dd40cc46485e65d2"
+      },
+      "producer_copies": 7,
+      "roles": {
+        "runtime": {
+          "attributes": {
+            "period_or_frequency": 200003,
+            "frequency_mode": false,
+            "clock_id": 1,
+            "recorded_samples": 63350
+          },
+          "interior": {
+            "period": 8555328328,
+            "unknown_period": 2591438871,
+            "non_user_period": 1113816707,
+            "unknown_samples": 12957,
+            "non_user_samples": 5569,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 4114861722,
+            "outside_samples": 20574,
+            "samples": 42776
+          },
+          "ticks": {
+            "utime": 382,
+            "stime": 220
+          }
+        },
+        "iokernel": {
+          "attributes": {
+            "period_or_frequency": 499,
+            "frequency_mode": true,
+            "clock_id": 1,
+            "recorded_samples": 12976
+          },
+          "interior": {
+            "period": 37407510341,
+            "unknown_period": 19627445,
+            "non_user_period": 19627445,
+            "unknown_samples": 3,
+            "non_user_samples": 3,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 47439971427,
+            "outside_samples": 7257,
+            "samples": 5719
+          },
+          "ticks": {
+            "utime": 1142,
+            "stime": 0
+          }
+        }
+      },
+      "network": {
+        "network_samples": 8416,
+        "network_period": 1683225248,
+        "total_samples": 42776,
+        "total_period": 8555328328,
+        "unknown_period": 2591438871,
+        "non_user_period": 1113816707,
+        "share": 0.19674583878810548,
+        "unknown_period_share": 0.302903497288199,
+        "non_user_period_share": 0.13018982607069385
+      }
+    },
+    {
+      "study": "qs-profile-period-high",
+      "case": {
+        "id": "b1-r256-a64-s4096-q32000-native",
+        "block": 1,
+        "variant": "native",
+        "registered": 256,
+        "active": 64,
+        "size": 4096,
+        "rate": 32000,
+        "warmup": 160000,
+        "count": 384000
+      },
+      "started": "2026-12-02T18:29:26.040008+00:00",
+      "finished": "2026-12-02T18:30:09.576203+00:00",
+      "bounds": [
+        51826389376098,
+        51838147007572
+      ],
+      "elf_sha256": "5387a26dcc6da22949afe81100daed02178c512e0864c0a447d9cd14cb2699a9",
+      "capture_mirror_sha256": {
+        "attach.log": "f5febe7c862aded19387bfcf4840d6dfc0fa7125c7c8c973e1dde894e038b76d",
+        "boot-id": "cd1c11268173639b5336972107725b5481fa821ca46d3ae07e94a7471d3e1e52",
+        "driver.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "ids": "d726fa3120dc29f3d30202d9a0d159c9a6ab3d4caa67cd95578f19f4e4368a9d",
+        "iokernel.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "iokernel.capture.log": "0da0bec0a6f62a0059cc8131abd8b0cd27d493aae3dbf0edb85c25e053fb2e3c",
+        "iokernel.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.events.txt": "360ea1e199a6b94aa28b3a7c322a6bcf0263dd91f67e735f2e5cb6834e8c1649",
+        "iokernel.full-report.txt": "057871f9d338f363cc8734358527c5e3ab3f438c786bea1803f2c978c3c7961c",
+        "iokernel.header.txt": "04a4fc10655fcb7d194b96593372e31d7cef7064001cd1c7d524332516ffb091",
+        "iokernel.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "iokernel.perf.data": "7fd410ea3443b2a0e7663b111242d8545448abd6fc95c62d60babe688ba85b60",
+        "iokernel.samples.txt": "5e481e9a627b9da137c7da8ba2fd1a6d32edebf4a385a737f2b6ba738ef2fb38",
+        "processes.json": "3591837ef69322bbfeed21f7facc55ba9f84673ffd5e0f27c69729b660b8e737",
+        "runtime.capture.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "runtime.capture.log": "aec78656a489aea35cc66e7fd53f53daf18c98e0715063a24d1b00a747c724de",
+        "runtime.decode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.events.txt": "60101c0eb233c254e7c8fdbed57d4064335598c6b4dea1834423b3b19855abbd",
+        "runtime.full-report.txt": "4d7284f88e39487eaa8278f834c48023a1c1b19b8689b908402d6373b30ddddd",
+        "runtime.header.txt": "1fa3991c36b2a31c1de3595a55565ab4799b5af62c507cae52b5ab457c695b69",
+        "runtime.loss-throttle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.perf.data": "cf13d9ccd185dfae5c34976ae0cc86e798205853016db5354b78d53f1145ff06",
+        "runtime.samples.txt": "a7a236f2af1827890e1c057a95c4dfae326324bed69029cec690d02a9ddf1206",
+        "time-namespace": "a4f4417c3fcb6187539627ed27d186fc669f8d750ec81843dd40cc46485e65d2"
+      },
+      "producer_copies": 7,
+      "roles": {
+        "runtime": {
+          "attributes": {
+            "period_or_frequency": 200003,
+            "frequency_mode": false,
+            "clock_id": 1,
+            "recorded_samples": 62772
+          },
+          "interior": {
+            "period": 8709930647,
+            "unknown_period": 2685640284,
+            "non_user_period": 1123016845,
+            "unknown_samples": 13428,
+            "non_user_samples": 5615,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 3844657669,
+            "outside_samples": 19223,
+            "samples": 43549
+          },
+          "ticks": {
+            "utime": 157,
+            "stime": 463
+          }
+        },
+        "iokernel": {
+          "attributes": {
+            "period_or_frequency": 499,
+            "frequency_mode": true,
+            "clock_id": 1,
+            "recorded_samples": 12975
+          },
+          "interior": {
+            "period": 38362638998,
+            "unknown_period": 19627949,
+            "non_user_period": 19627949,
+            "unknown_samples": 3,
+            "non_user_samples": 3,
+            "foreign_period": 0,
+            "foreign_samples": 0,
+            "outside_period": 46473339592,
+            "outside_samples": 7109,
+            "samples": 5866
+          },
+          "ticks": {
+            "utime": 1174,
+            "stime": 0
+          }
+        }
+      },
+      "network": {
+        "network_samples": 8412,
+        "network_period": 1682425236,
+        "total_samples": 43549,
+        "total_period": 8709930647,
+        "unknown_period": 2685640284,
+        "non_user_period": 1123016845,
+        "share": 0.19316172587200625,
+        "unknown_period_share": 0.30834232703391584,
+        "non_user_period_share": 0.12893522239316632
+      }
+    }
+  ]
+}
