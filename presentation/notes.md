@@ -2,7 +2,7 @@
 
 ## 1. Junction and Caladan · 0:00–0:55
 
-Follow the arrows up from the network card. On standard Linux, the kernel’s TCP stack processes the incoming bytes, and Memcached reads them through a socket. On the right, the same Memcached binary makes the same socket calls. Junction implements them in its library OS, and Caladan’s user-space networking handles TCP. Caladan also assigns CPU cores to the applications. Linux still hosts Junction and manages resources such as memory. We changed the receive interface in our first experiment and the placement of Caladan’s control threads in our second. [Junction source overview](../vendor/junction/README.md)
+Follow the arrows up from the network card. On standard Linux, the kernel’s TCP stack processes the incoming bytes, and Memcached reads them through a socket. On the right, the same Memcached binary makes the same socket calls. Junction implements them in its library OS, and Caladan’s user-space networking handles TCP. Caladan also assigns CPU cores to the applications. Linux still hosts Junction and manages resources such as memory. We changed the receive interface in our first experiment and the placement of Caladan’s control threads in our second. [Junction source overview](https://github.com/JunctionOS/junction/blob/306b7d1b428b884c5b5bfe0461459e0570800eea/README.md)
 
 ## 2. How does wait_recv work? · 0:55–2:10
 
@@ -10,9 +10,9 @@ Say two clients have each sent a request. Normally the event loop calls epoll_wa
 
 ## 3. What did wait_recv save? · 2:10–3:50
 
-Start with echo, where we can measure the cost of the event loop directly. We compared tuned epoll and recv, an application wrapper, and the native call. The 540 runs covered 36 settings with five matched repetitions per implementation. Against direct epoll, median event-loop CPU fell at every setting. Only five settings combined lower median whole-runtime CPU with equal or lower p99. P99 is the latency within which 99% of requests finish.
+We tested direct epoll and recv, an application wrapper with the native result format, and the native call. In five matched blocks at each of 36 echo settings, native used less median event-loop CPU than either comparator. At 32,000 four-KiB echoes/s, the three paths issued 2.405, 2.261 and 1.204 application-visible calls per echo. Only five settings combined less runtime CPU with equal or lower p99 than direct epoll. The longer 6,000/s runs show why the scope matters. The saving was 3.78% inside the loop and 0.043% across the runtime and poller. [Paired CPU denominators](../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-precision/cpu-scope-percent.json)
 
-Then we tried a real Memcached worker. The client kept 1,200 connections open and sent mostly GETs. When offered 200,000 operations/s, 38.8% of retained positive waits in a late diagnostic window served several sockets. That trace captured 4% of measured commands. In separate performance runs without per-wait tracing, p99 and foreground CPU were similar at the tested loads. At higher rates the client missed its send schedule, so we could not establish whether either server had higher peak capacity. [Echo measurements](../handoff/results.md#r021---five-block-physical-sweep-across-36-workloads-2026-12-02) · [Memcached evaluation](../report/dec03/cache-extension.tex)
+On the cache, we offered nine rates from 10,000 to 200,000 ops/s. At 200,000, ordinary libevent and native both achieved the offered rate. Only about 96% of full writes were on time against our 99% requirement. A separate trace showed that 38.8% of sampled waits served several sockets. The next test needs a sender that keeps time beyond the service limit and matched profiles near that limit. [Cache load sweep](../follow-up/report/figures/cache-curves.pdf) · [Evaluation plan](../report/dec03/remaining-tests.md)
 
 ## 4. Can we put an idle core to work? · 3:50–5:15
 

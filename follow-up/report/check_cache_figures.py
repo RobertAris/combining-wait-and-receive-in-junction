@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 import cache_figures as cache
+from matplotlib.colors import to_rgba
 
 
 LOADS = (10_000, 25_000, 50_000)
@@ -45,14 +46,17 @@ def row(phase, rate, mode, *, seed=89401, shards=8, **updates):
 
 def curve_rows():
     rows = [
-        row("cal", 10_000, "stock", p99_us=205, qualifies="False"),
-        row("cal", 10_000, "native", pacing=0.98, qualifies="0", clean="false"),
-        row("cal", 25_000, "stock", service_cores=None),
-        row("cal", 25_000, "native", poll_cores=None),
+        row("cal", 10_000, "stock", offered=9_500, achieved=8_250, p99_us=205, qualifies="False"),
+        row("cal", 10_000, "native", offered=9_500, achieved=8_250,
+            pacing=0.98, qualifies="0", clean="false"),
+        row("cal", 25_000, "stock", offered=24_000, achieved=20_500, service_cores=None),
+        row("cal", 25_000, "native", offered=24_000, achieved=21_750, poll_cores=None),
         row("cal", 50_000, "stock"),
         row("cal", 50_000, "native", pacing=0.98, external_ok="false", qualifies="false", clean="false"),
-        row("cal", 100_000, "stock", pacing=0.96, qualifies="false", clean="false"),
-        row("cal", 100_000, "native", pacing=0.97, qualifies="false", clean="false"),
+        row("cal", 100_000, "stock", offered=95_000, achieved=83_500,
+            pacing=0.96, qualifies="false", clean="false"),
+        row("cal", 100_000, "native", offered=95_000, achieved=83_500,
+            pacing=0.97, qualifies="false", clean="false"),
         row("cal", 120_000, "native"),
         row("cal", 150_000, "stock"),
         row("cal", 150_000, "native", pacing=0.95, qualifies="false", clean="false"),
@@ -342,12 +346,40 @@ class CacheFiguresTest(unittest.TestCase):
     def test_marker_and_histogram_geometry(self):
         def inspect(fig, out, name):
             if name == "cache-curves":
-                ax = fig.axes[0]
-                # Stock at 10k misses only the latency gate. Both arms at 100k are open.
-                self.assertEqual([len(mark.get_facecolors()) for mark in ax.collections], [1, 1, 0, 0, 1, 0])
-                self.assertEqual([round(mark.get_offsets()[0, 0]) for mark in ax.collections], [10, 25, 100] * 2)
-                self.assertEqual(len(fig.axes[1].collections), 5)
-                self.assertEqual(len(fig.axes[2].collections), 5)
+                captions = "\n".join(text.get_text() for text in fig.texts)
+                self.assertIn("Scheduled offered rate (kops/s)", captions)
+                self.assertIn("10 kops/s (libevent only)", captions)
+                self.assertIn("Missing samples (libevent/native)   p99 0/0   foreground 1/0   poller 0/1", captions)
+                self.assertIn("full writes within 20 µs of intended arrival", captions)
+                panels = (
+                    ("Achieved validated\nthroughput (kops/s)", (8.25, 20.5, 83.5), (8.25, 21.75, 83.5)),
+                    ("Intended-arrival p99 (µs)", (205, 180, 180), (180, 180, 180)),
+                    ("Foreground CPU (cores)", (0.5, None, 0.5), (0.5, 0.5, 0.5)),
+                    ("Poller CPU (cores)", (1.0, 1.0, 1.0), (1.0, None, 1.0)),
+                )
+                for ax, (label, stock_y, native_y) in zip(fig.axes, panels, strict=True):
+                    self.assertEqual(ax.get_subplotspec().get_gridspec().get_geometry(), (2, 2))
+                    self.assertEqual(ax.get_ylabel(), label)
+                    # Stock at 10k misses the latency target but meets the pacing gate.
+                    arms = ((stock_y, cache.BLUE, (True, True, False)),
+                            (native_y, cache.GREEN, (False, True, False)))
+                    expected = [(rate, value, to_rgba(color), paced) for values, color, flags in arms
+                                for rate, value, paced in zip((10, 25, 100), values, flags)
+                                if value is not None]
+                    self.assertEqual(len(ax.collections), len(expected))
+                    for mark, (rate, value, color, paced) in zip(ax.collections, expected):
+                        self.assertEqual(tuple(mark.get_offsets()[0]), (rate, value))
+                        self.assertEqual(tuple(mark.get_edgecolors()[0]), color)
+                        self.assertEqual(tuple(mark.get_facecolors()[0]), color if paced else ax.get_facecolor())
+                stock, native = (fig.axes[0].collections[index] for index in (0, 3))
+                self.assertNotEqual(len(stock.get_paths()[0].vertices), len(native.get_paths()[0].vertices))
+                self.assertGreater(native.get_sizes()[0], stock.get_sizes()[0])
+                self.assertGreater(stock.get_zorder(), native.get_zorder())
+                target, = fig.axes[1].lines
+                self.assertEqual(list(target.get_ydata()), [200, 200])
+                self.assertEqual(target.get_linestyle(), "--")
+                self.assertEqual([text.get_text() for text in fig.legends[0].get_texts()],
+                                 ["Ordinary libevent", "Native", "Pacing ≥99%", "Pacing <99%", "200 µs service target"])
             if name == "cache-held":
                 # The first three seeds at the second load show each integrity state.
                 points = [line for line in fig.axes[0].lines if line.get_zorder() == 3]
@@ -370,7 +402,8 @@ class CacheFiguresTest(unittest.TestCase):
 
         with patch.object(cache, "publish", side_effect=inspect) as publish:
             self.run_display()
-            self.assertEqual(publish.call_count, 3)
+            self.assertEqual([call.args[2] for call in publish.call_args_list],
+                             ["cache-curves", "cache-calibration-talk", "cache-held", "cache-batches"])
 
     def test_unclean_run_with_passing_pacing_and_protocol_checks(self):
         self.rows[0].update(clean="false")

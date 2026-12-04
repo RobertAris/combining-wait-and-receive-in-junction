@@ -11,6 +11,8 @@ govern deliverables. This brief distinguishes proposed requirements from later
 decisions and verified progress. The detailed contract is in the
 [experiment plan](experiment-plan.md).
 
+The initial project includes the echo API and the high-rate Memcached receive experiment. The follow-up measures placement of unmodified Memcached alongside a compressor. The [current evaluation plan](../report/dec03/remaining-tests.md) records instructor feedback and the next test for each project.
+
 ## Submitted research plan
 
 - **Question and contribution (proposal sections 1-3):** Test whether an opt-in,
@@ -75,4 +77,4 @@ All 540 main-grid trials completed and validated 40,275,000 measured echoes. Acr
 
 ## Final physical result (2026-12-02)
 
-The 540 primary trials cover all 36 planned combinations with five paired blocks. Native lowered median guest CPU in all 36 and combined lower whole-runtime CPU with equal or lower intended-arrival p99 in five against direct epoll. The two longer 4-KiB comparisons on this pair found median whole-runtime savings of 0.50% and 0.47%. P99 fell in five of five original blocks and three of six later ones. The supplemental load ladder bounded achieved throughput but could not isolate server saturation. [Full grid](../handoff/results.md#r021---five-block-physical-sweep-across-36-workloads-2026-12-02), [temporal repeat](../handoff/results.md#r025---same-host-temporal-repeat-of-the-precision-comparison-2026-12-02) and [paper](https://github.com/RobertAris/combining-wait-and-receive-in-junction/blob/junction-original-2026-12-02/output/pdf/wait-recv.pdf).
+The 540 primary trials cover all 36 planned combinations with five paired blocks. Native lowered median guest CPU in all 36 and combined lower whole-runtime CPU with equal or lower intended-arrival p99 in five against direct epoll. The two longer 4-KiB comparisons on this pair found median whole-runtime savings of 0.50% and 0.47%. P99 fell in five of five original blocks and three of six later ones. The supplemental load ladder bounded achieved throughput but could not isolate server saturation. [Full grid](../handoff/results.md#r021---five-block-physical-sweep-across-36-workloads-2026-12-02), [temporal repeat](../handoff/results.md#r025---same-host-temporal-repeat-of-the-precision-comparison-2026-12-02) and [paper](../papers/wait-recv.pdf).

@@ -22,3 +22,5 @@ __pycache__/
 /updates/*_share.html
 ~$*.docx
 .ai-lab/memory.lock
+# Per-job controller receipts stay available locally.
+/.ai-lab/completions/

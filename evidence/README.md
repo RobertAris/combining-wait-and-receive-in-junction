@@ -5,7 +5,8 @@ Run commands from the repository root with Python 3.11 or newer. The plotting co
 | Finding | Measurements included in Git |
 |---|---|
 | Echo event-loop CPU and whole-runtime CPU with p99 | [540 run rows](../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-grid/analysis/runs.csv), [paired comparisons](../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-grid/analysis/paired.csv), [joint decision](../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-grid/joint-cpu-latency.json) |
-| High-rate Memcached with receive fusion | [Run-level CPU, latency and client pacing](../artifacts/extension-2026-12-02/memcached-waitrecv/analysis/curves.csv), [held decision](../artifacts/extension-2026-12-02/memcached-waitrecv/analysis/decision.json), [200k retained trace summary](../artifacts/extension-2026-12-02/memcached-waitrecv/runs/usr-diagnostic-r200000-s90571/diagnostic.json) |
+| Echo CPU accounting and mechanism | [Longer-trial CPU denominators](../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-precision/cpu-scope-percent.json), [call-count audit](../artifacts/cloudlab-2026-12-01/pair-329924/original-mechanism-independent-audit.json), [fixed-period profile receipt](../artifacts/cloudlab-2026-12-01/pair-329924/profile-period-independent-audit/receipt.json) |
+| High-rate Memcached with receive fusion | [Throughput and p99 versus offered load](../follow-up/report/figures/cache-curves.pdf), [run-level measurements](../artifacts/extension-2026-12-02/memcached-waitrecv/analysis/curves.csv), [held decision](../artifacts/extension-2026-12-02/memcached-waitrecv/analysis/decision.json), [sender comparison](../artifacts/extension-2026-12-02/memcached-waitrecv/async-sender/decision.json), [200k batching trace](../artifacts/extension-2026-12-02/memcached-waitrecv/runs/usr-diagnostic-r200000-s90571/diagnostic.json) |
 | Quiet control placement for unmodified Memcached | [Frozen selection](../artifacts/extension-2026-12-02/burst/junction-focus/plans/shareh1-selection.json), [per-block data](../artifacts/extension-2026-12-02/burst/junction-focus/shareh1-cells.csv), [independent replay](../artifacts/extension-2026-12-02/burst/junction-focus/independent-held/held.json) |
 | Host priority and SMT alternatives | [Host pairs](../artifacts/extension-2026-12-02/burst/junction-focus/operator-paired/cases.csv), [SMT pairs](../artifacts/extension-2026-12-02/burst/junction-focus/smt-operator/cases.csv) |
 
@@ -23,6 +24,7 @@ cmp "$grid/joint-cpu-latency.json" "$out/grid.json"
 python3 follow-up/report/cache_figures.py "$cache" "$out"
 python3 follow-up/report/held_figures.py direct "$placement" "$out"
 cmp follow-up/report/figures/cache-display.json "$out/cache-display.json"
+cmp follow-up/report/figures/cache-curves.pdf "$out/cache-curves.pdf"
 cmp follow-up/report/figures/junction-held.pdf "$out/junction-held.pdf"
 ```
 

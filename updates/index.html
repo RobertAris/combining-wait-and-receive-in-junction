@@ -91,11 +91,11 @@
     <div class="wrap">
       <div class="eyebrow">CIS 7000 · Fall 2026 · Research progress</div>
       <h1>Combining Wait and Receive in Junction</h1>
-      <p class="lede">Can a native wait-and-receive operation lower CPU cost without increasing tail latency? A TCP echo experiment inside Junction.</p>
+      <p class="lede">Can a native wait-and-receive operation lower CPU cost without increasing tail latency? Measurements from TCP echo and a GET-heavy Memcached worker.</p>
       <p class="byline">Robert Jahnke · Instructor: Josh Fried</p>
       <nav aria-label="Page sections">
         <a href="#current-update">Current update</a>
-        <a href="#decisions">Questions for Josh</a>
+        <a href="#decisions">Next allocation</a>
         <a href="#evidence">Evidence</a>
         <a href="#history">Earlier updates</a>
       </nav>
@@ -103,32 +103,49 @@
   </header>
   <main class="wrap">
     <article>
-      <section id="current-update" data-date="2026-12-02" aria-labelledby="update-title">
-        <p class="eyebrow date"><time datetime="2026-12-02">2 December 2026</time> · Five-block physical sweep</p>
-        <h2 id="update-title">Combining wait and receive saved event-loop CPU in all 36 workloads.</h2>
-        <p>Across 540 trials on the same two CloudLab nodes, native used 1.52–5.74% less median event-loop CPU per completed echo than tuned epoll and recv. It also saved event-loop CPU against an application wrapper at every setting. The clients validated all 40,275,000 measured echoes. <a href="../output/pdf/wait-recv-grid.pdf">All sweep figures</a> · <a href="../artifacts/cloudlab-2026-12-01/pair-329924/grid-independent-audit/final/final-audit-receipt.json">Independent raw-data audit</a>.</p>
+      <section id="current-update" data-date="2026-12-03" aria-labelledby="update-title">
+        <p class="eyebrow date"><time datetime="2026-12-03">3 December 2026</time> · Initial project</p>
+        <h2 id="update-title">Where does combining wait and receive save CPU?</h2>
+        <p>The application wrapper and direct epoll are both in the 540-trial echo study. Native used less median event-loop CPU than either across all 36 workloads. At 32,000 four-KiB echoes/s, the application issued 2.405 wait or receive calls per echo with direct epoll, 2.261 with the wrapper and 1.204 with native receive. <a href="../papers/wait-recv.pdf">Receive paper and three-arm comparison</a>.</p>
+        <h3>Why only five settings met both criteria</h3>
+        <p>In longer runs at 6,000 four-KiB echoes/s, the saving measured 3.78% of event-loop CPU, 0.50% of whole-runtime CPU and 0.043% including the network poller. Whole-runtime CPU tied in 23 of 36 short-run settings. Tail latency varied across blocks. Five settings had both lower median whole-runtime CPU and equal or lower median p99 than direct epoll. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-grid/joint-cpu-latency.json">All paired outcomes</a>.</p>
+        <h3>How far the cache sweep reached</h3>
+        <p>Both receive modes completed about 200,019 ops/s when offered 200,000. Only 96.50% of libevent writes and 96.17% of native writes met the client’s 20 µs send deadline. The requirement was 99%. The nine-load calibration and 30 separate held runs leave the server’s peak unresolved. <a href="../follow-up/report/figures/cache-curves.pdf">Throughput and p99 versus offered load</a>.</p>
         <aside id="decisions" class="callout" aria-labelledby="decisions-title">
-          <h3 id="decisions-title">Did it save runtime CPU while preserving tail latency?</h3>
-          <p>Five of 36 settings combined lower median whole-runtime CPU with equal or lower intended-arrival p99 against direct epoll. Across the five blocks, no setting met both criteria every time. Whole-runtime CPU fell in eight settings, tied in 23 and rose in five. Tail latency fell in 19 and rose in 17. The event-loop saving is the finding that held across the sweep. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-grid/joint-cpu-latency.json">Paired counts by setting</a>.</p>
+          <h3 id="decisions-title">Priority for the next allocation</h3>
+          <p>First demonstrate sender headroom. Then measure where the cache crosses its 200 µs p99 target and where throughput plateaus. Collect matched profiles near that boundary. The twelve existing echo profiles identify some networking work, but leave readiness, copying, TCP and scheduler costs only partially attributed. The saved echo samples can be reanalyzed while nodes are unavailable. <a href="../report/dec03/remaining-tests.md">Feedback, evidence and experiment plan</a>.</p>
         </aside>
-        <h3>Why combining the calls helped</h3>
-        <p>At 32,000 four-KiB echoes/s with 64 active sockets, direct epoll issued 2.405 wait or receive calls per completed echo. The wrapper issued 2.261 and native issued 1.204. Across all twelve counter runs, at most 0.0182% of successful waits returned multiple items. The native interface saved entries even when it delivered a single result. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/original-mechanism-independent-audit.json">Counters and original profiles</a>.</p>
-        <h3>What the measurements resolve</h3>
-        <p>Five matched blocks covered each combination of payload, registered sockets, active sockets and offered rate. Ten-second trials resolved event-loop costs more finely than whole-process CPU ticks. Two separate 172-second series at 4 KiB, 6,000 requests/s and eight active sockets gave median whole-runtime savings of 0.078 and 0.073 µs per echo. With the polling iokernel included, both savings were about 0.043%. Intended-arrival p99 fell in all five original blocks. It fell in three of six later blocks, with a median difference of +0.014 µs. Both periods used the same hosts. <a href="../output/pdf/wait-recv-precision-periods.pdf">Every block in both periods</a> · <a href="../artifacts/cloudlab-2026-12-01/pair-329924/precision-repeat-independent-audit/final-receipt.json">Independent repeat verification</a> · <a href="../artifacts/cloudlab-2026-12-01/pair-329924/profile-period-independent-audit/receipt.json">Twelve fixed-period profiles</a>.</p>
-        <h3>Higher offered loads</h3>
-        <p>At 64 active sockets, direct epoll accumulated backlog and its achieved rate fell at 192,000 requests/s with 64-byte echoes and at 128,000/s with 4-KiB echoes. The client also sent late, and separate Linux controls failed to demonstrate enough headroom. None of the four tested shapes established a server-specific saturation point. <a href="../handoff/results.md#r023---upper-load-range-and-saturation-attribution-2026-12-02">All tested limits and failed attempts</a>.</p>
-        <p>In a separate single-stream comparison at 64,000 small echoes/s, native saved guest CPU in five of six blocks against direct epoll and all six against the wrapper. The median intended-arrival p99 was 1.94 µs lower than direct and 3.12 µs higher than the wrapper. All three sustained the offered rate. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/boundary-independent-audit/d29-closed/">All 18 trials and their independent replay</a>.</p>
+        <p>The follow-up project uses unmodified Memcached and measures verified compressor output under a three-core budget. Its next step is replication on another server. <a href="../papers/core-placement.pdf">Core-placement paper</a>.</p>
       </section>
     </article>
 
     <section id="evidence" class="references" aria-labelledby="evidence-title">
       <h2 id="evidence-title">Evidence</h2>
-      <p>The report and presentation connect the TCP correctness checks to the experiments. <a href="../papers/wait-recv.pdf">Workshop paper</a> · <a href="../presentation/junction.pdf">Presentation</a> · <a href="../report/README.md">Reproduction instructions</a>.</p>
+      <p>The report and presentation connect the TCP correctness checks to the experiments. <a href="../papers/wait-recv.pdf">Workshop paper</a> · <a href="../presentation/junction.pdf">Presentation</a> · <a href="../evidence/README.md">Reproduction instructions</a>.</p>
       <p>The project records the original proposal, fixed revision and native change, followed by measured results in chronological order. <a href="../docs/project-brief.md">Proposal brief</a> · <a href="../handoff/results.md">Results and limitations</a> · <a href="../evidence/README.md">Portable source and data</a>.</p>
     </section>
 
     <section id="history" aria-labelledby="history-title">
       <h2 id="history-title">Earlier updates</h2>
+      <details>
+        <summary>2 December 2026 · Five-block physical sweep</summary>
+      <section id="dec02-grid-current-update" data-date="2026-12-02" aria-labelledby="dec02-grid-update-title">
+        <p class="eyebrow date"><time datetime="2026-12-02">2 December 2026</time> · Five-block physical sweep</p>
+        <h2 id="dec02-grid-update-title">Combining wait and receive saved event-loop CPU in all 36 workloads.</h2>
+        <p>Across 540 trials on the same two CloudLab nodes, native used 1.52–5.74% less median event-loop CPU per completed echo than tuned epoll and recv. It also saved event-loop CPU against an application wrapper at every setting. The clients validated all 40,275,000 measured echoes. <a href="https://github.com/RobertAris/combining-wait-and-receive-in-junction/blob/junction-original-2026-12-02/output/pdf/wait-recv-grid.pdf">All sweep figures</a> · <a href="../artifacts/cloudlab-2026-12-01/pair-329924/grid-independent-audit/final/final-audit-receipt.json">Independent raw-data audit</a>.</p>
+        <aside id="dec02-grid-decisions" class="callout" aria-labelledby="dec02-grid-decisions-title">
+          <h3 id="dec02-grid-decisions-title">Did it save runtime CPU while preserving tail latency?</h3>
+          <p>Five of 36 settings combined lower median whole-runtime CPU with equal or lower intended-arrival p99 against direct epoll. Across the five blocks, no setting met both criteria every time. Whole-runtime CPU fell in eight settings, tied in 23 and rose in five. Tail latency fell in 19 and rose in 17. The event-loop saving is the finding that held across the sweep. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-grid/joint-cpu-latency.json">Paired counts by setting</a>.</p>
+        </aside>
+        <h3>Why combining the calls helped</h3>
+        <p>At 32,000 four-KiB echoes/s with 64 active sockets, direct epoll issued 2.405 wait or receive calls per completed echo. The wrapper issued 2.261 and native issued 1.204. Across all twelve counter runs, at most 0.0182% of successful waits returned multiple items. The native interface saved entries even when it delivered a single result. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/original-mechanism-independent-audit.json">Counters and original profiles</a>.</p>
+        <h3>What the measurements resolve</h3>
+        <p>Five matched blocks covered each combination of payload, registered sockets, active sockets and offered rate. Ten-second trials resolved event-loop costs more finely than whole-process CPU ticks. Two separate 172-second series at 4 KiB, 6,000 requests/s and eight active sockets gave median whole-runtime savings of 0.078 and 0.073 µs per echo. With the polling iokernel included, both savings were about 0.043%. Intended-arrival p99 fell in all five original blocks. It fell in three of six later blocks, with a median difference of +0.014 µs. Both periods used the same hosts. <a href="../report/figures/qs-precision-repeat-periods.pdf">Every block in both periods</a> · <a href="../artifacts/cloudlab-2026-12-01/pair-329924/precision-repeat-independent-audit/final-receipt.json">Independent repeat verification</a> · <a href="../artifacts/cloudlab-2026-12-01/pair-329924/profile-period-independent-audit/receipt.json">Twelve fixed-period profiles</a>.</p>
+        <h3>Higher offered loads</h3>
+        <p>At 64 active sockets, direct epoll accumulated backlog and its achieved rate fell at 192,000 requests/s with 64-byte echoes and at 128,000/s with 4-KiB echoes. The client also sent late, and separate Linux controls failed to demonstrate enough headroom. None of the four tested shapes established a server-specific saturation point. <a href="../handoff/results.md#r023---upper-load-range-and-saturation-attribution-2026-12-02">All tested limits and failed attempts</a>.</p>
+        <p>In a separate single-stream comparison at 64,000 small echoes/s, native saved guest CPU in five of six blocks against direct epoll and all six against the wrapper. The median intended-arrival p99 was 1.94 µs lower than direct and 3.12 µs higher than the wrapper. All three sustained the offered rate. <a href="../artifacts/cloudlab-2026-12-01/pair-329924/boundary-independent-audit/d29-closed/">All 18 trials and their independent replay</a>.</p>
+      </section>
+      </details>
       <details>
         <summary>2 December 2026 · Longer trials at eight active sockets</summary>
       <section id="dec02-precision-current-update" data-date="2026-12-02" aria-labelledby="dec02-precision-update-title">
@@ -235,7 +252,7 @@
     </section>
   </main>
   <footer>
-    <div class="wrap">Prepared 1 December 2026 · Local research report · <a href="https://github.com/RobertAris/combining-wait-and-receive-in-junction">Project repository</a></div>
+    <div class="wrap">Updated 3 December 2026 · Local research report · <a href="https://github.com/RobertAris/combining-wait-and-receive-in-junction">Project repository</a></div>
   </footer>
   <script>
     // Expand the history for printing, then restore the reader's view.

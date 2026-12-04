@@ -34,28 +34,42 @@ The project pins Junction at \texttt{306b7d1} with its recursive dependencies an
 \section{The copied function saves event-loop work}
 The light-load milestone used 64 registered and eight active sockets, both frame sizes and 1,000 requests/s. All 30 trials completed and validated 900,000 measured echoes. Against direct epoll, median event-loop savings were 0.049~$\mu$s/echo (5.84\%) at 64 B and 0.052~$\mu$s/echo (2.44\%) at 4 KiB. Median whole-runtime differences were zero at both sizes. Variations in p99 were large enough to make a stronger light-load conclusion unwarranted.
 
-The main grid included 540 trials and 40.275 million validated echoes. The qualified rates were 1,000, 1,750 and 3,000/s at 64 B and 1,000, 6,000 and 32,000/s at 4 KiB. Against direct, the native event loop used 1.52--5.74\% less CPU in all 36 workloads and also beat the wrapper in all 36. Whole-runtime CPU went down in eight, tied in 23 and went up in five. Intended-arrival p99 went down in 19 and up in 17. Only five workloads combined lower whole-runtime CPU with equal or lower p99. No workload satisfied both conditions in all five blocks. These counts compare medians at a fixed configuration; they do not count deployments or forecast savings on a production mix.
+The main grid included 540 trials and 40.275 million validated echoes. The rates were 1,000, 1,750 and 3,000/s at 64 B and 1,000, 6,000 and 32,000/s at 4 KiB. Native saved 0.030--0.076~$\mu$s of event-loop CPU per echo against direct epoll (1.52--5.74\%) and 0.038--0.105~$\mu$s against the application wrapper. The result layout alone therefore cannot explain the saving.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.86\textwidth]{qs-grid-grid.pdf}
-\caption{One panel of the physical sweep, showing 64-B echoes and 64 registered sockets. The full four-panel grid is archived. Each comparison uses the same hardware, code revision, connection population, client, framing and offered rate. Raw trials and the original figure generator are included in the archive.}
-\end{figure*}
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Native compared with & Direct epoll & Wrapper\\
+\midrule
+Event-loop CPU & 36 / 0 / 0 & 36 / 0 / 0\\
+Whole-runtime CPU & 8 / 23 / 5 & 10 / 21 / 5\\
+Intended-arrival p99 & 19 / 0 / 17 & 20 / 0 / 16\\
+Runtime lower and p99 no higher & 5 of 36 & 5 of 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Triples count workloads with lower, equal and higher native values, using the median of five within-block differences. Against either comparator, zero workloads met both criteria in every block. \ev{artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-grid/analysis/runs.csv}{All three arms}.
+
+\noindent The \href{https://github.com/RobertAris/combining-wait-and-receive-in-junction/blob/junction-original-2026-12-02/output/pdf/wait-recv-grid.pdf}{four-panel echo sweep} shows CPU and p99 at every offered rate for all three implementations.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.88\textwidth]{joint-grid.pdf}
 \caption{Native minus direct in every planned workload. The first number is whole-runtime CPU ($\mu$s/echo), the second is intended-arrival p99 ($\mu$s). Each number is the median of five paired differences. Green cells meet both directional criteria.}
 \end{figure*}
 
-\paragraph{Where the joint criterion held.} Four of the five green cells have one active connection among 256 registered sockets. The fifth has all 64 registered sockets active at 1,750 echoes/s. The magnitude and repeatability differ. For example, the 4-KiB, 32,000/s, single-active case saved 0.094~$\mu$s of runtime CPU per echo and lowered p99 by 17.571~$\mu$s at the paired median. Only three of its five individual blocks met both criteria. The 64-B single-active case at 1,750/s met both median criteria even though only one block achieved both at once. A pair of separate medians need not describe the same block. No new workload was selected for a positive headline from these 36 comparisons.
+\paragraph{Where the joint criterion held.} Four of the five qualifying settings have one active connection among 256 registered sockets. The fifth has all 64 registered sockets active at 1,750 echoes/s. In the 4-KiB, 32,000/s, single-active case, the paired medians favored native by $0.094~\mu$s of runtime CPU and $17.571~\mu$s of p99. Three of five blocks achieved both together.
 
-At eight active sockets and 6,000 4-KiB requests/s we repeated the longer trials in a later scheduler period. The median native-minus-direct whole-runtime differences were $-0.078$ and $-0.073~\mu$s/echo in the two periods. P99 improved in all five first-period blocks and three of six later blocks. The later median difference was $+0.014~\mu$s. Including the continuously active iokernel, the second-period saving was roughly 0.043\% of combined process CPU. This resource accounting is a reason to be cautious about using the local optimization to change a service reservation.
+\paragraph{Where the saving went.} The event loop accounts for only part of server CPU. In the longer 4-KiB trials at 6,000/s and eight active sockets, native saved 3.78\% of direct event-loop CPU, 0.50\% of whole-runtime CPU, and 0.043\% of runtime plus the polling iokernel. Each percentage uses its own paired baseline. The runtime saving was $0.078~\mu$s per echo and repeated at $0.073~\mu$s on the same hosts. Short grid trials had 10-ms process-accounting ticks, equivalent to $0.031$--$1~\mu$s per echo depending on load. Many event-loop differences were smaller than one such tick. The joint criterion also requires equal or lower p99. The native-minus-direct p99 difference changed sign across blocks in 35 of 36 grid settings. In the longer runs p99 fell in five of five initial blocks and three of six later blocks.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{qs-precision-repeat-periods.pdf}
 \caption{The small CPU saving persisted across two periods. The tail-latency direction varied. Each point is a matched workload block.}
 \end{figure}
 
-\paragraph{Mechanism.} In separate counter runs at 4 KiB, 64 active sockets and 32,000/s, the direct, wrapper and native arms issued 2.405, 2.261 and 1.204 application-visible waits and receives per completed echo. At most 0.0182\% of successful returns contained more than one item across all 12 counter runs. Saving a guest entry remained possible when batching was rare. At the same high 4-KiB load, named Caladan network leaves accounted for 19.67\%, 19.90\% and 19.32\% of sampled runtime cycles; 30.29--30.83\% were unresolved. The process and profile numbers have different denominators. \ev{artifacts/cloudlab-2026-12-01/pair-329924/profile-period-independent-audit/receipt.json}{Profile replay}.
+\paragraph{Mechanism.} At 4 KiB, 64 active sockets and 32,000/s, direct, wrapper and native issued 2.405, 2.261 and 1.204 application-visible waits and receives per completed echo. At most 0.0182\% of successful returns contained multiple items in any of the twelve counter runs. Combining the calls removed guest entries even on single-item returns. Separate fixed-period profiles cover four matched echo workloads, one capture per variant at each. At the same 32,000/s load, named Caladan networking functions accounted for 19.67\%, 19.90\% and 19.32\% of sampled runtime cycles. Unresolved samples accounted for 30.29--30.83\%. These shares leave the individual costs of readiness, payload copy, TCP and scheduling open. \ev{artifacts/cloudlab-2026-12-01/pair-329924/profile-period-independent-audit/receipt.json}{Profile replay}.
+
+\input{cache-extension.tex}
 
 \section{What happens when the receive copy is removed?}
 Both the copied and borrowed arms use the same new runtime ELF and echo executable. The guest consumes a borrowed span directly when possible and retains its existing fragment buffer for incomplete application frames. Transmission remains unchanged. The client drove 64 registered and eight active sockets at 1,000/s. Each trial warmed for five seconds and measured ten. We counterbalanced the four combinations of copied/borrowed and zero/50~$\mu$s requested holds separately for each frame size. The four-position sequences balance their ordering over the first four blocks. A seeded permutation supplies the fifth. All 40 trials completed, with 200,000 warm-up and 400,000 measured echoes. One 100-Hz process accounting tick is 1~$\mu$s/echo at this trial length.
@@ -86,14 +100,11 @@ The first generator's upper-load evaluation included 23 direct attempts and nine
 
 \paragraph{Scope against the proposal.} The copied API, correctness suite and eight-active light comparison establish the 75\% milestone. The 100\% work includes the three-way sweep, five matched repeats, raw latency records, reconstructions and profiles. The boundary qualifications above delimit the claim about saturation. The stretch implementation exposes read-only payload views, explicit release and bounded outstanding data. The delayed-release runs measure CPU, latency and occupied receive-buffer capacity. Exclusive RSS and total driver memory retained by a connection remain separate quantities.
 
-\input{cache-extension.tex}
 \input{echo-extension.tex}
 \section{Validity and implications}
-These results come from one physical pair, one 25-Gb/s link and one pinned software revision. A sender can finish every request while missing its intended release time. We recorded each first send attempt, final write and validated reply, and tested the same sender against a separate Linux echo peer at reserve load.
+All measurements use one host pair, one 25-Gb/s link and one software revision. The echo reference tests qualified specific sender loads. The cache trials still lack a client-qualified upper bound.
 
-Guest thread time, whole-runtime CPU and separate polling CPU measure different costs. Deployable savings require another job to use those cycles while the service meets its deadline.
-
-For a 4-KiB echo the borrowed API commonly returns one segment at a time. Charging a hold to each segment silently increases application work per request. Moving the hold to the completed echo restored comparable work. The small, variable p99 effect and persistent guest CPU increase implicate additional receive and release operations. Other payload distributions, receive windows, NIC modes and receive-pool pressure warrant fresh experiments.
+To test peak cache capacity, first verify that the client can issue the scheduled load beyond the expected service limit. Sweep both receive modes through the 200-$\mu$s p99 crossing and the throughput plateau. At a common sustainable load near that boundary, collect separate symbolized profiles and report attributable cycles per validated operation, with ambiguous and unresolved samples visible.
 
 \section{Conclusion}
 Keep direct epoll for echo and ordinary libevent for the tested Memcached worker. The copied API saved event-loop cycles and batched real cache sockets. Neither a cache capacity gain nor a higher echo maximum was established. Borrowing individual segments also cost more guest CPU than copying.

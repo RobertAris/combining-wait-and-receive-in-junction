@@ -12,6 +12,7 @@ import statistics
 
 from figures import BLACK, BLUE, GREEN, GREY, PAPER, plt, publish
 from matplotlib.lines import Line2D
+from matplotlib.patheffects import withStroke
 from matplotlib.ticker import PercentFormatter
 
 
@@ -489,48 +490,64 @@ def plot_curves(out, pairs):
         empty_figure(out, "cache-curves", title, "No matched runs passed the integrity checks.")
         return
 
-    metrics = (("p99_us", "Intended-arrival p99 (µs)"),
-               ("service_cores", "Foreground CPU (cores)"),
-               ("poll_cores", "Poller CPU (cores)"))
-    fig, axes = plt.subplots(1, 3, figsize=(9.4, 3.7), sharex=True)
+    metrics = (("achieved", "Achieved validated\nthroughput (kops/s)", 1000),
+               ("p99_us", "Intended-arrival p99 (µs)", 1),
+               ("service_cores", "Foreground CPU (cores)", 1),
+               ("poll_cores", "Poller CPU (cores)", 1))
+    fig, axes = plt.subplots(2, 2, figsize=(7.5, 5.15), sharex=True)
     fig.suptitle(title, y=0.98)
-    missing = []
-    for ax, (field, label) in zip(axes, metrics):
+    fig.supxlabel("Scheduled offered rate (kops/s)", y=0.13, fontsize=9)
+    target = axes[0, 1].axhline(200, color=GREY, linestyle="--", linewidth=0.9,
+                               label="200 µs service target")
+    missing = {}
+    for ax, (field, label, divisor) in zip(axes.flat, metrics):
         panel(ax, label)
-        ax.set_xlabel("Achieved (kops/s)")
-        if field == "poll_cores":
-            ax.set_ylim(0,1.08)
-            ax.set_yticks([0,.5,1])
+        background = ax.get_facecolor()
         counts = []
         for mode in MODES:
             color, marker = MODE_STYLE[mode]
-            rows = [pair[mode] for pair in pairs]
-            counts.append(sum(row[field] is None for row in rows))
-            size, layer = (23, 4) if mode == "stock" else (53, 3)
-            for row in rows:
+            counts.append(sum(pair[mode][field] is None for pair in pairs))
+            # Separate concentric markers in print, including filled circles on filled squares.
+            size, layer = (4, 4) if mode == "stock" else (17, 3)
+            effects = [withStroke(linewidth=0.85, foreground=background)] if mode == "stock" else []
+            for pair in pairs:
+                row = pair[mode]
                 if row[field] is not None:
-                    ax.scatter(row["achieved"] / 1000, row[field], marker=marker, s=size, zorder=layer,
-                               edgecolors=color, facecolors=color if row["pacing_ok"] else "none",
-                               linewidths=1.15)
-        missing.append("/".join(str(count) for count in counts))
+                    ax.scatter(pair["rate"] / 1000, row[field] / divisor,
+                               marker=marker, s=size, zorder=layer, edgecolors=color,
+                               facecolors=color if row["pacing_ok"] else background,
+                               linewidths=0.55, path_effects=effects)
+        missing[field] = "/".join(str(count) for count in counts)
+        if field == "poll_cores":
+            ax.set_ylim(0, max(1.08, ax.get_ylim()[1]))
 
+    mode_labels = {"stock": "Ordinary libevent", "native": "Native"}
     handles = [
-        Line2D([], [], marker=marker, ls="", color=color, label=mode.title())
+        Line2D([], [], marker=marker, ls="", color=color, label=mode_labels[mode])
         for mode, (color, marker) in MODE_STYLE.items()
     ]
     handles += [
-        Line2D([], [], marker="o", ls="", color=BLACK, markerfacecolor=face, label=label)
-        for face, label in ((BLACK, "Pacing ≥99%"), ("none", "Pacing <99%"))
+        Line2D([], [], marker="o", ls="", color=BLACK, markerfacecolor=face,
+               label=f"Pacing {comparison}{PACE_GATE:.0%}")
+        for face, comparison in ((BLACK, "≥"), ("none", "<"))
     ]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.91),
-               ncol=4, frameon=False)
+    fig.legend(handles=[*handles, target], loc="upper center", bbox_to_anchor=(0.5, 0.93),
+               ncol=5, frameon=False, fontsize=8)
     arms = (pair[mode] for pair in pairs for mode in MODES)
     cpu_rows = (arm for arm in arms if any(arm[field] is not None for field in PLOTTED_CPU))
-    fig.text(0.5, 0.025, f"{cpu_sampling_caption(cpu_rows)}\n"
-             "Both arms passed integrity checks at every displayed rate.\n"
-             f"Missing samples (stock/native)   p99 {missing[0]}   foreground {missing[1]}   poller {missing[2]}",
+    # Closely spaced offered rates can coincide within a plot marker at print size.
+    split_gates = []
+    for pair in pairs:
+        if pair["stock"]["pacing_ok"] != pair["native"]["pacing_ok"]:
+            passing = "libevent" if pair["stock"]["pacing_ok"] else "native"
+            split_gates.append(f"{pair['rate'] / 1000:g} kops/s ({passing} only)")
+    pacing_detail = "Different pacing outcomes: " + ", ".join(split_gates) + ".\n" if split_gates else ""
+    fig.text(0.5, 0.02, f"{cpu_sampling_caption(cpu_rows)}\n"
+             "Both arms passed integrity checks. Pacing counts full writes within 20 µs of intended arrival.\n"
+             f"{pacing_detail}Missing samples (libevent/native)   p99 {missing['p99_us']}   "
+             f"foreground {missing['service_cores']}   poller {missing['poll_cores']}",
              ha="center", fontsize=8, color=GREY)
-    fig.tight_layout(rect=(0, 0.14, 1, 0.85))
+    fig.tight_layout(rect=(0, 0.13, 1, 0.91))
     publish(fig, out, "cache-curves")
 
 

@@ -1,0 +1,63 @@
+{
+  "promote": false,
+  "trials": [
+    {
+      "seed": 93801,
+      "arm": "sync",
+      "valid": true,
+      "passes": false,
+      "ops_s": 200097.75,
+      "p99_us": 135.224,
+      "pacing": 0.9649541131955719,
+      "errors": 0,
+      "timeouts": 0,
+      "external": true,
+      "sha256": "4f9098b19dcd7914841785afd5f937e5ff27aac9f51e74c61bb779474f648b99"
+    },
+    {
+      "seed": 93801,
+      "arm": "sqpoll",
+      "valid": true,
+      "passes": false,
+      "ops_s": 200096.875,
+      "p99_us": 133.862,
+      "pacing": 0.8943650841742218,
+      "errors": 0,
+      "timeouts": 0,
+      "external": true,
+      "sha256": "c65e026e140453fd71a5b81515af24e2c6ea39c423e0df73cd69a1b4aa6fdead"
+    },
+    {
+      "seed": 93802,
+      "arm": "sqpoll",
+      "valid": true,
+      "passes": false,
+      "ops_s": 199966.75,
+      "p99_us": 130.24,
+      "pacing": 0.8951939870454435,
+      "errors": 0,
+      "timeouts": 0,
+      "external": true,
+      "sha256": "5408e720410c2584527bfb16c61f1eee3fca85be10a884d8ca9f612025763b90"
+    },
+    {
+      "seed": 93802,
+      "arm": "sync",
+      "valid": true,
+      "passes": false,
+      "ops_s": 199967.75,
+      "p99_us": 127.347,
+      "pacing": 0.9642174445193175,
+      "errors": 0,
+      "timeouts": 0,
+      "external": true,
+      "sha256": "476922b8b782b337e60209c9204ac6426bc52c334a8c0a893359f425da4ca2a0"
+    }
+  ],
+  "physical_client_cores": 8,
+  "logical_threads": {
+    "sync": 8,
+    "sqpoll": 16
+  },
+  "plan_sha256": "9356f36fc45561da606e9ae94c73f9ff3c35feca4ea293205dff77115fee14d4"
+}

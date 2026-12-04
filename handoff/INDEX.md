@@ -4,7 +4,7 @@
 
 | Topic | Record |
 |---|---|
-| Current conclusions and open tests | [State](state.md), [December 15 tests](../report/dec03/remaining-tests.md) |
+| Current conclusions, instructor feedback and next allocation | [State](state.md), [four questions and evaluation plan](../report/dec03/remaining-tests.md), [offline verification](tasks/2026-12-03-instructor-feedback.md) |
 | Original interface and evaluation | [Results ledger](results.md), [proposal coverage](tasks/2026-12-02-original-final.md), [implementation](../docs/wait-recv-v1.md) |
 | Memcached with the copied receive path | [Workload](../follow-up/waitrecv-service/workload.md), [held results](../artifacts/extension-2026-12-02/memcached-waitrecv/analysis/decision.json) |
 | Core placement with unmodified Memcached | [Protocol](../follow-up/junction/protocol.md), [operator decision](../report/dec03/operator-decision.md), [raw replay](../evidence/README.md) |

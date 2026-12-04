@@ -77,14 +77,15 @@ def wait_receive():
 
 def receive_results():
     fig = page("What did wait_recv save?")
-    text(fig, LEFT, 0.74, "TCP echo", 26, weight="bold")
-    text(fig, LEFT, 0.66, "Event-loop CPU per request fell 1.5–5.7% across 36 workloads.\n"
-         "Only five also used less runtime CPU with equal or lower p99 latency.", 25)
-    text(fig, LEFT, 0.46, "Memcached", 26, weight="bold")
-    text(fig, LEFT, 0.38, "At 200,000 offered operations/s, 39% of sampled waits read from\n"
-         "multiple connections. In separate runs, CPU use and p99 barely changed.", 25)
-    text(fig, LEFT, 0.16, "Batching worked. A gain in peak server throughput is still unproven.",
-         25, color=BLUE)
+    text(fig, LEFT, 0.77, "TCP echo", 26, weight="bold")
+    text(fig, LEFT, 0.69, "Native used less event-loop CPU than epoll and the wrapper in all 36 settings.\n"
+         "Five also used less runtime CPU with equal or lower p99 than direct epoll.", 23)
+    text(fig, LEFT, 0.54, "At 6,000 four-KiB echoes/s, the saving was 3.78% of loop CPU,\n"
+         "0.50% of runtime CPU and 0.043% including the network poller.", 23, color=BLUE)
+    text(fig, LEFT, 0.36, "Memcached", 26, weight="bold")
+    text(fig, LEFT, 0.28, "Nine offered loads spanned 10,000–200,000 ops/s. At the top rate both\n"
+         "modes completed about 200,000 ops/s, but the client missed its send schedule.", 23)
+    text(fig, LEFT, 0.12, "Connections batched. Peak server capacity remains open.", 24, color=BLUE)
     return fig
 
 

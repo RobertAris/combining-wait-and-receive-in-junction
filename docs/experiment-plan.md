@@ -2,7 +2,7 @@
 
 Recorded **2026-11-03** from the local research proposal and course guidelines.
 This is intended behavior and planned evaluation, not an implementation report.
-Changes need a dated reason in [decisions](../handoff/decisions.md).
+Changes need a dated reason in [decisions](../handoff/decisions.md). The [2026-12-03 feedback and remaining tests](../report/dec03/remaining-tests.md) give the current evaluation order.
 
 ## Question and falsification
 

@@ -403,3 +403,7 @@ Keep the original 36-cell grid fixed. Use a global sharded schedule and 125% Lin
 ## D39 - Close the original deployment study at a qualified lower bound (2026-12-02)
 
 The eight-worker reference qualified the 160k three-arm comparison. After all 4-KiB direct trials sustained the original upper rate, a separate prespecified ladder qualified 384k/s with a 480k/s reference. Report the tested bound, preserve all raw runs including pacing misses. [Physical closure](../artifacts/extension-2026-12-02/operations/original-physical-finished.json), [final results](tasks/2026-12-02-original-final.md).
+
+## 2026-12-03 — Evaluation order after instructor feedback
+
+Use the archived three-arm echo grid and the long-run CPU denominators to explain the local saving. Show cache throughput and intended-arrival p99 across offered load, marking sender timing failures. Prioritize client qualification, a bracketed cache limit and repeated matched profiles on the next available nodes. Placement replication retains its own protocol. [Feedback, evidence and test order](../report/dec03/remaining-tests.md).
