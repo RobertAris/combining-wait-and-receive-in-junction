@@ -1,0 +1,31 @@
+{
+  "boot": "02ba7db3-2e78-4005-91de-e9711f73217c",
+  "source": {
+    "phase_engine.c": "4b20db13093e64f86ae80f8b4cd42f892a42ce336d1836173df9b4be5c2be518",
+    "phase_engine.h": "7ff12ee21c96beda9f36e5e4d89571800b1012e1e35aabb8e1d85a326cebc6a1",
+    "check_scheduled_poll.py": "ed232fbd478739f8b23bc50c4caba3af3b84da8cf28d75cf117423f55e853cac",
+    "check_fast_phase.py": "b242e80c8594b66c2de290b6070cc8b9ba3d4048e524a8fd710c8e1869576274"
+  },
+  "previous_sha256": "d693edc083dc20e17796b77cb2226c19ed3ddc4b9ebb76ebbba71adbb9181beb",
+  "library_sha256": "9a8e609313ecf2ec04c1f6d8e844c23ecf8231f8ba82384699c44dbd4bc05ac3",
+  "path": "/users/jahnke/junction-329924/client/bench/libwrphase.so",
+  "stage": "/users/jahnke/junction-329924/client/evidence/client-poll.UrQ5wFw6",
+  "compile": [
+    "gcc-13",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-fPIC",
+    "-shared",
+    "-DWR_PHASE_SCHEDULED_POLL=1",
+    "/users/jahnke/junction-329924/client/evidence/client-poll.UrQ5wFw6/phase_engine.c",
+    "-o",
+    "/users/jahnke/junction-329924/client/evidence/client-poll.UrQ5wFw6/libwrphase.so"
+  ],
+  "meaning": "c-poll-v1 ABI, scheduled active-prefix revision",
+  "installed_ns": 1796192481663972000
+}

@@ -1,0 +1,85 @@
+{
+  "material_gain": 0.1,
+  "positive": false,
+  "headroom": [
+    {
+      "rate": 70700,
+      "mode": "stock",
+      "passed": true
+    },
+    {
+      "rate": 70700,
+      "mode": "native",
+      "passed": true
+    },
+    {
+      "rate": 73800,
+      "mode": "stock",
+      "passed": true
+    },
+    {
+      "rate": 73800,
+      "mode": "native",
+      "passed": false
+    },
+    {
+      "rate": 77100,
+      "mode": "stock",
+      "passed": false
+    },
+    {
+      "rate": 77100,
+      "mode": "native",
+      "passed": false
+    }
+  ],
+  "blocks": [
+    {
+      "seed": 92051,
+      "paired": true,
+      "highest_stock_passing_rate": 73800,
+      "native_achieved": 77071.75,
+      "stock_clean_failing_offered": null,
+      "capacity_ratio_lower": null,
+      "passes": false
+    },
+    {
+      "seed": 92052,
+      "paired": true,
+      "highest_stock_passing_rate": 70700,
+      "native_achieved": 70707.125,
+      "stock_clean_failing_offered": null,
+      "capacity_ratio_lower": null,
+      "passes": false
+    },
+    {
+      "seed": 92053,
+      "paired": true,
+      "highest_stock_passing_rate": 70700,
+      "native_achieved": 70535.875,
+      "stock_clean_failing_offered": null,
+      "capacity_ratio_lower": null,
+      "passes": false
+    },
+    {
+      "seed": 92054,
+      "paired": true,
+      "highest_stock_passing_rate": 73800,
+      "native_achieved": 70531.75,
+      "stock_clean_failing_offered": null,
+      "capacity_ratio_lower": null,
+      "passes": false
+    },
+    {
+      "seed": 92055,
+      "paired": true,
+      "highest_stock_passing_rate": 73800,
+      "native_achieved": 73817.375,
+      "stock_clean_failing_offered": null,
+      "capacity_ratio_lower": null,
+      "passes": false
+    }
+  ],
+  "unavailable": [],
+  "seal_sha256": "196ae13da486914d056a4e9c064608fcb2b776eac4f8f3a44a6cc86a07e024b3"
+}

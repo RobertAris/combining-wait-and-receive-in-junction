@@ -1,0 +1,3233 @@
+{
+  "relative_delta": "(candidate - reference) / reference, as a fraction",
+  "cpu_scope_note": "Cumulative CPU scopes overlap. Interpret each scope separately.",
+  "sizes": {
+    "64": {
+      "rate": 1120000,
+      "cases": [
+        {
+          "case": "sat2-pair-s64-native-b1",
+          "mode": "native",
+          "size": 64,
+          "rate": 1120000,
+          "block": 1,
+          "assignment": {
+            "case": "sat2-pair-s64-native-b1",
+            "mode": "native",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45282,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "a24f5335475b244c6b890bbf6133227e7af4ea90bc68fd5c6da1d9adc14115a8",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119972.9454855397,
+            "intended_p99_us": 188.481,
+            "event_loop_cpu_ns_per_echo": 588.4641071428572,
+            "runtime_cpu_ns_per_echo": 891.0714285714286,
+            "iokernel_cpu_ns_per_echo": 1450.0
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-wrapper-b1",
+          "mode": "wrapper",
+          "size": 64,
+          "rate": 1120000,
+          "block": 1,
+          "assignment": {
+            "case": "sat2-pair-s64-wrapper-b1",
+            "mode": "wrapper",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45283,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "5266d4855f5e73200ff9d4a3915e802dff5d7762418395d6e137e46be559be4c",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119975.1905335744,
+            "intended_p99_us": 192.098,
+            "event_loop_cpu_ns_per_echo": 601.5021428571429,
+            "runtime_cpu_ns_per_echo": 891.0714285714286,
+            "iokernel_cpu_ns_per_echo": 1462.5
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-direct-b1",
+          "mode": "direct",
+          "size": 64,
+          "rate": 1120000,
+          "block": 1,
+          "assignment": {
+            "case": "sat2-pair-s64-direct-b1",
+            "mode": "direct",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45284,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "2456ec693ebff2f9b159f00b1fbbffe044797b0cf454dcd2c1d60bcd563cd13c",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119962.6519334684,
+            "intended_p99_us": 174.466,
+            "event_loop_cpu_ns_per_echo": 604.1855357142857,
+            "runtime_cpu_ns_per_echo": 892.8571428571429,
+            "iokernel_cpu_ns_per_echo": 1441.0714285714287
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-wrapper-b2",
+          "mode": "wrapper",
+          "size": 64,
+          "rate": 1120000,
+          "block": 2,
+          "assignment": {
+            "case": "sat2-pair-s64-wrapper-b2",
+            "mode": "wrapper",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45285,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "bd7eeef2eb7b90da0acff3dc30baff3e67fe6b0eee20ebc002c202c0981de1d3",
+          "admitted": false,
+          "complete": true,
+          "adverse": false,
+          "sustained": false,
+          "exclusion_reasons": [
+            "unadmitted"
+          ],
+          "metrics": {},
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-direct-b2",
+          "mode": "direct",
+          "size": 64,
+          "rate": 1120000,
+          "block": 2,
+          "assignment": {
+            "case": "sat2-pair-s64-direct-b2",
+            "mode": "direct",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45286,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "804fcae9485db2f5faf12fdce9f35bfc779cbd480b805c89b98d7873297d5705",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119962.739287649,
+            "intended_p99_us": 184.729,
+            "event_loop_cpu_ns_per_echo": 602.7635714285715,
+            "runtime_cpu_ns_per_echo": 889.2857142857143,
+            "iokernel_cpu_ns_per_echo": 1433.9285714285713
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-native-b2",
+          "mode": "native",
+          "size": 64,
+          "rate": 1120000,
+          "block": 2,
+          "assignment": {
+            "case": "sat2-pair-s64-native-b2",
+            "mode": "native",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45287,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "f67fcb34702d7064b31dedad9189e2776777e2145745c56f4a1686b57629e4d0",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119975.9827870347,
+            "intended_p99_us": 175.764,
+            "event_loop_cpu_ns_per_echo": 584.1953571428571,
+            "runtime_cpu_ns_per_echo": 889.2857142857143,
+            "iokernel_cpu_ns_per_echo": 1471.4285714285713
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-direct-b3",
+          "mode": "direct",
+          "size": 64,
+          "rate": 1120000,
+          "block": 3,
+          "assignment": {
+            "case": "sat2-pair-s64-direct-b3",
+            "mode": "direct",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45288,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "274b2cf38793022f22f96294bf250a8fe5ebe6c8ea3edef48d0830029bfed26f",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119965.1986494032,
+            "intended_p99_us": 189.303,
+            "event_loop_cpu_ns_per_echo": 601.4382142857143,
+            "runtime_cpu_ns_per_echo": 892.8571428571429,
+            "iokernel_cpu_ns_per_echo": 1432.142857142857
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-native-b3",
+          "mode": "native",
+          "size": 64,
+          "rate": 1120000,
+          "block": 3,
+          "assignment": {
+            "case": "sat2-pair-s64-native-b3",
+            "mode": "native",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45289,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "d782c3411161dc53ac548ab155d6ae7588fd28d28784a1d6d41ae80eeb3d9518",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119969.337927454,
+            "intended_p99_us": 186.8,
+            "event_loop_cpu_ns_per_echo": 585.1601785714286,
+            "runtime_cpu_ns_per_echo": 891.0714285714286,
+            "iokernel_cpu_ns_per_echo": 1433.9285714285713
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-wrapper-b3",
+          "mode": "wrapper",
+          "size": 64,
+          "rate": 1120000,
+          "block": 3,
+          "assignment": {
+            "case": "sat2-pair-s64-wrapper-b3",
+            "mode": "wrapper",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45290,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "ce3d551fd623c437a41d9ee57d51fb30ee08ec1c3263160cefe5497d757f29c5",
+          "admitted": false,
+          "complete": true,
+          "adverse": false,
+          "sustained": false,
+          "exclusion_reasons": [
+            "unadmitted"
+          ],
+          "metrics": {},
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-wrapper-b4",
+          "mode": "wrapper",
+          "size": 64,
+          "rate": 1120000,
+          "block": 4,
+          "assignment": {
+            "case": "sat2-pair-s64-wrapper-b4",
+            "mode": "wrapper",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45291,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "78d9165339afd55fb2e60e3061e572cfcc2af17b520814ead9cbfd1e614d6e35",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119970.8505186737,
+            "intended_p99_us": 189.173,
+            "event_loop_cpu_ns_per_echo": 605.5683928571428,
+            "runtime_cpu_ns_per_echo": 891.0714285714286,
+            "iokernel_cpu_ns_per_echo": 1446.4285714285713
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-native-b4",
+          "mode": "native",
+          "size": 64,
+          "rate": 1120000,
+          "block": 4,
+          "assignment": {
+            "case": "sat2-pair-s64-native-b4",
+            "mode": "native",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45292,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "0035e42af580ff5cdd4ada241b686427f768e1e2120ff578cfa51134f9e69930",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119972.892624096,
+            "intended_p99_us": 173.679,
+            "event_loop_cpu_ns_per_echo": 586.9692857142857,
+            "runtime_cpu_ns_per_echo": 889.2857142857143,
+            "iokernel_cpu_ns_per_echo": 1464.2857142857142
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-direct-b4",
+          "mode": "direct",
+          "size": 64,
+          "rate": 1120000,
+          "block": 4,
+          "assignment": {
+            "case": "sat2-pair-s64-direct-b4",
+            "mode": "direct",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45293,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "3f293c789b4e2c2622e6c08549f9b8e0234806e953da5588d77f0e5f7d2158f0",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119975.0626352553,
+            "intended_p99_us": 177.571,
+            "event_loop_cpu_ns_per_echo": 603.0844642857143,
+            "runtime_cpu_ns_per_echo": 891.0714285714286,
+            "iokernel_cpu_ns_per_echo": 1476.7857142857142
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-native-b5",
+          "mode": "native",
+          "size": 64,
+          "rate": 1120000,
+          "block": 5,
+          "assignment": {
+            "case": "sat2-pair-s64-native-b5",
+            "mode": "native",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45294,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "01856d5cbc32a8c87951892d0a37c8c00863c8e9b009ffff7baa348d21fd670b",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119972.545888988,
+            "intended_p99_us": 190.952,
+            "event_loop_cpu_ns_per_echo": 588.3451785714286,
+            "runtime_cpu_ns_per_echo": 892.8571428571429,
+            "iokernel_cpu_ns_per_echo": 1430.357142857143
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-direct-b5",
+          "mode": "direct",
+          "size": 64,
+          "rate": 1120000,
+          "block": 5,
+          "assignment": {
+            "case": "sat2-pair-s64-direct-b5",
+            "mode": "direct",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45295,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "6c9b58ee94923aebb2d8ecdbe8bd3a9c32e05eb5bc19a510ec964aa2c2f3fe11",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119974.7598008232,
+            "intended_p99_us": 200.545,
+            "event_loop_cpu_ns_per_echo": 602.4860714285714,
+            "runtime_cpu_ns_per_echo": 891.0714285714286,
+            "iokernel_cpu_ns_per_echo": 1435.7142857142858
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s64-wrapper-b5",
+          "mode": "wrapper",
+          "size": 64,
+          "rate": 1120000,
+          "block": 5,
+          "assignment": {
+            "case": "sat2-pair-s64-wrapper-b5",
+            "mode": "wrapper",
+            "size": 64,
+            "rate": 1120000,
+            "port": 45296,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024
+          },
+          "physical_sha256": "7c6b40d9a94201e139f4a447a84791d6922bab7d591e0de6e21f87121442f581",
+          "admitted": true,
+          "complete": true,
+          "adverse": false,
+          "sustained": true,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 1119967.3699746693,
+            "intended_p99_us": 188.151,
+            "event_loop_cpu_ns_per_echo": 604.1908928571429,
+            "runtime_cpu_ns_per_echo": 892.8571428571429,
+            "iokernel_cpu_ns_per_echo": 1432.142857142857
+          },
+          "metric_exclusions": {}
+        }
+      ],
+      "contrasts": {
+        "native_minus_direct": {
+          "candidate": "native",
+          "reference": "direct",
+          "metrics": {
+            "achieved_echoes_per_s": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 1119972.9454855397,
+                  "reference_value": 1119962.6519334684,
+                  "absolute_delta": 10.293552071321756,
+                  "relative_delta": 9.190977979088222e-06
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 1119975.9827870347,
+                  "reference_value": 1119962.739287649,
+                  "absolute_delta": 13.243499385658652,
+                  "relative_delta": 1.182494642105876e-05
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 1119969.337927454,
+                  "reference_value": 1119965.1986494032,
+                  "absolute_delta": 4.139278050744906,
+                  "relative_delta": 3.6958988151922715e-06
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 1119972.892624096,
+                  "reference_value": 1119975.0626352553,
+                  "absolute_delta": -2.170011159265414,
+                  "relative_delta": -1.9375531042266842e-06
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 1119972.545888988,
+                  "reference_value": 1119974.7598008232,
+                  "absolute_delta": -2.213911835104227,
+                  "relative_delta": -1.9767515434883106e-06
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 4.139278050744906,
+                "min": -2.213911835104227,
+                "max": 13.243499385658652,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 3
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 3.6958988151922715e-06,
+                "min": -1.9767515434883106e-06,
+                "max": 1.182494642105876e-05,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 3
+                }
+              }
+            },
+            "intended_p99_us": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 188.481,
+                  "reference_value": 174.466,
+                  "absolute_delta": 14.014999999999986,
+                  "relative_delta": 0.08033083810026014
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 175.764,
+                  "reference_value": 184.729,
+                  "absolute_delta": -8.965000000000003,
+                  "relative_delta": -0.0485305501572574
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 186.8,
+                  "reference_value": 189.303,
+                  "absolute_delta": -2.502999999999986,
+                  "relative_delta": -0.013222188766157885
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 173.679,
+                  "reference_value": 177.571,
+                  "absolute_delta": -3.891999999999996,
+                  "relative_delta": -0.021917993366033846
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 190.952,
+                  "reference_value": 200.545,
+                  "absolute_delta": -9.59299999999999,
+                  "relative_delta": -0.04783465057717714
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -3.891999999999996,
+                "min": -9.59299999999999,
+                "max": 14.014999999999986,
+                "sign_counts": {
+                  "negative": 4,
+                  "zero": 0,
+                  "positive": 1
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -0.021917993366033846,
+                "min": -0.0485305501572574,
+                "max": 0.08033083810026014,
+                "sign_counts": {
+                  "negative": 4,
+                  "zero": 0,
+                  "positive": 1
+                }
+              }
+            },
+            "event_loop_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 588.4641071428572,
+                  "reference_value": 604.1855357142857,
+                  "absolute_delta": -15.721428571428532,
+                  "relative_delta": -0.026020862205584253
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 584.1953571428571,
+                  "reference_value": 602.7635714285715,
+                  "absolute_delta": -18.56821428571436,
+                  "relative_delta": -0.03080513681625952
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 585.1601785714286,
+                  "reference_value": 601.4382142857143,
+                  "absolute_delta": -16.278035714285693,
+                  "relative_delta": -0.02706518363422911
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 586.9692857142857,
+                  "reference_value": 603.0844642857143,
+                  "absolute_delta": -16.1151785714286,
+                  "relative_delta": -0.02672126298347814
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 588.3451785714286,
+                  "reference_value": 602.4860714285714,
+                  "absolute_delta": -14.14089285714283,
+                  "relative_delta": -0.02347090418806358
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -16.1151785714286,
+                "min": -18.56821428571436,
+                "max": -14.14089285714283,
+                "sign_counts": {
+                  "negative": 5,
+                  "zero": 0,
+                  "positive": 0
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -0.02672126298347814,
+                "min": -0.03080513681625952,
+                "max": -0.02347090418806358,
+                "sign_counts": {
+                  "negative": 5,
+                  "zero": 0,
+                  "positive": 0
+                }
+              }
+            },
+            "runtime_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 891.0714285714286,
+                  "reference_value": 892.8571428571429,
+                  "absolute_delta": -1.7857142857143344,
+                  "relative_delta": -0.0020000000000000547
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 889.2857142857143,
+                  "reference_value": 889.2857142857143,
+                  "absolute_delta": 0.0,
+                  "relative_delta": 0.0
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 891.0714285714286,
+                  "reference_value": 892.8571428571429,
+                  "absolute_delta": -1.7857142857143344,
+                  "relative_delta": -0.0020000000000000547
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 889.2857142857143,
+                  "reference_value": 891.0714285714286,
+                  "absolute_delta": -1.7857142857142208,
+                  "relative_delta": -0.002004008016031991
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 892.8571428571429,
+                  "reference_value": 891.0714285714286,
+                  "absolute_delta": 1.7857142857143344,
+                  "relative_delta": 0.002004008016032119
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -1.7857142857142208,
+                "min": -1.7857142857143344,
+                "max": 1.7857142857143344,
+                "sign_counts": {
+                  "negative": 3,
+                  "zero": 1,
+                  "positive": 1
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -0.0020000000000000547,
+                "min": -0.002004008016031991,
+                "max": 0.002004008016032119,
+                "sign_counts": {
+                  "negative": 3,
+                  "zero": 1,
+                  "positive": 1
+                }
+              }
+            },
+            "iokernel_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 1450.0,
+                  "reference_value": 1441.0714285714287,
+                  "absolute_delta": 8.928571428571331,
+                  "relative_delta": 0.006195786864931778
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 1471.4285714285713,
+                  "reference_value": 1433.9285714285713,
+                  "absolute_delta": 37.5,
+                  "relative_delta": 0.026151930261519303
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 1433.9285714285713,
+                  "reference_value": 1432.142857142857,
+                  "absolute_delta": 1.7857142857142208,
+                  "relative_delta": 0.001246882793017411
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 1464.2857142857142,
+                  "reference_value": 1476.7857142857142,
+                  "absolute_delta": -12.5,
+                  "relative_delta": -0.008464328899637243
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 1430.357142857143,
+                  "reference_value": 1435.7142857142858,
+                  "absolute_delta": -5.35714285714289,
+                  "relative_delta": -0.003731343283582112
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 1.7857142857142208,
+                "min": -12.5,
+                "max": 37.5,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 3
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 0.001246882793017411,
+                "min": -0.008464328899637243,
+                "max": 0.026151930261519303,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 3
+                }
+              }
+            }
+          }
+        },
+        "wrapper_minus_direct": {
+          "candidate": "wrapper",
+          "reference": "direct",
+          "metrics": {
+            "achieved_echoes_per_s": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 1119975.1905335744,
+                  "reference_value": 1119962.6519334684,
+                  "absolute_delta": 12.538600106025115,
+                  "relative_delta": 1.1195551998433938e-05
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 1119970.8505186737,
+                  "reference_value": 1119975.0626352553,
+                  "absolute_delta": -4.2121165816206485,
+                  "relative_delta": -3.7609021148289777e-06
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 1119967.3699746693,
+                  "reference_value": 1119974.7598008232,
+                  "absolute_delta": -7.389826153870672,
+                  "relative_delta": -6.5982077624542915e-06
+                }
+              ],
+              "excluded_blocks": [
+                {
+                  "block": 2,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b2": [
+                      "unadmitted"
+                    ]
+                  }
+                },
+                {
+                  "block": 3,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b3": [
+                      "unadmitted"
+                    ]
+                  }
+                }
+              ],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": -4.2121165816206485,
+                "min": -7.389826153870672,
+                "max": 12.538600106025115,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 1
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": -3.7609021148289777e-06,
+                "min": -6.5982077624542915e-06,
+                "max": 1.1195551998433938e-05,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 1
+                }
+              }
+            },
+            "intended_p99_us": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 192.098,
+                  "reference_value": 174.466,
+                  "absolute_delta": 17.632000000000005,
+                  "relative_delta": 0.10106267123680261
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 189.173,
+                  "reference_value": 177.571,
+                  "absolute_delta": 11.602000000000004,
+                  "relative_delta": 0.06533724538353675
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 188.151,
+                  "reference_value": 200.545,
+                  "absolute_delta": -12.393999999999977,
+                  "relative_delta": -0.06180159066543658
+                }
+              ],
+              "excluded_blocks": [
+                {
+                  "block": 2,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b2": [
+                      "unadmitted"
+                    ]
+                  }
+                },
+                {
+                  "block": 3,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b3": [
+                      "unadmitted"
+                    ]
+                  }
+                }
+              ],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": 11.602000000000004,
+                "min": -12.393999999999977,
+                "max": 17.632000000000005,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 0,
+                  "positive": 2
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": 0.06533724538353675,
+                "min": -0.06180159066543658,
+                "max": 0.10106267123680261,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 0,
+                  "positive": 2
+                }
+              }
+            },
+            "event_loop_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 601.5021428571429,
+                  "reference_value": 604.1855357142857,
+                  "absolute_delta": -2.6833928571428487,
+                  "relative_delta": -0.004441339122709159
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 605.5683928571428,
+                  "reference_value": 603.0844642857143,
+                  "absolute_delta": 2.483928571428578,
+                  "relative_delta": 0.004118707608179746
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 604.1908928571429,
+                  "reference_value": 602.4860714285714,
+                  "absolute_delta": 1.7048214285714494,
+                  "relative_delta": 0.0028296445501704297
+                }
+              ],
+              "excluded_blocks": [
+                {
+                  "block": 2,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b2": [
+                      "unadmitted"
+                    ]
+                  }
+                },
+                {
+                  "block": 3,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b3": [
+                      "unadmitted"
+                    ]
+                  }
+                }
+              ],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": 1.7048214285714494,
+                "min": -2.6833928571428487,
+                "max": 2.483928571428578,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 0,
+                  "positive": 2
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": 0.0028296445501704297,
+                "min": -0.004441339122709159,
+                "max": 0.004118707608179746,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 0,
+                  "positive": 2
+                }
+              }
+            },
+            "runtime_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 891.0714285714286,
+                  "reference_value": 892.8571428571429,
+                  "absolute_delta": -1.7857142857143344,
+                  "relative_delta": -0.0020000000000000547
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 891.0714285714286,
+                  "reference_value": 891.0714285714286,
+                  "absolute_delta": 0.0,
+                  "relative_delta": 0.0
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 892.8571428571429,
+                  "reference_value": 891.0714285714286,
+                  "absolute_delta": 1.7857142857143344,
+                  "relative_delta": 0.002004008016032119
+                }
+              ],
+              "excluded_blocks": [
+                {
+                  "block": 2,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b2": [
+                      "unadmitted"
+                    ]
+                  }
+                },
+                {
+                  "block": 3,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b3": [
+                      "unadmitted"
+                    ]
+                  }
+                }
+              ],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": 0.0,
+                "min": -1.7857142857143344,
+                "max": 1.7857142857143344,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 1,
+                  "positive": 1
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": 0.0,
+                "min": -0.0020000000000000547,
+                "max": 0.002004008016032119,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 1,
+                  "positive": 1
+                }
+              }
+            },
+            "iokernel_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 1462.5,
+                  "reference_value": 1441.0714285714287,
+                  "absolute_delta": 21.42857142857133,
+                  "relative_delta": 0.014869888475836363
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 1446.4285714285713,
+                  "reference_value": 1476.7857142857142,
+                  "absolute_delta": -30.35714285714289,
+                  "relative_delta": -0.020556227327690472
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 1432.142857142857,
+                  "reference_value": 1435.7142857142858,
+                  "absolute_delta": -3.571428571428669,
+                  "relative_delta": -0.002487562189054794
+                }
+              ],
+              "excluded_blocks": [
+                {
+                  "block": 2,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b2": [
+                      "unadmitted"
+                    ]
+                  }
+                },
+                {
+                  "block": 3,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b3": [
+                      "unadmitted"
+                    ]
+                  }
+                }
+              ],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": -3.571428571428669,
+                "min": -30.35714285714289,
+                "max": 21.42857142857133,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 1
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": -0.002487562189054794,
+                "min": -0.020556227327690472,
+                "max": 0.014869888475836363,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 1
+                }
+              }
+            }
+          }
+        },
+        "native_minus_wrapper": {
+          "candidate": "native",
+          "reference": "wrapper",
+          "metrics": {
+            "achieved_echoes_per_s": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 1119972.9454855397,
+                  "reference_value": 1119975.1905335744,
+                  "absolute_delta": -2.245048034703359,
+                  "relative_delta": -2.004551577284298e-06
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 1119972.892624096,
+                  "reference_value": 1119970.8505186737,
+                  "absolute_delta": 2.0421054223552346,
+                  "relative_delta": 1.823355868065234e-06
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 1119972.545888988,
+                  "reference_value": 1119967.3699746693,
+                  "absolute_delta": 5.175914318766445,
+                  "relative_delta": 4.621486712495481e-06
+                }
+              ],
+              "excluded_blocks": [
+                {
+                  "block": 2,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b2": [
+                      "unadmitted"
+                    ]
+                  }
+                },
+                {
+                  "block": 3,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b3": [
+                      "unadmitted"
+                    ]
+                  }
+                }
+              ],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": 2.0421054223552346,
+                "min": -2.245048034703359,
+                "max": 5.175914318766445,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 0,
+                  "positive": 2
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": 1.823355868065234e-06,
+                "min": -2.004551577284298e-06,
+                "max": 4.621486712495481e-06,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 0,
+                  "positive": 2
+                }
+              }
+            },
+            "intended_p99_us": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 188.481,
+                  "reference_value": 192.098,
+                  "absolute_delta": -3.6170000000000186,
+                  "relative_delta": -0.018828931066434938
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 173.679,
+                  "reference_value": 189.173,
+                  "absolute_delta": -15.494,
+                  "relative_delta": -0.08190386577365691
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 190.952,
+                  "reference_value": 188.151,
+                  "absolute_delta": 2.8009999999999877,
+                  "relative_delta": 0.0148869790753171
+                }
+              ],
+              "excluded_blocks": [
+                {
+                  "block": 2,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b2": [
+                      "unadmitted"
+                    ]
+                  }
+                },
+                {
+                  "block": 3,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b3": [
+                      "unadmitted"
+                    ]
+                  }
+                }
+              ],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": -3.6170000000000186,
+                "min": -15.494,
+                "max": 2.8009999999999877,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 1
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": -0.018828931066434938,
+                "min": -0.08190386577365691,
+                "max": 0.0148869790753171,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 1
+                }
+              }
+            },
+            "event_loop_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 588.4641071428572,
+                  "reference_value": 601.5021428571429,
+                  "absolute_delta": -13.038035714285684,
+                  "relative_delta": -0.02167579262869264
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 586.9692857142857,
+                  "reference_value": 605.5683928571428,
+                  "absolute_delta": -18.59910714285718,
+                  "relative_delta": -0.030713470785858565
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 588.3451785714286,
+                  "reference_value": 604.1908928571429,
+                  "absolute_delta": -15.84571428571428,
+                  "relative_delta": -0.02622633752518494
+                }
+              ],
+              "excluded_blocks": [
+                {
+                  "block": 2,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b2": [
+                      "unadmitted"
+                    ]
+                  }
+                },
+                {
+                  "block": 3,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b3": [
+                      "unadmitted"
+                    ]
+                  }
+                }
+              ],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": -15.84571428571428,
+                "min": -18.59910714285718,
+                "max": -13.038035714285684,
+                "sign_counts": {
+                  "negative": 3,
+                  "zero": 0,
+                  "positive": 0
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": -0.02622633752518494,
+                "min": -0.030713470785858565,
+                "max": -0.02167579262869264,
+                "sign_counts": {
+                  "negative": 3,
+                  "zero": 0,
+                  "positive": 0
+                }
+              }
+            },
+            "runtime_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 891.0714285714286,
+                  "reference_value": 891.0714285714286,
+                  "absolute_delta": 0.0,
+                  "relative_delta": 0.0
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 889.2857142857143,
+                  "reference_value": 891.0714285714286,
+                  "absolute_delta": -1.7857142857142208,
+                  "relative_delta": -0.002004008016031991
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 892.8571428571429,
+                  "reference_value": 892.8571428571429,
+                  "absolute_delta": 0.0,
+                  "relative_delta": 0.0
+                }
+              ],
+              "excluded_blocks": [
+                {
+                  "block": 2,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b2": [
+                      "unadmitted"
+                    ]
+                  }
+                },
+                {
+                  "block": 3,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b3": [
+                      "unadmitted"
+                    ]
+                  }
+                }
+              ],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": 0.0,
+                "min": -1.7857142857142208,
+                "max": 0.0,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 2,
+                  "positive": 0
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": 0.0,
+                "min": -0.002004008016031991,
+                "max": 0.0,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 2,
+                  "positive": 0
+                }
+              }
+            },
+            "iokernel_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 1450.0,
+                  "reference_value": 1462.5,
+                  "absolute_delta": -12.5,
+                  "relative_delta": -0.008547008547008548
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 1464.2857142857142,
+                  "reference_value": 1446.4285714285713,
+                  "absolute_delta": 17.85714285714289,
+                  "relative_delta": 0.012345679012345703
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 1430.357142857143,
+                  "reference_value": 1432.142857142857,
+                  "absolute_delta": -1.7857142857142208,
+                  "relative_delta": -0.001246882793017411
+                }
+              ],
+              "excluded_blocks": [
+                {
+                  "block": 2,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b2": [
+                      "unadmitted"
+                    ]
+                  }
+                },
+                {
+                  "block": 3,
+                  "reasons": {
+                    "sat2-pair-s64-wrapper-b3": [
+                      "unadmitted"
+                    ]
+                  }
+                }
+              ],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": -1.7857142857142208,
+                "min": -12.5,
+                "max": 17.85714285714289,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 1
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  4,
+                  5
+                ],
+                "median": -0.001246882793017411,
+                "min": -0.008547008547008548,
+                "max": 0.012345679012345703,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "4096": {
+      "rate": 416000,
+      "cases": [
+        {
+          "case": "sat2-pair-s4096-direct-b1",
+          "mode": "direct",
+          "size": 4096,
+          "rate": 416000,
+          "block": 1,
+          "assignment": {
+            "case": "sat2-pair-s4096-direct-b1",
+            "mode": "direct",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45282,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "f89a92ef1de4d06add1e4e98d817129928416b433fe3e659c4cec2687e68d523",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 381553.17276129103,
+            "intended_p99_us": 1375749.617,
+            "event_loop_cpu_ns_per_echo": 1744.4302884615386,
+            "runtime_cpu_ns_per_echo": 2567.3076923076924,
+            "iokernel_cpu_ns_per_echo": 3956.730769230769
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-wrapper-b1",
+          "mode": "wrapper",
+          "size": 4096,
+          "rate": 416000,
+          "block": 1,
+          "assignment": {
+            "case": "sat2-pair-s4096-wrapper-b1",
+            "mode": "wrapper",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45283,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "bd0808ba9a54f5a99c3903ef21ece3a53c4a1e206a80277759610e537b8043b1",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 394994.651551183,
+            "intended_p99_us": 1196416.848,
+            "event_loop_cpu_ns_per_echo": 1729.4211538461539,
+            "runtime_cpu_ns_per_echo": 2524.0384615384614,
+            "iokernel_cpu_ns_per_echo": 3951.923076923077
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-native-b1",
+          "mode": "native",
+          "size": 4096,
+          "rate": 416000,
+          "block": 1,
+          "assignment": {
+            "case": "sat2-pair-s4096-native-b1",
+            "mode": "native",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45284,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "1eb0289a4f7c07fb0319e261035ad261285cfa7ffac08568602dd43e1d10a717",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 388690.2545480452,
+            "intended_p99_us": 1482790.1,
+            "event_loop_cpu_ns_per_echo": 1736.910096153846,
+            "runtime_cpu_ns_per_echo": 2548.076923076923,
+            "iokernel_cpu_ns_per_echo": 3889.423076923077
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-native-b2",
+          "mode": "native",
+          "size": 4096,
+          "rate": 416000,
+          "block": 2,
+          "assignment": {
+            "case": "sat2-pair-s4096-native-b2",
+            "mode": "native",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45285,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "e923a4a5a41705a7303fd35216337aa347dbcf693502b25b9333e6d8aa1606e3",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 392537.6552059306,
+            "intended_p99_us": 1212087.071,
+            "event_loop_cpu_ns_per_echo": 1717.539903846154,
+            "runtime_cpu_ns_per_echo": 2524.0384615384614,
+            "iokernel_cpu_ns_per_echo": 3889.423076923077
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-direct-b2",
+          "mode": "direct",
+          "size": 4096,
+          "rate": 416000,
+          "block": 2,
+          "assignment": {
+            "case": "sat2-pair-s4096-direct-b2",
+            "mode": "direct",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45286,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "fa0479b932f1d39cc2c4e6060e209e0684e66f7ef7ad3a8c2a1be1c4eec56dce",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 387788.87487907737,
+            "intended_p99_us": 1146382.376,
+            "event_loop_cpu_ns_per_echo": 1739.5072115384614,
+            "runtime_cpu_ns_per_echo": 2557.6923076923076,
+            "iokernel_cpu_ns_per_echo": 3889.423076923077
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-wrapper-b2",
+          "mode": "wrapper",
+          "size": 4096,
+          "rate": 416000,
+          "block": 2,
+          "assignment": {
+            "case": "sat2-pair-s4096-wrapper-b2",
+            "mode": "wrapper",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45287,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "f930e297627645c95ad04daf16f1292193efd88833d3476658635b618e7bb85a",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 390516.91603880655,
+            "intended_p99_us": 1552291.672,
+            "event_loop_cpu_ns_per_echo": 1739.5870192307693,
+            "runtime_cpu_ns_per_echo": 2543.269230769231,
+            "iokernel_cpu_ns_per_echo": 3889.423076923077
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-wrapper-b3",
+          "mode": "wrapper",
+          "size": 4096,
+          "rate": 416000,
+          "block": 3,
+          "assignment": {
+            "case": "sat2-pair-s4096-wrapper-b3",
+            "mode": "wrapper",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45288,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "d5ba4991e591fd050f733c1c1645d5105302dc19b32fda8e2bd5ee493121a8ce",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 385988.0895176444,
+            "intended_p99_us": 1291650.985,
+            "event_loop_cpu_ns_per_echo": 1740.8783653846153,
+            "runtime_cpu_ns_per_echo": 2552.8846153846152,
+            "iokernel_cpu_ns_per_echo": 3980.769230769231
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-native-b3",
+          "mode": "native",
+          "size": 4096,
+          "rate": 416000,
+          "block": 3,
+          "assignment": {
+            "case": "sat2-pair-s4096-native-b3",
+            "mode": "native",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45289,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "7464be1235779c75c8f71fd474be907dda4d6cc5e0807f3dd94c716d552e83ab",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 396039.98167636484,
+            "intended_p99_us": 1158885.279,
+            "event_loop_cpu_ns_per_echo": 1706.614423076923,
+            "runtime_cpu_ns_per_echo": 2509.6153846153848,
+            "iokernel_cpu_ns_per_echo": 3985.576923076923
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-direct-b3",
+          "mode": "direct",
+          "size": 4096,
+          "rate": 416000,
+          "block": 3,
+          "assignment": {
+            "case": "sat2-pair-s4096-direct-b3",
+            "mode": "direct",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45290,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "7d25a07774e1767ea7dbba01b330a955d7cc78812a698885d0f38c305cc270d4",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 388879.7796604925,
+            "intended_p99_us": 1161592.692,
+            "event_loop_cpu_ns_per_echo": 1730.102403846154,
+            "runtime_cpu_ns_per_echo": 2538.4615384615386,
+            "iokernel_cpu_ns_per_echo": 3951.923076923077
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-direct-b4",
+          "mode": "direct",
+          "size": 4096,
+          "rate": 416000,
+          "block": 4,
+          "assignment": {
+            "case": "sat2-pair-s4096-direct-b4",
+            "mode": "direct",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45291,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "f0c38f4804ab9b21f0a3d0e013069a441402b34d830eb7fc1365b3f077764eec",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 395811.4593506128,
+            "intended_p99_us": 1324838.138,
+            "event_loop_cpu_ns_per_echo": 1730.821153846154,
+            "runtime_cpu_ns_per_echo": 2524.0384615384614,
+            "iokernel_cpu_ns_per_echo": 3918.269230769231
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-native-b4",
+          "mode": "native",
+          "size": 4096,
+          "rate": 416000,
+          "block": 4,
+          "assignment": {
+            "case": "sat2-pair-s4096-native-b4",
+            "mode": "native",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45292,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "6ade5dc718359c33c6a52a529dd0d827faac3a93e1f412d410d8eed5c8a657c8",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 391792.3425917684,
+            "intended_p99_us": 1231597.431,
+            "event_loop_cpu_ns_per_echo": 1721.8576923076923,
+            "runtime_cpu_ns_per_echo": 2533.653846153846,
+            "iokernel_cpu_ns_per_echo": 3937.5
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-wrapper-b4",
+          "mode": "wrapper",
+          "size": 4096,
+          "rate": 416000,
+          "block": 4,
+          "assignment": {
+            "case": "sat2-pair-s4096-wrapper-b4",
+            "mode": "wrapper",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45293,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "ac704150b54e878422653864350779e77e46c1d7cc726f9ac3ffcb63af5f58e3",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 387322.2499008288,
+            "intended_p99_us": 1336491.592,
+            "event_loop_cpu_ns_per_echo": 1737.566346153846,
+            "runtime_cpu_ns_per_echo": 2552.8846153846152,
+            "iokernel_cpu_ns_per_echo": 3995.1923076923076
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-wrapper-b5",
+          "mode": "wrapper",
+          "size": 4096,
+          "rate": 416000,
+          "block": 5,
+          "assignment": {
+            "case": "sat2-pair-s4096-wrapper-b5",
+            "mode": "wrapper",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45294,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "b852a5be1be72cf04d02a65593a2605d21e10a3288426fbc94077d18c32889b3",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 386195.6768297502,
+            "intended_p99_us": 1337345.751,
+            "event_loop_cpu_ns_per_echo": 1737.6817307692309,
+            "runtime_cpu_ns_per_echo": 2562.5,
+            "iokernel_cpu_ns_per_echo": 3947.1153846153848
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-direct-b5",
+          "mode": "direct",
+          "size": 4096,
+          "rate": 416000,
+          "block": 5,
+          "assignment": {
+            "case": "sat2-pair-s4096-direct-b5",
+            "mode": "direct",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45295,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "e9a864e2c94e831e486521341250ec851db191d69148aa74dd39ae744494a6ae",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 392350.72231973585,
+            "intended_p99_us": 1433011.173,
+            "event_loop_cpu_ns_per_echo": 1726.7,
+            "runtime_cpu_ns_per_echo": 2528.846153846154,
+            "iokernel_cpu_ns_per_echo": 3860.576923076923
+          },
+          "metric_exclusions": {}
+        },
+        {
+          "case": "sat2-pair-s4096-native-b5",
+          "mode": "native",
+          "size": 4096,
+          "rate": 416000,
+          "block": 5,
+          "assignment": {
+            "case": "sat2-pair-s4096-native-b5",
+            "mode": "native",
+            "size": 4096,
+            "rate": 416000,
+            "port": 45296,
+            "kind": "matched-comparison",
+            "queue_policy": "napi",
+            "flight_window": 8,
+            "rx_depth": 1024,
+            "queue_mib": 256
+          },
+          "physical_sha256": "efb5e03bb2c17160dc847e7fa57fbd13acc76f8554607e119b64691e6c87773a",
+          "admitted": true,
+          "complete": true,
+          "adverse": true,
+          "sustained": false,
+          "exclusion_reasons": [],
+          "metrics": {
+            "achieved_echoes_per_s": 386817.46290203504,
+            "intended_p99_us": 1229850.117,
+            "event_loop_cpu_ns_per_echo": 1724.3389423076924,
+            "runtime_cpu_ns_per_echo": 2552.8846153846152,
+            "iokernel_cpu_ns_per_echo": 3894.230769230769
+          },
+          "metric_exclusions": {}
+        }
+      ],
+      "contrasts": {
+        "native_minus_direct": {
+          "candidate": "native",
+          "reference": "direct",
+          "metrics": {
+            "achieved_echoes_per_s": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 388690.2545480452,
+                  "reference_value": 381553.17276129103,
+                  "absolute_delta": 7137.081786754192,
+                  "relative_delta": 0.01870533990086704
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 392537.6552059306,
+                  "reference_value": 387788.87487907737,
+                  "absolute_delta": 4748.780326853215,
+                  "relative_delta": 0.012245787938950049
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 396039.98167636484,
+                  "reference_value": 388879.7796604925,
+                  "absolute_delta": 7160.202015872346,
+                  "relative_delta": 0.018412379327419612
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 391792.3425917684,
+                  "reference_value": 395811.4593506128,
+                  "absolute_delta": -4019.1167588443495,
+                  "relative_delta": -0.01015411925020641
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 386817.46290203504,
+                  "reference_value": 392350.72231973585,
+                  "absolute_delta": -5533.259417700814,
+                  "relative_delta": -0.014102839890254185
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 4748.780326853215,
+                "min": -5533.259417700814,
+                "max": 7160.202015872346,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 3
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 0.012245787938950049,
+                "min": -0.014102839890254185,
+                "max": 0.01870533990086704,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 3
+                }
+              }
+            },
+            "intended_p99_us": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 1482790.1,
+                  "reference_value": 1375749.617,
+                  "absolute_delta": 107040.48300000001,
+                  "relative_delta": 0.07780520646875819
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 1212087.071,
+                  "reference_value": 1146382.376,
+                  "absolute_delta": 65704.69500000007,
+                  "relative_delta": 0.05731481604703252
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 1158885.279,
+                  "reference_value": 1161592.692,
+                  "absolute_delta": -2707.4129999999423,
+                  "relative_delta": -0.002330776543831719
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 1231597.431,
+                  "reference_value": 1324838.138,
+                  "absolute_delta": -93240.70699999994,
+                  "relative_delta": -0.07037894239726358
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 1229850.117,
+                  "reference_value": 1433011.173,
+                  "absolute_delta": -203161.05599999987,
+                  "relative_delta": -0.14177213676197895
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -2707.4129999999423,
+                "min": -203161.05599999987,
+                "max": 107040.48300000001,
+                "sign_counts": {
+                  "negative": 3,
+                  "zero": 0,
+                  "positive": 2
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -0.002330776543831719,
+                "min": -0.14177213676197895,
+                "max": 0.07780520646875819,
+                "sign_counts": {
+                  "negative": 3,
+                  "zero": 0,
+                  "positive": 2
+                }
+              }
+            },
+            "event_loop_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 1736.910096153846,
+                  "reference_value": 1744.4302884615386,
+                  "absolute_delta": -7.520192307692469,
+                  "relative_delta": -0.004310973248649984
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 1717.539903846154,
+                  "reference_value": 1739.5072115384614,
+                  "absolute_delta": -21.967307692307486,
+                  "relative_delta": -0.012628466008415728
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 1706.614423076923,
+                  "reference_value": 1730.102403846154,
+                  "absolute_delta": -23.487980769230944,
+                  "relative_delta": -0.013576063889059579
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 1721.8576923076923,
+                  "reference_value": 1730.821153846154,
+                  "absolute_delta": -8.963461538461615,
+                  "relative_delta": -0.005178733526883126
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 1724.3389423076924,
+                  "reference_value": 1726.7,
+                  "absolute_delta": -2.361057692307668,
+                  "relative_delta": -0.001367381532581032
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -8.963461538461615,
+                "min": -23.487980769230944,
+                "max": -2.361057692307668,
+                "sign_counts": {
+                  "negative": 5,
+                  "zero": 0,
+                  "positive": 0
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -0.005178733526883126,
+                "min": -0.013576063889059579,
+                "max": -0.001367381532581032,
+                "sign_counts": {
+                  "negative": 5,
+                  "zero": 0,
+                  "positive": 0
+                }
+              }
+            },
+            "runtime_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 2548.076923076923,
+                  "reference_value": 2567.3076923076924,
+                  "absolute_delta": -19.23076923076951,
+                  "relative_delta": -0.007490636704119959
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 2524.0384615384614,
+                  "reference_value": 2557.6923076923076,
+                  "absolute_delta": -33.65384615384619,
+                  "relative_delta": -0.01315789473684212
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 2509.6153846153848,
+                  "reference_value": 2538.4615384615386,
+                  "absolute_delta": -28.84615384615381,
+                  "relative_delta": -0.01136363636363635
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 2533.653846153846,
+                  "reference_value": 2524.0384615384614,
+                  "absolute_delta": 9.615384615384755,
+                  "relative_delta": 0.003809523809523865
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 2552.8846153846152,
+                  "reference_value": 2528.846153846154,
+                  "absolute_delta": 24.038461538461434,
+                  "relative_delta": 0.00950570342205319
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -19.23076923076951,
+                "min": -33.65384615384619,
+                "max": 24.038461538461434,
+                "sign_counts": {
+                  "negative": 3,
+                  "zero": 0,
+                  "positive": 2
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -0.007490636704119959,
+                "min": -0.01315789473684212,
+                "max": 0.00950570342205319,
+                "sign_counts": {
+                  "negative": 3,
+                  "zero": 0,
+                  "positive": 2
+                }
+              }
+            },
+            "iokernel_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 3889.423076923077,
+                  "reference_value": 3956.730769230769,
+                  "absolute_delta": -67.30769230769192,
+                  "relative_delta": -0.017010935601457982
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 3889.423076923077,
+                  "reference_value": 3889.423076923077,
+                  "absolute_delta": 0.0,
+                  "relative_delta": 0.0
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 3985.576923076923,
+                  "reference_value": 3951.923076923077,
+                  "absolute_delta": 33.653846153845734,
+                  "relative_delta": 0.008515815085158045
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 3937.5,
+                  "reference_value": 3918.269230769231,
+                  "absolute_delta": 19.230769230769056,
+                  "relative_delta": 0.004907975460122655
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 3894.230769230769,
+                  "reference_value": 3860.576923076923,
+                  "absolute_delta": 33.65384615384619,
+                  "relative_delta": 0.00871731008717311
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 19.230769230769056,
+                "min": -67.30769230769192,
+                "max": 33.65384615384619,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 1,
+                  "positive": 3
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 0.004907975460122655,
+                "min": -0.017010935601457982,
+                "max": 0.00871731008717311,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 1,
+                  "positive": 3
+                }
+              }
+            }
+          }
+        },
+        "wrapper_minus_direct": {
+          "candidate": "wrapper",
+          "reference": "direct",
+          "metrics": {
+            "achieved_echoes_per_s": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 394994.651551183,
+                  "reference_value": 381553.17276129103,
+                  "absolute_delta": 13441.47878989199,
+                  "relative_delta": 0.035228323991165725
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 390516.91603880655,
+                  "reference_value": 387788.87487907737,
+                  "absolute_delta": 2728.0411597291823,
+                  "relative_delta": 0.007034861844811449
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 385988.0895176444,
+                  "reference_value": 388879.7796604925,
+                  "absolute_delta": -2891.6901428481215,
+                  "relative_delta": -0.007435948830696936
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 387322.2499008288,
+                  "reference_value": 395811.4593506128,
+                  "absolute_delta": -8489.209449783957,
+                  "relative_delta": -0.02144760908062581
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 386195.6768297502,
+                  "reference_value": 392350.72231973585,
+                  "absolute_delta": -6155.04548998567,
+                  "relative_delta": -0.015687610955816667
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -2891.6901428481215,
+                "min": -8489.209449783957,
+                "max": 13441.47878989199,
+                "sign_counts": {
+                  "negative": 3,
+                  "zero": 0,
+                  "positive": 2
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -0.007435948830696936,
+                "min": -0.02144760908062581,
+                "max": 0.035228323991165725,
+                "sign_counts": {
+                  "negative": 3,
+                  "zero": 0,
+                  "positive": 2
+                }
+              }
+            },
+            "intended_p99_us": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 1196416.848,
+                  "reference_value": 1375749.617,
+                  "absolute_delta": -179332.7690000001,
+                  "relative_delta": -0.1303527668000071
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 1552291.672,
+                  "reference_value": 1146382.376,
+                  "absolute_delta": 405909.2960000001,
+                  "relative_delta": 0.35407845104555247
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 1291650.985,
+                  "reference_value": 1161592.692,
+                  "absolute_delta": 130058.29300000006,
+                  "relative_delta": 0.11196548832970797
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 1336491.592,
+                  "reference_value": 1324838.138,
+                  "absolute_delta": 11653.45399999991,
+                  "relative_delta": 0.00879613415839023
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 1337345.751,
+                  "reference_value": 1433011.173,
+                  "absolute_delta": -95665.42200000002,
+                  "relative_delta": -0.06675832247680599
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 11653.45399999991,
+                "min": -179332.7690000001,
+                "max": 405909.2960000001,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 3
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 0.00879613415839023,
+                "min": -0.1303527668000071,
+                "max": 0.35407845104555247,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 3
+                }
+              }
+            },
+            "event_loop_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 1729.4211538461539,
+                  "reference_value": 1744.4302884615386,
+                  "absolute_delta": -15.00913461538471,
+                  "relative_delta": -0.00860403233918948
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 1739.5870192307693,
+                  "reference_value": 1739.5072115384614,
+                  "absolute_delta": 0.0798076923078952,
+                  "relative_delta": 4.5879483441354276e-05
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 1740.8783653846153,
+                  "reference_value": 1730.102403846154,
+                  "absolute_delta": 10.775961538461388,
+                  "relative_delta": 0.006228510817917816
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 1737.566346153846,
+                  "reference_value": 1730.821153846154,
+                  "absolute_delta": 6.74519230769215,
+                  "relative_delta": 0.003897105309062859
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 1737.6817307692309,
+                  "reference_value": 1726.7,
+                  "absolute_delta": 10.981730769230808,
+                  "relative_delta": 0.006359952956061161
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 6.74519230769215,
+                "min": -15.00913461538471,
+                "max": 10.981730769230808,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 0,
+                  "positive": 4
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 0.003897105309062859,
+                "min": -0.00860403233918948,
+                "max": 0.006359952956061161,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 0,
+                  "positive": 4
+                }
+              }
+            },
+            "runtime_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 2524.0384615384614,
+                  "reference_value": 2567.3076923076924,
+                  "absolute_delta": -43.269230769230944,
+                  "relative_delta": -0.016853932584269732
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 2543.269230769231,
+                  "reference_value": 2557.6923076923076,
+                  "absolute_delta": -14.423076923076678,
+                  "relative_delta": -0.0056390977443608065
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 2552.8846153846152,
+                  "reference_value": 2538.4615384615386,
+                  "absolute_delta": 14.423076923076678,
+                  "relative_delta": 0.005681818181818085
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 2552.8846153846152,
+                  "reference_value": 2524.0384615384614,
+                  "absolute_delta": 28.84615384615381,
+                  "relative_delta": 0.011428571428571415
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 2562.5,
+                  "reference_value": 2528.846153846154,
+                  "absolute_delta": 33.65384615384619,
+                  "relative_delta": 0.013307984790874538
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 14.423076923076678,
+                "min": -43.269230769230944,
+                "max": 33.65384615384619,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 3
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 0.005681818181818085,
+                "min": -0.016853932584269732,
+                "max": 0.013307984790874538,
+                "sign_counts": {
+                  "negative": 2,
+                  "zero": 0,
+                  "positive": 3
+                }
+              }
+            },
+            "iokernel_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 3951.923076923077,
+                  "reference_value": 3956.730769230769,
+                  "absolute_delta": -4.807692307691923,
+                  "relative_delta": -0.00121506682867548
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 3889.423076923077,
+                  "reference_value": 3889.423076923077,
+                  "absolute_delta": 0.0,
+                  "relative_delta": 0.0
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 3980.769230769231,
+                  "reference_value": 3951.923076923077,
+                  "absolute_delta": 28.84615384615381,
+                  "relative_delta": 0.007299270072992692
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 3995.1923076923076,
+                  "reference_value": 3918.269230769231,
+                  "absolute_delta": 76.92307692307668,
+                  "relative_delta": 0.019631901840490733
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 3947.1153846153848,
+                  "reference_value": 3860.576923076923,
+                  "absolute_delta": 86.53846153846189,
+                  "relative_delta": 0.022415940224159495
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 28.84615384615381,
+                "min": -4.807692307691923,
+                "max": 86.53846153846189,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 1,
+                  "positive": 3
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 0.007299270072992692,
+                "min": -0.00121506682867548,
+                "max": 0.022415940224159495,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 1,
+                  "positive": 3
+                }
+              }
+            }
+          }
+        },
+        "native_minus_wrapper": {
+          "candidate": "native",
+          "reference": "wrapper",
+          "metrics": {
+            "achieved_echoes_per_s": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 388690.2545480452,
+                  "reference_value": 394994.651551183,
+                  "absolute_delta": -6304.397003137798,
+                  "relative_delta": -0.01596071485621339
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 392537.6552059306,
+                  "reference_value": 390516.91603880655,
+                  "absolute_delta": 2020.739167124033,
+                  "relative_delta": 0.005174524032457604
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 396039.98167636484,
+                  "reference_value": 385988.0895176444,
+                  "absolute_delta": 10051.892158720468,
+                  "relative_delta": 0.026041974951304742
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 391792.3425917684,
+                  "reference_value": 387322.2499008288,
+                  "absolute_delta": 4470.092690939608,
+                  "relative_delta": 0.011541017052555447
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 386817.46290203504,
+                  "reference_value": 386195.6768297502,
+                  "absolute_delta": 621.7860722848563,
+                  "relative_delta": 0.001610028567354894
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 2020.739167124033,
+                "min": -6304.397003137798,
+                "max": 10051.892158720468,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 0,
+                  "positive": 4
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": 0.005174524032457604,
+                "min": -0.01596071485621339,
+                "max": 0.026041974951304742,
+                "sign_counts": {
+                  "negative": 1,
+                  "zero": 0,
+                  "positive": 4
+                }
+              }
+            },
+            "intended_p99_us": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 1482790.1,
+                  "reference_value": 1196416.848,
+                  "absolute_delta": 286373.2520000001,
+                  "relative_delta": 0.23935909334503128
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 1212087.071,
+                  "reference_value": 1552291.672,
+                  "absolute_delta": -340204.601,
+                  "relative_delta": -0.21916280756803547
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 1158885.279,
+                  "reference_value": 1291650.985,
+                  "absolute_delta": -132765.706,
+                  "relative_delta": -0.10278760094004806
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 1231597.431,
+                  "reference_value": 1336491.592,
+                  "absolute_delta": -104894.16099999985,
+                  "relative_delta": -0.07848471447772479
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 1229850.117,
+                  "reference_value": 1337345.751,
+                  "absolute_delta": -107495.63399999985,
+                  "relative_delta": -0.08037983739030839
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -107495.63399999985,
+                "min": -340204.601,
+                "max": 286373.2520000001,
+                "sign_counts": {
+                  "negative": 4,
+                  "zero": 0,
+                  "positive": 1
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -0.08037983739030839,
+                "min": -0.21916280756803547,
+                "max": 0.23935909334503128,
+                "sign_counts": {
+                  "negative": 4,
+                  "zero": 0,
+                  "positive": 1
+                }
+              }
+            },
+            "event_loop_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 1736.910096153846,
+                  "reference_value": 1729.4211538461539,
+                  "absolute_delta": 7.488942307692241,
+                  "relative_delta": 0.0043303172804595195
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 1717.539903846154,
+                  "reference_value": 1739.5870192307693,
+                  "absolute_delta": -22.04711538461538,
+                  "relative_delta": -0.012673764026110305
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 1706.614423076923,
+                  "reference_value": 1740.8783653846153,
+                  "absolute_delta": -34.26394230769233,
+                  "relative_delta": -0.019681985248936298
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 1721.8576923076923,
+                  "reference_value": 1737.566346153846,
+                  "absolute_delta": -15.708653846153766,
+                  "relative_delta": -0.009040606639812822
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 1724.3389423076924,
+                  "reference_value": 1737.6817307692309,
+                  "absolute_delta": -13.342788461538476,
+                  "relative_delta": -0.0076784995924610066
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -15.708653846153766,
+                "min": -34.26394230769233,
+                "max": 7.488942307692241,
+                "sign_counts": {
+                  "negative": 4,
+                  "zero": 0,
+                  "positive": 1
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -0.009040606639812822,
+                "min": -0.019681985248936298,
+                "max": 0.0043303172804595195,
+                "sign_counts": {
+                  "negative": 4,
+                  "zero": 0,
+                  "positive": 1
+                }
+              }
+            },
+            "runtime_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 2548.076923076923,
+                  "reference_value": 2524.0384615384614,
+                  "absolute_delta": 24.038461538461434,
+                  "relative_delta": 0.009523809523809483
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 2524.0384615384614,
+                  "reference_value": 2543.269230769231,
+                  "absolute_delta": -19.23076923076951,
+                  "relative_delta": -0.007561436672967973
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 2509.6153846153848,
+                  "reference_value": 2552.8846153846152,
+                  "absolute_delta": -43.26923076923049,
+                  "relative_delta": -0.016949152542372774
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 2533.653846153846,
+                  "reference_value": 2552.8846153846152,
+                  "absolute_delta": -19.230769230769056,
+                  "relative_delta": -0.00753295668549899
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 2552.8846153846152,
+                  "reference_value": 2562.5,
+                  "absolute_delta": -9.615384615384755,
+                  "relative_delta": -0.0037523452157599045
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -19.230769230769056,
+                "min": -43.26923076923049,
+                "max": 24.038461538461434,
+                "sign_counts": {
+                  "negative": 4,
+                  "zero": 0,
+                  "positive": 1
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -0.00753295668549899,
+                "min": -0.016949152542372774,
+                "max": 0.009523809523809483,
+                "sign_counts": {
+                  "negative": 4,
+                  "zero": 0,
+                  "positive": 1
+                }
+              }
+            },
+            "iokernel_cpu_ns_per_echo": {
+              "blocks": [
+                {
+                  "block": 1,
+                  "candidate_value": 3889.423076923077,
+                  "reference_value": 3951.923076923077,
+                  "absolute_delta": -62.5,
+                  "relative_delta": -0.01581508515815085
+                },
+                {
+                  "block": 2,
+                  "candidate_value": 3889.423076923077,
+                  "reference_value": 3889.423076923077,
+                  "absolute_delta": 0.0,
+                  "relative_delta": 0.0
+                },
+                {
+                  "block": 3,
+                  "candidate_value": 3985.576923076923,
+                  "reference_value": 3980.769230769231,
+                  "absolute_delta": 4.807692307691923,
+                  "relative_delta": 0.001207729468598937
+                },
+                {
+                  "block": 4,
+                  "candidate_value": 3937.5,
+                  "reference_value": 3995.1923076923076,
+                  "absolute_delta": -57.69230769230762,
+                  "relative_delta": -0.014440433212996373
+                },
+                {
+                  "block": 5,
+                  "candidate_value": 3894.230769230769,
+                  "reference_value": 3947.1153846153848,
+                  "absolute_delta": -52.8846153846157,
+                  "relative_delta": -0.013398294762484855
+                }
+              ],
+              "excluded_blocks": [],
+              "absolute": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -52.8846153846157,
+                "min": -62.5,
+                "max": 4.807692307691923,
+                "sign_counts": {
+                  "negative": 3,
+                  "zero": 1,
+                  "positive": 1
+                }
+              },
+              "relative": {
+                "included_blocks": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "median": -0.013398294762484855,
+                "min": -0.01581508515815085,
+                "max": 0.001207729468598937,
+                "sign_counts": {
+                  "negative": 3,
+                  "zero": 1,
+                  "positive": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+\section{From evenly spaced echo to a high-rate cache}
+The echo control left little opportunity to collect several sockets per wait. To test a busier event loop we integrated the copied interface into Memcached 1.6.24. Both modes use the copied-interface Junction runtime. A run-time option in the same Memcached executable selects ordinary libevent or native receive. The parser, cache, TCP sends, one worker and server resource assignment are common. The client uses 1,200 persistent connections with open-loop Poisson arrivals, 99.8\% GET, 0.2\% SET, twenty-byte keys and two-byte values. Shenango motivates the operation mix and connection count. IX motivates bounding each connection to four outstanding requests. The controlled workload uses uniform keys. The original generator ran on one multicore client. A second configuration partitions the same 1,200 connections between two physical clients.
+
+One physical sender established a five-block operating point at 350,000 ops/s and repeated crossings near 400,000/s. A matched staging control isolated the receive operation inside the same executable. At 378,300/s native saved a median 7.39~ns/reply against staged epoll and used 4.69~ns/reply more than ordinary libevent. Appendix~\ref{sec:extra} gives the controls, failed runs, and overload measurements.
+
+\paragraph{Where the cycles went.}
+At 378,300 offered ops/s we profiled ordinary libevent and native receive on the same runtime, with ordinary libevent on the stock runtime as a third arm. Three matched schedules rotated the order of the arms. We intersected the CPU sampling window with causally enclosed sender timestamps and counted replies in that interval. Readiness handling fell from about 264--265 to 74 sampled cycles per validated reply. Total foreground CPU stayed near 2.33~$\mu$s per reply in all three arms. Between 78\% and 81\% of foreground user samples had unresolved attribution. The lower readiness cost is identifiable, but these samples cannot assign the offsetting work to a particular function.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+& Libevent & Native & Stock + libevent\\\midrule
+\csname @@input\endcsname cache-profile-table.tex
+\bottomrule\end{tabular}
+\caption{Near-boundary cache profiles, three schedules per arm. The six function categories give median shares of foreground user samples (\%). Time and cycle ranges reflect uncertainty in the number of replies between the CPU samples. The poller ran on a separate core.}
+\end{table}
+
+Separate native traces retained 32,647--32,908 complete positive waits per run. In these late windows, 49.2--49.7\% returned bytes from multiple sockets and an average of 1.96--1.97 scheduled commands per wait had their final request byte in the returned data. The ring retained about 2.13\% of measured commands in each run. A separate five-pair ablation armed the native timeout only before sleeping. Relative to eager arming, the median p99 change was $+0.61~\mu$s (range $-8.22$ to $+3.71$). The paired median foreground CPU difference was bounded between $-9.8$ and $+6.4$ ns/reply.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{cache-ending.pdf}
+\caption{Two senders with delayed cleanup. Three calibration loads determined the 500,000 and 640,000/s assignments. Seven determined the separate 525,000 and 575,000/s assignments. Each held rate has five fresh matched pairs. Within a load, horizontal offsets distinguish observations. Filled symbols passed the delivery, clock, counter and genuine Linux reserve criteria. The right panel preserves second-scale tails on a logarithmic scale.}
+\label{fig:ending}
+\end{figure*}
+
+\paragraph{Separating sender timing from overload.} Two physical generators revealed long reply tails and delayed cleanup in the senders. At one million offered operations/s, 1.38--1.57 million measured requests per trial still lacked replies at drain close. Moving socket cleanup 50~ms beyond the final timing probe removed a disturbance at the observation boundary. We then repeated the service comparison with the same cleanup delay in both arms.
+
+\paragraph{Two senders with qualified timing.}
+The genuine twelve-worker Linux responder delivered 819,728 of 819,761 offered ops/s with 99.38\% of full writes within 20~$\mu$s. Both production arms met the physical timing gates throughout the seven-load calibration. At 550,000/s, ordinary libevent crossed 200~$\mu$s (200.785) and native remained below it (198.551). The single calibration stream thus suggested a difference near the threshold. We tested the common operating region with fresh schedules.
+
+All five pairs met the latency target at 500,000/s. At 640,000/s all ten measured p99s exceeded it. Four ordinary and two native trials had qualified timing at this load. Three native runs and one ordinary run had p99 above one second and missed delivery gates. Which receive path had the long tail varied across blocks. Across the sixteen 640,000/s calibration and held observations, each sender's full-write-to-reply p99 was 206.44--206.88 ms in the seven second-scale cases, versus 214--274~$\mu$s in the other nine. Among each sender's slowest one percent of requests in the second-scale cases, over 99\% of summed elapsed time preceded the first send attempt.
+
+We then instrumented both Linux senders in two further matched pairs. All four runs validated every measured request, had p99 of 1.45--1.61 s and missed the delivery gate. In each run, all 600 persistent TCP sockets on each sender recorded retransmissions over approximately 6.94 s of its scored window (16,935--17,659 additional segments per sender). Both services exhibited this behavior. All four instrumented runs were slow, so these probes establish co-occurrence and leave the loss location and initiating cause open.
+
+In five further fresh pairs at each of the two intermediate endpoints, both arms met 200~$\mu$s in every pair at 525,000/s and crossed in every pair at 575,000/s (Figure~\ref{fig:ending}). At the lower rate, ordinary p99 ranged from 190.57 to 195.30~$\mu$s and native from 189.25 to 193.17~$\mu$s. At the upper rate the ranges were 211.89--219.80 and 210.81--215.11~$\mu$s. In each block, dividing the native crossing load by the ordinary passing load bounds the possible gain under a monotone local latency boundary. The largest such ratio of realized offers was 1.09543. The prespecified test therefore excludes a 10\% native gain in the 200~$\mu$s operating rate for these five streams and this configuration. Smaller changes and the server's isolated saturation rate remain unresolved.

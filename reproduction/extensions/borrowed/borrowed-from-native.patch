@@ -1,0 +1,442 @@
+diff --git a/junction/net/wait_recv.cc b/junction/net/wait_recv.cc
+--- a/junction/net/wait_recv.cc
++++ b/junction/net/wait_recv.cc
+@@ -1,12 +1,14 @@
+-// Copied-buffer native wait-and-receive prototype. See wait_recv.h for scope.
++// Native wait-and-receive prototype. See wait_recv.h for scope.
+ #include "junction/net/wait_recv.h"
+ 
+ #include <algorithm>
++#include <array>
+ #include <limits>
+ #include <map>
+ #include <memory>
+ #include <new>
+ #include <span>
++#include <type_traits>
+ 
+ #include "junction/base/error.h"
+ #include "junction/bindings/timer.h"
+@@ -17,6 +19,8 @@
+ 
+ namespace junction {
+ namespace {
++
++constexpr size_t kMaxBorrowBytes = 32768;
+ 
+ // Registration/API calls belong to one Junction thread. Network notifications
+ // can run concurrently, so only queue state is protected by lock_. The lock
+@@ -28,11 +32,20 @@
+         owner_(thread_self()), process_(&myproc()), byte_budget_(byte_budget) {}
+ 
+   ~WaitRecvSet() override {
++    ReleaseLeases();
+     while (!registrations_.empty()) Remove(registrations_.begin()->first);
+   }
+ 
+   bool IsOwner() const {
+     return thread_self() == owner_ && &myproc() == process_;
++  }
++
++  bool HasBorrowedBatch() const { return lease_count_ != 0; }
++
++  long Release() {
++    if (!HasBorrowedBatch()) return -ENOENT;
++    ReleaseLeases();
++    return 0;
+   }
+ 
+   long Add(int fd, void *buffer, size_t capacity, uint64_t user_data) {
+@@ -80,8 +93,20 @@
+     return 0;
+   }
+ 
+-  long Wait(junction_wait_recv_result *results, size_t capacity,
+-            int64_t timeout_us) {
++  long Borrow(junction_wait_recv_span *out, size_t capacity,
++              int64_t timeout_us) {
++    try {
++      return Wait(out, capacity, timeout_us);
++    } catch (...) {
++      // A partial return on interruption keeps its reported spans valid.
++      // An exception cannot publish the batch.
++      ReleaseLeases();
++      throw;
++    }
++  }
++
++  template <typename Result>
++  long Wait(Result *results, size_t capacity, int64_t timeout_us) {
+     if (!results) return -EFAULT;
+     if (capacity == 0 || capacity > JUNCTION_WAIT_RECV_MAX_RESULTS ||
+         timeout_us < -1)
+@@ -101,24 +126,44 @@
+ 
+     struct FinishBatch {
+       WaitRecvSet &set;
++      detail::WaitRecvNode *taken{nullptr};
+       ~FinishBatch() {
+         rt::SpinGuard guard(set.lock_);
++        if (taken) set.queue_.Complete(*taken);
+         set.queue_.EndBatch();
+       }
+     } finish{*this};
+ 
++    constexpr bool borrow = std::is_same_v<Result, junction_wait_recv_span>;
++    size_t remaining = kMaxBorrowBytes;
+     size_t count = 0;
+     while (true) {
+-      detail::WaitRecvNode *node;
+       {
+         rt::SpinGuard guard(lock_);
+-        node = queue_.Take();
++        finish.taken = queue_.Take();
+       }
+-      if (node) {
+-        auto &r = static_cast<Registration &>(*node);
+-        auto received = r.socket->ReadFrom(
+-            r.buffer.first(std::min(byte_budget_, r.buffer.size())),
+-            SockAddrPtr{}, false, true);
++      if (finish.taken) {
++        auto &r = static_cast<Registration &>(*finish.taken);
++        size_t limit = std::min(byte_budget_, r.buffer.size());
++        const tcp_rx_lease *lease = nullptr;
++        auto received = [&] {
++          if constexpr (borrow) {
++            // Each lease takes one result slot, so the capacity check also
++            // bounds the number of handles in this fixed array.
++            tcp_rx_lease &slot = leases_[lease_count_];
++            slot = {};
++            auto status = r.socket->BorrowRx(std::min(limit, remaining), slot);
++            if (status && *status > 0) {
++              ++lease_count_;
++              remaining -= *status;
++              lease = &slot;
++            }
++            return status;
++          } else {
++            return r.socket->ReadFrom(r.buffer.first(limit), SockAddrPtr{},
++                                      false, true);
++          }
++        }();
+         int error = received ? 0 : received.error().code();
+         bool stale = error == EAGAIN || error == EWOULDBLOCK;
+         bool interrupted = error == EINTR || error == ERESTARTSYS ||
+@@ -127,14 +172,21 @@
+         {
+           rt::SpinGuard guard(lock_);
+           queue_.Complete(r, terminal, stale);
++          finish.taken = nullptr;
+         }
+         if (interrupted) return count ? static_cast<long>(count) : -EINTR;
+         if (!stale) {
+           // Per-connection terminal failures are records, not call failures.
+           int64_t value = received ? static_cast<int64_t>(*received)
+                                    : -(error >= ERESTARTSYS ? EIO : error);
+-          results[count++] = {r.user_data, value};
+-          if (count == capacity) return count;
++          if constexpr (borrow) {
++            results[count++] = {r.user_data, value,
++                                lease ? lease->data : nullptr,
++                                lease ? lease->backing_bytes : 0};
++          } else {
++            results[count++] = {r.user_data, value};
++          }
++          if (count == capacity || (borrow && remaining == 0)) return count;
+         }
+         continue;
+       }
+@@ -159,6 +211,11 @@
+   }
+ 
+  private:
++  void ReleaseLeases() noexcept {
++    // Registrations keep all participating sockets alive until release.
++    while (lease_count_ != 0) tcp_release_rx(&leases_[--lease_count_]);
++  }
++
+   struct Registration : detail::WaitRecvNode {
+     Registration(WaitRecvSet &set, std::shared_ptr<TCPSocket> socket,
+                  void *buffer, size_t capacity, uint64_t user_data)
+@@ -185,6 +242,8 @@
+   rt::ThreadWaker waker_;
+   detail::WaitRecvReadyQueue queue_;
+   std::map<int, std::unique_ptr<Registration>> registrations_;
++  std::array<tcp_rx_lease, JUNCTION_WAIT_RECV_MAX_RESULTS> leases_{};
++  size_t lease_count_{0};
+ };
+ 
+ Status<std::shared_ptr<WaitRecvSet>> GetWaitRecvSet(int fd) {
+@@ -211,17 +270,26 @@
+     if (!set) return MakeCError(set);
+     switch (operation) {
+       case JUNCTION_WAIT_RECV_ADD:
++        if ((*set)->HasBorrowedBatch()) return -EBUSY;
+         if (a2 < 0 || a2 > std::numeric_limits<int>::max()) return -EBADF;
+         if (a4 <= 0) return -EINVAL;
+         return (*set)->Add(static_cast<int>(a2), reinterpret_cast<void *>(a3),
+                            static_cast<size_t>(a4), static_cast<uint64_t>(a5));
+       case JUNCTION_WAIT_RECV_REMOVE:
++        if ((*set)->HasBorrowedBatch()) return -EBUSY;
+         if (a2 < 0 || a2 > std::numeric_limits<int>::max()) return -EBADF;
+         return (*set)->Remove(static_cast<int>(a2));
+       case JUNCTION_WAIT_RECV_WAIT:
++      case JUNCTION_WAIT_RECV_BORROW:
++        if ((*set)->HasBorrowedBatch()) return -EBUSY;
+         if (a3 <= 0 || a3 > JUNCTION_WAIT_RECV_MAX_RESULTS) return -EINVAL;
++        if (operation == JUNCTION_WAIT_RECV_BORROW)
++          return (*set)->Borrow(reinterpret_cast<junction_wait_recv_span *>(a2),
++                                static_cast<size_t>(a3), a4);
+         return (*set)->Wait(reinterpret_cast<junction_wait_recv_result *>(a2),
+                             static_cast<size_t>(a3), a4);
++      case JUNCTION_WAIT_RECV_RELEASE:
++        return (*set)->Release();
+       default:
+         return -EINVAL;
+     }
+diff --git a/junction/net/wait_recv.h b/junction/net/wait_recv.h
+--- a/junction/net/wait_recv.h
++++ b/junction/net/wait_recv.h
+@@ -1,4 +1,4 @@
+-// wait_recv.h - experimental copied-buffer native Junction interface.
++// wait_recv.h - experimental native Junction receive-set interface.
+ #pragma once
+ 
+ #include <stddef.h>
+@@ -12,6 +12,8 @@
+   JUNCTION_WAIT_RECV_ADD = 1,
+   JUNCTION_WAIT_RECV_REMOVE = 2,
+   JUNCTION_WAIT_RECV_WAIT = 3,
++  JUNCTION_WAIT_RECV_BORROW = 5,
++  JUNCTION_WAIT_RECV_RELEASE = 6,
+   JUNCTION_WAIT_RECV_MAX_RESULTS = 8,
+   JUNCTION_WAIT_RECV_DISPATCH_SLOT = 511,
+   JUNCTION_WAIT_RECV_GATEWAY_SLOT = 453
+@@ -23,10 +25,19 @@
+   int64_t result;
+ };
+ 
++struct junction_wait_recv_span {
++  uint64_t user_data;
++  // Positive: payload bytes. Zero: EOF. Negative: Linux errno for this socket.
++  int64_t result;
++  // EOF and errors have null data and zero backing_bytes.
++  const void *data;
++  uint64_t backing_bytes;
++};
++
+ // All calls on a set, including closing it, belong to its creating thread.
+ // Buffers remain valid and unchanged in address/capacity until removal. Remove
+ // a socket before closing it. A socket has one reader; concurrent recv is not
+-// supported. Returned data is owned by the caller and needs no release call.
++// supported. Copied data is owned by the caller and needs no release call.
+ //
+ // Each call returns a nonnegative value on success or a negative Linux errno;
+ // errno is not modified. create returns a set fd (destroy with ordinary close),
+@@ -38,6 +49,17 @@
+ // array must not overlap any receive buffer. Do not access buffers during wait.
+ // Register only connected TCP sockets. Fork/exec/snapshot and cross-thread
+ // close/reconfiguration of an active set are outside this prototype's contract.
++
++// Borrow has the same timeout and record count rules as wait. It leaves the
++// registered buffers untouched and caps payload at 32768 bytes per batch and
++// min(set byte budget, registered buffer capacity) per socket.
++// For a positive result, data points to result readable bytes. backing_bytes
++// reports the size of the backing storage. The trusted guest must treat the
++// span as read-only and stop using it when the batch is released or the set is
++// closed. Keep the output array separate from registered buffers and spans.
++// Only a batch with data needs release. While it is outstanding, wait, borrow,
++// add and remove return -EBUSY. Release returns zero on success or -ENOENT if
++// no batch is outstanding. Closing the set also releases the batch.
+ 
+ #if defined(__linux__) && defined(__x86_64__)
+ 
+@@ -87,7 +109,19 @@
+                                   (long)timeout_us, 0);
+ }
+ 
+-#endif  // Linux x86_64 native calls; the result ABI is portable.
++static inline long junction_wait_recv_borrow(
++    int setfd, struct junction_wait_recv_span *out, size_t max_results,
++    int64_t timeout_us) {
++  return junction_wait_recv_call(JUNCTION_WAIT_RECV_BORROW, setfd,
++                                 (long)(uintptr_t)out, (long)max_results,
++                                 (long)timeout_us, 0);
++}
++
++static inline long junction_wait_recv_release(int setfd) {
++  return junction_wait_recv_call(JUNCTION_WAIT_RECV_RELEASE, setfd, 0, 0, 0, 0);
++}
++
++#endif  // Linux x86_64 native calls.
+ 
+ #if defined(__cplusplus)
+ // LibOS backend reached only after the context gateway. Applications should use
+diff --git a/junction/net/tcp_socket.h b/junction/net/tcp_socket.h
+--- a/junction/net/tcp_socket.h
++++ b/junction/net/tcp_socket.h
+@@ -172,6 +172,12 @@
+     if (raddr) raddr.FromNetAddr(TcpConn().RemoteAddr());
+     rt::RuntimeWaitqTimeout timeout(read_timeout());
+     return TcpConn().Read(buf, peek, nonblocking);
++  }
++
++  Status<size_t> BorrowRx(size_t limit, tcp_rx_lease &lease) {
++    if (unlikely(state_ != SocketState::kSockConnected))
++      return MakeError(EINVAL);
++    return TcpConn().BorrowRx(limit, lease);
+   }
+ 
+   Status<size_t> WriteTo(std::span<const std::byte> buf,
+diff --git a/junction/bindings/net.h b/junction/bindings/net.h
+--- a/junction/bindings/net.h
++++ b/junction/bindings/net.h
+@@ -223,6 +223,13 @@
+     return ret;
+   }
+ 
++  // Always nonblocking. A positive result leaves a lease for the caller.
++  Status<size_t> BorrowRx(size_t limit, tcp_rx_lease &lease) {
++    ssize_t ret = tcp_borrow_rx(c_, limit, &lease);
++    if (ret < 0) return MakeError(static_cast<int>(-ret));
++    return static_cast<size_t>(ret);
++  }
++
+   Status<size_t> Read(std::span<std::byte> buf) {
+     ssize_t ret = tcp_read(c_, buf.data(), buf.size_bytes());
+     if (ret < 0) return MakeError(static_cast<int>(-ret));
+diff --git a/lib/caladan/inc/runtime/tcp.h b/lib/caladan/inc/runtime/tcp.h
+--- a/lib/caladan/inc/runtime/tcp.h
++++ b/lib/caladan/inc/runtime/tcp.h
+@@ -105,6 +105,33 @@
+ 
+ extern ssize_t tcp_read2(tcpconn_t *c, void *buf, size_t len, bool peek,
+                          bool nonblocking);
++
++struct mbuf;
++
++struct tcp_rx_lease {
++	const void *data;
++	size_t len;
++	size_t backing_bytes;
++	tcpconn_t *conn;
++	struct mbuf *mbuf;
++};
++
++/*
++ * Borrow up to limit bytes from the head of the receive queue without waiting.
++ * Returns a positive span length, 0 for EOF, or a negative errno. A zero limit
++ * or an active lease argument returns -EINVAL.
++ *
++ * The owning reader starts with a zero-initialized lease. Only one lease can
++ * be active per connection. Keep the lease intact and the data read-only
++ * until release. The data remains valid across reset.
++ * backing_bytes counts the retained data buffer, excluding mbuf metadata.
++ */
++extern ssize_t tcp_borrow_rx(tcpconn_t *c, size_t limit,
++			     struct tcp_rx_lease *lease);
++
++/* Consume the borrowed bytes and clear the lease. An empty lease is a no-op. */
++extern void tcp_release_rx(struct tcp_rx_lease *lease);
++
+ extern ssize_t tcp_write3(tcpconn_t *c, const void *buf, size_t len,
+                           bool nonblocking, bool no_partial_write);
+ extern ssize_t tcp_readv2(tcpconn_t *c, const struct iovec *iov, int iovcnt,
+diff --git a/lib/caladan/runtime/net/tcp.c b/lib/caladan/runtime/net/tcp.c
+--- a/lib/caladan/runtime/net/tcp.c
++++ b/lib/caladan/runtime/net/tcp.c
+@@ -857,6 +857,94 @@
+ 	}
+ 
+ 	return 1;
++}
++
++ssize_t tcp_borrow_rx(tcpconn_t *c, size_t limit, struct tcp_rx_lease *lease)
++{
++	struct mbuf *m;
++	int ret;
++
++	if (!limit || lease->conn)
++		return -EINVAL;
++
++	spin_lock_np(&c->lock);
++	ret = tcp_wait_rx(c, true);
++	if (unlikely(ret <= 0))
++		return ret;
++
++	m = list_top(&c->rxq, struct mbuf, link);
++	if (unlikely(mbuf_length(m) == 0)) {
++		struct list_head freeq;
++
++		assert(m->flags & TCP_FIN);
++		list_head_init(&freeq);
++		list_append_list(&freeq, &c->rxq);
++		tcp_conn_shutdown_rx(c);
++		spin_unlock_np(&c->lock);
++		mbuf_list_free(&freeq);
++		return 0;
++	}
++
++	/* Keep the mbuf queued, including across tcp_conn_fail(). */
++	c->rx_exclusive = true;
++	lease->conn = tcp_conn_get(c);
++	lease->mbuf = m;
++	lease->data = mbuf_data(m);
++	lease->len = MIN(limit, (size_t)mbuf_length(m));
++	lease->backing_bytes = m->head_len;
++	spin_unlock_np(&c->lock);
++	return lease->len;
++}
++
++void tcp_release_rx(struct tcp_rx_lease *lease)
++{
++	tcpconn_t *c = lease->conn;
++	struct mbuf *m = lease->mbuf;
++	size_t len = lease->len;
++	struct list_head freeq, waiters;
++
++	if (!c)
++		return;
++
++	list_head_init(&freeq);
++	list_head_init(&waiters);
++	spin_lock_np(&c->lock);
++	assert(c->rx_exclusive && m == list_top(&c->rxq, struct mbuf, link));
++	c->rx_exclusive = false;
++	*lease = (struct tcp_rx_lease){0};
++	c->pcb.rcv_wnd += len;
++
++	if (!c->rx_closed) {
++		if (len == mbuf_length(m)) {
++			list_del_from(&c->rxq, &m->link);
++			list_add_tail(&freeq, &m->link);
++			if (m->flags & TCP_FIN)
++				tcp_conn_shutdown_rx(c);
++		} else {
++			mbuf_pull(m, len);
++			m->seg_seq += len;
++		}
++
++		/* Serialize the window update with reset and state transitions. */
++		if (!c->err && c->pcb.state != TCP_STATE_CLOSED &&
++		    wraps_gte(c->pcb.rcv_nxt + c->pcb.rcv_wnd,
++			      c->tx_last_ack + c->tx_last_win + c->winmax / 4))
++			tcp_tx_ack(c);
++	}
++
++	/* Shutdown can leave the receive queue behind while a lease is active. */
++	if (c->rx_closed)
++		list_append_list(&freeq, &c->rxq);
++	else if (list_empty(&c->rxq))
++		poll_clear(&c->poll_src, POLLIN);
++	else
++		poll_set(&c->poll_src, POLLIN);
++
++	waitq_release_start(&c->rx_wq, &waiters, &c->lock);
++	spin_unlock_np(&c->lock);
++	mbuf_list_free(&freeq);
++	waitq_release_finish(&waiters);
++	tcp_conn_put(c);
+ }
+ 
+ /**

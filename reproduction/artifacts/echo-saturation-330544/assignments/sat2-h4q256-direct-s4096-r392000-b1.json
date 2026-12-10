@@ -1,0 +1,12 @@
+{
+  "case": "sat2-h4q256-direct-s4096-r392000-b1",
+  "mode": "direct",
+  "size": 4096,
+  "rate": 392000,
+  "port": 45278,
+  "kind": "endpoint-confirmation",
+  "queue_policy": "napi",
+  "flight_window": 8,
+  "rx_depth": 1024,
+  "queue_mib": 256
+}

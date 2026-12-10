@@ -1,0 +1,87 @@
+{
+  "scope": "Only user-mode leaf IPs inside the strict server-clock window. Assign only the exact symbol in a capture DSO whose build ID agrees with archived bytes and whose executable mapping and symbol range contain the recorded IP. Each allowlisted symbol has one category. Other means explicitly identified work outside the four named mechanisms. Mixed roles, missing symbols, unverified objects and all unmatched symbols remain unresolved. Non-user privilege is separate.",
+  "junction_run": {
+    "readiness": [
+      "PollSourceClear",
+      "PollSourceSet",
+      "junction::PollSource::Notify()",
+      "junction::detail::EPollFile::Delete(junction::File&)",
+      "junction::detail::EPollFile::DeliverEvents(std::span<epoll_event, 18446744073709551615ul>)",
+      "junction::detail::EPollFile::Notify(junction::PollSource&)"
+    ],
+    "copy": [],
+    "tcp": [
+      "tcp_conn_ack",
+      "tcp_parse_options",
+      "tcp_timer_update",
+      "tcp_tx_ack",
+      "tcp_tx_ctl",
+      "tcp_tx_raw_rst",
+      "tcp_tx_release_mbuf"
+    ],
+    "scheduling": [
+      "__jmp_runtime",
+      "__jmp_thread",
+      "__jmp_thread_direct",
+      "jmp_thread_direct",
+      "kthread_park",
+      "schedule",
+      "thread_park_and_preempt_enable",
+      "thread_park_and_unlock_np",
+      "thread_ready",
+      "thread_ready_head_locked",
+      "thread_ready_prepare"
+    ],
+    "other": [
+      "__tcache_alloc",
+      "__tcache_free",
+      "arp_lookup",
+      "arp_worker",
+      "directpath_rx_completion",
+      "mlx5_refill_rxqueue",
+      "mlx5_rx_inl_completion",
+      "mlx5_transmit_one",
+      "net_tx_alloc_mbuf",
+      "net_tx_alloc_mbuf_small",
+      "net_tx_eth",
+      "net_tx_ip",
+      "net_tx_release_mbuf",
+      "sfree",
+      "tcache_alloc_mag",
+      "thread_get_total_cycles",
+      "usys_clock_gettime"
+    ]
+  },
+  "guest_libc": {
+    "readiness": [],
+    "copy": ["__memmove_avx_unaligned", "__memmove_avx_unaligned_erms"],
+    "tcp": [],
+    "scheduling": [],
+    "other": ["_int_malloc", "__strchrnul_avx2", "munmap_chunk"]
+  },
+  "mixed_examples": [
+    "junction::DispatchWaitRecv(long, long, long, long, long, long)",
+    "junction_wait_recv_dispatch",
+    "junction::detail::EPollFile::Wait(std::span<epoll_event, 18446744073709551615ul>, std::optional<junction::Duration>, std::optional<unsigned long>)",
+    "usys_epoll_wait",
+    "usys_recvfrom",
+    "usys_sendto",
+    "tcp_read2.part.0",
+    "tcp_read_wait",
+    "tcp_rx_conn",
+    "__tcp_rx_conn",
+    "tcp_tx_send",
+    "tcp_write_finish.lto_priv.0",
+    "softirq_run_locked",
+    "timer_softirq",
+    "mbuf_fill_cqe.lto_priv.1",
+    "memcpy@plt"
+  ],
+  "rationale": {
+    "readiness": "Junction fs/poll.h and fs/poll.cc. Assignment is limited to ready-list bookkeeping and event notification. Wait entry and mixed park/timer wrappers and the native registration callback remain unresolved.",
+    "copy": "Exact implementation leafs in the patched guest libc, verified separately per build; these count generic byte movement even if used in transmit or application code as well as receive. PLT stubs, caller frames, intrinsic/inlined copying and unverified DSOs do not qualify.",
+    "tcp": "Caladan runtime/net/tcp.c, tcp_in.c and tcp_out.c. Assign narrow functions for protocol state, options, ACK/RST/control and TCP-specific TX cleanup; defer mixed socket read/write/receive functions.",
+    "scheduling": "Caladan runtime sched/entry symbol identities; assign dedicated thread transitions, runnable-state changes and scheduler core. Generic wait, spin locks, timer dispatch and the softirq multiplexer remain unresolved.",
+    "other": "Explicit allocator, timestamp access, ARP, Ethernet/IP and NIC bookkeeping leafs. No catch-all for other symbols."
+  }
+}

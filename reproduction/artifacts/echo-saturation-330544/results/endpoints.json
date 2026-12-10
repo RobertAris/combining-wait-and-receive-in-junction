@@ -1,0 +1,3020 @@
+{
+  "assignments": 196,
+  "outcomes": {
+    "adverse": 33,
+    "incomplete acquisition": 1,
+    "intermediate": 13,
+    "port loss": 2,
+    "sustained": 120,
+    "timing or treatment unqualified": 10,
+    "workload failed": 17
+  },
+  "measured_rows_across_complete_replays": 773945920,
+  "endpoints": {
+    "h4q256": {
+      "plan": {
+        "label": "h4q256",
+        "size": 4096,
+        "lower": 392000,
+        "upper": 416000,
+        "flight_window": 8,
+        "queue_mib": 256,
+        "queue_policy": "napi",
+        "origins": {
+          "sat2-q256-w8-dir-s4096-r392000-a": "ae2e944004e0f9d241925d4a402638091cdbe9723747d4ae8ff33efe2f9de2bc",
+          "sat2-q256-w8-dir-s4096-r416000-a": "a07fe0fdabd12ba90ea82438282a201e8a8618aec0e75e69af2f9adca6b24eb5"
+        },
+        "assignments": {
+          "direct": [
+            "sat2-h4q256-direct-s4096-r392000-b1",
+            "sat2-h4q256-direct-s4096-r416000-b1",
+            "sat2-h4q256-direct-s4096-r416000-b2",
+            "sat2-h4q256-direct-s4096-r392000-b2",
+            "sat2-h4q256-direct-s4096-r392000-b3",
+            "sat2-h4q256-direct-s4096-r416000-b3"
+          ],
+          "linux": [
+            "sat2-h4q256-linux-s4096-r490000-b1",
+            "sat2-h4q256-linux-s4096-r520000-b1",
+            "sat2-h4q256-linux-s4096-r520000-b2",
+            "sat2-h4q256-linux-s4096-r490000-b2",
+            "sat2-h4q256-linux-s4096-r490000-b3",
+            "sat2-h4q256-linux-s4096-r520000-b3"
+          ]
+        }
+      },
+      "status": "established",
+      "formal_bracket": true,
+      "series": {
+        "direct-392000": {
+          "observations": [
+            {
+              "case": "sat2-h4q256-direct-s4096-r392000-b1",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 392000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "a434ac121e540ea502d96b5d4d50fd717f225eb3c67c81c8877b75d8e4da9681",
+              "plan_sha256": "9e7b8ac76fa9c385ece2a1e974408a61dca6d557cc5015adc07a5d3bf6b48721",
+              "stage_sha256": "4dff147b6f462d0b46e22e198b6e0e91696e5bf4aee4f59c9de7b8076d9004e8",
+              "causal": {
+                "rate_lower": 391978.7299013879,
+                "rate_upper": 391992.32753417315,
+                "bins_min": [
+                  391917,
+                  391887,
+                  391932,
+                  391963,
+                  391941
+                ],
+                "bins_max": [
+                  392008,
+                  392058,
+                  392079,
+                  392094,
+                  392038
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9999704081632653,
+                "window_max": 0.9999872448979592,
+                "boundary_width_us": [
+                  72.867,
+                  478.879,
+                  393.007,
+                  348.654,
+                  329.718,
+                  174.948
+                ],
+                "start_skew_us": [
+                  -70.258,
+                  66.86
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 101,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.5675443618911126,
+                  0.5702818528322151
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 1960000,
+              "achieved": 391990.3574291976,
+              "p99_us": 181.332,
+              "cpu_ns": {
+                "event_loop": 1731.1464285714285,
+                "runtime": 2556.122448979592,
+                "iokernel": 3984.6938775510203
+              }
+            },
+            {
+              "case": "sat2-h4q256-direct-s4096-r392000-b2",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 392000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "3155898bbf9b79fd8dbef7a285cdf92f24372543cb420e8b04132663add4bbf9",
+              "plan_sha256": "f398abccaaefbdb35f3105b031222f2e47811dc9b1f9c8fd9997eb504329d3f2",
+              "stage_sha256": "4dff147b6f462d0b46e22e198b6e0e91696e5bf4aee4f59c9de7b8076d9004e8",
+              "causal": {
+                "rate_lower": 391974.8808385263,
+                "rate_upper": 391990.0796718597,
+                "bins_min": [
+                  391948,
+                  391942,
+                  391930,
+                  391929,
+                  391942
+                ],
+                "bins_max": [
+                  391988,
+                  392061,
+                  392087,
+                  392045,
+                  392032
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9999622448979592,
+                "window_max": 0.999988775510204,
+                "boundary_width_us": [
+                  171.121,
+                  230.212,
+                  397.656,
+                  387.937,
+                  173.045,
+                  287.349
+                ],
+                "start_skew_us": [
+                  -89.464,
+                  62.911
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 100,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.5622706884783135,
+                  0.5649420051686603
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 1960000,
+              "achieved": 391990.2870294738,
+              "p99_us": 169.198,
+              "cpu_ns": {
+                "event_loop": 1731.2785714285715,
+                "runtime": 2551.0204081632655,
+                "iokernel": 4015.3061224489797
+              }
+            },
+            {
+              "case": "sat2-h4q256-direct-s4096-r392000-b3",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 392000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "96cbc3c05f8e70afc406a1739f9ce460416f5fe6607f874775eb86f32d3a9c23",
+              "plan_sha256": "c35142736fd7d56582d3f1c1dbe4beb0c21dc1cd4bdb1ce7f6053fe942ec5349",
+              "stage_sha256": "4dff147b6f462d0b46e22e198b6e0e91696e5bf4aee4f59c9de7b8076d9004e8",
+              "causal": {
+                "rate_lower": 391980.0776909474,
+                "rate_upper": 391992.17442502663,
+                "bins_min": [
+                  391941,
+                  391906,
+                  391949,
+                  391930,
+                  391944
+                ],
+                "bins_max": [
+                  392017,
+                  392043,
+                  392061,
+                  392055,
+                  392066
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9999653061224489,
+                "window_max": 0.9999897959183673,
+                "boundary_width_us": [
+                  147.447,
+                  418.776,
+                  329.668,
+                  257.232,
+                  378.309,
+                  259.827
+                ],
+                "start_skew_us": [
+                  -81.95,
+                  55.898
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 104,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.5598140629325865,
+                  0.5598392107326098
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 1960000,
+              "achieved": 391992.1100612071,
+              "p99_us": 183.775,
+              "cpu_ns": {
+                "event_loop": 1731.5392857142858,
+                "runtime": 2551.0204081632655,
+                "iokernel": 3994.8979591836733
+              }
+            }
+          ],
+          "qualified": 3,
+          "expected": "sustained",
+          "assigned": 3,
+          "admitted_achieved": {
+            "n": 3,
+            "min": 391990.2870294738,
+            "median": 391990.3574291976,
+            "max": 391992.1100612071
+          },
+          "admitted_p99_us": {
+            "n": 3,
+            "min": 169.198,
+            "median": 181.332,
+            "max": 183.775
+          }
+        },
+        "direct-416000": {
+          "observations": [
+            {
+              "case": "sat2-h4q256-direct-s4096-r416000-b1",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 416000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": true,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "eba3714853cfe5f4cba63d1f938499d9ac3906fd2b13aefbcdf13988a7717c89",
+              "plan_sha256": "ec3fe94ce671549978a67bb28177417aabe319b85ae6668b2cb51a0c6b70d191",
+              "stage_sha256": "4dff147b6f462d0b46e22e198b6e0e91696e5bf4aee4f59c9de7b8076d9004e8",
+              "causal": {
+                "rate_lower": 393311.24965294823,
+                "rate_upper": 393317.89891874767,
+                "bins_min": [
+                  388742,
+                  398623,
+                  402011,
+                  404000,
+                  403326
+                ],
+                "bins_max": [
+                  388828,
+                  398735,
+                  402209,
+                  404332,
+                  403577
+                ],
+                "two_definite": true,
+                "two_possible": true,
+                "window_min": 0.9601663461538461,
+                "window_max": 0.9602100961538461,
+                "boundary_width_us": [
+                  423.554,
+                  262.041,
+                  261.33,
+                  668.524,
+                  700.293,
+                  343.655
+                ],
+                "start_skew_us": [
+                  -89.404,
+                  283.816
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 107,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.5753070181912197,
+                  0.5784441892971026
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 2080000,
+              "achieved": 393318.20816818107,
+              "p99_us": 1045890.206,
+              "cpu_ns": {
+                "event_loop": 1729.2139423076924,
+                "runtime": 2519.230769230769,
+                "iokernel": 3865.3846153846152
+              }
+            },
+            {
+              "case": "sat2-h4q256-direct-s4096-r416000-b2",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 416000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": true,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "fe6739a0e8a71717133c0627e2ef301485cb59a4cc1c5466d8d1c8815e61fe93",
+              "plan_sha256": "e11ebdf3b185fcda9d3173ee6f60112ceb302bb71c271a6d1b9b8b3b443ebc75",
+              "stage_sha256": "4dff147b6f462d0b46e22e198b6e0e91696e5bf4aee4f59c9de7b8076d9004e8",
+              "causal": {
+                "rate_lower": 393667.3145773921,
+                "rate_upper": 393673.2935335627,
+                "bins_min": [
+                  385319,
+                  395387,
+                  402797,
+                  392996,
+                  402341
+                ],
+                "bins_max": [
+                  385382,
+                  395505,
+                  402912,
+                  393200,
+                  402570
+                ],
+                "two_definite": true,
+                "two_possible": true,
+                "window_min": 0.9515201923076924,
+                "window_max": 0.9515610576923077,
+                "boundary_width_us": [
+                  147.216,
+                  302.297,
+                  266.39,
+                  272.111,
+                  689.002,
+                  398.688
+                ],
+                "start_skew_us": [
+                  -80.246,
+                  55.107
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 101,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.5751273936126988,
+                  0.5780948439447666
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 2080000,
+              "achieved": 393673.53240947233,
+              "p99_us": 1387162.986,
+              "cpu_ns": {
+                "event_loop": 1734.8394230769231,
+                "runtime": 2533.653846153846,
+                "iokernel": 3865.3846153846152
+              }
+            },
+            {
+              "case": "sat2-h4q256-direct-s4096-r416000-b3",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 416000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": true,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "d485715bcf1c623c2a5a13284f75f413a5619cc5f3d4e3d68ea00a3cbcf14c32",
+              "plan_sha256": "a40e6a5e5ff0239fdc080efe25294f0ab87395fe915632be9007a6b807a046f0",
+              "stage_sha256": "4dff147b6f462d0b46e22e198b6e0e91696e5bf4aee4f59c9de7b8076d9004e8",
+              "causal": {
+                "rate_lower": 390683.03001816705,
+                "rate_upper": 390687.5086073224,
+                "bins_min": [
+                  384905,
+                  399258,
+                  403554,
+                  399930,
+                  400896
+                ],
+                "bins_max": [
+                  384985,
+                  399396,
+                  403704,
+                  400142,
+                  401134
+                ],
+                "two_definite": true,
+                "two_possible": true,
+                "window_min": 0.9561985576923077,
+                "window_max": 0.9562552884615385,
+                "boundary_width_us": [
+                  213.851,
+                  400.411,
+                  280.796,
+                  406.733,
+                  571.121,
+                  510.297
+                ],
+                "start_skew_us": [
+                  -61.031,
+                  136.8
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 104,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.5750171985382395,
+                  0.5780871193407134
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 2080000,
+              "achieved": 390687.7276558285,
+              "p99_us": 1185785.919,
+              "cpu_ns": {
+                "event_loop": 1734.9052884615385,
+                "runtime": 2538.4615384615386,
+                "iokernel": 3966.346153846154
+              }
+            }
+          ],
+          "qualified": 3,
+          "expected": "adverse",
+          "assigned": 3,
+          "admitted_achieved": {
+            "n": 3,
+            "min": 390687.7276558285,
+            "median": 393318.20816818107,
+            "max": 393673.53240947233
+          },
+          "admitted_p99_us": {
+            "n": 3,
+            "min": 1045890.206,
+            "median": 1185785.919,
+            "max": 1387162.986
+          }
+        },
+        "linux-392000": {
+          "observations": [
+            {
+              "case": "sat2-h4q256-linux-s4096-r490000-b1",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 490000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "e5b752ddc27203e51310a1bca5743a154ab789087cae1af4739b9c230af0418a",
+              "plan_sha256": "db855428ebd733f8d8111f604ad75ea769ddf8af5039355af0bd9c9f6bef47a3",
+              "stage_sha256": "4dff147b6f462d0b46e22e198b6e0e91696e5bf4aee4f59c9de7b8076d9004e8",
+              "causal": {
+                "rate_lower": 489089.81090479944,
+                "rate_upper": 489215.46970984293,
+                "bins_min": [
+                  489856,
+                  489908,
+                  489860,
+                  489926,
+                  489842
+                ],
+                "bins_max": [
+                  489951,
+                  490111,
+                  490064,
+                  490129,
+                  490063
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9999175510204081,
+                "window_max": 0.999964081632653,
+                "boundary_width_us": [
+                  176.27,
+                  352.671,
+                  412.674,
+                  334.657,
+                  437.22,
+                  451.437
+                ],
+                "start_skew_us": [
+                  -49.85,
+                  316.317
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 83,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.70503185650087,
+                  0.7047232217119251
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 2450000,
+              "achieved": 489215.7947128417,
+              "p99_us": 688.604,
+              "cpu_ns": null
+            },
+            {
+              "case": "sat2-h4q256-linux-s4096-r490000-b2",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 490000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "1c02b8359f164f7dcab746404207f2c3fcb623e41e7d996374afabe34b7b78e5",
+              "plan_sha256": "1b65f7031c97b938e08836f09a5e7a9304446b1edfc3d6d8993cc176edbe10cc",
+              "stage_sha256": "4dff147b6f462d0b46e22e198b6e0e91696e5bf4aee4f59c9de7b8076d9004e8",
+              "causal": {
+                "rate_lower": 489074.3050004698,
+                "rate_upper": 489254.2753066485,
+                "bins_min": [
+                  489846,
+                  489942,
+                  489886,
+                  489902,
+                  489853
+                ],
+                "bins_max": [
+                  489916,
+                  490106,
+                  490077,
+                  490143,
+                  490053
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9999322448979592,
+                "window_max": 0.9999551020408163,
+                "boundary_width_us": [
+                  172.163,
+                  321.143,
+                  403.617,
+                  350.758,
+                  550.563,
+                  280.286
+                ],
+                "start_skew_us": [
+                  -22.739,
+                  286.561
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 84,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.7060849662332371,
+                  0.7057043586349661
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 2450000,
+              "achieved": 489230.8588363579,
+              "p99_us": 924.45,
+              "cpu_ns": null
+            },
+            {
+              "case": "sat2-h4q256-linux-s4096-r490000-b3",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 490000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "88ceb6c94738bd9a39b29fb53e9520fa2e8ead01e561476050a443d5c6476712",
+              "plan_sha256": "feb18456d343bab9bda64956e51c1b342bd1ea0c66e317d87662a8942340deaf",
+              "stage_sha256": "4dff147b6f462d0b46e22e198b6e0e91696e5bf4aee4f59c9de7b8076d9004e8",
+              "causal": {
+                "rate_lower": 489168.8835762202,
+                "rate_upper": 489210.781782553,
+                "bins_min": [
+                  489876,
+                  489886,
+                  489965,
+                  489894,
+                  489877
+                ],
+                "bins_max": [
+                  489942,
+                  490029,
+                  490159,
+                  490094,
+                  490032
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9999351020408164,
+                "window_max": 0.9999644897959183,
+                "boundary_width_us": [
+                  145.293,
+                  304.11,
+                  313.458,
+                  496.512,
+                  390.662,
+                  324.378
+                ],
+                "start_skew_us": [
+                  -44.289,
+                  95.403
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 85,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.7043498763032655,
+                  0.7040376360753053
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 2450000,
+              "achieved": 489211.02179365174,
+              "p99_us": 573.038,
+              "cpu_ns": null
+            }
+          ],
+          "qualified": 3,
+          "expected": "sustained",
+          "assigned": 3,
+          "admitted_achieved": {
+            "n": 3,
+            "min": 489211.02179365174,
+            "median": 489215.7947128417,
+            "max": 489230.8588363579
+          },
+          "admitted_p99_us": {
+            "n": 3,
+            "min": 573.038,
+            "median": 688.604,
+            "max": 924.45
+          }
+        },
+        "linux-416000": {
+          "observations": [
+            {
+              "case": "sat2-h4q256-linux-s4096-r520000-b1",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 520000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "6003c091b61c5df0f7563657a31bfda54f01354d3efe57adb7125870f40431ae",
+              "plan_sha256": "4235046a67a99ad4eff2286ae53dca6b4018e95a2fb8a4293ce0c37ace91df23",
+              "stage_sha256": "4dff147b6f462d0b46e22e198b6e0e91696e5bf4aee4f59c9de7b8076d9004e8",
+              "causal": {
+                "rate_lower": 519116.43714140047,
+                "rate_upper": 519238.3504486516,
+                "bins_min": [
+                  519825,
+                  519865,
+                  519948,
+                  519881,
+                  519795
+                ],
+                "bins_max": [
+                  519953,
+                  520096,
+                  520147,
+                  520193,
+                  520033
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.999945,
+                "window_max": 0.9999534615384615,
+                "boundary_width_us": [
+                  156.433,
+                  455.254,
+                  371.236,
+                  420.368,
+                  826.27,
+                  146.565
+                ],
+                "start_skew_us": [
+                  -59.337,
+                  89.742
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 84,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.7474580834208348,
+                  0.7470800374328671
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 2600000,
+              "achieved": 519226.9258339512,
+              "p99_us": 853.607,
+              "cpu_ns": null
+            },
+            {
+              "case": "sat2-h4q256-linux-s4096-r520000-b2",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 520000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "44e3d6fb2013bbd6d11738f3bf8b1576735fb5d409786724cb6f66f8fa031038",
+              "plan_sha256": "1568336b42f374238b8f5ee8acbeffeced943623ad755c5e43e22f8efef911ea",
+              "stage_sha256": "4dff147b6f462d0b46e22e198b6e0e91696e5bf4aee4f59c9de7b8076d9004e8",
+              "causal": {
+                "rate_lower": 518965.8429602417,
+                "rate_upper": 519236.4097934377,
+                "bins_min": [
+                  519834,
+                  519829,
+                  519936,
+                  519912,
+                  519867
+                ],
+                "bins_max": [
+                  519943,
+                  520065,
+                  520154,
+                  520122,
+                  520052
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9999323076923077,
+                "window_max": 0.9999576923076923,
+                "boundary_width_us": [
+                  217.779,
+                  382.337,
+                  448.02,
+                  383.52,
+                  400.912,
+                  255.82
+                ],
+                "start_skew_us": [
+                  -75.618,
+                  131.7
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 84,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.7473422843808941,
+                  0.746969902619898
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 2600000,
+              "achieved": 519236.721500158,
+              "p99_us": 638.621,
+              "cpu_ns": null
+            },
+            {
+              "case": "sat2-h4q256-linux-s4096-r520000-b3",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 520000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "1b63471824a82f840feb2625b9918ea2e6fc405baee9bce1227d7c562b4378f7",
+              "plan_sha256": "9041b97af1981ee3cdde3b855d2985bd04c0bef77c0f220578bcf3232b0e9190",
+              "stage_sha256": "4dff147b6f462d0b46e22e198b6e0e91696e5bf4aee4f59c9de7b8076d9004e8",
+              "causal": {
+                "rate_lower": 519018.2380763108,
+                "rate_upper": 519109.85119157075,
+                "bins_min": [
+                  519779,
+                  519957,
+                  519868,
+                  519885,
+                  519930
+                ],
+                "bins_max": [
+                  519907,
+                  520189,
+                  520060,
+                  520092,
+                  520079
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9999453846153846,
+                "window_max": 0.9999569230769231,
+                "boundary_width_us": [
+                  172.574,
+                  496.04,
+                  346.139,
+                  318.658,
+                  430.888,
+                  190.707
+                ],
+                "start_skew_us": [
+                  -51.463,
+                  300.076
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 84,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.7468224823447139,
+                  0.7463429719510628
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 2600000,
+              "achieved": 519092.0952595439,
+              "p99_us": 663.291,
+              "cpu_ns": null
+            }
+          ],
+          "qualified": 3,
+          "expected": "sustained",
+          "assigned": 3,
+          "admitted_achieved": {
+            "n": 3,
+            "min": 519092.0952595439,
+            "median": 519226.9258339512,
+            "max": 519236.721500158
+          },
+          "admitted_p99_us": {
+            "n": 3,
+            "min": 638.621,
+            "median": 663.291,
+            "max": 853.607
+          }
+        }
+      }
+    },
+    "h64fine": {
+      "plan": {
+        "label": "h64fine",
+        "size": 64,
+        "lower": 1344000,
+        "upper": 1504000,
+        "flight_window": 8,
+        "queue_mib": 16,
+        "max_rows": 6000000,
+        "queue_policy": "napi",
+        "origins": {
+          "sat2-ref2-direct-s64-r1344000-a": "6b1ec146d198346ac7148210335d4f527e660fda609c81ff0f66d942aa94639c",
+          "sat2-ref2-direct-s64-r1504000-a": "6c8bebd7cd1d566d3f321a1248cd8df6aa2fe7dea5c1a5ea14e2f2a95d9fe730"
+        },
+        "assignments": {
+          "direct": [
+            "sat2-h64fine-direct-s64-r1344000-b1",
+            "sat2-h64fine-direct-s64-r1504000-b1",
+            "sat2-h64fine-direct-s64-r1504000-b2",
+            "sat2-h64fine-direct-s64-r1344000-b2",
+            "sat2-h64fine-direct-s64-r1344000-b3",
+            "sat2-h64fine-direct-s64-r1504000-b3"
+          ],
+          "linux": [
+            "sat2-h64fine-linux-s64-r1680000-b1",
+            "sat2-h64fine-linux-s64-r1880000-b1",
+            "sat2-h64fine-linux-s64-r1880000-b2",
+            "sat2-h64fine-linux-s64-r1680000-b2",
+            "sat2-h64fine-linux-s64-r1680000-b3",
+            "sat2-h64fine-linux-s64-r1880000-b3"
+          ]
+        }
+      },
+      "status": "failed",
+      "formal_bracket": false,
+      "series": {
+        "direct-1344000": {
+          "observations": [
+            {
+              "case": "sat2-h64fine-direct-s64-r1344000-b1",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 1344000,
+              "complete": true,
+              "admitted": false,
+              "sustained": false,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "5da7e5131c83a6f272b857dacf7108664fadfc8fae06f9097b5ea716d6012237",
+              "plan_sha256": "e56d9ee4ac3a326b0f6a0e12d9f973dd55bf008349708c0151e98e30fa56d8eb",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1343710.8535799724,
+                "rate_upper": 1343755.8328463926,
+                "bins_min": [
+                  1343820,
+                  1343920,
+                  1343951,
+                  1343891,
+                  1343840
+                ],
+                "bins_max": [
+                  1343869,
+                  1344069,
+                  1344160,
+                  1344051,
+                  1343934
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9999599702380952,
+                "window_max": 0.999966369047619,
+                "boundary_width_us": [
+                  145.783,
+                  80.902,
+                  156.294,
+                  160.571,
+                  84.178,
+                  83.957
+                ],
+                "start_skew_us": [
+                  -26.376,
+                  114.288
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": false,
+              "release_timely": false,
+              "wire": {
+                "samples": 102,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.06842231036757664,
+                  0.06332706911351203
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 6720000,
+              "achieved": 1343750.2868529432,
+              "p99_us": 554.664,
+              "cpu_ns": {
+                "event_loop": 558.5578869047619,
+                "runtime": 744.047619047619,
+                "iokernel": 1209.8214285714287
+              }
+            },
+            {
+              "case": "sat2-h64fine-direct-s64-r1344000-b2",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 1344000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "020e3b43af97868a7e9742e877c8fa63c19866c52d94ede78cab0106ff8af908",
+              "plan_sha256": "978f707c60e6c018a6d9ebd920ae1906fa73914615aa558c100cd8f6159ad3f6",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1343294.2375061559,
+                "rate_upper": 1343363.1177253567,
+                "bins_min": [
+                  1343804,
+                  1343621,
+                  1343677,
+                  1343841,
+                  1343703
+                ],
+                "bins_max": [
+                  1343956,
+                  1344263,
+                  1344359,
+                  1344181,
+                  1344030
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9999446428571429,
+                "window_max": 0.9999712797619048,
+                "boundary_width_us": [
+                  158.066,
+                  237.926,
+                  692.98,
+                  267.642,
+                  221.135,
+                  297.248
+                ],
+                "start_skew_us": [
+                  -107.588,
+                  45.178
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 88,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.06856502868987123,
+                  0.06329475959344089
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 6720000,
+              "achieved": 1343356.2698549244,
+              "p99_us": 204.304,
+              "cpu_ns": {
+                "event_loop": 557.6154761904762,
+                "runtime": 745.5357142857143,
+                "iokernel": 1206.845238095238
+              }
+            },
+            {
+              "case": "sat2-h64fine-direct-s64-r1344000-b3",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 1344000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "16870a899936e9fc4f95a8402401ffc65424b5a4d7bb9b8ee64691c0b55343fe",
+              "plan_sha256": "49680f7c01b062afb7cbb1ba4771bec0373f3d7d94bc8d5bd1920f5be90018f3",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1343705.7254899652,
+                "rate_upper": 1343752.2171974073,
+                "bins_min": [
+                  1343761,
+                  1343904,
+                  1343912,
+                  1343856,
+                  1343813
+                ],
+                "bins_max": [
+                  1343889,
+                  1344170,
+                  1344115,
+                  1344059,
+                  1344073
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9999575892857143,
+                "window_max": 0.999975744047619,
+                "boundary_width_us": [
+                  173.745,
+                  180.909,
+                  198.241,
+                  94.157,
+                  188.183,
+                  175.93
+                ],
+                "start_skew_us": [
+                  -56.081,
+                  274.529
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 90,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.0686109969588043,
+                  0.06328545079124345
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 6720000,
+              "achieved": 1343752.1478725795,
+              "p99_us": 197.769,
+              "cpu_ns": {
+                "event_loop": 557.699255952381,
+                "runtime": 747.0238095238095,
+                "iokernel": 1206.845238095238
+              }
+            }
+          ],
+          "qualified": 2,
+          "expected": "sustained",
+          "assigned": 3,
+          "admitted_achieved": {
+            "n": 2,
+            "min": 1343356.2698549244,
+            "median": 1343554.208863752,
+            "max": 1343752.1478725795
+          },
+          "admitted_p99_us": {
+            "n": 2,
+            "min": 197.769,
+            "median": 201.0365,
+            "max": 204.304
+          }
+        },
+        "direct-1504000": {
+          "observations": [
+            {
+              "case": "sat2-h64fine-direct-s64-r1504000-b1",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 1504000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": true,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "7f6dc8bb3f829412d25ec17443b904eb7e78937ad59f8ddfb6ecef5a2b1ce018",
+              "plan_sha256": "49e34fd6ec0958fee70f23faef3082601df57da0ce596cd0fe8ae94afd786ae4",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1403435.6159493309,
+                "rate_upper": 1406701.1752301243,
+                "bins_min": [
+                  1411739,
+                  1402442,
+                  1414186,
+                  1417094,
+                  1414712
+                ],
+                "bins_max": [
+                  1412168,
+                  1403094,
+                  1414956,
+                  1417926,
+                  1415739
+                ],
+                "two_definite": true,
+                "two_possible": true,
+                "window_min": 0.9390501329787234,
+                "window_max": 0.9391488031914894,
+                "boundary_width_us": [
+                  120.035,
+                  662.893,
+                  349.646,
+                  825.378,
+                  418.224,
+                  1064.226
+                ],
+                "start_skew_us": [
+                  -57.434,
+                  56.751
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 104,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.06585629434501516,
+                  0.06822276566211184
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 7520000,
+              "achieved": 1405049.2550311326,
+              "p99_us": 627141.58,
+              "cpu_ns": {
+                "event_loop": 550.9792553191489,
+                "runtime": 708.7765957446809,
+                "iokernel": 1144.9468085106382
+              }
+            },
+            {
+              "case": "sat2-h64fine-direct-s64-r1504000-b2",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 1504000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": true,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "f001bfcc29953600170c2ac59c154b32167ceb141813d698dbff33cb4a56fa2b",
+              "plan_sha256": "b9037efb85bf42c4e2e6af35967a33f827408f009e6ee5ac043f13c83e13c026",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1395210.2667170868,
+                "rate_upper": 1398438.8251463117,
+                "bins_min": [
+                  1409144,
+                  1404990,
+                  1399420,
+                  1402533,
+                  1404751
+                ],
+                "bins_max": [
+                  1409254,
+                  1405205,
+                  1399638,
+                  1402752,
+                  1404984
+                ],
+                "two_definite": true,
+                "two_possible": true,
+                "window_min": 0.9336797872340425,
+                "window_max": 0.9336966755319149,
+                "boundary_width_us": [
+                  137.367,
+                  194.565,
+                  181.24,
+                  177.363,
+                  180.027,
+                  196.979
+                ],
+                "start_skew_us": [
+                  -91.137,
+                  41.091
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 102,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.0646751605091493,
+                  0.06799075839519778
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 7520000,
+              "achieved": 1395787.446407277,
+              "p99_us": 668081.626,
+              "cpu_ns": {
+                "event_loop": 554.2418882978724,
+                "runtime": 715.4255319148937,
+                "iokernel": 1162.2340425531916
+              }
+            },
+            {
+              "case": "sat2-h64fine-direct-s64-r1504000-b3",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 1504000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": true,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "1434582e014c4709f6dcaf0741aa5156efb22ddbbe7cc29d1e3e451c02f4da76",
+              "plan_sha256": "b6de6ea4431692f5c314279751522f3b7242c11f12fba494d653dd710b22dfdb",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1413954.3674725096,
+                "rate_upper": 1417277.949923126,
+                "bins_min": [
+                  1423711,
+                  1418667,
+                  1434065,
+                  1421305,
+                  1427474
+                ],
+                "bins_max": [
+                  1423905,
+                  1419253,
+                  1434666,
+                  1422373,
+                  1429015
+                ],
+                "two_definite": true,
+                "two_possible": true,
+                "window_min": 0.9477228723404255,
+                "window_max": 0.9478135638297872,
+                "boundary_width_us": [
+                  73.839,
+                  293.361,
+                  574.778,
+                  334.467,
+                  1184.782,
+                  936.707
+                ],
+                "start_skew_us": [
+                  -70.048,
+                  71.317
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 95,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.06574289968052725,
+                  0.06900809538713797
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 7520000,
+              "achieved": 1415665.918466772,
+              "p99_us": 529911.952,
+              "cpu_ns": {
+                "event_loop": 550.438164893617,
+                "runtime": 703.4574468085107,
+                "iokernel": 1131.6489361702127
+              }
+            }
+          ],
+          "qualified": 3,
+          "expected": "adverse",
+          "assigned": 3,
+          "admitted_achieved": {
+            "n": 3,
+            "min": 1395787.446407277,
+            "median": 1405049.2550311326,
+            "max": 1415665.918466772
+          },
+          "admitted_p99_us": {
+            "n": 3,
+            "min": 529911.952,
+            "median": 627141.58,
+            "max": 668081.626
+          }
+        },
+        "linux-1344000": {
+          "observations": [
+            {
+              "case": "sat2-h64fine-linux-s64-r1680000-b1",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 1680000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "78cd240b82775a001e0542f6b78619d6adf96d93fda39de9f6fc88278a15e52c",
+              "plan_sha256": "0086dd0484bbce99b2c475d23250681cdbab4178019b61a85e7ac11c433bbb33",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1674966.2447143414,
+                "rate_upper": 1676876.3050929902,
+                "bins_min": [
+                  1678938,
+                  1679520,
+                  1679396,
+                  1680348,
+                  1680087
+                ],
+                "bins_max": [
+                  1679115,
+                  1679898,
+                  1679768,
+                  1680693,
+                  1680388
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9998823809523809,
+                "window_max": 0.9998975,
+                "boundary_width_us": [
+                  332.795,
+                  164.328,
+                  255.449,
+                  182.002,
+                  193.753,
+                  168.135
+                ],
+                "start_skew_us": [
+                  -101.026,
+                  214.576
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 92,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.075989612717141,
+                  0.06337002227509864
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 8400000,
+              "achieved": 1675336.9335225758,
+              "p99_us": 17635.768,
+              "cpu_ns": null
+            },
+            {
+              "case": "sat2-h64fine-linux-s64-r1680000-b2",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 1680000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "36bee5ac89ed3d7eb81f70d732b9fa893eddcf81ea76d50d78c84c60be70facc",
+              "plan_sha256": "397fe1ce8afc79d6e480ed9573d2456bf5e3aa56c4c6bb34b48672b57c16e373",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1639242.9481872553,
+                "rate_upper": 1643218.7334747948,
+                "bins_min": [
+                  1676938,
+                  1677196,
+                  1679328,
+                  1678890,
+                  1678100
+                ],
+                "bins_max": [
+                  1677075,
+                  1677537,
+                  1679686,
+                  1679209,
+                  1678387
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9989419047619048,
+                "window_max": 0.9989564285714285,
+                "boundary_width_us": [
+                  168.386,
+                  204.744,
+                  247.754,
+                  179.026,
+                  173.857,
+                  180.449
+                ],
+                "start_skew_us": [
+                  -131.924,
+                  22.506
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 89,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.07542046314491199,
+                  0.06344598061732624
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 8400000,
+              "achieved": 1642321.4988623697,
+              "p99_us": 124434.997,
+              "cpu_ns": null
+            },
+            {
+              "case": "sat2-h64fine-linux-s64-r1680000-b3",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 1680000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "e52c3eb426f939f1533c97294145aa15104bd44a38215db244249af75141afd5",
+              "plan_sha256": "2fcc9394ee54fd6fb872d405f5e87d92552c29a96e213ebf6746227654c4cd3d",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1655349.781831264,
+                "rate_upper": 1659392.4230018733,
+                "bins_min": [
+                  1677942,
+                  1676323,
+                  1680393,
+                  1679940,
+                  1679132
+                ],
+                "bins_max": [
+                  1678090,
+                  1676612,
+                  1680682,
+                  1680251,
+                  1679404
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.999325,
+                "window_max": 0.9993379761904762,
+                "boundary_width_us": [
+                  189.275,
+                  185.477,
+                  179.788,
+                  178.245,
+                  189.085,
+                  166.592
+                ],
+                "start_skew_us": [
+                  -87.83,
+                  81.948
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 93,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.0753026215921487,
+                  0.06284993501407606
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 8400000,
+              "achieved": 1657808.7998512438,
+              "p99_us": 99165.035,
+              "cpu_ns": null
+            }
+          ],
+          "qualified": 2,
+          "expected": "sustained",
+          "assigned": 3,
+          "admitted_achieved": {
+            "n": 3,
+            "min": 1642321.4988623697,
+            "median": 1657808.7998512438,
+            "max": 1675336.9335225758
+          },
+          "admitted_p99_us": {
+            "n": 3,
+            "min": 17635.768,
+            "median": 99165.035,
+            "max": 124434.997
+          }
+        },
+        "linux-1504000": {
+          "observations": [
+            {
+              "case": "sat2-h64fine-linux-s64-r1880000-b1",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 1880000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "cf7bbd84a5f1742fd8224b44f4e9dfa5044fbdbbc66a89d1320b7976ce393575",
+              "plan_sha256": "e8dabec87b00064ce0e2cc015203d1f899b5de779f75145d0b66ba7f2edd9d75",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1653960.5615736353,
+                "rate_upper": 1657604.232790454,
+                "bins_min": [
+                  1843491,
+                  1846387,
+                  1848378,
+                  1843483,
+                  1851759
+                ],
+                "bins_max": [
+                  1843642,
+                  1846648,
+                  1848666,
+                  1843811,
+                  1852055
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9823496808510638,
+                "window_max": 0.9823652127659575,
+                "boundary_width_us": [
+                  371.076,
+                  171.862,
+                  171.391,
+                  181.15,
+                  172.744,
+                  138.45
+                ],
+                "start_skew_us": [
+                  -87.701,
+                  264.289
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 97,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.07937358241180822,
+                  0.06655902270635575
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 9400000,
+              "achieved": 1655198.6868359367,
+              "p99_us": 1024902.111,
+              "cpu_ns": null
+            },
+            {
+              "case": "sat2-h64fine-linux-s64-r1880000-b2",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 1880000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "4debff9bbc4c843450c56c6d1c228a192512474570aecb54f051c24e152ef016",
+              "plan_sha256": "3b54c13352cbf5f8d594872e1a6f8e34f0f362cf0daccf3456b21a8fb9128107",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1714215.409570321,
+                "rate_upper": 1718143.497287508,
+                "bins_min": [
+                  1857134,
+                  1864449,
+                  1865042,
+                  1861842,
+                  1864197
+                ],
+                "bins_max": [
+                  1857321,
+                  1864812,
+                  1865416,
+                  1862192,
+                  1864518
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9907847872340425,
+                "window_max": 0.9908027659574468,
+                "boundary_width_us": [
+                  170.901,
+                  199.284,
+                  190.918,
+                  189.476,
+                  183.484,
+                  192.952
+                ],
+                "start_skew_us": [
+                  -64.948,
+                  87.528
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 95,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.08007769477916249,
+                  0.06663987994756104
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 9400000,
+              "achieved": 1716253.0643545552,
+              "p99_us": 596853.025,
+              "cpu_ns": null
+            },
+            {
+              "case": "sat2-h64fine-linux-s64-r1880000-b3",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 1880000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "446de0f55263a3f7d10332f525c252204f392ffc46764044699138710bb0a055",
+              "plan_sha256": "79fe8d30d9d9532b7642740e24e41590e9b20e7b44311512bb5076525dbf2768",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1602360.4318336612,
+                "rate_upper": 1605788.369894056,
+                "bins_min": [
+                  1833834,
+                  1844487,
+                  1848737,
+                  1841433,
+                  1841955
+                ],
+                "bins_max": [
+                  1834026,
+                  1844948,
+                  1849237,
+                  1841921,
+                  1842474
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9799356382978723,
+                "window_max": 0.9799635106382979,
+                "boundary_width_us": [
+                  177.192,
+                  210.815,
+                  315.923,
+                  270.939,
+                  267.141,
+                  290.105
+                ],
+                "start_skew_us": [
+                  -109.993,
+                  54.105
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 96,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.07948304892724764,
+                  0.06623546814823471
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 9400000,
+              "achieved": 1603808.0219828929,
+              "p99_us": 1277377.55,
+              "cpu_ns": null
+            }
+          ],
+          "qualified": 0,
+          "expected": "sustained",
+          "assigned": 3,
+          "admitted_achieved": {
+            "n": 3,
+            "min": 1603808.0219828929,
+            "median": 1655198.6868359367,
+            "max": 1716253.0643545552
+          },
+          "admitted_p99_us": {
+            "n": 3,
+            "min": 596853.025,
+            "median": 1024902.111,
+            "max": 1277377.55
+          }
+        }
+      }
+    },
+    "h64wide": {
+      "plan": {
+        "label": "h64wide",
+        "size": 64,
+        "lower": 1280000,
+        "upper": 1600000,
+        "flight_window": 8,
+        "queue_mib": 16,
+        "max_rows": 6000000,
+        "queue_policy": "napi",
+        "origins": {
+          "sat2-wide2-direct-s64-r1280000-a": "fd6bd3b8744476f51d426370faa580bb4df2b3607f946e5557e82dd633901485",
+          "sat2-wide2-direct-s64-r1600000-a": "7222b3bc813a19e7c305f84bf56b1d80218c02bafde0271234c3120eb4cdd23c"
+        },
+        "assignments": {
+          "direct": [
+            "sat2-h64wide-direct-s64-r1280000-b1",
+            "sat2-h64wide-direct-s64-r1600000-b1",
+            "sat2-h64wide-direct-s64-r1600000-b2",
+            "sat2-h64wide-direct-s64-r1280000-b2",
+            "sat2-h64wide-direct-s64-r1280000-b3",
+            "sat2-h64wide-direct-s64-r1600000-b3"
+          ],
+          "linux": [
+            "sat2-h64wide-linux-s64-r1600000-b1",
+            "sat2-h64wide-linux-s64-r2000000-b1",
+            "sat2-h64wide-linux-s64-r2000000-b2",
+            "sat2-h64wide-linux-s64-r1600000-b2",
+            "sat2-h64wide-linux-s64-r1600000-b3",
+            "sat2-h64wide-linux-s64-r2000000-b3"
+          ]
+        }
+      },
+      "status": "failed",
+      "formal_bracket": false,
+      "series": {
+        "direct-1280000": {
+          "observations": [
+            {
+              "case": "sat2-h64wide-direct-s64-r1280000-b1",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 1280000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "4fb7b392eb36ed7f62e78d251d0eeedcb827e799f399f2b53d3d9251318fc6d3",
+              "plan_sha256": "8882806a9831a32190f6c7e3c7d55b92a846a64bd581a496d239b1b22f4ea6d2",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1279896.6061124685,
+                "rate_upper": 1279977.9144930765,
+                "bins_min": [
+                  1279828,
+                  1279706,
+                  1279939,
+                  1279649,
+                  1279825
+                ],
+                "bins_max": [
+                  1279987,
+                  1280098,
+                  1280390,
+                  1280099,
+                  1280229
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.99996703125,
+                "window_max": 0.99999390625,
+                "boundary_width_us": [
+                  151.494,
+                  254.437,
+                  330.209,
+                  377.508,
+                  419.697,
+                  333.105
+                ],
+                "start_skew_us": [
+                  -83.293,
+                  52.101
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": false,
+              "release_timely": true,
+              "wire": {
+                "samples": 88,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.06713774472657374,
+                  0.06026226885280078
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 6400000,
+              "achieved": 1279951.9536755437,
+              "p99_us": 193.387,
+              "cpu_ns": {
+                "event_loop": 565.2315625,
+                "runtime": 781.25,
+                "iokernel": 1265.625
+              }
+            },
+            {
+              "case": "sat2-h64wide-direct-s64-r1280000-b2",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 1280000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "42ea03520dc260658dce79e4ba9dd042395da0b6c64c86d21f74a166e7b1ccae",
+              "plan_sha256": "d7bc097f21e9382f8afba4ef9838910e52c1f5f425817a93bc6379cd845b0353",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1279868.4395073925,
+                "rate_upper": 1279918.6028085032,
+                "bins_min": [
+                  1279778,
+                  1279968,
+                  1279785,
+                  1279931,
+                  1279940
+                ],
+                "bins_max": [
+                  1279886,
+                  1280183,
+                  1280006,
+                  1280146,
+                  1280147
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.99997375,
+                "window_max": 0.9999903125,
+                "boundary_width_us": [
+                  147.537,
+                  173.114,
+                  179.867,
+                  187.432,
+                  144.561,
+                  183.785
+                ],
+                "start_skew_us": [
+                  -59.868,
+                  81.527
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 95,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.0667287419922377,
+                  0.060260752136411876
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 6400000,
+              "achieved": 1279906.9983737585,
+              "p99_us": 187.956,
+              "cpu_ns": {
+                "event_loop": 562.935,
+                "runtime": 781.25,
+                "iokernel": 1271.875
+              }
+            },
+            {
+              "case": "sat2-h64wide-direct-s64-r1280000-b3",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 1280000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "bf9a3210b2e8ec83fc686b646cab846aa41ab30a840bc3e10add7532b4090b14",
+              "plan_sha256": "3cf4efb32b96b4738b713b7914237e3a1fa21bf47324e188d287cd4ceaa5f5aa",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1279936.1887813082,
+                "rate_upper": 1279983.1902367594,
+                "bins_min": [
+                  1279791,
+                  1279929,
+                  1279853,
+                  1279909,
+                  1279923
+                ],
+                "bins_max": [
+                  1279917,
+                  1280154,
+                  1280071,
+                  1280137,
+                  1280092
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9999778125,
+                "window_max": 0.9999871875,
+                "boundary_width_us": [
+                  182.953,
+                  181.07,
+                  169.808,
+                  171.051,
+                  168.936,
+                  91.211
+                ],
+                "start_skew_us": [
+                  -72.142,
+                  89.832
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 105,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.0672430141426472,
+                  0.06025814428649768
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 6400000,
+              "achieved": 1279973.208112797,
+              "p99_us": 184.431,
+              "cpu_ns": {
+                "event_loop": 565.64828125,
+                "runtime": 781.25,
+                "iokernel": 1267.1875
+              }
+            }
+          ],
+          "qualified": 3,
+          "expected": "sustained",
+          "assigned": 3,
+          "admitted_achieved": {
+            "n": 3,
+            "min": 1279906.9983737585,
+            "median": 1279951.9536755437,
+            "max": 1279973.208112797
+          },
+          "admitted_p99_us": {
+            "n": 3,
+            "min": 184.431,
+            "median": 187.956,
+            "max": 193.387
+          }
+        },
+        "direct-1600000": {
+          "observations": [
+            {
+              "case": "sat2-h64wide-direct-s64-r1600000-b1",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 1600000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": true,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "2f54e9799f0c3b86d6184c86b0c132bbaba41142421147b028178f9765975388",
+              "plan_sha256": "d40adba4a0ad0feeca746d4136c811bb7e208ce306d4134d29018e5f7cdedc03",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1396547.7690032865,
+                "rate_upper": 1399608.695021711,
+                "bins_min": [
+                  1395103,
+                  1403959,
+                  1402613,
+                  1395209,
+                  1407238
+                ],
+                "bins_max": [
+                  1395250,
+                  1404230,
+                  1402849,
+                  1395417,
+                  1407448
+                ],
+                "two_definite": true,
+                "two_possible": true,
+                "window_min": 0.875575125,
+                "window_max": 0.875589375,
+                "boundary_width_us": [
+                  169.618,
+                  242.876,
+                  195.306,
+                  196.949,
+                  193.272,
+                  191.93
+                ],
+                "start_skew_us": [
+                  -79.235,
+                  73.411
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 114,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.06312421999658095,
+                  0.06859587451290917
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 8000000,
+              "achieved": 1398535.287980142,
+              "p99_us": 1080775.388,
+              "cpu_ns": {
+                "event_loop": 551.597,
+                "runtime": 713.75,
+                "iokernel": 1122.5
+              }
+            },
+            {
+              "case": "sat2-h64wide-direct-s64-r1600000-b2",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 1600000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": true,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "8c55c0eae6e75eded40e5d4bd959be9db3d9a7748fb27f9958d0a6bca0866a1e",
+              "plan_sha256": "20dc4cc05ea4798e3b43c08085ef4414fcebfebfbe7adde276a173621377a13a",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1409153.7476521158,
+                "rate_upper": 1412244.6844032893,
+                "bins_min": [
+                  1413968,
+                  1419861,
+                  1418574,
+                  1418479,
+                  1412039
+                ],
+                "bins_max": [
+                  1414052,
+                  1420055,
+                  1418808,
+                  1418722,
+                  1412234
+                ],
+                "two_definite": true,
+                "two_possible": true,
+                "window_min": 0.88541975,
+                "window_max": 0.88542925,
+                "boundary_width_us": [
+                  147.347,
+                  168.125,
+                  177.353,
+                  168.566,
+                  170.78,
+                  153.588
+                ],
+                "start_skew_us": [
+                  -78.324,
+                  49.336
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 151,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.06413849288455971,
+                  0.06926805633535288
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 8000000,
+              "achieved": 1410167.547215091,
+              "p99_us": 1055091.318,
+              "cpu_ns": {
+                "event_loop": 544.416,
+                "runtime": 707.5,
+                "iokernel": 1217.5
+              }
+            },
+            {
+              "case": "sat2-h64wide-direct-s64-r1600000-b3",
+              "status": "scored",
+              "mode": "direct",
+              "rate": 1600000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": true,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "8504eee4a9bd4bcf94bfa9b359ff25157c45e0b72b5dd97a32251ab65ac12f2d",
+              "plan_sha256": "66adad57a1feba0af7daf6c50fb33a943f11ad59d66b698b71fed602cbca816b",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1395314.8836818212,
+                "rate_upper": 1398352.7480139444,
+                "bins_min": [
+                  1389646,
+                  1399710,
+                  1402000,
+                  1397031,
+                  1405507
+                ],
+                "bins_max": [
+                  1389790,
+                  1399991,
+                  1402270,
+                  1397281,
+                  1405684
+                ],
+                "two_definite": true,
+                "two_possible": true,
+                "window_min": 0.874303125,
+                "window_max": 0.874310625,
+                "boundary_width_us": [
+                  88.636,
+                  217.588,
+                  218.44,
+                  230.983,
+                  206.317,
+                  94.477
+                ],
+                "start_skew_us": [
+                  -81.85,
+                  493.419
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 95,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.06340587471418477,
+                  0.06848225022661612
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 8000000,
+              "achieved": 1395919.977381099,
+              "p99_us": 1107617.942,
+              "cpu_ns": {
+                "event_loop": 551.8425,
+                "runtime": 716.25,
+                "iokernel": 1113.75
+              }
+            }
+          ],
+          "qualified": 3,
+          "expected": "adverse",
+          "assigned": 3,
+          "admitted_achieved": {
+            "n": 3,
+            "min": 1395919.977381099,
+            "median": 1398535.287980142,
+            "max": 1410167.547215091
+          },
+          "admitted_p99_us": {
+            "n": 3,
+            "min": 1055091.318,
+            "median": 1080775.388,
+            "max": 1107617.942
+          }
+        },
+        "linux-1280000": {
+          "observations": [
+            {
+              "case": "sat2-h64wide-linux-s64-r1600000-b1",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 1600000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "a9d694efe0cbc3a658808413557dae71aa6ff38951169238abe70d6c455026b5",
+              "plan_sha256": "956a224b32cecc27d37a3a13d14f4c21763bc1c40624179d3257ef85038fb188",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1575399.0830742132,
+                "rate_upper": 1579218.980683148,
+                "bins_min": [
+                  1598110,
+                  1598974,
+                  1598014,
+                  1599112,
+                  1599006
+                ],
+                "bins_max": [
+                  1598251,
+                  1599250,
+                  1598297,
+                  1599415,
+                  1599296
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.999224375,
+                "window_max": 0.99924125,
+                "boundary_width_us": [
+                  140.484,
+                  186.349,
+                  186.67,
+                  182.913,
+                  179.286,
+                  175.58
+                ],
+                "start_skew_us": [
+                  -47.576,
+                  87.968
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 89,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.07458313085471205,
+                  0.06235022357843666
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 8000000,
+              "achieved": 1577330.6987833264,
+              "p99_us": 69895.718,
+              "cpu_ns": null
+            },
+            {
+              "case": "sat2-h64wide-linux-s64-r1600000-b2",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 1600000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "3176432db83e72de5d3fdd0991b214d98095974cc090380ffd4055a822eda79e",
+              "plan_sha256": "7d9ca65e271193f8aaefe1d560b1f5fafeae7d8ea6edf7c8059d0f537a776f9f",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1588253.2314525798,
+                "rate_upper": 1592151.4781434317,
+                "bins_min": [
+                  1598625,
+                  1600159,
+                  1599193,
+                  1600599,
+                  1599358
+                ],
+                "bins_max": [
+                  1598764,
+                  1600426,
+                  1599478,
+                  1600910,
+                  1599632
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.999814,
+                "window_max": 0.999829,
+                "boundary_width_us": [
+                  164.85,
+                  172.002,
+                  187.872,
+                  189.676,
+                  196.188,
+                  187.111
+                ],
+                "start_skew_us": [
+                  -43.869,
+                  125.068
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 90,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.0751340654293174,
+                  0.06201229248214395
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 8000000,
+              "achieved": 1591360.711800433,
+              "p99_us": 12567.552,
+              "cpu_ns": null
+            },
+            {
+              "case": "sat2-h64wide-linux-s64-r1600000-b3",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 1600000,
+              "complete": true,
+              "admitted": true,
+              "sustained": true,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "3150c288403d9c236a573bac82b251ddbffbcabc0fc4b80f045b485492e57a6d",
+              "plan_sha256": "ca15b32921b926c3efb2fd72afed974405ea0d2d4fc605642001c50dff0a7d54",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1595921.9826899727,
+                "rate_upper": 1597383.0699339435,
+                "bins_min": [
+                  1599180,
+                  1599743,
+                  1599923,
+                  1599487,
+                  1600225
+                ],
+                "bins_max": [
+                  1599314,
+                  1600010,
+                  1600208,
+                  1599771,
+                  1600512
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.999888625,
+                "window_max": 0.999908,
+                "boundary_width_us": [
+                  358.732,
+                  177.874,
+                  169.679,
+                  179.817,
+                  179.166,
+                  181.621
+                ],
+                "start_skew_us": [
+                  -81.288,
+                  216.59
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 92,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.07365950763823745,
+                  0.06096366705183684
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 8000000,
+              "achieved": 1596815.3851686905,
+              "p99_us": 7100.605,
+              "cpu_ns": null
+            }
+          ],
+          "qualified": 3,
+          "expected": "sustained",
+          "assigned": 3,
+          "admitted_achieved": {
+            "n": 3,
+            "min": 1577330.6987833264,
+            "median": 1591360.711800433,
+            "max": 1596815.3851686905
+          },
+          "admitted_p99_us": {
+            "n": 3,
+            "min": 7100.605,
+            "median": 12567.552,
+            "max": 69895.718
+          }
+        },
+        "linux-1600000": {
+          "observations": [
+            {
+              "case": "sat2-h64wide-linux-s64-r2000000-b1",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 2000000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": true,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "e94ac4605517a38ab6cf4e3b45b7d7cf77c8340d343574c4d7aab22871175c6d",
+              "plan_sha256": "86ff8ea6894a87a9465e02c121223121eff62533c4c92eee60666a3e2599b00c",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1734222.2925357642,
+                "rate_upper": 1737986.469721108,
+                "bins_min": [
+                  1942635,
+                  1954786,
+                  1955788,
+                  1952947,
+                  1958804
+                ],
+                "bins_max": [
+                  1942756,
+                  1955086,
+                  1956142,
+                  1953321,
+                  1959159
+                ],
+                "two_definite": true,
+                "two_possible": true,
+                "window_min": 0.9765634,
+                "window_max": 0.976579,
+                "boundary_width_us": [
+                  176.15,
+                  175.519,
+                  179.908,
+                  172.363,
+                  174.578,
+                  181.64
+                ],
+                "start_skew_us": [
+                  -120.613,
+                  47.633
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 96,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.08307918500005067,
+                  0.06971143631134845
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 10000000,
+              "achieved": 1735654.6423773759,
+              "p99_us": 903383.272,
+              "cpu_ns": null
+            },
+            {
+              "case": "sat2-h64wide-linux-s64-r2000000-b2",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 2000000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "4175f5e42490eaf7670e4f487a0a684adb158422cf2883a71a221951ffca1897",
+              "plan_sha256": "f96624c65b1ae11344e3819486c60148b3a66faafa22503bbf176b06edaef626",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1757717.647479257,
+                "rate_upper": 1761582.301194342,
+                "bins_min": [
+                  1959306,
+                  1968290,
+                  1969723,
+                  1966501,
+                  1963875
+                ],
+                "bins_max": [
+                  1959457,
+                  1968633,
+                  1970080,
+                  1966844,
+                  1964261
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9828381,
+                "window_max": 0.9828589,
+                "boundary_width_us": [
+                  84.288,
+                  185.407,
+                  181.29,
+                  173.044,
+                  170.89,
+                  215.134
+                ],
+                "start_skew_us": [
+                  -81.299,
+                  399.774
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 97,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.08110484902859016,
+                  0.06845976441790357
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 10000000,
+              "achieved": 1758271.044313419,
+              "p99_us": 685002.024,
+              "cpu_ns": null
+            },
+            {
+              "case": "sat2-h64wide-linux-s64-r2000000-b3",
+              "status": "scored",
+              "mode": "linux",
+              "rate": 2000000,
+              "complete": true,
+              "admitted": true,
+              "sustained": false,
+              "adverse": false,
+              "ports_clean": true,
+              "queue_qualified": {
+                "amd239": true,
+                "amd205": true
+              },
+              "failure": null,
+              "official_score_sha256": "e46e21865e4c7a92fa4981566874d629d69a9eaf66f4548ad5cfb5eabcbbfd72",
+              "plan_sha256": "5db8b2bd6d459d5664a97ed82a690a4ca84928fbe4199701bf378a31ebcc4c03",
+              "stage_sha256": "cb69aa077288f658b9fcdaf563681699318d32b39412cf9d07db82c511faf831",
+              "causal": {
+                "rate_lower": 1807637.6965936597,
+                "rate_upper": 1811717.8201470105,
+                "bins_min": [
+                  1956429,
+                  1966288,
+                  1961736,
+                  1959815,
+                  1957197
+                ],
+                "bins_max": [
+                  1956720,
+                  1966810,
+                  1962251,
+                  1960315,
+                  1957687
+                ],
+                "two_definite": false,
+                "two_possible": false,
+                "window_min": 0.9802487,
+                "window_max": 0.9802761,
+                "boundary_width_us": [
+                  178.304,
+                  308.669,
+                  240.831,
+                  289.303,
+                  210.655,
+                  324.409
+                ],
+                "start_skew_us": [
+                  -71.971,
+                  272.845
+                ],
+                "clock_ok": true
+              },
+              "warmup_timely": true,
+              "release_timely": true,
+              "wire": {
+                "samples": 97,
+                "max_observed_approx_one_second_wire_fraction_upper": [
+                  0.08228646186480723,
+                  0.06896557808996714
+                ],
+                "total_phy_loss": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "validated": 10000000,
+              "achieved": 1810804.8628894421,
+              "p99_us": 663788.902,
+              "cpu_ns": null
+            }
+          ],
+          "qualified": 0,
+          "expected": "sustained",
+          "assigned": 3,
+          "admitted_achieved": {
+            "n": 3,
+            "min": 1735654.6423773759,
+            "median": 1758271.044313419,
+            "max": 1810804.8628894421
+          },
+          "admitted_p99_us": {
+            "n": 3,
+            "min": 663788.902,
+            "median": 685002.024,
+            "max": 903383.272
+          }
+        }
+      }
+    }
+  }
+}

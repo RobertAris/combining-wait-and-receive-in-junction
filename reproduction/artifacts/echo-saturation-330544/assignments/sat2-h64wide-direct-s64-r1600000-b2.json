@@ -1,0 +1,12 @@
+{
+  "case": "sat2-h64wide-direct-s64-r1600000-b2",
+  "mode": "direct",
+  "size": 64,
+  "rate": 1600000,
+  "port": 45280,
+  "kind": "endpoint-confirmation",
+  "queue_policy": "napi",
+  "flight_window": 8,
+  "rx_depth": 1024,
+  "max_rows": 6000000
+}

@@ -1,0 +1,1797 @@
+{
+  "plan_sha256": "468c394dd0150ed547ac40aeb2a92098975bbe76cc98576c401eb3122b3eb45b",
+  "cases": [
+    {
+      "case": "staged2-pilot-ordinary",
+      "arm": "ordinary",
+      "rate": 75000,
+      "seed": 108100,
+      "phase": "pilot",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 601365,
+      "eventually_validated": 601365,
+      "in_window": 601359,
+      "sent_within_20us": 0.998189119752563,
+      "achieved_ops_s": 75169.875,
+      "p99_us": 93.168,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 5604.1429575841075,
+        "ias_poll": 13298.52173929545,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          5591.426019437328,
+          5616.917873486483
+        ],
+        "ias_poll": [
+          13268.344693548723,
+          13328.836365123383
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        525762,
+        528159
+      ],
+      "overlap_seconds": [
+        7.003515563,
+        7.012217896
+      ],
+      "worker": null,
+      "schedule_sha256": "550789f907dd53516e1fa553d9a2978fa614ae60dc5f2fa55c7b51cca444b9fe",
+      "plan_sha256": "fb6ef667291bffbf9fce42e312f5c443a8863904e33321e5d7cb2f2ad4d547f2",
+      "audit_sha256": "8cdb03803c02ce5439874b4a27d23a5dacd90968f54699d230d2ec2bc0952267",
+      "final_sha256": "d7e2d75871ed80307e0185bb203e5a319a189eb3fcd2e5fc304e2a7583a998fd"
+    },
+    {
+      "case": "staged2-pilot-epoll",
+      "arm": "epoll",
+      "rate": 75000,
+      "seed": 108100,
+      "phase": "pilot",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 601365,
+      "eventually_validated": 601365,
+      "in_window": 601361,
+      "sent_within_20us": 0.998139233244369,
+      "achieved_ops_s": 75170.125,
+      "p99_us": 94.312,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 5651.115023187374,
+        "ias_poll": 13293.943165700748,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          5636.1052889972825,
+          5666.204916883122
+        ],
+        "ias_poll": [
+          13258.633575923044,
+          13329.441326390208
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        563243,
+        566251
+      ],
+      "overlap_seconds": [
+        7.503472826,
+        7.512501081
+      ],
+      "worker": {
+        "worker": 0,
+        "waits": 738464,
+        "cap_hits": 131,
+        "bytes": 23599119,
+        "timeouts": 14668,
+        "empty_polls": 0,
+        "interrupts": 0,
+        "eof": 1205,
+        "errors": 0,
+        "handshake_errors": 0,
+        "control_polls": 738464,
+        "control_blocks": 13,
+        "control_notifications": 276,
+        "trace_records": 0,
+        "trace_dropped": 0,
+        "backend": "epoll",
+        "positive_sockets_0_to_8": [
+          14843,
+          570748,
+          130760,
+          19630,
+          2210,
+          220,
+          42,
+          7,
+          4
+        ]
+      },
+      "schedule_sha256": "550789f907dd53516e1fa553d9a2978fa614ae60dc5f2fa55c7b51cca444b9fe",
+      "plan_sha256": "fb6ef667291bffbf9fce42e312f5c443a8863904e33321e5d7cb2f2ad4d547f2",
+      "audit_sha256": "164490646a0697c27bdf12a458970728d4dc342d75e7c8437e2b1634f8bb2056",
+      "final_sha256": "aa9268bc2df0d04a2f08df2b68a0bd107ea586f077c9c3a672254419279d754a"
+    },
+    {
+      "case": "staged2-pilot-native",
+      "arm": "native",
+      "rate": 75000,
+      "seed": 108100,
+      "phase": "pilot",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 601365,
+      "eventually_validated": 601365,
+      "in_window": 601361,
+      "sent_within_20us": 0.998012854090278,
+      "achieved_ops_s": 75170.125,
+      "p99_us": 95.087,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 5619.314758925824,
+        "ias_poll": 13291.37405321066,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          5603.910716144621,
+          5634.803720469007
+        ],
+        "ias_poll": [
+          13254.938846549308,
+          13328.010118353519
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        544555,
+        547557
+      ],
+      "overlap_seconds": [
+        7.253178795,
+        7.262185732
+      ],
+      "worker": {
+        "worker": 0,
+        "waits": 737763,
+        "cap_hits": 136,
+        "bytes": 23599119,
+        "timeouts": 14566,
+        "empty_polls": 0,
+        "interrupts": 0,
+        "eof": 1205,
+        "errors": 0,
+        "handshake_errors": 0,
+        "control_polls": 737763,
+        "control_blocks": 13,
+        "control_notifications": 228,
+        "trace_records": 0,
+        "trace_dropped": 0,
+        "backend": "junction",
+        "positive_sockets_0_to_8": [
+          14743,
+          569859,
+          130875,
+          19713,
+          2249,
+          272,
+          39,
+          9,
+          4
+        ]
+      },
+      "schedule_sha256": "550789f907dd53516e1fa553d9a2978fa614ae60dc5f2fa55c7b51cca444b9fe",
+      "plan_sha256": "fb6ef667291bffbf9fce42e312f5c443a8863904e33321e5d7cb2f2ad4d547f2",
+      "audit_sha256": "0adb7a1e319d9f992cbd306514f5100e69269bb8bb5f9f59f03ac5d91f15f189",
+      "final_sha256": "31066b34b95e5b4dc6610a6cd6a0042679cda29bbd01b98ee5c86c6ac72923e9"
+    },
+    {
+      "case": "staged2-held-b1-ordinary",
+      "arm": "ordinary",
+      "block": 1,
+      "rate": 378300,
+      "seed": 108201,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 3025910,
+      "eventually_validated": 3025910,
+      "in_window": 3025896,
+      "sent_within_20us": 0.9983829657854992,
+      "achieved_ops_s": 378237.0,
+      "p99_us": 195.832,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2309.793821779235,
+        "ias_poll": 2644.5427265264543,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2305.123824308154,
+          2314.482779749436
+        ],
+        "ias_poll": [
+          2639.19592555721,
+          2649.9112358618595
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2833205,
+        2844708
+      ],
+      "overlap_seconds": [
+        7.503826278,
+        7.512424388
+      ],
+      "worker": null,
+      "schedule_sha256": "d791af39ac84b523b1e63c6ab3740fff8839186d83dc36fa14b79cdfc56b3e1e",
+      "plan_sha256": "8a92270c9060e363063abde55425e0f41b409d765128a13b5627f8931167c2b0",
+      "audit_sha256": "8d493f8bc29f8db27f420935e85ca0bc273e58694b3b696d412316cf977bea33",
+      "final_sha256": "ca1d5dfee512dfa87b474d8c3972ccdb5460185d54d9fead382a7a832fe483a2"
+    },
+    {
+      "case": "staged2-held-b1-epoll",
+      "arm": "epoll",
+      "block": 1,
+      "rate": 378300,
+      "seed": 108201,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 3025910,
+      "eventually_validated": 3025910,
+      "in_window": 3025900,
+      "sent_within_20us": 0.9983727209335373,
+      "achieved_ops_s": 378237.5,
+      "p99_us": 197.017,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2321.8677796861152,
+        "ias_poll": 2644.8815176026524,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2317.1225414068667,
+          2326.63249340849
+        ],
+        "ias_poll": [
+          2639.476130986235,
+          2650.3090890480344
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2833190,
+        2844818
+      ],
+      "overlap_seconds": [
+        7.503930419,
+        7.512636823
+      ],
+      "worker": {
+        "worker": 0,
+        "waits": 2337564,
+        "cap_hits": 34693,
+        "bytes": 118283803,
+        "timeouts": 11279,
+        "empty_polls": 0,
+        "interrupts": 0,
+        "eof": 1205,
+        "errors": 0,
+        "handshake_errors": 0,
+        "control_polls": 2337564,
+        "control_blocks": 13,
+        "control_notifications": 637,
+        "trace_records": 0,
+        "trace_dropped": 0,
+        "backend": "epoll",
+        "positive_sockets_0_to_8": [
+          11455,
+          1180940,
+          600157,
+          289331,
+          133449,
+          56030,
+          22323,
+          9317,
+          34562
+        ]
+      },
+      "schedule_sha256": "d791af39ac84b523b1e63c6ab3740fff8839186d83dc36fa14b79cdfc56b3e1e",
+      "plan_sha256": "8a92270c9060e363063abde55425e0f41b409d765128a13b5627f8931167c2b0",
+      "audit_sha256": "d137fc37aedcf583417c31e1fc169f9cbb9b8878dd11505ebde2ec1f11a62f46",
+      "final_sha256": "a4e895bc86e0de996b06ad6f682229a8701bb258399b33ccf2478d5d8208d602"
+    },
+    {
+      "case": "staged2-held-b1-native",
+      "arm": "native",
+      "block": 1,
+      "rate": 378300,
+      "seed": 108201,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 3025910,
+      "eventually_validated": 3025910,
+      "in_window": 3025896,
+      "sent_within_20us": 0.9983072860726194,
+      "achieved_ops_s": 378237.0,
+      "p99_us": 195.843,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2314.480999975224,
+        "ias_poll": 2644.3054559670745,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2309.6120649473132,
+          2319.370506951478
+        ],
+        "ias_poll": [
+          2638.7426747391482,
+          2649.8917407429853
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2738842,
+        2750414
+      ],
+      "overlap_seconds": [
+        7.253386184,
+        7.26205579
+      ],
+      "worker": {
+        "worker": 0,
+        "waits": 2352785,
+        "cap_hits": 34347,
+        "bytes": 118283803,
+        "timeouts": 11180,
+        "empty_polls": 0,
+        "interrupts": 0,
+        "eof": 1205,
+        "errors": 0,
+        "handshake_errors": 0,
+        "control_polls": 2352785,
+        "control_blocks": 13,
+        "control_notifications": 650,
+        "trace_records": 0,
+        "trace_dropped": 0,
+        "backend": "junction",
+        "positive_sockets_0_to_8": [
+          11356,
+          1200858,
+          599982,
+          288658,
+          130658,
+          55825,
+          22024,
+          9206,
+          34218
+        ]
+      },
+      "schedule_sha256": "d791af39ac84b523b1e63c6ab3740fff8839186d83dc36fa14b79cdfc56b3e1e",
+      "plan_sha256": "8a92270c9060e363063abde55425e0f41b409d765128a13b5627f8931167c2b0",
+      "audit_sha256": "4dadd6c8534f30feecf1eccc8369742462af1d4ce57ad8c06b67ca5e4d6e8b91",
+      "final_sha256": "a91e0d2620fbf8643ebc3da8089e168ceb16b6b3920b5b283715932c4f627713"
+    },
+    {
+      "case": "staged2-held-b2-epoll",
+      "arm": "epoll",
+      "block": 2,
+      "rate": 378300,
+      "seed": 108202,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 3026220,
+      "eventually_validated": 3026220,
+      "in_window": 3026202,
+      "sent_within_20us": 0.9984108888316117,
+      "achieved_ops_s": 378275.25,
+      "p99_us": 198.675,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2319.078881858144,
+        "ias_poll": 2642.7877667857856,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2315.9011837227404,
+          2322.2653123521745
+        ],
+        "ias_poll": [
+          2639.16650930098,
+          2646.4189755364723
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2836958,
+        2844754
+      ],
+      "overlap_seconds": [
+        7.504177241,
+        7.512472483
+      ],
+      "worker": {
+        "worker": 0,
+        "waits": 2344657,
+        "cap_hits": 34941,
+        "bytes": 118276359,
+        "timeouts": 11106,
+        "empty_polls": 0,
+        "interrupts": 0,
+        "eof": 1205,
+        "errors": 0,
+        "handshake_errors": 0,
+        "control_polls": 2344657,
+        "control_blocks": 13,
+        "control_notifications": 679,
+        "trace_records": 0,
+        "trace_dropped": 0,
+        "backend": "epoll",
+        "positive_sockets_0_to_8": [
+          11294,
+          1189218,
+          600774,
+          290160,
+          133135,
+          54462,
+          21702,
+          9096,
+          34816
+        ]
+      },
+      "schedule_sha256": "c48e85ff03b85d17c595310edded586b89baed1ae0e769e4c1f96baad3256ab9",
+      "plan_sha256": "20fe4c72e7c4464a02220ce4dfde7f8a88157e629718a11ab1b74619efeea506",
+      "audit_sha256": "ecb7c8515fd3e46e87eb3eadb886ef442faece77a2e4cb9766763108d01d851a",
+      "final_sha256": "9d36bbea503f09aa237a0a028d42e17ba87692b9852ea2cd7819abdc2741b874"
+    },
+    {
+      "case": "staged2-held-b2-native",
+      "arm": "native",
+      "block": 2,
+      "rate": 378300,
+      "seed": 108202,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 3026220,
+      "eventually_validated": 3026220,
+      "in_window": 3026199,
+      "sent_within_20us": 0.9984905261349142,
+      "achieved_ops_s": 378274.875,
+      "p99_us": 197.376,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2317.1692570570835,
+        "ias_poll": 2643.8797016861217,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2312.314236237981,
+          2322.044708336665
+        ],
+        "ias_poll": [
+          2638.3401447651954,
+          2649.4425696705766
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2738997,
+        2750523
+      ],
+      "overlap_seconds": [
+        7.253232377,
+        7.261972875
+      ],
+      "worker": {
+        "worker": 0,
+        "waits": 2349758,
+        "cap_hits": 34563,
+        "bytes": 118276359,
+        "timeouts": 11237,
+        "empty_polls": 0,
+        "interrupts": 0,
+        "eof": 1205,
+        "errors": 0,
+        "handshake_errors": 0,
+        "control_polls": 2349758,
+        "control_blocks": 13,
+        "control_notifications": 680,
+        "trace_records": 0,
+        "trace_dropped": 0,
+        "backend": "junction",
+        "positive_sockets_0_to_8": [
+          11442,
+          1197683,
+          599700,
+          287251,
+          132496,
+          55516,
+          22002,
+          9227,
+          34441
+        ]
+      },
+      "schedule_sha256": "c48e85ff03b85d17c595310edded586b89baed1ae0e769e4c1f96baad3256ab9",
+      "plan_sha256": "20fe4c72e7c4464a02220ce4dfde7f8a88157e629718a11ab1b74619efeea506",
+      "audit_sha256": "19786332c4e940bfd517b414585eb9127db06c81de604d522812a233b2036704",
+      "final_sha256": "898fdc228a0b5347078a78382c7b223e63cb6d129658befc02011acdd39f377a"
+    },
+    {
+      "case": "staged2-held-b2-ordinary",
+      "arm": "ordinary",
+      "block": 2,
+      "rate": 378300,
+      "seed": 108202,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 3026220,
+      "eventually_validated": 3026220,
+      "in_window": 3026205,
+      "sent_within_20us": 0.9984733429823344,
+      "achieved_ops_s": 378275.625,
+      "p99_us": 187.516,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2310.0861940744803,
+        "ias_poll": 2642.20941267839,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2306.847844187538,
+          2313.33364872507
+        ],
+        "ias_poll": [
+          2638.5054822472343,
+          2645.9237568734434
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2742621,
+        2750332
+      ],
+      "overlap_seconds": [
+        7.253609529,
+        7.261993407
+      ],
+      "worker": null,
+      "schedule_sha256": "c48e85ff03b85d17c595310edded586b89baed1ae0e769e4c1f96baad3256ab9",
+      "plan_sha256": "20fe4c72e7c4464a02220ce4dfde7f8a88157e629718a11ab1b74619efeea506",
+      "audit_sha256": "024cc326cfbf2d862406e5443f1b0c8397a9286bd356d61364db9d1be9c214bc",
+      "final_sha256": "dbbf3b4eef0ed87d666a170264518bf17e3747d38ff3caec6ffffa26d7604dc2"
+    },
+    {
+      "case": "staged2-held-b3-native",
+      "arm": "native",
+      "block": 3,
+      "rate": 378300,
+      "seed": 108203,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": false,
+      "planned_count": 3026649,
+      "eventually_validated": 3026649,
+      "in_window": 3026595,
+      "sent_within_20us": 0.9982931618433456,
+      "achieved_ops_s": 378324.375,
+      "p99_us": 209.044,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2307.3289165984515,
+        "ias_poll": 2642.265410016035,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2304.052960831139,
+          2310.6142012891373
+        ],
+        "ias_poll": [
+          2638.513909938849,
+          2646.027593221822
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2742920,
+        2750731
+      ],
+      "overlap_seconds": [
+        7.253896525,
+        7.262236222
+      ],
+      "worker": {
+        "worker": 0,
+        "waits": 2354857,
+        "cap_hits": 34267,
+        "bytes": 118265353,
+        "timeouts": 11152,
+        "empty_polls": 0,
+        "interrupts": 0,
+        "eof": 1205,
+        "errors": 0,
+        "handshake_errors": 0,
+        "control_polls": 2354857,
+        "control_blocks": 13,
+        "control_notifications": 632,
+        "trace_records": 0,
+        "trace_dropped": 0,
+        "backend": "junction",
+        "positive_sockets_0_to_8": [
+          11333,
+          1204410,
+          598849,
+          287557,
+          132766,
+          54824,
+          21810,
+          9167,
+          34141
+        ]
+      },
+      "schedule_sha256": "bd7d971e518d79fbd34e8b5602b3eaff5130dc9e9c262d14dc40e38e438a8d2e",
+      "plan_sha256": "9a8ca3ffb16cdffb9b9bb6abd5ebf6e4d919a97f45f5a848ee980a9d7647b2da",
+      "audit_sha256": "282368f392e187ef9b3fc4fd1aac7c88b67647dec61631c8ef1bf8fae256c345",
+      "final_sha256": "f33b7a2d41bb0996f8f39288cd40bcd86955c6839946f9efdfed53e08f522cbf"
+    },
+    {
+      "case": "staged2-held-b3-ordinary",
+      "arm": "ordinary",
+      "block": 3,
+      "rate": 378300,
+      "seed": 108203,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 3026649,
+      "eventually_validated": 3026649,
+      "in_window": 3026617,
+      "sent_within_20us": 0.998321576106116,
+      "achieved_ops_s": 378327.125,
+      "p99_us": 195.364,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2308.5501584841763,
+        "ias_poll": 2643.5930896454697,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2303.800001744992,
+          2313.319944192342
+        ],
+        "ias_poll": [
+          2638.153536389808,
+          2649.055120648286
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2739409,
+        2750729
+      ],
+      "overlap_seconds": [
+        7.253435497,
+        7.262421197
+      ],
+      "worker": null,
+      "schedule_sha256": "bd7d971e518d79fbd34e8b5602b3eaff5130dc9e9c262d14dc40e38e438a8d2e",
+      "plan_sha256": "9a8ca3ffb16cdffb9b9bb6abd5ebf6e4d919a97f45f5a848ee980a9d7647b2da",
+      "audit_sha256": "d85e7951710f677eed16e27fdadea9e1e434455a868577fc19e3111d458d908a",
+      "final_sha256": "24a86def777b85199e638b8ba4c030e343ddac63baff380b04ae8b6a7dc44902"
+    },
+    {
+      "case": "staged2-held-b3-epoll",
+      "arm": "epoll",
+      "block": 3,
+      "rate": 378300,
+      "seed": 108203,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": false,
+      "planned_count": 3026649,
+      "eventually_validated": 3026649,
+      "in_window": 3026619,
+      "sent_within_20us": 0.9983916205678293,
+      "achieved_ops_s": 378327.375,
+      "p99_us": 210.054,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2319.4719098136557,
+        "ias_poll": 2643.5684687233547,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2314.799497420511,
+          2324.1632228445296
+        ],
+        "ias_poll": [
+          2638.243186695524,
+          2648.9152923485335
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2834254,
+        2845719
+      ],
+      "overlap_seconds": [
+        7.503653099,
+        7.512524415
+      ],
+      "worker": {
+        "worker": 0,
+        "waits": 2335269,
+        "cap_hits": 35072,
+        "bytes": 118265353,
+        "timeouts": 11251,
+        "empty_polls": 0,
+        "interrupts": 0,
+        "eof": 1205,
+        "errors": 0,
+        "handshake_errors": 0,
+        "control_polls": 2335269,
+        "control_blocks": 13,
+        "control_notifications": 655,
+        "trace_records": 0,
+        "trace_dropped": 0,
+        "backend": "epoll",
+        "positive_sockets_0_to_8": [
+          11434,
+          1179521,
+          598597,
+          289457,
+          134174,
+          55591,
+          22043,
+          9503,
+          34949
+        ]
+      },
+      "schedule_sha256": "bd7d971e518d79fbd34e8b5602b3eaff5130dc9e9c262d14dc40e38e438a8d2e",
+      "plan_sha256": "9a8ca3ffb16cdffb9b9bb6abd5ebf6e4d919a97f45f5a848ee980a9d7647b2da",
+      "audit_sha256": "7224c781c994bd5cf6f8697cc7273b590fefa144f95782ed5a2864f98570d86e",
+      "final_sha256": "6a2398abd777196b8cdc6a33ddb00701a781541b9f2ea81d98c1aa5ba4e4536b"
+    },
+    {
+      "case": "staged2-held-b4-native",
+      "arm": "native",
+      "block": 4,
+      "rate": 378300,
+      "seed": 108204,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 3026267,
+      "eventually_validated": 3026267,
+      "in_window": 3026255,
+      "sent_within_20us": 0.9983861305033561,
+      "achieved_ops_s": 378281.875,
+      "p99_us": 189.656,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2307.29127088436,
+        "ias_poll": 2645.064948514982,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2302.5762725866553,
+          2312.0256186608135
+        ],
+        "ias_poll": [
+          2639.6597025943893,
+          2650.4923765625804
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2832974,
+        2844600
+      ],
+      "overlap_seconds": [
+        7.50405175,
+        7.51270252
+      ],
+      "worker": {
+        "worker": 0,
+        "waits": 2351653,
+        "cap_hits": 34417,
+        "bytes": 118275741,
+        "timeouts": 11243,
+        "empty_polls": 0,
+        "interrupts": 0,
+        "eof": 1205,
+        "errors": 0,
+        "handshake_errors": 0,
+        "control_polls": 2351653,
+        "control_blocks": 13,
+        "control_notifications": 607,
+        "trace_records": 0,
+        "trace_dropped": 0,
+        "backend": "junction",
+        "positive_sockets_0_to_8": [
+          11422,
+          1200682,
+          599079,
+          286606,
+          132824,
+          55473,
+          21998,
+          9282,
+          34287
+        ]
+      },
+      "schedule_sha256": "fafbad3220aef240f4c962ac183e20382a1a95fcb9b627b34314332901abd85b",
+      "plan_sha256": "c387bf76957034933bea4db003dab1e6675cc1168f39d28a557fe8c7bfc571d6",
+      "audit_sha256": "ad0c22a8c948f1ab95a64d7ea5bbf82a4d73b3c119c041b6d48ecd6e15b987a3",
+      "final_sha256": "685f699ff41bc64dcd524c0449bebc502b9478722228b66f8d1f5aee70c7e345"
+    },
+    {
+      "case": "staged2-held-b4-epoll",
+      "arm": "epoll",
+      "block": 4,
+      "rate": 378300,
+      "seed": 108204,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 3026267,
+      "eventually_validated": 3026267,
+      "in_window": 3026254,
+      "sent_within_20us": 0.9983501125313794,
+      "achieved_ops_s": 378281.75,
+      "p99_us": 190.071,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2319.221660359374,
+        "ias_poll": 2644.5267857728454,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2314.323067967251,
+          2324.1410338661663
+        ],
+        "ias_poll": [
+          2638.941093376568,
+          2650.136174142355
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2738633,
+        2750251
+      ],
+      "overlap_seconds": [
+        7.253792183,
+        7.26256276
+      ],
+      "worker": {
+        "worker": 0,
+        "waits": 2337617,
+        "cap_hits": 35059,
+        "bytes": 118275741,
+        "timeouts": 11184,
+        "empty_polls": 0,
+        "interrupts": 0,
+        "eof": 1205,
+        "errors": 0,
+        "handshake_errors": 0,
+        "control_polls": 2337617,
+        "control_blocks": 13,
+        "control_notifications": 650,
+        "trace_records": 0,
+        "trace_dropped": 0,
+        "backend": "epoll",
+        "positive_sockets_0_to_8": [
+          11365,
+          1181732,
+          600124,
+          288763,
+          133607,
+          55536,
+          22180,
+          9381,
+          34929
+        ]
+      },
+      "schedule_sha256": "fafbad3220aef240f4c962ac183e20382a1a95fcb9b627b34314332901abd85b",
+      "plan_sha256": "c387bf76957034933bea4db003dab1e6675cc1168f39d28a557fe8c7bfc571d6",
+      "audit_sha256": "938de61887c52e9f85a28df75da28f472397643be54edc001cdc043502979f64",
+      "final_sha256": "22a27c9946550ac11e3c947d8801aa01759295b33ed1857da21cacc0eb90edb9"
+    },
+    {
+      "case": "staged2-held-b4-ordinary",
+      "arm": "ordinary",
+      "block": 4,
+      "rate": 378300,
+      "seed": 108204,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": false,
+      "planned_count": 3026267,
+      "eventually_validated": 3026267,
+      "in_window": 3026252,
+      "sent_within_20us": 0.9984284268374205,
+      "achieved_ops_s": 378281.5,
+      "p99_us": 202.82,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2307.4966137586625,
+        "ias_poll": 2643.135122946419,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2304.267921861734,
+          2310.7343663019547
+        ],
+        "ias_poll": [
+          2639.4367994459376,
+          2646.8438250158206
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2836485,
+        2844445
+      ],
+      "overlap_seconds": [
+        7.503915543,
+        7.51225611
+      ],
+      "worker": null,
+      "schedule_sha256": "fafbad3220aef240f4c962ac183e20382a1a95fcb9b627b34314332901abd85b",
+      "plan_sha256": "c387bf76957034933bea4db003dab1e6675cc1168f39d28a557fe8c7bfc571d6",
+      "audit_sha256": "2d21c3fc536291804e4faba1f0621eedfe33b6c0d5f8d1a4ede0fb6536bfd91a",
+      "final_sha256": "8521cf009b05cd7426d7e18e2fb6d81226fd73516026acdfea9931ef1b71b078"
+    },
+    {
+      "case": "staged2-held-b5-ordinary",
+      "arm": "ordinary",
+      "block": 5,
+      "rate": 378300,
+      "seed": 108205,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 3028073,
+      "eventually_validated": 3028073,
+      "in_window": 3028057,
+      "sent_within_20us": 0.998348454611233,
+      "achieved_ops_s": 378507.125,
+      "p99_us": 182.074,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2306.839032550496,
+        "ias_poll": 2643.3999863782597,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2302.105882913113,
+          2311.5916850793037
+        ],
+        "ias_poll": [
+          2637.9762842861587,
+          2648.846036775639
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2739966,
+        2751256
+      ],
+      "overlap_seconds": [
+        7.253111865,
+        7.261949867
+      ],
+      "worker": null,
+      "schedule_sha256": "f135fb38b59ef5026a84622e720bad6b01851ce29b53fc5ff550fce20a6afa6e",
+      "plan_sha256": "73b1e0d9640a6304c23259bef962c4ac310ceedf373719e8e9992e863ac49131",
+      "audit_sha256": "daa9a512167d262238b1943e6a103514cc07e3da862836315b1ec28c21683aa7",
+      "final_sha256": "370ab8896d47a02515c6943bbace8a4230d9f9c4bea7cadb70760cdf06649477"
+    },
+    {
+      "case": "staged2-held-b5-native",
+      "arm": "native",
+      "block": 5,
+      "rate": 378300,
+      "seed": 108205,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 3028073,
+      "eventually_validated": 3028073,
+      "in_window": 3028054,
+      "sent_within_20us": 0.9984125217588876,
+      "achieved_ops_s": 378506.75,
+      "p99_us": 197.151,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2319.7320974648383,
+        "ias_poll": 2641.26285324988,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2316.6354875010584,
+          2322.8369968879924
+        ],
+        "ias_poll": [
+          2637.737031937465,
+          2644.798112997511
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2838682,
+        2846281
+      ],
+      "overlap_seconds": [
+        7.503784269,
+        7.512345341
+      ],
+      "worker": {
+        "worker": 0,
+        "waits": 2329029,
+        "cap_hits": 35584,
+        "bytes": 118285697,
+        "timeouts": 11220,
+        "empty_polls": 0,
+        "interrupts": 0,
+        "eof": 1205,
+        "errors": 0,
+        "handshake_errors": 0,
+        "control_polls": 2329029,
+        "control_blocks": 13,
+        "control_notifications": 614,
+        "trace_records": 0,
+        "trace_dropped": 0,
+        "backend": "junction",
+        "positive_sockets_0_to_8": [
+          11402,
+          1174233,
+          596242,
+          288770,
+          134586,
+          55919,
+          22801,
+          9616,
+          35460
+        ]
+      },
+      "schedule_sha256": "f135fb38b59ef5026a84622e720bad6b01851ce29b53fc5ff550fce20a6afa6e",
+      "plan_sha256": "73b1e0d9640a6304c23259bef962c4ac310ceedf373719e8e9992e863ac49131",
+      "audit_sha256": "85bfc16b3a651e04efb7482d431a52b9cea1f34d26a60926ae56bd4af8c53628",
+      "final_sha256": "e295c94af98e75b7585dcebb53a9922199346a5ba806f2289e5d022285b3af04"
+    },
+    {
+      "case": "staged2-held-b5-epoll",
+      "arm": "epoll",
+      "block": 5,
+      "rate": 378300,
+      "seed": 108205,
+      "phase": "held",
+      "status": "replayed",
+      "clean": true,
+      "pacing_and_completion": true,
+      "slo": true,
+      "planned_count": 3028073,
+      "eventually_validated": 3028073,
+      "in_window": 3028056,
+      "sent_within_20us": 0.9984858357113583,
+      "achieved_ops_s": 378507.0,
+      "p99_us": 187.317,
+      "errors": 0,
+      "timeouts": 0,
+      "cpu_ns": {
+        "foreground": 2321.130344374122,
+        "ias_poll": 2641.6257317966024,
+        "ias_control": 0.0
+      },
+      "cpu_bounds_ns": {
+        "foreground": [
+          2314.651270142469,
+          2327.6457923243165
+        ],
+        "ias_poll": [
+          2634.2520445540745,
+          2649.04081514215
+        ],
+        "ias_control": [
+          0.0,
+          0.0
+        ]
+      },
+      "measured_window_replies": [
+        2739743,
+        2755124
+      ],
+      "overlap_seconds": [
+        7.253458902,
+        7.262426779
+      ],
+      "worker": {
+        "worker": 0,
+        "waits": 2327272,
+        "cap_hits": 35326,
+        "bytes": 118285697,
+        "timeouts": 11097,
+        "empty_polls": 0,
+        "interrupts": 0,
+        "eof": 1205,
+        "errors": 0,
+        "handshake_errors": 0,
+        "control_polls": 2327272,
+        "control_blocks": 13,
+        "control_notifications": 658,
+        "trace_records": 0,
+        "trace_dropped": 0,
+        "backend": "epoll",
+        "positive_sockets_0_to_8": [
+          11281,
+          1169660,
+          598025,
+          290850,
+          134064,
+          56094,
+          22470,
+          9631,
+          35197
+        ]
+      },
+      "schedule_sha256": "f135fb38b59ef5026a84622e720bad6b01851ce29b53fc5ff550fce20a6afa6e",
+      "plan_sha256": "73b1e0d9640a6304c23259bef962c4ac310ceedf373719e8e9992e863ac49131",
+      "audit_sha256": "dfb444de976a90ef3137dfb4f743f12b3ae8551132e09c9f18abc08c5231213b",
+      "final_sha256": "8fa8ed18f33f416b05f47e62675b31280d08a6fa514c6c014caf3bd30bc1caa5"
+    }
+  ],
+  "complete": true,
+  "native_minus_staged_epoll": {
+    "pairs": [
+      {
+        "block": 1,
+        "native": "staged2-held-b1-native",
+        "reference": "staged2-held-b1-epoll",
+        "qualified": true,
+        "clean": true,
+        "delta": {
+          "p99_us": -1.1740000000000066,
+          "achieved_ops_s": -0.5,
+          "sent_within_20us": -6.543486091792339e-05,
+          "foreground_ns": -7.386779710891005,
+          "ias_poll_ns": -0.5760616355778438,
+          "ias_control_ns": 0.0
+        },
+        "cpu_endpoint_bounds_ns": {
+          "foreground": [
+            -17.020428461176834,
+            2.247965544611361
+          ],
+          "ias_poll": [
+            -11.566414308886124,
+            10.4156097567502
+          ],
+          "ias_control": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "block": 2,
+        "native": "staged2-held-b2-native",
+        "reference": "staged2-held-b2-epoll",
+        "qualified": true,
+        "clean": true,
+        "delta": {
+          "p99_us": -1.2990000000000066,
+          "achieved_ops_s": -0.375,
+          "sent_within_20us": 7.96373033025155e-05,
+          "foreground_ns": -1.909624801060545,
+          "ias_poll_ns": 1.0919349003361276,
+          "ias_control_ns": 0.0
+        },
+        "cpu_endpoint_bounds_ns": {
+          "foreground": [
+            -9.951076114193711,
+            6.1435246139244555
+          ],
+          "ias_poll": [
+            -8.078830771276898,
+            10.276060369596507
+          ],
+          "ias_control": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "native": "staged2-held-b3-native",
+        "reference": "staged2-held-b3-epoll",
+        "qualified": true,
+        "clean": true,
+        "delta": {
+          "p99_us": -1.009999999999991,
+          "achieved_ops_s": -3.0,
+          "sent_within_20us": -9.845872448366322e-05,
+          "foreground_ns": -12.142993215204115,
+          "ias_poll_ns": -1.3030587073199058,
+          "ias_control_ns": 0.0
+        },
+        "cpu_endpoint_bounds_ns": {
+          "foreground": [
+            -20.11026201339064,
+            -4.185296131373889
+          ],
+          "ias_poll": [
+            -10.40138240968463,
+            7.784406526297971
+          ],
+          "ias_control": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "block": 4,
+        "native": "staged2-held-b4-native",
+        "reference": "staged2-held-b4-epoll",
+        "qualified": true,
+        "clean": true,
+        "delta": {
+          "p99_us": -0.41499999999999204,
+          "achieved_ops_s": 0.125,
+          "sent_within_20us": 3.601797197672063e-05,
+          "foreground_ns": -11.930389475013726,
+          "ias_poll_ns": 0.538162742136592,
+          "ias_control_ns": 0.0
+        },
+        "cpu_endpoint_bounds_ns": {
+          "foreground": [
+            -21.564761279511004,
+            -2.2974493064375565
+          ],
+          "ias_poll": [
+            -10.476471547965502,
+            11.55128318601237
+          ],
+          "ias_control": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "block": 5,
+        "native": "staged2-held-b5-native",
+        "reference": "staged2-held-b5-epoll",
+        "qualified": true,
+        "clean": true,
+        "delta": {
+          "p99_us": 9.834000000000003,
+          "achieved_ops_s": -0.25,
+          "sent_within_20us": -7.331395247067718e-05,
+          "foreground_ns": -1.3982469092838983,
+          "ias_poll_ns": -0.362878546722186,
+          "ias_control_ns": 0.0
+        },
+        "cpu_endpoint_bounds_ns": {
+          "foreground": [
+            -11.010304823258139,
+            8.185726745523425
+          ],
+          "ias_poll": [
+            -11.30378320468526,
+            10.546068443436525
+          ],
+          "ias_control": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "all_observed": {
+      "p99_us": {
+        "n": 5,
+        "median": -1.009999999999991,
+        "minimum": -1.2990000000000066,
+        "maximum": 9.834000000000003,
+        "negative": 4,
+        "positive": 1,
+        "ties": 0
+      },
+      "achieved_ops_s": {
+        "n": 5,
+        "median": -0.375,
+        "minimum": -3.0,
+        "maximum": 0.125,
+        "negative": 4,
+        "positive": 1,
+        "ties": 0
+      },
+      "sent_within_20us": {
+        "n": 5,
+        "median": -6.543486091792339e-05,
+        "minimum": -9.845872448366322e-05,
+        "maximum": 7.96373033025155e-05,
+        "negative": 3,
+        "positive": 2,
+        "ties": 0
+      },
+      "foreground_ns": {
+        "n": 5,
+        "median": -7.386779710891005,
+        "minimum": -12.142993215204115,
+        "maximum": -1.3982469092838983,
+        "negative": 5,
+        "positive": 0,
+        "ties": 0
+      },
+      "ias_poll_ns": {
+        "n": 5,
+        "median": -0.362878546722186,
+        "minimum": -1.3030587073199058,
+        "maximum": 1.0919349003361276,
+        "negative": 3,
+        "positive": 2,
+        "ties": 0
+      },
+      "ias_control_ns": {
+        "n": 5,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "negative": 0,
+        "positive": 0,
+        "ties": 5
+      }
+    },
+    "both_qualified": {
+      "p99_us": {
+        "n": 5,
+        "median": -1.009999999999991,
+        "minimum": -1.2990000000000066,
+        "maximum": 9.834000000000003,
+        "negative": 4,
+        "positive": 1,
+        "ties": 0
+      },
+      "achieved_ops_s": {
+        "n": 5,
+        "median": -0.375,
+        "minimum": -3.0,
+        "maximum": 0.125,
+        "negative": 4,
+        "positive": 1,
+        "ties": 0
+      },
+      "sent_within_20us": {
+        "n": 5,
+        "median": -6.543486091792339e-05,
+        "minimum": -9.845872448366322e-05,
+        "maximum": 7.96373033025155e-05,
+        "negative": 3,
+        "positive": 2,
+        "ties": 0
+      },
+      "foreground_ns": {
+        "n": 5,
+        "median": -7.386779710891005,
+        "minimum": -12.142993215204115,
+        "maximum": -1.3982469092838983,
+        "negative": 5,
+        "positive": 0,
+        "ties": 0
+      },
+      "ias_poll_ns": {
+        "n": 5,
+        "median": -0.362878546722186,
+        "minimum": -1.3030587073199058,
+        "maximum": 1.0919349003361276,
+        "negative": 3,
+        "positive": 2,
+        "ties": 0
+      },
+      "ias_control_ns": {
+        "n": 5,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "negative": 0,
+        "positive": 0,
+        "ties": 5
+      }
+    }
+  },
+  "native_minus_ordinary": {
+    "pairs": [
+      {
+        "block": 1,
+        "native": "staged2-held-b1-native",
+        "reference": "staged2-held-b1-ordinary",
+        "qualified": true,
+        "clean": true,
+        "delta": {
+          "p99_us": 0.01099999999999568,
+          "achieved_ops_s": 0.0,
+          "sent_within_20us": -7.56797128798059e-05,
+          "foreground_ns": 4.687178195989418,
+          "ias_poll_ns": -0.23727055937979458,
+          "ias_control_ns": 0.0
+        },
+        "cpu_endpoint_bounds_ns": {
+          "foreground": [
+            -4.87071480212262,
+            14.24668264332422
+          ],
+          "ias_poll": [
+            -11.168561122711253,
+            10.695815185775245
+          ],
+          "ias_control": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "block": 2,
+        "native": "staged2-held-b2-native",
+        "reference": "staged2-held-b2-ordinary",
+        "qualified": true,
+        "clean": true,
+        "delta": {
+          "p99_us": 9.860000000000014,
+          "achieved_ops_s": -0.75,
+          "sent_within_20us": 1.7183152579813843e-05,
+          "foreground_ns": 7.083062982603224,
+          "ias_poll_ns": 1.6702890077317534,
+          "ias_control_ns": 0.0
+        },
+        "cpu_endpoint_bounds_ns": {
+          "foreground": [
+            -1.0194124870890846,
+            15.196864149126668
+          ],
+          "ias_poll": [
+            -7.583612108247962,
+            10.937087423342291
+          ],
+          "ias_control": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "native": "staged2-held-b3-native",
+        "reference": "staged2-held-b3-ordinary",
+        "qualified": true,
+        "clean": true,
+        "delta": {
+          "p99_us": 13.680000000000007,
+          "achieved_ops_s": -2.75,
+          "sent_within_20us": -2.8414262770448673e-05,
+          "foreground_ns": -1.221241885724794,
+          "ias_poll_ns": -1.327679629434897,
+          "ias_control_ns": 0.0
+        },
+        "cpu_endpoint_bounds_ns": {
+          "foreground": [
+            -9.266983361203074,
+            6.81419954414514
+          ],
+          "ias_poll": [
+            -10.54121070943711,
+            7.874056832014048
+          ],
+          "ias_control": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "block": 4,
+        "native": "staged2-held-b4-native",
+        "reference": "staged2-held-b4-ordinary",
+        "qualified": true,
+        "clean": true,
+        "delta": {
+          "p99_us": -13.163999999999987,
+          "achieved_ops_s": 0.375,
+          "sent_within_20us": -4.229633406438449e-05,
+          "foreground_ns": -0.20534287430245968,
+          "ias_poll_ns": 1.9298255685630465,
+          "ias_control_ns": 0.0
+        },
+        "cpu_endpoint_bounds_ns": {
+          "foreground": [
+            -8.158093715299401,
+            7.75769679907944
+          ],
+          "ias_poll": [
+            -7.1841224214313115,
+            11.05557711664278
+          ],
+          "ias_control": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "block": 5,
+        "native": "staged2-held-b5-native",
+        "reference": "staged2-held-b5-ordinary",
+        "qualified": true,
+        "clean": true,
+        "delta": {
+          "p99_us": 15.076999999999998,
+          "achieved_ops_s": -0.375,
+          "sent_within_20us": 6.406714765461174e-05,
+          "foreground_ns": 12.893064914342176,
+          "ias_poll_ns": -2.137133128379446,
+          "ias_control_ns": 0.0
+        },
+        "cpu_endpoint_bounds_ns": {
+          "foreground": [
+            5.043802421754663,
+            20.731113974879463
+          ],
+          "ias_poll": [
+            -11.10900483817386,
+            6.821828711352282
+          ],
+          "ias_control": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "all_observed": {
+      "p99_us": {
+        "n": 5,
+        "median": 9.860000000000014,
+        "minimum": -13.163999999999987,
+        "maximum": 15.076999999999998,
+        "negative": 1,
+        "positive": 4,
+        "ties": 0
+      },
+      "achieved_ops_s": {
+        "n": 5,
+        "median": -0.375,
+        "minimum": -2.75,
+        "maximum": 0.375,
+        "negative": 3,
+        "positive": 1,
+        "ties": 1
+      },
+      "sent_within_20us": {
+        "n": 5,
+        "median": -2.8414262770448673e-05,
+        "minimum": -7.56797128798059e-05,
+        "maximum": 6.406714765461174e-05,
+        "negative": 3,
+        "positive": 2,
+        "ties": 0
+      },
+      "foreground_ns": {
+        "n": 5,
+        "median": 4.687178195989418,
+        "minimum": -1.221241885724794,
+        "maximum": 12.893064914342176,
+        "negative": 2,
+        "positive": 3,
+        "ties": 0
+      },
+      "ias_poll_ns": {
+        "n": 5,
+        "median": -0.23727055937979458,
+        "minimum": -2.137133128379446,
+        "maximum": 1.9298255685630465,
+        "negative": 3,
+        "positive": 2,
+        "ties": 0
+      },
+      "ias_control_ns": {
+        "n": 5,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "negative": 0,
+        "positive": 0,
+        "ties": 5
+      }
+    },
+    "both_qualified": {
+      "p99_us": {
+        "n": 5,
+        "median": 9.860000000000014,
+        "minimum": -13.163999999999987,
+        "maximum": 15.076999999999998,
+        "negative": 1,
+        "positive": 4,
+        "ties": 0
+      },
+      "achieved_ops_s": {
+        "n": 5,
+        "median": -0.375,
+        "minimum": -2.75,
+        "maximum": 0.375,
+        "negative": 3,
+        "positive": 1,
+        "ties": 1
+      },
+      "sent_within_20us": {
+        "n": 5,
+        "median": -2.8414262770448673e-05,
+        "minimum": -7.56797128798059e-05,
+        "maximum": 6.406714765461174e-05,
+        "negative": 3,
+        "positive": 2,
+        "ties": 0
+      },
+      "foreground_ns": {
+        "n": 5,
+        "median": 4.687178195989418,
+        "minimum": -1.221241885724794,
+        "maximum": 12.893064914342176,
+        "negative": 2,
+        "positive": 3,
+        "ties": 0
+      },
+      "ias_poll_ns": {
+        "n": 5,
+        "median": -0.23727055937979458,
+        "minimum": -2.137133128379446,
+        "maximum": 1.9298255685630465,
+        "negative": 3,
+        "positive": 2,
+        "ties": 0
+      },
+      "ias_control_ns": {
+        "n": 5,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "negative": 0,
+        "positive": 0,
+        "ties": 5
+      }
+    }
+  }
+}

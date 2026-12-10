@@ -1,0 +1,31 @@
+{
+  "label": "h4q256",
+  "size": 4096,
+  "lower": 392000,
+  "upper": 416000,
+  "flight_window": 8,
+  "queue_mib": 256,
+  "queue_policy": "napi",
+  "origins": {
+    "sat2-q256-w8-dir-s4096-r392000-a": "ae2e944004e0f9d241925d4a402638091cdbe9723747d4ae8ff33efe2f9de2bc",
+    "sat2-q256-w8-dir-s4096-r416000-a": "a07fe0fdabd12ba90ea82438282a201e8a8618aec0e75e69af2f9adca6b24eb5"
+  },
+  "assignments": {
+    "direct": [
+      "sat2-h4q256-direct-s4096-r392000-b1",
+      "sat2-h4q256-direct-s4096-r416000-b1",
+      "sat2-h4q256-direct-s4096-r416000-b2",
+      "sat2-h4q256-direct-s4096-r392000-b2",
+      "sat2-h4q256-direct-s4096-r392000-b3",
+      "sat2-h4q256-direct-s4096-r416000-b3"
+    ],
+    "linux": [
+      "sat2-h4q256-linux-s4096-r490000-b1",
+      "sat2-h4q256-linux-s4096-r520000-b1",
+      "sat2-h4q256-linux-s4096-r520000-b2",
+      "sat2-h4q256-linux-s4096-r490000-b2",
+      "sat2-h4q256-linux-s4096-r490000-b3",
+      "sat2-h4q256-linux-s4096-r520000-b3"
+    ]
+  }
+}

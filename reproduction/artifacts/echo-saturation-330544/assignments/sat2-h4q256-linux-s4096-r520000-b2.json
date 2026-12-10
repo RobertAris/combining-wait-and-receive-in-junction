@@ -1,0 +1,12 @@
+{
+  "case": "sat2-h4q256-linux-s4096-r520000-b2",
+  "mode": "linux",
+  "size": 4096,
+  "rate": 520000,
+  "port": 45287,
+  "kind": "endpoint-confirmation",
+  "queue_policy": "napi",
+  "flight_window": 8,
+  "rx_depth": 1024,
+  "queue_mib": 256
+}

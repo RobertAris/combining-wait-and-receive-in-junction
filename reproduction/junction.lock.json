@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "selected_on": "2026-11-03",
+  "junction": {
+    "repository": "https://github.com/JunctionOS/junction.git",
+    "commit": "306b7d1b428b884c5b5bfe0461459e0570800eea",
+    "tree": "bd55681f525ef6a4aa0b83c0f061d6f31978c1ff",
+    "commit_date": "2025-11-13T17:03:53Z",
+    "subject": "uintr: fix bug in stackswitch mode",
+    "selected_from": "refs/heads/main"
+  },
+  "submodules": [
+    {
+      "path": "lib/FlameGraph",
+      "repository": "https://github.com/brendangregg/FlameGraph.git",
+      "commit": "d9fcc272b6a08c3e3e5b7919040f0ab5f8952d65"
+    },
+    {
+      "path": "lib/caladan",
+      "repository": "https://github.com/shenango/caladan.git",
+      "commit": "5dccc71587298ed5fce6c10238749ef685489e5c"
+    },
+    {
+      "path": "lib/cereal",
+      "repository": "https://github.com/USCiLab/cereal.git",
+      "commit": "d1fcec807b372f04e4c1041b3058e11c12853e6e"
+    },
+    {
+      "path": "lib/flatbuffers",
+      "repository": "https://github.com/google/flatbuffers",
+      "commit": "67eb95de9281087ccbba9aafd6e8ab1958d12045"
+    },
+    {
+      "path": "lib/glibc",
+      "repository": "https://github.com/bminor/glibc.git",
+      "commit": "ef321e23c20eebc6d6fb4044425c00e6df27b05f"
+    },
+    {
+      "path": "lib/jiftools",
+      "repository": "https://github.com/bsdinis/jiftools.git",
+      "commit": "75bed5116dfcb4d6757c2498fe578758ea5ba278"
+    }
+  ],
+  "patch_sets": {
+    "caladan": {
+      "path": "lib/patches/caladan",
+      "count": 13,
+      "sha256": "9e3e8c4b88365471247b67fe6aab0c33754d2f5f332225b578ce036d09fd6050",
+      "hash_format": "Concatenate each sorted basename, NUL byte, and file contents; SHA-256 of the concatenation."
+    },
+    "glibc": {
+      "path": "lib/patches/glibc",
+      "count": 11,
+      "sha256": "f959ee1836665afa2a0c2d69c3d83c0ca5da663b5184d8b5d62d6ac206c0db18",
+      "hash_format": "Concatenate each sorted basename, NUL byte, and file contents; SHA-256 of the concatenation."
+    }
+  },
+  "build": {
+    "type": "Release",
+    "snapshot_samples": false,
+    "initial_rust_toolchain": "1.99.1",
+    "rust_toolchain_basis": "2026-11-09: first Rust 1.82 build failed on smawk 0.3.3 Edition 2024; installed stable resolved to rustc 1.99.1, now selected explicitly for matched retries.",
+    "cmake_version": "3.31.5",
+    "cmake_executable_sha256": "79ef8d796c0dc16f75b9fb63ddc3fd4191c641db3cd08cb08bafd9e993797596",
+    "original_initial_rust_toolchain": "1.82.0"
+  },
+  "status_note": "This locks intended source inputs, not a build outcome. Record recursive submodules, patched tree hashes, Cargo.lock, actual compiler and packages with each build.",
+  "external_dependencies": {
+    "corrosion": {
+      "repository": "https://github.com/corrosion-rs/corrosion.git",
+      "tag": "v0.5.1",
+      "resolved_commit": "b1fab721655c5c4b1b08a083d3cd29f163af75d0",
+      "resolved_on": "2026-11-03",
+      "note": "Upstream CMake fetches the tag. Verify actual build/_deps/corrosion-src HEAD against this commit after configuration."
+    }
+  }
+}

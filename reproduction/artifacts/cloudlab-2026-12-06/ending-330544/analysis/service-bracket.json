@@ -1,0 +1,3411 @@
+{
+  "stage": "complete",
+  "calibration": [
+    {
+      "case": "du-end50-native-r400000-s110691",
+      "arm": "native",
+      "hold_ms": 50,
+      "rate": 400000,
+      "seed": 110691,
+      "attempt_utc": 1796564270.9994838,
+      "traffic_utc_ns": 1796564487623503040,
+      "status": "replayed",
+      "utc": 1796564270.9994838,
+      "schedule": "7bb398aa0e12d6f278287c16fabda25d24f9bce03aa124887ea4bc06a5b4a671",
+      "plan": "6dc59fe0cfe97d71fd81e9c146413210ab5fff4d73a08443b94da5bdbcdc27c4",
+      "p99_us": 148.333,
+      "achieved_ops_s": 399746.625,
+      "prompt": 0.9994934324454643,
+      "validated": 3197994,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -84127,
+          "delta_high_ns": 388308,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -299947,
+          "delta_high_ns": 343289,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -165103,
+          "delta_high_ns": 477472,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -152352,
+        "delta_high_ns": 2719411,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -100111,
+            41114
+          ],
+          "run_return_ns": [
+            97,
+            41835
+          ],
+          "start_close_ns": [
+            50055959,
+            50059886
+          ],
+          "finish_close_ns": [
+            50469594,
+            50507174
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -150506,
+            64488
+          ],
+          "run_return_ns": [
+            177,
+            65279
+          ],
+          "start_close_ns": [
+            50057259,
+            50063341
+          ],
+          "finish_close_ns": [
+            50527612,
+            50825411
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 34534135090868,
+      "replay_sha256": "444470223e63f2848bc7f4c89ec387a6dbd8a80adef8a0b3c2fbab5da95b2ee2",
+      "vm_sha256": "a2f9afd280dc1d998bb2a99c98a2c680fa76991c0f7cf726d0c00779c2c698d5",
+      "offered": 399749.25
+    },
+    {
+      "case": "du-end50-libevent-r400000-s110691",
+      "arm": "libevent",
+      "hold_ms": 50,
+      "rate": 400000,
+      "seed": 110691,
+      "attempt_utc": 1796564512.380973,
+      "traffic_utc_ns": 1796564654797168789,
+      "status": "replayed",
+      "utc": 1796564512.380973,
+      "schedule": "7bb398aa0e12d6f278287c16fabda25d24f9bce03aa124887ea4bc06a5b4a671",
+      "plan": "6dc59fe0cfe97d71fd81e9c146413210ab5fff4d73a08443b94da5bdbcdc27c4",
+      "p99_us": 148.806,
+      "achieved_ops_s": 399746.625,
+      "prompt": 0.999269229398179,
+      "validated": 3197994,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -326357,
+          "delta_high_ns": 126562,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -252834,
+          "delta_high_ns": 438241,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -143638,
+          "delta_high_ns": 448512,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -175110,
+        "delta_high_ns": 2528056,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -50614,
+            82105
+          ],
+          "run_return_ns": [
+            261,
+            82916
+          ],
+          "start_close_ns": [
+            50055492,
+            50059900
+          ],
+          "finish_close_ns": [
+            50490097,
+            50520403
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -150490,
+            68641
+          ],
+          "run_return_ns": [
+            273,
+            69493
+          ],
+          "start_close_ns": [
+            50057716,
+            50060701
+          ],
+          "finish_close_ns": [
+            50545852,
+            50609121
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 34701308756923,
+      "replay_sha256": "022e3eceab4c681b3196435c1a7d801dad71a2fbe92005895bbf7806d568a10d",
+      "vm_sha256": "09ffad11abdc8c3b40b271c7792e15ec009a3f93d4216ced08c9632d2b028b84",
+      "offered": 399749.25
+    },
+    {
+      "case": "du-end50-libevent-r500000-s110691",
+      "arm": "libevent",
+      "hold_ms": 50,
+      "rate": 500000,
+      "seed": 110691,
+      "attempt_utc": 1796564681.5346172,
+      "traffic_utc_ns": 1796564811643936826,
+      "status": "replayed",
+      "utc": 1796564681.5346172,
+      "schedule": "9dbe7044a8617de09c077954f965cd2aba0dc4b78b3e587d80ed68ea32081138",
+      "plan": "ce9cc09a61d60e414ba76adbbdb34f35bd65a6ea7ca675e6ee0ad078e62520eb",
+      "p99_us": 184.707,
+      "achieved_ops_s": 499769.5,
+      "prompt": 0.9992238992024395,
+      "validated": 3998192,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -42298,
+          "delta_high_ns": 412113,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -627060,
+          "delta_high_ns": 262667,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -316519,
+          "delta_high_ns": 321707,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -226213,
+        "delta_high_ns": 2439213,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -298285,
+            78561
+          ],
+          "run_return_ns": [
+            254,
+            79483
+          ],
+          "start_close_ns": [
+            50056467,
+            50061246
+          ],
+          "finish_close_ns": [
+            50490931,
+            50754034
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -121515,
+            107264
+          ],
+          "run_return_ns": [
+            294,
+            108036
+          ],
+          "start_close_ns": [
+            50057125,
+            50062485
+          ],
+          "finish_close_ns": [
+            50549840,
+            50814948
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 34858155524775,
+      "replay_sha256": "a2e37e61eae0956bede58b125868ce767cf9bcd184dc0ba88eac4118d01957fc",
+      "vm_sha256": "3ee66cd9a298f3b3d30fbf26dcfa7a6a0210ce6ced554c01f615cf25bfe40af5",
+      "offered": 499774.0
+    },
+    {
+      "case": "du-end50-native-r500000-s110691",
+      "arm": "native",
+      "hold_ms": 50,
+      "rate": 500000,
+      "seed": 110691,
+      "attempt_utc": 1796564837.3799858,
+      "traffic_utc_ns": 1796564975634605194,
+      "status": "replayed",
+      "utc": 1796564837.3799858,
+      "schedule": "9dbe7044a8617de09c077954f965cd2aba0dc4b78b3e587d80ed68ea32081138",
+      "plan": "ce9cc09a61d60e414ba76adbbdb34f35bd65a6ea7ca675e6ee0ad078e62520eb",
+      "p99_us": 183.59,
+      "achieved_ops_s": 499769.375,
+      "prompt": 0.999250161072805,
+      "validated": 3998192,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -329912,
+          "delta_high_ns": 149807,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -382427,
+          "delta_high_ns": 792165,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -647224,
+          "delta_high_ns": 179445,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -186414,
+        "delta_high_ns": 2800245,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -342493,
+            65211
+          ],
+          "run_return_ns": [
+            360,
+            65873
+          ],
+          "start_close_ns": [
+            50057394,
+            50064136
+          ],
+          "finish_close_ns": [
+            50508930,
+            50707472
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -116126,
+            75464
+          ],
+          "run_return_ns": [
+            152,
+            76265
+          ],
+          "start_close_ns": [
+            50057645,
+            50061672
+          ],
+          "finish_close_ns": [
+            50532817,
+            50592048
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 35022146193268,
+      "replay_sha256": "0124da0510cc6eed0bb3c70a08aba214f06cc34faf967f4c78d0b7373dc3d333",
+      "vm_sha256": "fc39afd3edc206ecb0d0f958a363551c743253feffa107a806112e980a9ac97d",
+      "offered": 499774.0
+    },
+    {
+      "case": "du-end50-native-r640000-s110691",
+      "arm": "native",
+      "hold_ms": 50,
+      "rate": 640000,
+      "seed": 110691,
+      "attempt_utc": 1796565001.668084,
+      "traffic_utc_ns": 1796565131680142126,
+      "status": "replayed",
+      "utc": 1796565001.668084,
+      "schedule": "a8dfc6d6bc338e1242a58a44275aa1b05550ba70c6dcaa37a58a8064c9dff57d",
+      "plan": "0e70ab56377d2a30a4b71b65b2131a52a105e84fc803efb729b45dcca1376e2f",
+      "p99_us": 241.021,
+      "achieved_ops_s": 639729.5,
+      "prompt": 0.9979348875051999,
+      "validated": 5117881,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -344190,
+          "delta_high_ns": 126262,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -888295,
+          "delta_high_ns": 164508,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -420770,
+          "delta_high_ns": 459149,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -385337,
+        "delta_high_ns": 85856,
+        "qualified": true
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -58812,
+            99555
+          ],
+          "run_return_ns": [
+            179,
+            100337
+          ],
+          "start_close_ns": [
+            50055960,
+            50062773
+          ],
+          "finish_close_ns": [
+            50499251,
+            50692453
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -47720,
+            94547
+          ],
+          "run_return_ns": [
+            350,
+            95398
+          ],
+          "start_close_ns": [
+            50057893,
+            50063954
+          ],
+          "finish_close_ns": [
+            50546419,
+            50653010
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 35178191730190,
+      "replay_sha256": "2bccf813d00faa76907aa58c3dca95392dec5508561397b6eeba05454f977f33",
+      "vm_sha256": "8db73537470d2c2a9c63e0982104489d3b2ce8911f31c4938e2a39ce2999021a",
+      "offered": 639735.125
+    },
+    {
+      "case": "du-end50-libevent-r640000-s110691",
+      "arm": "libevent",
+      "hold_ms": 50,
+      "rate": 640000,
+      "seed": 110691,
+      "attempt_utc": 1796565165.8462331,
+      "traffic_utc_ns": 1796565293504863466,
+      "status": "replayed",
+      "utc": 1796565165.8462331,
+      "schedule": "a8dfc6d6bc338e1242a58a44275aa1b05550ba70c6dcaa37a58a8064c9dff57d",
+      "plan": "0e70ab56377d2a30a4b71b65b2131a52a105e84fc803efb729b45dcca1376e2f",
+      "p99_us": 249.118,
+      "achieved_ops_s": 639730.5,
+      "prompt": 0.9984591279086013,
+      "validated": 5117881,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -330313,
+          "delta_high_ns": 132785,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -228197,
+          "delta_high_ns": 901179,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -137239,
+          "delta_high_ns": 410077,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -308903,
+        "delta_high_ns": 1247093,
+        "qualified": true
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -69492,
+            38270
+          ],
+          "run_return_ns": [
+            329,
+            39021
+          ],
+          "start_close_ns": [
+            50055640,
+            50063454
+          ],
+          "finish_close_ns": [
+            50474815,
+            50755882
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -65010,
+            129986
+          ],
+          "run_return_ns": [
+            262,
+            130847
+          ],
+          "start_close_ns": [
+            50058456,
+            50064708
+          ],
+          "finish_close_ns": [
+            50526294,
+            50799156
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 35340016451309,
+      "replay_sha256": "ae2a95ca3cea8297da6c9df2367cdb4979bf65e374256d5d750cb40d24d46e76",
+      "vm_sha256": "6c4de99ea90e06733d5a434ac168869001f39ec977e48eb571ff10d6039ea8c3",
+      "offered": 639735.125
+    },
+    {
+      "case": "du-end50-grid-libevent-r525000-s110691",
+      "arm": "libevent",
+      "rate": 525000,
+      "seed": 110691,
+      "hold_ms": 50,
+      "attempt_utc": 1796565372.575773,
+      "traffic_utc_ns": 1796565516321797594,
+      "status": "replayed",
+      "utc": 1796565372.575773,
+      "schedule": "defdf9b41a117a94f3976842ba6f41194dd459fc655be1693f2c261c5715d8da",
+      "plan": "4a14a178c1d0a187d638bd577182e7f5cf16b9310b988017a919c4998cd12d0e",
+      "p99_us": 194.984,
+      "achieved_ops_s": 524681.75,
+      "prompt": 0.9990191743434876,
+      "validated": 4197484,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -378564,
+          "delta_high_ns": 105393,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -316327,
+          "delta_high_ns": 636118,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -695207,
+          "delta_high_ns": 177058,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -378866,
+        "delta_high_ns": 102546,
+        "qualified": true
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -46390,
+            49259
+          ],
+          "run_return_ns": [
+            147,
+            49980
+          ],
+          "start_close_ns": [
+            50056810,
+            50064675
+          ],
+          "finish_close_ns": [
+            50492156,
+            50779665
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -294435,
+            82583
+          ],
+          "run_return_ns": [
+            218,
+            83364
+          ],
+          "start_close_ns": [
+            50057561,
+            50061348
+          ],
+          "finish_close_ns": [
+            50528364,
+            50598356
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 35562833385588,
+      "replay_sha256": "a0856a21413cfb263eba6bd090308c0b7ad7aa76d4a3c0a036ef448e87add172",
+      "vm_sha256": "1d1a7836d53ef747af95f51e45066580ad9a20e05af9ba5226a83c98873549e9",
+      "offered": 524685.5
+    },
+    {
+      "case": "du-end50-grid-native-r525000-s110691",
+      "arm": "native",
+      "rate": 525000,
+      "seed": 110691,
+      "hold_ms": 50,
+      "attempt_utc": 1796565544.131402,
+      "traffic_utc_ns": 1796565663744904932,
+      "status": "replayed",
+      "utc": 1796565544.131402,
+      "schedule": "defdf9b41a117a94f3976842ba6f41194dd459fc655be1693f2c261c5715d8da",
+      "plan": "4a14a178c1d0a187d638bd577182e7f5cf16b9310b988017a919c4998cd12d0e",
+      "p99_us": 192.296,
+      "achieved_ops_s": 524682.75,
+      "prompt": 0.9990024976867095,
+      "validated": 4197484,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -143704,
+          "delta_high_ns": 320796,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -661004,
+          "delta_high_ns": 252829,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -485313,
+          "delta_high_ns": 138927,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -242962,
+        "delta_high_ns": 2301868,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -69163,
+            57344
+          ],
+          "run_return_ns": [
+            287,
+            58135
+          ],
+          "start_close_ns": [
+            50057271,
+            50064695
+          ],
+          "finish_close_ns": [
+            50482498,
+            50654420
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -240470,
+            57469
+          ],
+          "run_return_ns": [
+            342,
+            58280
+          ],
+          "start_close_ns": [
+            50058255,
+            50064226
+          ],
+          "finish_close_ns": [
+            50544488,
+            50748200
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 35710256492956,
+      "replay_sha256": "3738e150e8be6a7824269eddf063fd5340179b21b0e7c94e802546e78e3f74f6",
+      "vm_sha256": "30b871352b892c83d9dd3dce6d6d54a9a8e457c34a942cddbb35e588c6f00420",
+      "offered": 524685.5
+    },
+    {
+      "case": "du-end50-grid-native-r550000-s110691",
+      "arm": "native",
+      "rate": 550000,
+      "seed": 110691,
+      "hold_ms": 50,
+      "attempt_utc": 1796565689.915822,
+      "traffic_utc_ns": 1796565767411954668,
+      "status": "replayed",
+      "utc": 1796565689.915822,
+      "schedule": "7690eb576cdf3ebf95b11f271f3d72ee282b43b7e14e9c289a3743227aed2394",
+      "plan": "4ae92d7da8324087562c64545c36434a69b1def125595cc1fde378ea73c4e97f",
+      "p99_us": 198.551,
+      "achieved_ops_s": 549735.375,
+      "prompt": 0.9985199845290748,
+      "validated": 4397927,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -49977,
+          "delta_high_ns": 406238,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -439367,
+          "delta_high_ns": 350794,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -722627,
+          "delta_high_ns": 206033,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -149516,
+        "delta_high_ns": 2513546,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -14650,
+            102780
+          ],
+          "run_return_ns": [
+            358,
+            103672
+          ],
+          "start_close_ns": [
+            50057041,
+            50058855
+          ],
+          "finish_close_ns": [
+            50487779,
+            50527824
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -52266,
+            94129
+          ],
+          "run_return_ns": [
+            223,
+            95311
+          ],
+          "start_close_ns": [
+            50056984,
+            50061232
+          ],
+          "finish_close_ns": [
+            50546813,
+            50621433
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 35813923542651,
+      "replay_sha256": "cf90bc5cdad4f4d2cca0d4526d91c908976786f79d702176acf39d7915cb330c",
+      "vm_sha256": "f1d46a8689a66b09f8ede0d3dc36eb46d23770128dda609e63a943659fa356c4",
+      "offered": 549740.875
+    },
+    {
+      "case": "du-end50-grid-libevent-r550000-s110691",
+      "arm": "libevent",
+      "rate": 550000,
+      "seed": 110691,
+      "hold_ms": 50,
+      "attempt_utc": 1796565795.628973,
+      "traffic_utc_ns": 1796565828788451392,
+      "status": "replayed",
+      "utc": 1796565795.628973,
+      "schedule": "7690eb576cdf3ebf95b11f271f3d72ee282b43b7e14e9c289a3743227aed2394",
+      "plan": "4ae92d7da8324087562c64545c36434a69b1def125595cc1fde378ea73c4e97f",
+      "p99_us": 200.785,
+      "achieved_ops_s": 549732.875,
+      "prompt": 0.9984297147269612,
+      "validated": 4397927,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -336647,
+          "delta_high_ns": 139455,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -625315,
+          "delta_high_ns": 267319,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -405675,
+          "delta_high_ns": 219207,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -43148,
+        "delta_high_ns": 2619162,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            36805,
+            112927
+          ],
+          "run_return_ns": [
+            37626,
+            113739
+          ],
+          "start_close_ns": [
+            50056569,
+            50059093
+          ],
+          "finish_close_ns": [
+            50469713,
+            50506322
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -20511,
+            108522
+          ],
+          "run_return_ns": [
+            298,
+            109363
+          ],
+          "start_close_ns": [
+            50057000,
+            50061278
+          ],
+          "finish_close_ns": [
+            50526260,
+            50577286
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 35875300039145,
+      "replay_sha256": "5437722adf2172fbfccfb9e9a0abb14621ad4cb7e6fa5858a09ce72772886565",
+      "vm_sha256": "78766179600d5c3382b523fb047c7126d825f18343491622ece35fdf06704f34",
+      "offered": 549740.875
+    },
+    {
+      "case": "du-end50-grid-libevent-r575000-s110691",
+      "arm": "libevent",
+      "rate": 575000,
+      "seed": 110691,
+      "hold_ms": 50,
+      "attempt_utc": 1796565857.584061,
+      "traffic_utc_ns": 1796565886915718563,
+      "status": "replayed",
+      "utc": 1796565857.584061,
+      "schedule": "5bcc3e33fe04382609b801177e4d067a7fd2862dea11853d8826bcd6c73dff67",
+      "plan": "ee06d7b8b56c507a6254a8b2e7b232f7ced95553a40b9ddbdc806bc4933c53ff",
+      "p99_us": 211.378,
+      "achieved_ops_s": 574745.25,
+      "prompt": 0.99867768163663,
+      "validated": 4597985,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -68841,
+          "delta_high_ns": 395750,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -1383842,
+          "delta_high_ns": 227689,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -454803,
+          "delta_high_ns": 318226,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -299915,
+        "delta_high_ns": 2749160,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -107492,
+            101039
+          ],
+          "run_return_ns": [
+            140,
+            101761
+          ],
+          "start_close_ns": [
+            50057315,
+            50065390
+          ],
+          "finish_close_ns": [
+            50507588,
+            50549517
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -127928,
+            138783
+          ],
+          "run_return_ns": [
+            102,
+            139614
+          ],
+          "start_close_ns": [
+            50058006,
+            50061743
+          ],
+          "finish_close_ns": [
+            50522387,
+            50595956
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 35933427306602,
+      "replay_sha256": "1ab00386351368e3871f348a5b799d72d99053257ac420a687426ff4516e25bf",
+      "vm_sha256": "520f4430de55214a96090508fb40e96e0c74f5b7d50e855f4bc665cdb74f2aa6",
+      "offered": 574748.125
+    },
+    {
+      "case": "du-end50-grid-native-r575000-s110691",
+      "arm": "native",
+      "rate": 575000,
+      "seed": 110691,
+      "hold_ms": 50,
+      "attempt_utc": 1796565913.850865,
+      "traffic_utc_ns": 1796565970682010068,
+      "status": "replayed",
+      "utc": 1796565913.850865,
+      "schedule": "5bcc3e33fe04382609b801177e4d067a7fd2862dea11853d8826bcd6c73dff67",
+      "plan": "ee06d7b8b56c507a6254a8b2e7b232f7ced95553a40b9ddbdc806bc4933c53ff",
+      "p99_us": 215.16,
+      "achieved_ops_s": 574741.25,
+      "prompt": 0.9982590199837538,
+      "validated": 4597985,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -214664,
+          "delta_high_ns": 245238,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -495005,
+          "delta_high_ns": 292561,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -113692,
+          "delta_high_ns": 478217,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -360518,
+        "delta_high_ns": 1427914,
+        "qualified": true
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -97272,
+            152366
+          ],
+          "run_return_ns": [
+            141,
+            153178
+          ],
+          "start_close_ns": [
+            50056093,
+            50063968
+          ],
+          "finish_close_ns": [
+            50494304,
+            50746036
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -121787,
+            152839
+          ],
+          "run_return_ns": [
+            493,
+            153650
+          ],
+          "start_close_ns": [
+            50058166,
+            50063746
+          ],
+          "finish_close_ns": [
+            50538187,
+            50761055
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36017193597756,
+      "replay_sha256": "1047d7de32229a15aaf4cf9e43992f04c3aa9cfbea3a728a941b292d4edbb476",
+      "vm_sha256": "36666a23d6b9787767082995d997db127f729610f63312330fb83b7124eb99f1",
+      "offered": 574748.125
+    },
+    {
+      "case": "du-end50-grid-native-r600000-s110691",
+      "arm": "native",
+      "rate": 600000,
+      "seed": 110691,
+      "hold_ms": 50,
+      "attempt_utc": 1796565998.11379,
+      "traffic_utc_ns": 1796566064945666766,
+      "status": "replayed",
+      "utc": 1796565998.11379,
+      "schedule": "f9306bc8c9005b7bc3bc72732b06ca9d266525ef455f18838a2c8d196cb1e75f",
+      "plan": "389a86436ebc3a5d778b6320cda1f47b50a1d70394883f6674acaa6f35c34354",
+      "p99_us": 224.659,
+      "achieved_ops_s": 599730.5,
+      "prompt": 0.9982167105228877,
+      "validated": 4797875,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -305665,
+          "delta_high_ns": 168073,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -235239,
+          "delta_high_ns": 568407,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -239058,
+          "delta_high_ns": 397044,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -247146,
+        "delta_high_ns": 2768827,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -122229,
+            46587
+          ],
+          "run_return_ns": [
+            170,
+            47489
+          ],
+          "start_close_ns": [
+            50056744,
+            50060090
+          ],
+          "finish_close_ns": [
+            50476711,
+            50502329
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -55635,
+            90970
+          ],
+          "run_return_ns": [
+            420,
+            91812
+          ],
+          "start_close_ns": [
+            50057532,
+            50061099
+          ],
+          "finish_close_ns": [
+            50528566,
+            50606953
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36111457254895,
+      "replay_sha256": "44c93ff42883f99f9a66086a874dec6f104e65bdf9b675d6ac72f385852b4cd5",
+      "vm_sha256": "f74f9832d63118890083d1b76d6e76e15b4effbaa3625165177fe20c0901393d",
+      "offered": 599734.375
+    },
+    {
+      "case": "du-end50-grid-libevent-r600000-s110691",
+      "arm": "libevent",
+      "rate": 600000,
+      "seed": 110691,
+      "hold_ms": 50,
+      "attempt_utc": 1796566094.126601,
+      "traffic_utc_ns": 1796566123597216992,
+      "status": "replayed",
+      "utc": 1796566094.126601,
+      "schedule": "f9306bc8c9005b7bc3bc72732b06ca9d266525ef455f18838a2c8d196cb1e75f",
+      "plan": "389a86436ebc3a5d778b6320cda1f47b50a1d70394883f6674acaa6f35c34354",
+      "p99_us": 231.427,
+      "achieved_ops_s": 599728.625,
+      "prompt": 0.9984553578407107,
+      "validated": 4797875,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -392849,
+          "delta_high_ns": 74587,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -1178948,
+          "delta_high_ns": 421241,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -723476,
+          "delta_high_ns": 261290,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -164622,
+        "delta_high_ns": 2594330,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -120115,
+            128621
+          ],
+          "run_return_ns": [
+            340,
+            129422
+          ],
+          "start_close_ns": [
+            50056933,
+            50059168
+          ],
+          "finish_close_ns": [
+            50490717,
+            50519350
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            76958,
+            190310
+          ],
+          "run_return_ns": [
+            78210,
+            191212
+          ],
+          "start_close_ns": [
+            50057696,
+            50062605
+          ],
+          "finish_close_ns": [
+            50542766,
+            50765585
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36170108805001,
+      "replay_sha256": "e95a30fdc2300e1b218e6785801766ddf1be9cf81cc3b07135906e7e0b902d41",
+      "vm_sha256": "dbe63026a63a3231b270d6b7e1f9483c31487bde9b771daa030088eb14af7c8b",
+      "offered": 599734.375
+    }
+  ],
+  "reference": {
+    "case": "du-end50-pin12-r820000-s107511",
+    "arm": "pin12",
+    "hold_ms": 50,
+    "rate": 820000,
+    "seed": 107511,
+    "attempt_utc": 1796563820.7377222,
+    "traffic_utc_ns": 1796564045573400054,
+    "status": "replayed",
+    "utc": 1796563820.7377222,
+    "schedule": "a6b0cfaf9129a514dfc537cae2429a1607892e5ec952f223845dd0483e6c2def",
+    "plan": "e1f750f969199df4361f4afbef6fc095d7c339756a89e3015be3928822fe1d01",
+    "p99_us": 1020.251,
+    "achieved_ops_s": 819727.5,
+    "prompt": 0.99380764637498,
+    "validated": 6558088,
+    "errors": 0,
+    "timeouts": 0,
+    "qualified": true,
+    "slo": false,
+    "original_boundaries": [
+      {
+        "offset_ns": 0,
+        "delta_low_ns": -68875,
+        "delta_high_ns": 382982,
+        "qualified": true
+      },
+      {
+        "offset_ns": 4000000000,
+        "delta_low_ns": -680808,
+        "delta_high_ns": 343101,
+        "qualified": true
+      },
+      {
+        "offset_ns": 12000000000,
+        "delta_low_ns": -360979,
+        "delta_high_ns": 625670,
+        "qualified": true
+      }
+    ],
+    "diagnostic_plus_50ms": {
+      "offset_ns": 12050000000,
+      "delta_low_ns": -291652,
+      "delta_high_ns": 300578,
+      "qualified": true
+    },
+    "per_sender_ns_relative_to_end": {
+      "amd239": {
+        "last_validated_ns": [
+          232433,
+          659093
+        ],
+        "run_return_ns": [
+          233365,
+          659875
+        ],
+        "start_close_ns": [
+          50056531,
+          50061520
+        ],
+        "finish_close_ns": [
+          50486978,
+          50746093
+        ],
+        "shards_with_validated_replies": 12
+      },
+      "amd205": {
+        "last_validated_ns": [
+          295162,
+          711975
+        ],
+        "run_return_ns": [
+          295974,
+          712816
+        ],
+        "start_close_ns": [
+          50057561,
+          50060727
+        ],
+        "finish_close_ns": [
+          50538974,
+          50623503
+        ],
+        "shards_with_validated_replies": 12
+      }
+    },
+    "traffic_start_amd239_ns": 34092084987902,
+    "replay_sha256": "4366caac7083f8b597d9aad8e9a0e1bcfcd00f24b54f03f08fa856906922e517",
+    "vm_sha256": "c57daa6502f4a6e83fec31f8901c6aec15c35259df2377313878f6ee60f7d5d9",
+    "offered": 819761.0
+  },
+  "held": [
+    {
+      "case": "du-end50-confirm-native-r525000-s110901",
+      "arm": "native",
+      "seed": 110901,
+      "rate": 525000,
+      "hold_ms": 50,
+      "attempt_utc": 1796566238.5157278,
+      "traffic_utc_ns": 1796566313192408054,
+      "status": "replayed",
+      "utc": 1796566238.5157278,
+      "schedule": "16d446570d3f00214018a7b78dc74989a7e016a0bbb3b0ab0c2cd09887923f81",
+      "plan": "087b41749934bb09b8dfbd1bd9c56cc1700a2927e0f3ee657ec9abd23e117037",
+      "p99_us": 193.17,
+      "achieved_ops_s": 525774.0,
+      "prompt": 0.9989634373937583,
+      "validated": 4206210,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -77337,
+          "delta_high_ns": 385671,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -630089,
+          "delta_high_ns": 362291,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -302136,
+          "delta_high_ns": 422232,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -62630,
+        "delta_high_ns": 2817999,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -81713,
+            98806
+          ],
+          "run_return_ns": [
+            121,
+            99687
+          ],
+          "start_close_ns": [
+            50057245,
+            50065029
+          ],
+          "finish_close_ns": [
+            50482962,
+            50744713
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -46001,
+            38868
+          ],
+          "run_return_ns": [
+            175,
+            39830
+          ],
+          "start_close_ns": [
+            50057558,
+            50064791
+          ],
+          "finish_close_ns": [
+            50533721,
+            50706095
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36359703996263,
+      "replay_sha256": "ed0a17d3878cd3538813d2e3d22aa22415a0ec14453c42d61086ceefa9fbe6a8",
+      "vm_sha256": "8b07f3c7fce95901519e514399995c3cfef3b55f2d536b4c06e6b5bb88c168b4",
+      "offered": 525776.25
+    },
+    {
+      "case": "du-end50-confirm-libevent-r525000-s110901",
+      "arm": "libevent",
+      "seed": 110901,
+      "rate": 525000,
+      "hold_ms": 50,
+      "attempt_utc": 1796566341.9577658,
+      "traffic_utc_ns": 1796566353547587161,
+      "status": "replayed",
+      "utc": 1796566341.9577658,
+      "schedule": "16d446570d3f00214018a7b78dc74989a7e016a0bbb3b0ab0c2cd09887923f81",
+      "plan": "087b41749934bb09b8dfbd1bd9c56cc1700a2927e0f3ee657ec9abd23e117037",
+      "p99_us": 190.57,
+      "achieved_ops_s": 525773.875,
+      "prompt": 0.9987727669327019,
+      "validated": 4206210,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -41514,
+          "delta_high_ns": 422325,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -221047,
+          "delta_high_ns": 842587,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -498869,
+          "delta_high_ns": 250946,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -298517,
+        "delta_high_ns": 1520252,
+        "qualified": true
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -72931,
+            100073
+          ],
+          "run_return_ns": [
+            86,
+            100885
+          ],
+          "start_close_ns": [
+            50056358,
+            50064914
+          ],
+          "finish_close_ns": [
+            50474041,
+            50675549
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -69085,
+            96576
+          ],
+          "run_return_ns": [
+            195,
+            97368
+          ],
+          "start_close_ns": [
+            50057598,
+            50068117
+          ],
+          "finish_close_ns": [
+            50527620,
+            50589386
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36400059174974,
+      "replay_sha256": "4454199679bf74369f702062dd2888f239e29ae79e894e30a03334268bddaeea",
+      "vm_sha256": "221ab5e7b39f763bdcc681f188e6457d67aa5b22bb2d6aa478417b3336fe6966",
+      "offered": 525776.25
+    },
+    {
+      "case": "du-end50-confirm-native-r575000-s110901",
+      "arm": "native",
+      "seed": 110901,
+      "rate": 575000,
+      "hold_ms": 50,
+      "attempt_utc": 1796566457.5248199,
+      "traffic_utc_ns": 1796566473423361231,
+      "status": "replayed",
+      "utc": 1796566457.5248199,
+      "schedule": "cbd13684e7133e330a5e0d4e3503cfeb189ae3e687b9605d8de1d65489663124",
+      "plan": "af689ac67099c0fe8d2227b419c80a4ce5f9e941282728909dd2be28fa1f07bb",
+      "p99_us": 213.827,
+      "achieved_ops_s": 575586.625,
+      "prompt": 0.9986036115859845,
+      "validated": 4604736,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -316616,
+          "delta_high_ns": 151161,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -206856,
+          "delta_high_ns": 751129,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -210535,
+          "delta_high_ns": 391964,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -203495,
+        "delta_high_ns": 2566367,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -20018,
+            104015
+          ],
+          "run_return_ns": [
+            70,
+            104846
+          ],
+          "start_close_ns": [
+            50056733,
+            50063326
+          ],
+          "finish_close_ns": [
+            50477532,
+            50500986
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -6925,
+            109714
+          ],
+          "run_return_ns": [
+            158,
+            110625
+          ],
+          "start_close_ns": [
+            50057160,
+            50062480
+          ],
+          "finish_close_ns": [
+            50526671,
+            50611861
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36519934949330,
+      "replay_sha256": "a3e847bcd69e52c0491761ba47f122e85fec4e61e906022e281f6aad5c981a5c",
+      "vm_sha256": "8b84a567e0769bd5e1220151fd6d00803b39bc251e44436f3becd991720a2be4",
+      "offered": 575592.0
+    },
+    {
+      "case": "du-end50-confirm-libevent-r575000-s110901",
+      "arm": "libevent",
+      "seed": 110901,
+      "rate": 575000,
+      "hold_ms": 50,
+      "attempt_utc": 1796566501.38055,
+      "traffic_utc_ns": 1796566510796300022,
+      "status": "replayed",
+      "utc": 1796566501.38055,
+      "schedule": "cbd13684e7133e330a5e0d4e3503cfeb189ae3e687b9605d8de1d65489663124",
+      "plan": "af689ac67099c0fe8d2227b419c80a4ce5f9e941282728909dd2be28fa1f07bb",
+      "p99_us": 217.369,
+      "achieved_ops_s": 575587.125,
+      "prompt": 0.9983471365133636,
+      "validated": 4604736,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -155759,
+          "delta_high_ns": 315314,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -136529,
+          "delta_high_ns": 651498,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -208766,
+          "delta_high_ns": 435131,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -247231,
+        "delta_high_ns": 2583314,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -54457,
+            110833
+          ],
+          "run_return_ns": [
+            286,
+            111755
+          ],
+          "start_close_ns": [
+            50056358,
+            50061868
+          ],
+          "finish_close_ns": [
+            50502073,
+            50724661
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -50912,
+            107205
+          ],
+          "run_return_ns": [
+            354,
+            108106
+          ],
+          "start_close_ns": [
+            50056745,
+            50065271
+          ],
+          "finish_close_ns": [
+            50538369,
+            50654086
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36557307887956,
+      "replay_sha256": "891d60e9a08f3cfc250fd97172b2a632394023cd85f29a216dbf3c83628bfc49",
+      "vm_sha256": "65de9f6f52890db8f4193201cc1bd13041bce3baa57f9a5bdcce208e6b2cada4",
+      "offered": 575592.0
+    },
+    {
+      "case": "du-end50-confirm-libevent-r575000-s110902",
+      "arm": "libevent",
+      "seed": 110902,
+      "rate": 575000,
+      "hold_ms": 50,
+      "attempt_utc": 1796566563.936448,
+      "traffic_utc_ns": 1796566572251858686,
+      "status": "replayed",
+      "utc": 1796566563.936448,
+      "schedule": "4e2fd4ffcbc0e1e5212d7ff629b2d2bb38f0303e95f595f16335f0551bd04217",
+      "plan": "57000802d241bb53710699b45af92a3a8b1ad21815699b3e92cea0f08ccd976f",
+      "p99_us": 219.798,
+      "achieved_ops_s": 575183.625,
+      "prompt": 0.9988525510745164,
+      "validated": 4601512,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -71319,
+          "delta_high_ns": 395576,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -643418,
+          "delta_high_ns": 656729,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -314313,
+          "delta_high_ns": 198528,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -65820,
+        "delta_high_ns": 2898216,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -13319,
+            100505
+          ],
+          "run_return_ns": [
+            417,
+            101246
+          ],
+          "start_close_ns": [
+            50056159,
+            50063502
+          ],
+          "finish_close_ns": [
+            50493679,
+            50644071
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -152980,
+            178453
+          ],
+          "run_return_ns": [
+            118,
+            179354
+          ],
+          "start_close_ns": [
+            50057930,
+            50067388
+          ],
+          "finish_close_ns": [
+            50543071,
+            50887537
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36618763446679,
+      "replay_sha256": "4d7ad0df331db45b888be0cf360dc025d789db7c839b1dbb9e039f2946e839a4",
+      "vm_sha256": "15309ff3222e714833bcf73250d35a3a0282b82ce6e5ce874c0a5be201ef3cab",
+      "offered": 575189.0
+    },
+    {
+      "case": "du-end50-confirm-native-r575000-s110902",
+      "arm": "native",
+      "seed": 110902,
+      "rate": 575000,
+      "hold_ms": 50,
+      "attempt_utc": 1796566601.89766,
+      "traffic_utc_ns": 1796566613282886745,
+      "status": "replayed",
+      "utc": 1796566601.89766,
+      "schedule": "4e2fd4ffcbc0e1e5212d7ff629b2d2bb38f0303e95f595f16335f0551bd04217",
+      "plan": "57000802d241bb53710699b45af92a3a8b1ad21815699b3e92cea0f08ccd976f",
+      "p99_us": 212.2,
+      "achieved_ops_s": 575185.0,
+      "prompt": 0.9987599728089376,
+      "validated": 4601512,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -106231,
+          "delta_high_ns": 349733,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -146673,
+          "delta_high_ns": 544943,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -910256,
+          "delta_high_ns": 193393,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -367752,
+        "delta_high_ns": 1440096,
+        "qualified": true
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -75141,
+            111239
+          ],
+          "run_return_ns": [
+            231,
+            112150
+          ],
+          "start_close_ns": [
+            50056493,
+            50064378
+          ],
+          "finish_close_ns": [
+            50474336,
+            50728703
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -143189,
+            92774
+          ],
+          "run_return_ns": [
+            211,
+            93606
+          ],
+          "start_close_ns": [
+            50057552,
+            50062892
+          ],
+          "finish_close_ns": [
+            50542723,
+            50620018
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36659794474784,
+      "replay_sha256": "999bce7636f79439bf2e66d19f9c89d4f5ffd2dc9f3128a24c04114b9ac576c4",
+      "vm_sha256": "bbb33221f9de70fa6bbd160c5f582a29ca66a9bcd68bddb5e22d461674f9d2a1",
+      "offered": 575189.0
+    },
+    {
+      "case": "du-end50-confirm-libevent-r525000-s110902",
+      "arm": "libevent",
+      "seed": 110902,
+      "rate": 525000,
+      "hold_ms": 50,
+      "attempt_utc": 1796566715.8211699,
+      "traffic_utc_ns": 1796566724580288650,
+      "status": "replayed",
+      "utc": 1796566715.8211699,
+      "schedule": "eac50345cd22cfba9dd2de4af6ecd740885fe199f2a8568218de9c5c1bf843cc",
+      "plan": "60eab4d0b7862c2ee311f4e6ef50edf77647bda4db3c5c06ed7af375c0038c02",
+      "p99_us": 195.295,
+      "achieved_ops_s": 525182.625,
+      "prompt": 0.9987942349866071,
+      "validated": 4201482,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -303752,
+          "delta_high_ns": 155018,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -398475,
+          "delta_high_ns": 256593,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -216626,
+          "delta_high_ns": 311013,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -284506,
+        "delta_high_ns": 2806157,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -88957,
+            52288
+          ],
+          "run_return_ns": [
+            90,
+            53069
+          ],
+          "start_close_ns": [
+            50057064,
+            50059789
+          ],
+          "finish_close_ns": [
+            50488162,
+            50519921
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -107207,
+            78752
+          ],
+          "run_return_ns": [
+            84,
+            79533
+          ],
+          "start_close_ns": [
+            50057032,
+            50063544
+          ],
+          "finish_close_ns": [
+            50543495,
+            50763999
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36771091876669,
+      "replay_sha256": "28d15e9707646b9eaa1bfbccf1caa3f5b64d63dd55870508dc19ba1d48c9b6cc",
+      "vm_sha256": "f6f1377f2f519dc7d25e867a6930b9954b29991b336f650f12ce8d158e0f18a1",
+      "offered": 525185.25
+    },
+    {
+      "case": "du-end50-confirm-native-r525000-s110902",
+      "arm": "native",
+      "seed": 110902,
+      "rate": 525000,
+      "hold_ms": 50,
+      "attempt_utc": 1796566753.4275851,
+      "traffic_utc_ns": 1796566766597666434,
+      "status": "replayed",
+      "utc": 1796566753.4275851,
+      "schedule": "eac50345cd22cfba9dd2de4af6ecd740885fe199f2a8568218de9c5c1bf843cc",
+      "plan": "60eab4d0b7862c2ee311f4e6ef50edf77647bda4db3c5c06ed7af375c0038c02",
+      "p99_us": 190.927,
+      "achieved_ops_s": 525182.625,
+      "prompt": 0.9990253439143616,
+      "validated": 4201482,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -245542,
+          "delta_high_ns": 227234,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -473315,
+          "delta_high_ns": 814509,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -373841,
+          "delta_high_ns": 330820,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -121691,
+        "delta_high_ns": 2963542,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -95249,
+            90129
+          ],
+          "run_return_ns": [
+            240,
+            90920
+          ],
+          "start_close_ns": [
+            50057615,
+            50065390
+          ],
+          "finish_close_ns": [
+            50481490,
+            50762947
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -99606,
+            49854
+          ],
+          "run_return_ns": [
+            101,
+            50756
+          ],
+          "start_close_ns": [
+            50057770,
+            50062148
+          ],
+          "finish_close_ns": [
+            50531860,
+            50613553
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36813109254363,
+      "replay_sha256": "d2ee2e56be8e23894bf1881e9df460d4ccdcffd0441c0b57e60ebf944d8804e9",
+      "vm_sha256": "a1b9f7f7d9169a333aebe4f508ab21a52349fd0ae8c8f1b6ce11cb12d1184656",
+      "offered": 525185.25
+    },
+    {
+      "case": "du-end50-confirm-native-r525000-s110903",
+      "arm": "native",
+      "seed": 110903,
+      "rate": 525000,
+      "hold_ms": 50,
+      "attempt_utc": 1796566855.1891341,
+      "traffic_utc_ns": 1796566897774940286,
+      "status": "replayed",
+      "utc": 1796566855.1891341,
+      "schedule": "607f14a87ada2bffa859a6a8fa13b39180c937868773bb806fdb8f50ca29c8b1",
+      "plan": "10e3570226a89d3340cfee7eb2bb39b98fa3d0df37c32eadfebbc949387f5907",
+      "p99_us": 189.247,
+      "achieved_ops_s": 525360.875,
+      "prompt": 0.9987477762500051,
+      "validated": 4202923,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -92056,
+          "delta_high_ns": 374548,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -109181,
+          "delta_high_ns": 911442,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -768076,
+          "delta_high_ns": 190050,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -158387,
+        "delta_high_ns": 2640329,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -62764,
+            104089
+          ],
+          "run_return_ns": [
+            204,
+            104981
+          ],
+          "start_close_ns": [
+            50056977,
+            50059722
+          ],
+          "finish_close_ns": [
+            50491661,
+            50524503
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -6756,
+            89364
+          ],
+          "run_return_ns": [
+            477,
+            90266
+          ],
+          "start_close_ns": [
+            50057233,
+            50062963
+          ],
+          "finish_close_ns": [
+            50531533,
+            50759030
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36944286528354,
+      "replay_sha256": "0849b779dbf6c2d07ad1f986f660da369de03cac6a80f9c15e835455f8f590dd",
+      "vm_sha256": "79214e5456f5a233217750291c7eaadf8619681e213c86057704f7c4c7d28a9c",
+      "offered": 525365.375
+    },
+    {
+      "case": "du-end50-confirm-libevent-r525000-s110903",
+      "arm": "libevent",
+      "seed": 110903,
+      "rate": 525000,
+      "hold_ms": 50,
+      "attempt_utc": 1796566924.609146,
+      "traffic_utc_ns": 1796566937733149075,
+      "status": "replayed",
+      "utc": 1796566924.609146,
+      "schedule": "607f14a87ada2bffa859a6a8fa13b39180c937868773bb806fdb8f50ca29c8b1",
+      "plan": "10e3570226a89d3340cfee7eb2bb39b98fa3d0df37c32eadfebbc949387f5907",
+      "p99_us": 191.731,
+      "achieved_ops_s": 525358.5,
+      "prompt": 0.9986951937972692,
+      "validated": 4202923,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -256306,
+          "delta_high_ns": 208185,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -97953,
+          "delta_high_ns": 830177,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -604201,
+          "delta_high_ns": 249519,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -160223,
+        "delta_high_ns": 2662177,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            25689,
+            136046
+          ],
+          "run_return_ns": [
+            26691,
+            136788
+          ],
+          "start_close_ns": [
+            50056584,
+            50061783
+          ],
+          "finish_close_ns": [
+            50494003,
+            50767817
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            17838,
+            106945
+          ],
+          "run_return_ns": [
+            18569,
+            107897
+          ],
+          "start_close_ns": [
+            50059064,
+            50065927
+          ],
+          "finish_close_ns": [
+            50567839,
+            50645966
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 36984244736788,
+      "replay_sha256": "d6f05e3350ce10383016c8ab9d0e927079b3fab041d07097088730bbdcc8076f",
+      "vm_sha256": "98c216c636aaf06227091959cd4065cd776daaaaa097fbd4c53bbdad3132b5c3",
+      "offered": 525365.375
+    },
+    {
+      "case": "du-end50-confirm-native-r575000-s110903",
+      "arm": "native",
+      "seed": 110903,
+      "rate": 575000,
+      "hold_ms": 50,
+      "attempt_utc": 1796567019.303348,
+      "traffic_utc_ns": 1796567058909657231,
+      "status": "replayed",
+      "utc": 1796567019.303348,
+      "schedule": "f04afd4ddfd563ba04c7f5429f2b54eefc1387282ebbc89607f18aaac06d6e33",
+      "plan": "7eed4a232753f74ff1c95785fb57d82ef5d2b7b2dbafd6ce1fae1e1babb8cfc3",
+      "p99_us": 212.494,
+      "achieved_ops_s": 575497.375,
+      "prompt": 0.9985082601726317,
+      "validated": 4604020,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -236663,
+          "delta_high_ns": 228760,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -119693,
+          "delta_high_ns": 997100,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -403904,
+          "delta_high_ns": 613262,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": 71410,
+        "delta_high_ns": 3070560,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -2311,
+            115319
+          ],
+          "run_return_ns": [
+            304,
+            116141
+          ],
+          "start_close_ns": [
+            50056973,
+            50061682
+          ],
+          "finish_close_ns": [
+            50472441,
+            50680712
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -37045,
+            59466
+          ],
+          "run_return_ns": [
+            155,
+            60258
+          ],
+          "start_close_ns": [
+            50057876,
+            50062274
+          ],
+          "finish_close_ns": [
+            50558415,
+            50733824
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 37105421245315,
+      "replay_sha256": "a4b814ae1cba8883f786131fd25d1b947777f269d3f91fa271083af9e073b3a9",
+      "vm_sha256": "1b3c6bb0c05b9c6a0ee3d14a67d0f6b7e57c444dabdc5894d4eb28e6bc307404",
+      "offered": 575502.5
+    },
+    {
+      "case": "du-end50-confirm-libevent-r575000-s110903",
+      "arm": "libevent",
+      "seed": 110903,
+      "rate": 575000,
+      "hold_ms": 50,
+      "attempt_utc": 1796567087.306963,
+      "traffic_utc_ns": 1796567098738732269,
+      "status": "replayed",
+      "utc": 1796567087.306963,
+      "schedule": "f04afd4ddfd563ba04c7f5429f2b54eefc1387282ebbc89607f18aaac06d6e33",
+      "plan": "7eed4a232753f74ff1c95785fb57d82ef5d2b7b2dbafd6ce1fae1e1babb8cfc3",
+      "p99_us": 211.888,
+      "achieved_ops_s": 575495.25,
+      "prompt": 0.9986622560284273,
+      "validated": 4604020,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -132864,
+          "delta_high_ns": 330485,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -574635,
+          "delta_high_ns": 261312,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -77945,
+          "delta_high_ns": 500749,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -243865,
+        "delta_high_ns": 3008670,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            39585,
+            112812
+          ],
+          "run_return_ns": [
+            40376,
+            114024
+          ],
+          "start_close_ns": [
+            50056738,
+            50063271
+          ],
+          "finish_close_ns": [
+            50480212,
+            50669126
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -10113,
+            140810
+          ],
+          "run_return_ns": [
+            116,
+            141652
+          ],
+          "start_close_ns": [
+            50057516,
+            50062756
+          ],
+          "finish_close_ns": [
+            50552575,
+            50636563
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 37145250320258,
+      "replay_sha256": "06895655ac8415a7e10ae60833e0de22e479bf9a7d1ed5c9a8aab68a630af8db",
+      "vm_sha256": "2d4c527ab389b114311d3376b1d7a65227e749e80c4778dbc11675784dd209f0",
+      "offered": 575502.5
+    },
+    {
+      "case": "du-end50-confirm-libevent-r575000-s110904",
+      "arm": "libevent",
+      "seed": 110904,
+      "rate": 575000,
+      "hold_ms": 50,
+      "attempt_utc": 1796567184.685421,
+      "traffic_utc_ns": 1796567224645943884,
+      "status": "replayed",
+      "utc": 1796567184.685421,
+      "schedule": "ab7193efc0a350b8ddc66399b539368853ef2e4ed5b74e9cd7854e833c5d599f",
+      "plan": "bb631d2456454cd0e33ee2cd067916df6f3f735e14ad17f2b10d8e73ff839663",
+      "p99_us": 213.386,
+      "achieved_ops_s": 575029.125,
+      "prompt": 0.9987320309460097,
+      "validated": 4600270,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -90674,
+          "delta_high_ns": 360562,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -325124,
+          "delta_high_ns": 849727,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -408124,
+          "delta_high_ns": 450024,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -39283,
+        "delta_high_ns": 2806640,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -38381,
+            104547
+          ],
+          "run_return_ns": [
+            222,
+            105278
+          ],
+          "start_close_ns": [
+            50056647,
+            50058751
+          ],
+          "finish_close_ns": [
+            50494617,
+            50525145
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -96421,
+            54051
+          ],
+          "run_return_ns": [
+            220,
+            54853
+          ],
+          "start_close_ns": [
+            50057933,
+            50060297
+          ],
+          "finish_close_ns": [
+            50534207,
+            50604629
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 37271157531798,
+      "replay_sha256": "b5e076b7c061f699954ccfa89be5a3be159a5d1595b6c24b99aa99c3c30dae19",
+      "vm_sha256": "50b65af4c8ba1273467e16b8d1aca3f7eb371ad083de670219c5c5df9b2219be",
+      "offered": 575033.75
+    },
+    {
+      "case": "du-end50-confirm-native-r575000-s110904",
+      "arm": "native",
+      "seed": 110904,
+      "rate": 575000,
+      "hold_ms": 50,
+      "attempt_utc": 1796567252.884393,
+      "traffic_utc_ns": 1796567264196422990,
+      "status": "replayed",
+      "utc": 1796567252.884393,
+      "schedule": "ab7193efc0a350b8ddc66399b539368853ef2e4ed5b74e9cd7854e833c5d599f",
+      "plan": "bb631d2456454cd0e33ee2cd067916df6f3f735e14ad17f2b10d8e73ff839663",
+      "p99_us": 210.809,
+      "achieved_ops_s": 575030.125,
+      "prompt": 0.998332489179983,
+      "validated": 4600270,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -3768,
+          "delta_high_ns": 453890,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -907818,
+          "delta_high_ns": 573768,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -911717,
+          "delta_high_ns": 208662,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -158637,
+        "delta_high_ns": 2751567,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -107250,
+            126007
+          ],
+          "run_return_ns": [
+            101,
+            126719
+          ],
+          "start_close_ns": [
+            50056196,
+            50062738
+          ],
+          "finish_close_ns": [
+            50496831,
+            50685906
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -107570,
+            71196
+          ],
+          "run_return_ns": [
+            112,
+            72037
+          ],
+          "start_close_ns": [
+            50059563,
+            50064723
+          ],
+          "finish_close_ns": [
+            50534625,
+            50753315
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 37310708010622,
+      "replay_sha256": "ba25d4243dd16c80a7e15fd5e3d5188dad9ffe459c80fa67cd71b9fa624dfbe9",
+      "vm_sha256": "f32fda4c8cd79c540e90a25530bc6db18eace167fc57c5a47cbc7ef921e11e5a",
+      "offered": 575033.75
+    },
+    {
+      "case": "du-end50-confirm-libevent-r525000-s110904",
+      "arm": "libevent",
+      "seed": 110904,
+      "rate": 525000,
+      "hold_ms": 50,
+      "attempt_utc": 1796567343.364104,
+      "traffic_utc_ns": 1796567385252446935,
+      "status": "replayed",
+      "utc": 1796567343.364104,
+      "schedule": "6bed460b87608d49781e11580aecb75a9ee121c5f53e6d1b34704bb7c4523a20",
+      "plan": "22e26fed10c9f3b316ad8d100196acb5745d535286052d2413526a4117398220",
+      "p99_us": 194.308,
+      "achieved_ops_s": 524959.875,
+      "prompt": 0.9987915826528893,
+      "validated": 4199708,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -315368,
+          "delta_high_ns": 159883,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -600348,
+          "delta_high_ns": 468114,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -395065,
+          "delta_high_ns": 387521,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -96243,
+        "delta_high_ns": 2627552,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -87750,
+            64927
+          ],
+          "run_return_ns": [
+            135,
+            65748
+          ],
+          "start_close_ns": [
+            50056173,
+            50065821
+          ],
+          "finish_close_ns": [
+            50489154,
+            50745144
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -58584,
+            87099
+          ],
+          "run_return_ns": [
+            86,
+            87961
+          ],
+          "start_close_ns": [
+            50057704,
+            50061040
+          ],
+          "finish_close_ns": [
+            50535070,
+            50737951
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 37431764034768,
+      "replay_sha256": "39be67ba05b7a1461026205e494cff93ca68a1eca2f0bd8555fd793dcb22139c",
+      "vm_sha256": "18f30a42ab513abee238480833d7cb0165a978224ba0b08e91a392d675266b9b",
+      "offered": 524963.5
+    },
+    {
+      "case": "du-end50-confirm-native-r525000-s110904",
+      "arm": "native",
+      "seed": 110904,
+      "rate": 525000,
+      "hold_ms": 50,
+      "attempt_utc": 1796567413.305168,
+      "traffic_utc_ns": 1796567426248308690,
+      "status": "replayed",
+      "utc": 1796567413.305168,
+      "schedule": "6bed460b87608d49781e11580aecb75a9ee121c5f53e6d1b34704bb7c4523a20",
+      "plan": "22e26fed10c9f3b316ad8d100196acb5745d535286052d2413526a4117398220",
+      "p99_us": 190.64,
+      "achieved_ops_s": 524960.5,
+      "prompt": 0.998783010628358,
+      "validated": 4199708,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -143682,
+          "delta_high_ns": 329204,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -593732,
+          "delta_high_ns": 654848,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -744656,
+          "delta_high_ns": 241842,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -224119,
+        "delta_high_ns": 2756367,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -85511,
+            37980
+          ],
+          "run_return_ns": [
+            129,
+            38812
+          ],
+          "start_close_ns": [
+            50055936,
+            50059673
+          ],
+          "finish_close_ns": [
+            50488697,
+            50525196
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -56737,
+            102532
+          ],
+          "run_return_ns": [
+            451,
+            103504
+          ],
+          "start_close_ns": [
+            50057348,
+            50063830
+          ],
+          "finish_close_ns": [
+            50540164,
+            50727796
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 37472759896579,
+      "replay_sha256": "d32f26948df43f868194fb8bdad6eb2f0d96d54bb9cf21154d0f2c766af67028",
+      "vm_sha256": "3438d2384875bf10f5c8c57a6a9d83cb5857cce1fb5227bf2ca7bd5c5215e8f2",
+      "offered": 524963.5
+    },
+    {
+      "case": "du-end50-confirm-native-r525000-s110905",
+      "arm": "native",
+      "seed": 110905,
+      "rate": 525000,
+      "hold_ms": 50,
+      "attempt_utc": 1796567972.922714,
+      "traffic_utc_ns": 1796568016699902563,
+      "status": "replayed",
+      "utc": 1796567972.922714,
+      "schedule": "42ccf6e31fce27247a0055f1b3843eff1ed68e5690954de5e4ff587f3fdf1fc6",
+      "plan": "e7592661169cb444b9b6f25b0bebb179c47270c55dbdea8a27ca2a106880f5f8",
+      "p99_us": 191.831,
+      "achieved_ops_s": 525085.375,
+      "prompt": 0.9986790337735523,
+      "validated": 4200713,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": 7833,
+          "delta_high_ns": 467033,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -319242,
+          "delta_high_ns": 599610,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": 35119,
+          "delta_high_ns": 599286,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -159368,
+        "delta_high_ns": 2916697,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -38489,
+            103678
+          ],
+          "run_return_ns": [
+            264,
+            104519
+          ],
+          "start_close_ns": [
+            50056176,
+            50059252
+          ],
+          "finish_close_ns": [
+            50473087,
+            50507141
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -55551,
+            79543
+          ],
+          "run_return_ns": [
+            404,
+            80334
+          ],
+          "start_close_ns": [
+            50056432,
+            50061471
+          ],
+          "finish_close_ns": [
+            50544548,
+            50626452
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 38063211490482,
+      "replay_sha256": "7bd666e2690f1e750be462347416d01c3a741ae489483d2bb92faa1f1f7ffb6c",
+      "vm_sha256": "9081ad016609e21a57e182460871f9455d74a8979a758eaf9dfa42e7428e090d",
+      "offered": 525089.125
+    },
+    {
+      "case": "du-end50-confirm-libevent-r525000-s110905",
+      "arm": "libevent",
+      "seed": 110905,
+      "rate": 525000,
+      "hold_ms": 50,
+      "attempt_utc": 1796568043.619837,
+      "traffic_utc_ns": 1796568052066750278,
+      "status": "replayed",
+      "utc": 1796568043.619837,
+      "schedule": "42ccf6e31fce27247a0055f1b3843eff1ed68e5690954de5e4ff587f3fdf1fc6",
+      "plan": "e7592661169cb444b9b6f25b0bebb179c47270c55dbdea8a27ca2a106880f5f8",
+      "p99_us": 194.22,
+      "achieved_ops_s": 525084.875,
+      "prompt": 0.9987778265261159,
+      "validated": 4200713,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": true,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": 37354,
+          "delta_high_ns": 497106,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -120654,
+          "delta_high_ns": 798759,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -122962,
+          "delta_high_ns": 546193,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -7428,
+        "delta_high_ns": 2808079,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -29476,
+            60673
+          ],
+          "run_return_ns": [
+            279,
+            61404
+          ],
+          "start_close_ns": [
+            50056733,
+            50062423
+          ],
+          "finish_close_ns": [
+            50473634,
+            50728622
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -17075,
+            83053
+          ],
+          "run_return_ns": [
+            328,
+            83825
+          ],
+          "start_close_ns": [
+            50057848,
+            50061715
+          ],
+          "finish_close_ns": [
+            50535404,
+            50899508
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 38098578338222,
+      "replay_sha256": "8c7a005578b6928542eb90695b907dcbee5e5e820a7453a3e418431c319fb2a0",
+      "vm_sha256": "30fda958187a5d7bd692957d050ec1738ab4b9cb4d65bd0b54fc20b491a4b621",
+      "offered": 525089.125
+    },
+    {
+      "case": "du-end50-confirm-native-r575000-s110905",
+      "arm": "native",
+      "seed": 110905,
+      "rate": 575000,
+      "hold_ms": 50,
+      "attempt_utc": 1796568100.109708,
+      "traffic_utc_ns": 1796568108721753332,
+      "status": "replayed",
+      "utc": 1796568100.109708,
+      "schedule": "14eb87fa5f747c1a1e1cd98cb7b4a33d6dd89bf7dbfb75fb19731cf924ab06c5",
+      "plan": "b1804d7701e4dd408c5141d2e4c2967ca7cac572963911d74651de0b645e6988",
+      "p99_us": 215.107,
+      "achieved_ops_s": 575172.125,
+      "prompt": 0.9984976386652564,
+      "validated": 4601423,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -100236,
+          "delta_high_ns": 373442,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -580838,
+          "delta_high_ns": 863840,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -496091,
+          "delta_high_ns": 778548,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -14601,
+        "delta_high_ns": 3212127,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            -22794,
+            57627
+          ],
+          "run_return_ns": [
+            510,
+            58449
+          ],
+          "start_close_ns": [
+            50057184,
+            50063065
+          ],
+          "finish_close_ns": [
+            50476219,
+            50622794
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -46831,
+            100225
+          ],
+          "run_return_ns": [
+            238,
+            101027
+          ],
+          "start_close_ns": [
+            50061455,
+            50065463
+          ],
+          "finish_close_ns": [
+            50568407,
+            50647295
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 38155233341276,
+      "replay_sha256": "d80285676b278cdfc76990e4491f3be2ab39845ba6385856574d711e73e76f62",
+      "vm_sha256": "d286e3655c43b7d040f40099558ba763be52feeead7d035489b8077cf37e7ca2",
+      "offered": 575177.875
+    },
+    {
+      "case": "du-end50-confirm-libevent-r575000-s110905",
+      "arm": "libevent",
+      "seed": 110905,
+      "rate": 575000,
+      "hold_ms": 50,
+      "attempt_utc": 1796568137.3034601,
+      "traffic_utc_ns": 1796568146646486043,
+      "status": "replayed",
+      "utc": 1796568137.3034601,
+      "schedule": "14eb87fa5f747c1a1e1cd98cb7b4a33d6dd89bf7dbfb75fb19731cf924ab06c5",
+      "plan": "b1804d7701e4dd408c5141d2e4c2967ca7cac572963911d74651de0b645e6988",
+      "p99_us": 216.983,
+      "achieved_ops_s": 575171.75,
+      "prompt": 0.9983250833492161,
+      "validated": 4601423,
+      "errors": 0,
+      "timeouts": 0,
+      "qualified": true,
+      "slo": false,
+      "original_boundaries": [
+        {
+          "offset_ns": 0,
+          "delta_low_ns": -67336,
+          "delta_high_ns": 393618,
+          "qualified": true
+        },
+        {
+          "offset_ns": 4000000000,
+          "delta_low_ns": -525424,
+          "delta_high_ns": 594404,
+          "qualified": true
+        },
+        {
+          "offset_ns": 12000000000,
+          "delta_low_ns": -167093,
+          "delta_high_ns": 793567,
+          "qualified": true
+        }
+      ],
+      "diagnostic_plus_50ms": {
+        "offset_ns": 12050000000,
+        "delta_low_ns": -67278,
+        "delta_high_ns": 2943876,
+        "qualified": false
+      },
+      "per_sender_ns_relative_to_end": {
+        "amd239": {
+          "last_validated_ns": [
+            24005,
+            109014
+          ],
+          "run_return_ns": [
+            24816,
+            109736
+          ],
+          "start_close_ns": [
+            50057486,
+            50062155
+          ],
+          "finish_close_ns": [
+            50482172,
+            50586598
+          ],
+          "shards_with_validated_replies": 12
+        },
+        "amd205": {
+          "last_validated_ns": [
+            -79062,
+            97099
+          ],
+          "run_return_ns": [
+            528,
+            97961
+          ],
+          "start_close_ns": [
+            50057468,
+            50061455
+          ],
+          "finish_close_ns": [
+            50533952,
+            50617359
+          ],
+          "shards_with_validated_replies": 12
+        }
+      },
+      "traffic_start_amd239_ns": 38193158074132,
+      "replay_sha256": "d055e6aef4fd7ebe3790bee6a3b08a17ccc0fa5205595a22c4ef4c2a6fe00e6e",
+      "vm_sha256": "7a0b9269eb65e8f99b9c12c5f30408ec9623693bf4be3418c5168c0cf756b052",
+      "offered": 575177.875
+    }
+  ],
+  "held_plan_sha256": "b69ec0ff0a2317ddae0f5c57f0faf3f1bf1f236864c288de9982b7606a5a3d17",
+  "selection": {
+    "pass_rates": [
+      400000,
+      500000,
+      525000
+    ],
+    "crossing_rates": [
+      575000,
+      600000,
+      640000
+    ],
+    "inconsistent": false,
+    "selected": [
+      525000,
+      575000
+    ]
+  },
+  "reuses_original_held": false,
+  "outcome": {
+    "pairs": [
+      {
+        "rate": 525000,
+        "seed": 110901,
+        "arms": {
+          "native": "pass",
+          "libevent": "pass"
+        },
+        "native_minus_libevent_p99_us": 2.5999999999999943
+      },
+      {
+        "rate": 575000,
+        "seed": 110901,
+        "arms": {
+          "native": "crossing",
+          "libevent": "crossing"
+        },
+        "native_minus_libevent_p99_us": -3.5420000000000016
+      },
+      {
+        "rate": 525000,
+        "seed": 110902,
+        "arms": {
+          "libevent": "pass",
+          "native": "pass"
+        },
+        "native_minus_libevent_p99_us": -4.367999999999995
+      },
+      {
+        "rate": 575000,
+        "seed": 110902,
+        "arms": {
+          "libevent": "crossing",
+          "native": "crossing"
+        },
+        "native_minus_libevent_p99_us": -7.598000000000013
+      },
+      {
+        "rate": 525000,
+        "seed": 110903,
+        "arms": {
+          "native": "pass",
+          "libevent": "pass"
+        },
+        "native_minus_libevent_p99_us": -2.4839999999999804
+      },
+      {
+        "rate": 575000,
+        "seed": 110903,
+        "arms": {
+          "native": "crossing",
+          "libevent": "crossing"
+        },
+        "native_minus_libevent_p99_us": 0.6059999999999945
+      },
+      {
+        "rate": 525000,
+        "seed": 110904,
+        "arms": {
+          "libevent": "pass",
+          "native": "pass"
+        },
+        "native_minus_libevent_p99_us": -3.6680000000000064
+      },
+      {
+        "rate": 575000,
+        "seed": 110904,
+        "arms": {
+          "libevent": "crossing",
+          "native": "crossing"
+        },
+        "native_minus_libevent_p99_us": -2.576999999999998
+      },
+      {
+        "rate": 525000,
+        "seed": 110905,
+        "arms": {
+          "native": "pass",
+          "libevent": "pass"
+        },
+        "native_minus_libevent_p99_us": -2.38900000000001
+      },
+      {
+        "rate": 575000,
+        "seed": 110905,
+        "arms": {
+          "native": "crossing",
+          "libevent": "crossing"
+        },
+        "native_minus_libevent_p99_us": -1.8760000000000048
+      }
+    ],
+    "points": {
+      "525000": {
+        "libevent": {
+          "pass": 5,
+          "crossing": 0,
+          "unqualified": 0,
+          "pending": 0
+        },
+        "native": {
+          "pass": 5,
+          "crossing": 0,
+          "unqualified": 0,
+          "pending": 0
+        },
+        "paired_p99_median_us": -2.4839999999999804
+      },
+      "575000": {
+        "libevent": {
+          "pass": 0,
+          "crossing": 5,
+          "unqualified": 0,
+          "pending": 0
+        },
+        "native": {
+          "pass": 0,
+          "crossing": 5,
+          "unqualified": 0,
+          "pending": 0
+        },
+        "paired_p99_median_us": -2.576999999999998
+      }
+    },
+    "per_block_bounds": [
+      {
+        "seed": 110901,
+        "lower_pass": {
+          "native": 525776.25,
+          "libevent": 525776.25
+        },
+        "upper_crossing": {
+          "native": 575592.0,
+          "libevent": 575592.0
+        },
+        "inconsistent": false,
+        "native_over_ordinary_upper": 1.0947470525722682,
+        "native_over_ordinary_lower": 0.9134530188049869
+      },
+      {
+        "seed": 110902,
+        "lower_pass": {
+          "libevent": 525185.25,
+          "native": 525185.25
+        },
+        "upper_crossing": {
+          "libevent": 575189.0,
+          "native": 575189.0
+        },
+        "inconsistent": false,
+        "native_over_ordinary_upper": 1.0952116419872797,
+        "native_over_ordinary_lower": 0.913065531503558
+      },
+      {
+        "seed": 110903,
+        "lower_pass": {
+          "native": 525365.375,
+          "libevent": 525365.375
+        },
+        "upper_crossing": {
+          "native": 575502.5,
+          "libevent": 575502.5
+        },
+        "inconsistent": false,
+        "native_over_ordinary_upper": 1.0954328689818966,
+        "native_over_ordinary_lower": 0.9128811343130568
+      },
+      {
+        "seed": 110904,
+        "lower_pass": {
+          "libevent": 524963.5,
+          "native": 524963.5
+        },
+        "upper_crossing": {
+          "libevent": 575033.75,
+          "native": 575033.75
+        },
+        "inconsistent": false,
+        "native_over_ordinary_upper": 1.0953785358410633,
+        "native_over_ordinary_lower": 0.9129264151886737
+      },
+      {
+        "seed": 110905,
+        "lower_pass": {
+          "native": 525089.125,
+          "libevent": 525089.125
+        },
+        "upper_crossing": {
+          "native": 575177.875,
+          "libevent": 575177.875
+        },
+        "inconsistent": false,
+        "native_over_ordinary_upper": 1.0953909491079252,
+        "native_over_ordinary_lower": 0.9129160696593206
+      }
+    ],
+    "confirmed_common_bracket": true,
+    "excludes_10pct_native_gain": true
+  }
+}

@@ -1,0 +1,101 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,hmargin=0.68in,vmargin=0.65in,columnsep=0.26in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,microtype,amsmath,graphicx}
+\usepackage[hidelinks]{hyperref}
+% Bind the PDF identifier to the manuscript inputs across temporary build paths.
+\edef\manuscriptid{\pdfmdfivesum{\pdfmdfivesum file{\jobname.tex}\pdfmdfivesum file{echo-extension.tex}\pdfmdfivesum file{cache-extension.tex}\pdfmdfivesum file{cache-profile-table.tex}\pdfmdfivesum file{receive-supplement.tex}}}
+\pdftrailerid{<\manuscriptid><\manuscriptid>}
+\graphicspath{{../figures/}{../final/figures/}}
+\newcommand{\api}{\texttt{wait\_recv}}
+\newcommand{\ev}[2]{\href{https://github.com/RobertAris/combining-wait-and-receive-in-junction/blob/initial-project/reproduction/#1}{#2}}
+\title{\textbf{What does combining wait and receive save in Junction?}}
+\author{Robert Jahnke\\University of Pennsylvania \quad CIS 7000}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A copied wait-and-receive call lets a Junction application collect readiness and read several sockets in one entry to the LibOS. Across 36 TCP echo workloads, native receive reduced median event-loop CPU by 1.52--5.74\% against direct epoll and also saved CPU against an application wrapper. Five settings combined lower whole-runtime CPU with equal or lower intended-arrival p99 at the median. On two independently provisioned servers at 4 KiB and 6,000 echoes/s, native saved 0.50\% and 0.67\% of runtime CPU. Including the dedicated poller reduced those savings to 0.043\% and 0.059\%. With two physical senders and eight outstanding frames per connection, direct epoll sustained 392,000 four-KiB echoes/s and fell behind at 416,000/s. For 64~B with sixteen outstanding, the corresponding offers were 1.28 and 1.504 million/s. We then tested a single Memcached worker serving 1,200 persistent connections. At 378,300 offered operations/s, about half of the retained positive native waits served multiple sockets. Identifiable readiness work fell from 264--265 to 74 sampled cycles per reply, while whole foreground CPU stayed near 2.33~$\mu$s per reply in both modes. With two physical senders, both arms met 200~$\mu$s at 525,000 ops/s and crossed at 575,000 in all five held blocks. These operating bounds excluded a 10\% native rate gain in this configuration.
+\end{abstract}
+
+\section{Question and design}
+Reducing a frequently executed call can produce a convincing local speedup while leaving too little capacity to change a service deployment. We asked whether a copied wait-and-receive API reduces server CPU per completed TCP echo at equal or lower p99. The proposal also asked whether applications could read payload spans directly and return their receive-window credits on explicit release. Both interfaces run inside Junction, a user-level operating system built on Caladan~\cite{junction,caladan}.
+
+The baseline event loop uses level-triggered \texttt{epoll\_wait} followed by one bounded nonblocking \texttt{recv} per ready socket. A second baseline wraps those same operations in an application function that returns the native result layout. The native call obtains readiness and performs the copied receive in the LibOS. Direct and wrapper use unmodified Junction. All three share the dynamically linked C service, fixed-size echo framing, send path, caller-provided buffers, maximum of eight results, and 4-KiB per-socket receive limit. Comparing the wrapper with native tests whether the result layout alone explains a saving.
+
+\paragraph{Copied contract.} One event-loop thread owns each set and each socket has one reader. Create the set, register connected TCP sockets and caller buffers, wait, and unregister before close. Readiness callbacks queue registrations. The consumer releases the queue lock before a nonblocking receive. Each socket can supply one record per call. A positive record contains the received length, zero denotes EOF, and a negative record reports error. Timeout returns zero records. More unread data makes a registration eligible again. Stale readiness consumes the remainder of the original deadline. Normal and stack-switch entry both use the private syscall slot. The prototype does not support concurrent close, a second reader or snapshot of a live set.
+
+\paragraph{Borrowed contract.} The stretch implementation exposes one contiguous read-only TCP span per result. Each lease retains the connection and delays its receive-window credit until release. One outstanding batch can hold up to eight views and 32 KiB of visible payload. Releasing a partly consumed mbuf leaves its unread tail queued.
+
+\section{Correctness and physical experiment}
+The project pins Junction at \texttt{306b7d1} with its recursive dependencies and preserves the complete native patches. Portable queue/deadline, ABI and generator checks preceded physical tests. With the final borrowed runtime, 13 copied TCP tests passed in each entry mode. The in-guest conditional reset injector skipped. A Linux peer then issued a real abortive close. In both entry modes the copied implementation returned a single reset; the borrowed fixture also verified stable bytes while held, partial consumption, stale wait, data followed by FIN, cleanup on close, and exactly one reset after release. The first physical borrowed fixture incorrectly required \texttt{POLLERR}. The pinned TCP failure path signals \texttt{POLLHUP}. The corrected fixture accepts the terminal notification and still requires \texttt{-ECONNRESET}. A later audit found that a partial copied read of a buffer carrying both data and FIN could report EOF before returning the suffix. The earlier test used a separate FIN. The fix passed scalar and vectored sanitizer regressions on both source variants. On full-system x86 Linux, the corrected runtime passed all 13 runnable guest tests in both entry modes. The physical performance results use the archived pre-fix binaries. Separate counter captures on the borrowed fixture recorded 67 regular mlx5 RX-path events and 55 successful transmit returns. \ev{evidence/tcp-checks.md}{Physical logs and counter recordings}.
+
+\paragraph{Server and client.} Two CloudLab c6525-25g nodes communicate over their dedicated 25-Gb/s experiment LAN. The server uses hardware-steered mlx5 queues; a separate iokernel polls a physical CPU. The external client opens all registered sockets, schedules arrivals independently of replies, rotates across active sockets, and verifies the request index and all echoed bytes. It drains warm-up before measurement. Latency starts at intended arrival and ends at complete validated reply. We retained the first write attempt and final write timestamps to test sensitivity to client dispatch delay. Linux reference responders and 125\%-rate controls check the generator's own timing headroom. The original paper and evidence preserve rejected configurations and failed runs. \ev{README.md}{Experimental setup and reproduction guide}.
+
+\paragraph{Accounting.} Guest thread CPU covers the measured event loop. Whole-runtime CPU comes from process accounting. The iokernel is a separate process. Guest CPU overlaps whole-runtime CPU and is never added to it. Host tick sampling is coarse in short runs. Network code also runs inside the runtime; fixed-period cycle profiles supply a separate attribution with unresolved samples reported. The 36-setting grid crosses 64 and 256 registered sockets, 1, 16 and 64 active, two sizes and three qualified rates per size. Each setting has five blocks of direct, wrapper and native. For a treatment contrast we subtract within the same setting and block, then report the median across paired differences.
+
+\section{The copied function saves event-loop work}
+The light-load milestone used 64 registered and eight active sockets, both frame sizes and 1,000 requests/s. All 30 trials completed and validated 900,000 measured echoes. Against direct epoll, median event-loop savings were 0.049~$\mu$s/echo (5.84\%) at 64 B and 0.052~$\mu$s/echo (2.44\%) at 4 KiB. Median whole-runtime differences were zero at both sizes. Variations in p99 were large enough to make a stronger light-load conclusion unwarranted.
+
+The main grid included 540 trials and 40.275 million validated echoes. The rates were 1,000, 1,750 and 3,000/s at 64 B and 1,000, 6,000 and 32,000/s at 4 KiB. Native saved 0.030--0.076~$\mu$s of event-loop CPU per echo against direct epoll (1.52--5.74\%) and 0.038--0.105~$\mu$s against the application wrapper. The result layout alone therefore cannot explain the saving.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Native compared with & Direct epoll & Wrapper\\
+\midrule
+Event-loop CPU & 36 / 0 / 0 & 36 / 0 / 0\\
+Whole-runtime CPU & 8 / 23 / 5 & 10 / 21 / 5\\
+Intended-arrival p99 & 19 / 0 / 17 & 20 / 0 / 16\\
+Lower runtime, p99 no higher & 5 of 36 & 5 of 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Triples count workloads with lower, equal and higher native values, using the median of five within-block differences. Against either comparator, zero workloads met both criteria in every block. \ev{artifacts/cloudlab-2026-12-01/pair-329924/studies/qs-grid/analysis/runs.csv}{All three arms}.
+
+\noindent The \href{https://github.com/RobertAris/combining-wait-and-receive-in-junction/blob/initial-project/reproduction/report/figures/qs-grid-grid.pdf}{four-panel echo sweep} shows CPU and p99 at every offered rate for all three implementations.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.88\textwidth]{joint-grid.pdf}
+\caption{Native minus direct in every planned workload. The first number is whole-runtime CPU ($\mu$s/echo), the second is intended-arrival p99 ($\mu$s). Each number is the median of five paired differences. Green cells meet both directional criteria.}
+\end{figure*}
+
+\paragraph{Where the joint criterion held.} Four of the five qualifying settings have one active connection among 256 registered sockets. The fifth has all 64 registered sockets active at 1,750 echoes/s. In the 4-KiB, 32,000/s, single-active case, the paired medians favored native by $0.094~\mu$s of runtime CPU and $17.571~\mu$s of p99. Three of five blocks achieved both together. Across the five qualifying settings, one to three blocks per setting improved both measures simultaneously.
+
+\paragraph{Where the saving went.} The event loop accounts for only part of server CPU. In the longer 4-KiB trials at 6,000/s and eight active sockets, native saved 3.78\% of direct event-loop CPU, 0.50\% of whole-runtime CPU, and 0.043\% of runtime plus the polling iokernel. Each percentage uses its own paired baseline. The runtime saving was $0.078~\mu$s per echo and repeated at $0.073~\mu$s on the same hosts. Short grid trials had 10-ms process-accounting ticks, equivalent to $0.031$--$1~\mu$s per echo depending on load. Many event-loop differences were smaller than one such tick. The joint criterion also requires equal or lower p99. The native-minus-direct p99 difference changed sign across blocks in 35 of 36 grid settings. In the longer runs p99 fell in five of five initial blocks and three of six later blocks.
+
+\paragraph{Independent host and common guest libraries.} Inspection of the original installs found different guest libc text in the direct and native runtime trees. On a second server we repeated the 4-KiB, 6,000/s, eight-active experiment with the identical stock interpreter, libc and echo executable in all three arms. All 15 runs passed. Against direct epoll, native saved a median 0.070~$\mu$s/echo in the event loop (3.28\%, five of five blocks) and 0.097~$\mu$s/echo in the runtime (0.67\%, four of five). Including the dedicated iokernel brought the saving to 0.059\%. Intended-arrival p99 fell in three of five blocks, with a median change of $-5.53~\mu$s and a range of $-42.66$ to $+7.42~\mu$s. Against the wrapper, native saved 0.080~$\mu$s/echo of event-loop CPU in the paired median and reduced p99 in four blocks. The event-loop result reproduced with common guest libraries on both comparisons.
+
+\paragraph{Mechanism.} At 4 KiB, 64 active sockets and 32,000/s, direct, wrapper and native issued 2.405, 2.261 and 1.204 application-visible waits and receives per completed echo. At most 0.0182\% of successful returns contained multiple items in any of the twelve counter runs. The native path saves an entry even on a singleton. Stock epoll already maintains a ready list. The native implementation also synchronizes the queue and socket and arms a timer on positive-timeout calls. A full table scan is absent from both paths.
+
+We replayed all twelve fixed-period echo profiles, with one capture per arm at each of four workloads. We matched each classified user instruction to an executable mapping, ELF build ID and named function range. At 4 KiB and 32,000/s, identifiable readiness work accounted for 0.81\%, 0.78\% and 0.42\% of sampled user cycles in direct, wrapper and native. Identifiable copy accounted for 0.02\%, 0.02\% and 0.04\%, TCP for 1.13\%, 1.30\% and 1.08\%, and scheduling for 26.05\%, 26.20\% and 26.96\%, respectively. Mixed and unresolved functions occupied roughly 68\% in each arm. Inlining and work inside those functions limit the attribution. The named libc copy routines had identical bytes across the two original installs. The classifiable readiness samples and the application call counts provide a mechanism consistent with the measured savings. \ev{report/dec06/echo-audit/categories.csv}{Per-run profile attribution}; the artifact directory \texttt{report/dec06/echo-audit/} contains the symbol rules, coverage and per-run observations.
+
+\section{Echo at high offered load}
+An eight-core generator used the same payload, arrival schedule and connection mapping in each service arm. We required three clean, timely trials with an independent Linux responder at 125\% of the candidate rate, followed by repeated service measurements. The sender has a finite output queue. We retained checks that failed before the measurement window, losses at the sender NIC and runs that delivered the data after the intended time.
+
+On the first server the 1-MiB sender demonstrated sustainable lower bounds of 560,000 echoes/s for both 64-B paths and 400,000/392,000/s for direct/native at 4 KiB. A separate 16-MiB sender reached 720,000/s in both 64-B arms. At 4 KiB and 160,000/s, five three-arm blocks passed the sender and throughput gates. Native minus direct median changes were $-0.047~\mu$s of guest CPU, $-0.025~\mu$s of runtime CPU and $+7.33~\mu$s of intended-arrival p99. One matched series put the latter between $-83.91$ and $+113.80~\mu$s. The archived \ev{artifacts/extension-2026-12-02/sharded/comparison-state.json}{three-arm high-load trials} and \ev{artifacts/extension-2026-12-02/sharded/second-ladder-state.json}{sender controls} retain each qualification.
+
+\input{echo-extension.tex}
+
+\paragraph{Zero-copy stretch.} Forty counterbalanced light-load trials compared copied and borrowed receives with 64 registered and eight active sockets at 1,000 echoes/s. Borrowing increased guest CPU in every pair. At 4 KiB, immediate release added a median 0.432~$\mu$s of guest CPU per echo. A typical frame spanned three borrowed segments. Charging a 50~$\mu$s hold per batch raised median p99 by 164~$\mu$s. Each view held up to 1,460 payload bytes in a 1,792-byte receive slot. The separate per-completed-frame delay control and allocation measurements are in the \ev{artifacts/extension-2026-12-02/stretch-light-dec02/analysis/paired.csv}{paired borrowed-span measurements}.
+
+\input{cache-extension.tex}
+
+\section{Validity and implications}
+The original 36-setting sweep used one server/client pair. Allocation 330544 supplies a separately provisioned server and sender of the same hardware type. Repeating measurements on this topology quantifies run and machine variation within a narrow deployment. An evenly spaced echo, a warm single-worker cache with two-byte values, and a 25-Gb/s link each place different demands on the runtime. An observed SLO crossing depends on both the offered arrival process and the specified p99 target. Attributing a throughput ceiling also requires persistent queues and a client that can sustain excess offered load.
+
+\section{Conclusion}
+Keep direct epoll for echo and ordinary libevent for the tested Memcached worker. The copied API saved event-loop cycles and batched real cache sockets. The five two-sender blocks ruled out a 10\% increase in the cache's 200~$\mu$s operating rate. With two independent senders, direct epoll crossed the sustained-throughput criterion between 392,000 and 416,000/s for 4~KiB with eight outstanding frames per flow, and between 1.28 and 1.504 million/s for 64~B with sixteen. The isolated overload limit for Memcached remains open. Borrowing individual segments also cost more guest CPU than copying.
+
+\paragraph{Artifacts.} The \href{https://github.com/RobertAris/combining-wait-and-receive-in-junction/releases/tag/junction-original-2026-12-02}{original data release} contains the first allocation's raw measurements. The \ev{README.md}{reproduction guide} lists the trial tables, profiles, archive checksums and commands for rebuilding the figures and presentation. For the December 6 allocation, the public artifact includes the numerical inputs and results. Reanalysis of individual packets or perf samples requires the separately held per-host captures.
+
+\begin{thebibliography}{4}\small
+\bibitem{junction} J. Fried et al. Making Kernel Bypass Practical for the Cloud with Junction. NSDI 2024. \url{https://www.usenix.org/system/files/nsdi24-fried.pdf}.
+\bibitem{caladan} J. Fried et al. Caladan: Mitigating interference at microsecond timescales. OSDI 2020. \url{https://www.usenix.org/conference/osdi20/presentation/fried}.
+\bibitem{shenango} A. Ousterhout et al. Shenango: Achieving High CPU Efficiency for Latency-sensitive Datacenter Workloads. NSDI, 2019.
+\bibitem{ix} A. Belay et al. IX: A Protected Dataplane Operating System for High Throughput and Low Latency. OSDI, 2014.
+\end{thebibliography}
+\appendix
+\input{receive-supplement.tex}
+\end{document}

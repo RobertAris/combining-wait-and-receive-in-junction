@@ -1,0 +1,384 @@
+{
+  "plan_sha256": "77051940a6337463dab96036d2f0ec842ec3b4adb25938844dd12bad5a190dd6",
+  "rungs": {
+    "1200000": {
+      "linux": [
+        {
+          "case": "sat2-last16-linux-s64-r1500000-b1",
+          "block": 1,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "55c054c7eadf6d72b6fc81bb2babd2f582cd358b8baccb9711a2c0ca9a04b00c",
+          "score_sha256": "2e26d3d48bfea92de7ecae360e034c04232644ac9c80b77e31b55ce8c5541727",
+          "achieved": 1497475.2908021442,
+          "rate_lower": 1497112.6951048267,
+          "rate_upper": 1497500.9916097159,
+          "p99_us": 1090.751,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-linux-s64-r1500000-b2",
+          "block": 2,
+          "expected": "sustained",
+          "qualified": false,
+          "status": "intermediate",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "3094db89ba5e92bdaae5570fd0e9c8d3f20588219b299944f109af8e9c67b392",
+          "achieved": 1452011.9784134722,
+          "rate_lower": 1449306.706271934,
+          "rate_upper": 1452765.4045156408,
+          "p99_us": 503594.144,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-linux-s64-r1500000-b3",
+          "block": 3,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "bae8121c185eeccfe9d9949684078f22a2a6e6dfd762bd7407fbdc526a0dc0fd",
+          "achieved": 1497752.732558947,
+          "rate_lower": 1497738.3500895204,
+          "rate_upper": 1497751.8576867913,
+          "p99_us": 1567.086,
+          "admitted": true
+        }
+      ],
+      "direct": [
+        {
+          "case": "sat2-last16-direct-s64-r1200000-b1",
+          "block": 1,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "c648f741b47f444dc174302e7baf4374ab95bae17108af92663a24b16996c4ec",
+          "achieved": 1199972.4349532076,
+          "rate_lower": 1199939.7779024024,
+          "rate_upper": 1199971.8409807908,
+          "p99_us": 190.533,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-direct-s64-r1200000-b2",
+          "block": 2,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "b613a59435d22998cdb90e0568039916b02f35e24e89126be2ec1c3e0271af5f",
+          "achieved": 1199961.6132279928,
+          "rate_lower": 1199920.7387556331,
+          "rate_upper": 1199974.4907022817,
+          "p99_us": 193.625,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-direct-s64-r1200000-b3",
+          "block": 3,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "ba7cf2e9e6d7c81b6b49f25688aa31192718bee5a0a995a8446d426d51863413",
+          "achieved": 1199956.6904431544,
+          "rate_lower": 1199919.3104660322,
+          "rate_upper": 1199968.7516137392,
+          "p99_us": 188.476,
+          "admitted": true
+        }
+      ],
+      "status": "failed"
+    },
+    "1280000": {
+      "linux": [
+        {
+          "case": "sat2-last16-linux-s64-r1600000-b1",
+          "block": 1,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "66661cfc2b252794d47ef927a1e960028c4409557c4d63124418f211b13160c7",
+          "achieved": 1597557.0537752248,
+          "rate_lower": 1597330.490808118,
+          "rate_upper": 1597556.17486578,
+          "p99_us": 2207.179,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-linux-s64-r1600000-b2",
+          "block": 2,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "37cf24a6e8af5950bd399f717ed2282027fddc24812630470f0a907ff5dbe2ab",
+          "achieved": 1597306.2273852834,
+          "rate_lower": 1595945.889516858,
+          "rate_upper": 1597388.2628422668,
+          "p99_us": 912.815,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-linux-s64-r1600000-b3",
+          "block": 3,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "7d050d0d8617f2ca26c73bdc64c561bc54254226ec2591b8ddb5ef1da08af878",
+          "achieved": 1597764.6473700968,
+          "rate_lower": 1597202.6528849266,
+          "rate_upper": 1597763.8033338937,
+          "p99_us": 1100.691,
+          "admitted": true
+        }
+      ],
+      "direct": [
+        {
+          "case": "sat2-last16-direct-s64-r1280000-b1",
+          "block": 1,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "d901d0cfdbc28d4c020b2f32ff0b3cfa43bf145add4163fe811df221d94002da",
+          "achieved": 1279966.036101232,
+          "rate_lower": 1279930.3927774914,
+          "rate_upper": 1279976.0344967158,
+          "p99_us": 174.273,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-direct-s64-r1280000-b2",
+          "block": 2,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "3c92119c312f9f895b2cf7eaef10cb447de0e73ad4056726d510372ea998d3bc",
+          "achieved": 1279967.5464228604,
+          "rate_lower": 1279922.8531619948,
+          "rate_upper": 1279983.3131135437,
+          "p99_us": 174.407,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-direct-s64-r1280000-b3",
+          "block": 3,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "38d5d3d4d3d9b8ae7cef8dae052f2335a91bcdffdce87346f1e3ddd734977cb2",
+          "achieved": 1279948.364579066,
+          "rate_lower": 1279903.417208234,
+          "rate_upper": 1279963.413781773,
+          "p99_us": 178.805,
+          "admitted": true
+        }
+      ],
+      "status": "qualified"
+    },
+    "1504000": {
+      "linux": [
+        {
+          "case": "sat2-last16-linux-s64-r1880000-b1",
+          "block": 1,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "9d761ac9b5a95379f94eb2a24f3e39f9848a2b639f675ac0f70eabfde45cff40",
+          "achieved": 1876814.5629699344,
+          "rate_lower": 1876749.786165725,
+          "rate_upper": 1876821.388270597,
+          "p99_us": 1772.297,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-linux-s64-r1880000-b2",
+          "block": 2,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "1c8a77c04d2b39491be8a52c8a346232866f571f1e4651b2dbb57ad2cfc03a45",
+          "achieved": 1876954.4173494931,
+          "rate_lower": 1876583.7925513214,
+          "rate_upper": 1876953.3923192215,
+          "p99_us": 1752.292,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-linux-s64-r1880000-b3",
+          "block": 3,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "9d6e9fe80433277ceb8d741f2a24482f942bb646e8b4d682b77155cbbe1cd4e1",
+          "achieved": 1876995.4427159675,
+          "rate_lower": 1876176.5072504033,
+          "rate_upper": 1877127.6271888118,
+          "p99_us": 2314.641,
+          "admitted": true
+        }
+      ],
+      "direct": [
+        {
+          "case": "sat2-last16-direct-s64-r1504000-b1",
+          "block": 1,
+          "expected": "adverse",
+          "qualified": true,
+          "status": "adverse",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "1237f1219a0876fa9626294f49f1c5605b566a51f5943751d0427a015e1397c6",
+          "achieved": 1419931.7092341376,
+          "rate_lower": 1419715.5370275027,
+          "rate_upper": 1423123.7613684086,
+          "p99_us": 562752.121,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-direct-s64-r1504000-b2",
+          "block": 2,
+          "expected": "adverse",
+          "qualified": true,
+          "status": "adverse",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "382bdb35b0647be52f4f877b0e87f701a74b1cdd860064143929116cbabd5b08",
+          "achieved": 1414923.1686568474,
+          "rate_lower": 1413363.2514717956,
+          "rate_upper": 1416688.718076507,
+          "p99_us": 578771.937,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-direct-s64-r1504000-b3",
+          "block": 3,
+          "expected": "adverse",
+          "qualified": true,
+          "status": "adverse",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "b3430e91ae32f502df845b2dc523092f046cb416b29b90d9c7c2d99eff1dd4cc",
+          "achieved": 1417332.4870621988,
+          "rate_lower": 1416625.0457079157,
+          "rate_upper": 1419957.5002490515,
+          "p99_us": 566945.22,
+          "admitted": true
+        }
+      ],
+      "status": "qualified"
+    },
+    "1600000": {
+      "linux": [
+        {
+          "case": "sat2-last16-linux-s64-r2000000-b1",
+          "block": 1,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "e03c46ad4358eb80e11d32f4508f9dcb5a856652b7830be7bedeff41ff61ca44",
+          "achieved": 1997049.1573692025,
+          "rate_lower": 1996580.1341575626,
+          "rate_upper": 1997048.038678232,
+          "p99_us": 1580.72,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-linux-s64-r2000000-b2",
+          "block": 2,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "c99c90d2214a7056e9264c862d43ba8e99e0fad0b17679962dc9129590a7b3c6",
+          "achieved": 1996934.978787041,
+          "rate_lower": 1996010.965299412,
+          "rate_upper": 1997007.9744148995,
+          "p99_us": 4925.202,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-linux-s64-r2000000-b3",
+          "block": 3,
+          "expected": "sustained",
+          "qualified": true,
+          "status": "sustained",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "54282c4ab8aaddb33f91e53bda2221c44dd0f99a34eb470570ddd5ca130c4432",
+          "achieved": 1996953.0853269543,
+          "rate_lower": 1996738.0544356185,
+          "rate_upper": 1996952.0504877788,
+          "p99_us": 2127.998,
+          "admitted": true
+        }
+      ],
+      "direct": [
+        {
+          "case": "sat2-last16-direct-s64-r1600000-b1",
+          "block": 1,
+          "expected": "adverse",
+          "qualified": true,
+          "status": "adverse",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "a58ff8de913eaa2ad2356bbb00cdd51db229e447973ed2e4dcfcf213cbdf0fad",
+          "achieved": 1441313.0448605726,
+          "rate_lower": 1440445.753688077,
+          "rate_upper": 1443678.607691606,
+          "p99_us": 819323.845,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-direct-s64-r1600000-b2",
+          "block": 2,
+          "expected": "adverse",
+          "qualified": true,
+          "status": "adverse",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "56be1a95af31e860c44211dff7e857506785da6dc942eb083e928285d66cfc82",
+          "achieved": 1431712.453062674,
+          "rate_lower": 1430301.3238755346,
+          "rate_upper": 1433501.8337210314,
+          "p99_us": 849427.568,
+          "admitted": true
+        },
+        {
+          "case": "sat2-last16-direct-s64-r1600000-b3",
+          "block": 3,
+          "expected": "adverse",
+          "qualified": true,
+          "status": "adverse",
+          "driver_sha256": "039687c62dff66ae0e39ff576a5e687756093c7c88a8218b52ebfae10f692945",
+          "score_sha256": "5ad434718ebd250fe2b19704da2c126e534ea81aed7dca30346897ba9a5a8f6e",
+          "achieved": 1413853.1173873392,
+          "rate_lower": 1412646.923912684,
+          "rate_upper": 1415744.2920502543,
+          "p99_us": 901242.416,
+          "admitted": true
+        }
+      ],
+      "status": "qualified"
+    }
+  },
+  "supported_intervals": [
+    [
+      1280000,
+      1504000
+    ],
+    [
+      1280000,
+      1600000
+    ]
+  ],
+  "tightest_confirmed": [
+    1280000,
+    1504000
+  ],
+  "case_count": 24
+}

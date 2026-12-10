@@ -1,0 +1,32 @@
+{
+  "label": "h64fine",
+  "size": 64,
+  "lower": 1344000,
+  "upper": 1504000,
+  "flight_window": 8,
+  "queue_mib": 16,
+  "max_rows": 6000000,
+  "queue_policy": "napi",
+  "origins": {
+    "sat2-ref2-direct-s64-r1344000-a": "6b1ec146d198346ac7148210335d4f527e660fda609c81ff0f66d942aa94639c",
+    "sat2-ref2-direct-s64-r1504000-a": "6c8bebd7cd1d566d3f321a1248cd8df6aa2fe7dea5c1a5ea14e2f2a95d9fe730"
+  },
+  "assignments": {
+    "direct": [
+      "sat2-h64fine-direct-s64-r1344000-b1",
+      "sat2-h64fine-direct-s64-r1504000-b1",
+      "sat2-h64fine-direct-s64-r1504000-b2",
+      "sat2-h64fine-direct-s64-r1344000-b2",
+      "sat2-h64fine-direct-s64-r1344000-b3",
+      "sat2-h64fine-direct-s64-r1504000-b3"
+    ],
+    "linux": [
+      "sat2-h64fine-linux-s64-r1680000-b1",
+      "sat2-h64fine-linux-s64-r1880000-b1",
+      "sat2-h64fine-linux-s64-r1880000-b2",
+      "sat2-h64fine-linux-s64-r1680000-b2",
+      "sat2-h64fine-linux-s64-r1680000-b3",
+      "sat2-h64fine-linux-s64-r1880000-b3"
+    ]
+  }
+}

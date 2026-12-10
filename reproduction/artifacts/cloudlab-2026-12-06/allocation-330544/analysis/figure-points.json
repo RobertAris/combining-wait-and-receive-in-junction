@@ -1,0 +1,908 @@
+{
+  "all_trials": [
+    {
+      "phase": "ablation",
+      "arm": "lazy",
+      "rate": 378300,
+      "p99": 196.248,
+      "achieved": 378347.5,
+      "classification": "pass"
+    },
+    {
+      "phase": "ablation",
+      "arm": "lazy",
+      "rate": 378300,
+      "p99": 191.776,
+      "achieved": 378369.625,
+      "classification": "pass"
+    },
+    {
+      "phase": "ablation",
+      "arm": "lazy",
+      "rate": 378300,
+      "p99": 194.107,
+      "achieved": 378291.0,
+      "classification": "pass"
+    },
+    {
+      "phase": "ablation",
+      "arm": "lazy",
+      "rate": 378300,
+      "p99": 201.35,
+      "achieved": 378395.625,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "ablation",
+      "arm": "lazy",
+      "rate": 378300,
+      "p99": 195.34,
+      "achieved": 378133.625,
+      "classification": "pass"
+    },
+    {
+      "phase": "ablation",
+      "arm": "original",
+      "rate": 378300,
+      "p99": 192.539,
+      "achieved": 378349.875,
+      "classification": "pass"
+    },
+    {
+      "phase": "ablation",
+      "arm": "original",
+      "rate": 378300,
+      "p99": 196.411,
+      "achieved": 378368.75,
+      "classification": "pass"
+    },
+    {
+      "phase": "ablation",
+      "arm": "original",
+      "rate": 378300,
+      "p99": 191.08,
+      "achieved": 378292.75,
+      "classification": "pass"
+    },
+    {
+      "phase": "ablation",
+      "arm": "original",
+      "rate": 378300,
+      "p99": 200.741,
+      "achieved": 378394.375,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "ablation",
+      "arm": "original",
+      "rate": 378300,
+      "p99": 203.562,
+      "achieved": 378132.625,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 100000,
+      "p99": 101.14,
+      "achieved": 100007.875,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 100000,
+      "p99": 99.696,
+      "achieved": 100007.875,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 150000,
+      "p99": 106.338,
+      "achieved": 150171.375,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 150000,
+      "p99": 105.595,
+      "achieved": 150171.5,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 200000,
+      "p99": 122.047,
+      "achieved": 200385.25,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 200000,
+      "p99": 119.649,
+      "achieved": 200385.25,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 25000,
+      "p99": 59.413,
+      "achieved": 25037.375,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 25000,
+      "p99": 52.257,
+      "achieved": 25037.375,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 250000,
+      "p99": 146.757,
+      "achieved": 250135.375,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 250000,
+      "p99": 145.96,
+      "achieved": 250135.375,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 320000,
+      "p99": 167.98,
+      "achieved": 320005.125,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 320000,
+      "p99": 170.476,
+      "achieved": 320005.25,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 357800,
+      "p99": 181.073,
+      "achieved": 357729.25,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 357800,
+      "p99": 192.095,
+      "achieved": 357732.125,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 184.827,
+      "achieved": 378125.875,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 196.112,
+      "achieved": 378126.125,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 400000,
+      "p99": 215.603,
+      "achieved": 399804.5,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 400000,
+      "p99": 206.49,
+      "achieved": 399804.5,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 50000,
+      "p99": 76.928,
+      "achieved": 50000.75,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 50000,
+      "p99": 70.766,
+      "achieved": 50000.75,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 75000,
+      "p99": 94.991,
+      "achieved": 74993.625,
+      "classification": "pass"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 75000,
+      "p99": 97.109,
+      "achieved": 74993.625,
+      "classification": "pass"
+    },
+    {
+      "phase": "delivery",
+      "arm": "libevent",
+      "rate": 400000,
+      "p99": 205.175,
+      "achieved": 399690.625,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "delivery",
+      "arm": "libevent",
+      "rate": 500000,
+      "p99": 281.825,
+      "achieved": 499931.875,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "delivery",
+      "arm": "native",
+      "rate": 400000,
+      "p99": 208.959,
+      "achieved": 399690.5,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "delivery",
+      "arm": "native",
+      "rate": 500000,
+      "p99": 283.015,
+      "achieved": 499931.375,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 199.42,
+      "achieved": 378588.375,
+      "classification": "pass"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 206.654,
+      "achieved": 378358.625,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 211.189,
+      "achieved": 378355.5,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 200.392,
+      "achieved": 378588.25,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 208.08,
+      "achieved": 378356.0,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 196.432,
+      "achieved": 378355.0,
+      "classification": "pass"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "stock-runtime",
+      "rate": 378300,
+      "p99": 195.593,
+      "achieved": 378588.75,
+      "classification": "pass"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "stock-runtime",
+      "rate": 378300,
+      "p99": 215.155,
+      "achieved": 378588.0,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "stock-runtime",
+      "rate": 378300,
+      "p99": 205.409,
+      "achieved": 378357.875,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "stock-runtime",
+      "rate": 378300,
+      "p99": 209.095,
+      "achieved": 378357.0,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "stock-runtime",
+      "rate": 378300,
+      "p99": 204.159,
+      "achieved": 378354.5,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "stock-runtime",
+      "rate": 378300,
+      "p99": 200.904,
+      "achieved": 378354.875,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "trace",
+      "rate": 378300,
+      "p99": 201.569,
+      "achieved": 378588.5,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "trace",
+      "rate": 378300,
+      "p99": 207.713,
+      "achieved": 378358.5,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "diagnostics",
+      "arm": "trace",
+      "rate": 378300,
+      "p99": 191.957,
+      "achieved": 378354.75,
+      "classification": "pass"
+    },
+    {
+      "phase": "held",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 190.948,
+      "achieved": 378569.875,
+      "classification": "pass"
+    },
+    {
+      "phase": "held",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 200.131,
+      "achieved": 378315.5,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "held",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 192.482,
+      "achieved": 378161.875,
+      "classification": "pass"
+    },
+    {
+      "phase": "held",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 187.968,
+      "achieved": 378114.25,
+      "classification": "pass"
+    },
+    {
+      "phase": "held",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 204.777,
+      "achieved": 378140.625,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "held",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 199.554,
+      "achieved": 378569.125,
+      "classification": "pass"
+    },
+    {
+      "phase": "held",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 192.442,
+      "achieved": 378315.75,
+      "classification": "pass"
+    },
+    {
+      "phase": "held",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 196.866,
+      "achieved": 378162.375,
+      "classification": "pass"
+    },
+    {
+      "phase": "held",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 198.676,
+      "achieved": 378113.375,
+      "classification": "pass"
+    },
+    {
+      "phase": "held",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 208.002,
+      "achieved": 378141.0,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "held",
+      "arm": "libevent",
+      "rate": 400000,
+      "p99": 202.201,
+      "achieved": 400183.0,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "held",
+      "arm": "libevent",
+      "rate": 400000,
+      "p99": 201.0,
+      "achieved": 400059.625,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "held",
+      "arm": "libevent",
+      "rate": 400000,
+      "p99": 205.084,
+      "achieved": 399873.625,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "held",
+      "arm": "libevent",
+      "rate": 400000,
+      "p99": 220.858,
+      "achieved": 399760.0,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "held",
+      "arm": "libevent",
+      "rate": 400000,
+      "p99": 212.518,
+      "achieved": 399674.125,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "held",
+      "arm": "native",
+      "rate": 400000,
+      "p99": 205.436,
+      "achieved": 400182.875,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "held",
+      "arm": "native",
+      "rate": 400000,
+      "p99": 204.04,
+      "achieved": 400060.25,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "held",
+      "arm": "native",
+      "rate": 400000,
+      "p99": 209.474,
+      "achieved": 399873.125,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "held",
+      "arm": "native",
+      "rate": 400000,
+      "p99": 209.389,
+      "achieved": 399759.5,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "held",
+      "arm": "native",
+      "rate": 400000,
+      "p99": 218.962,
+      "achieved": 399673.75,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "pilot",
+      "arm": "native",
+      "rate": 75000,
+      "p99": 93.504,
+      "achieved": 74993.75,
+      "classification": "pass"
+    },
+    {
+      "phase": "layout",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 188.779,
+      "achieved": 378199.625,
+      "classification": "unqualified"
+    },
+    {
+      "phase": "layout",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 189.882,
+      "achieved": 378198.875,
+      "classification": "unqualified"
+    },
+    {
+      "phase": "layout",
+      "arm": "libevent",
+      "rate": 400000,
+      "p99": 194.569,
+      "achieved": 399966.75,
+      "classification": "unqualified"
+    },
+    {
+      "phase": "layout",
+      "arm": "native",
+      "rate": 400000,
+      "p99": 195.618,
+      "achieved": 399966.625,
+      "classification": "unqualified"
+    },
+    {
+      "phase": "layout10",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 219.241,
+      "achieved": 378392.75,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "layout10",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 209.539,
+      "achieved": 378393.0,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "layout10",
+      "arm": "libevent",
+      "rate": 400000,
+      "p99": 219.074,
+      "achieved": 399944.625,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "layout10",
+      "arm": "native",
+      "rate": 400000,
+      "p99": 214.547,
+      "achieved": 399945.0,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "match12",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 196.04,
+      "achieved": 378202.625,
+      "classification": "pass"
+    },
+    {
+      "phase": "match12",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 200.382,
+      "achieved": 378203.0,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "match12",
+      "arm": "libevent",
+      "rate": 400000,
+      "p99": 199.765,
+      "achieved": 399968.25,
+      "classification": "pass"
+    },
+    {
+      "phase": "match12",
+      "arm": "native",
+      "rate": 400000,
+      "p99": 212.43,
+      "achieved": 399968.5,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "match12",
+      "arm": "libevent",
+      "rate": 378300,
+      "p99": 209.616,
+      "achieved": 378392.625,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "match12",
+      "arm": "native",
+      "rate": 378300,
+      "p99": 186.945,
+      "achieved": 378392.625,
+      "classification": "pass"
+    },
+    {
+      "phase": "match12",
+      "arm": "libevent",
+      "rate": 400000,
+      "p99": 219.527,
+      "achieved": 399942.375,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "match12",
+      "arm": "native",
+      "rate": 400000,
+      "p99": 199.594,
+      "achieved": 399945.875,
+      "classification": "pass"
+    },
+    {
+      "phase": "outer",
+      "arm": "libevent",
+      "rate": 350000,
+      "p99": 187.352,
+      "achieved": 350138.875,
+      "classification": "pass"
+    },
+    {
+      "phase": "outer",
+      "arm": "libevent",
+      "rate": 350000,
+      "p99": 180.329,
+      "achieved": 350354.0,
+      "classification": "pass"
+    },
+    {
+      "phase": "outer",
+      "arm": "libevent",
+      "rate": 350000,
+      "p99": 183.586,
+      "achieved": 350086.0,
+      "classification": "pass"
+    },
+    {
+      "phase": "outer",
+      "arm": "libevent",
+      "rate": 350000,
+      "p99": 194.388,
+      "achieved": 349838.375,
+      "classification": "pass"
+    },
+    {
+      "phase": "outer",
+      "arm": "libevent",
+      "rate": 350000,
+      "p99": 185.346,
+      "achieved": 349986.5,
+      "classification": "pass"
+    },
+    {
+      "phase": "outer",
+      "arm": "native",
+      "rate": 350000,
+      "p99": 180.379,
+      "achieved": 350138.75,
+      "classification": "pass"
+    },
+    {
+      "phase": "outer",
+      "arm": "native",
+      "rate": 350000,
+      "p99": 171.359,
+      "achieved": 350355.375,
+      "classification": "pass"
+    },
+    {
+      "phase": "outer",
+      "arm": "native",
+      "rate": 350000,
+      "p99": 189.639,
+      "achieved": 350086.125,
+      "classification": "pass"
+    },
+    {
+      "phase": "outer",
+      "arm": "native",
+      "rate": 350000,
+      "p99": 179.564,
+      "achieved": 349838.375,
+      "classification": "pass"
+    },
+    {
+      "phase": "outer",
+      "arm": "native",
+      "rate": 350000,
+      "p99": 183.499,
+      "achieved": 349985.75,
+      "classification": "pass"
+    },
+    {
+      "phase": "outer",
+      "arm": "libevent",
+      "rate": 408000,
+      "p99": 222.065,
+      "achieved": 408156.25,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "outer",
+      "arm": "libevent",
+      "rate": 408000,
+      "p99": 215.873,
+      "achieved": 408377.25,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "outer",
+      "arm": "libevent",
+      "rate": 408000,
+      "p99": 218.143,
+      "achieved": 407906.75,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "outer",
+      "arm": "libevent",
+      "rate": 408000,
+      "p99": 220.006,
+      "achieved": 407918.625,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "outer",
+      "arm": "libevent",
+      "rate": 408000,
+      "p99": 210.535,
+      "achieved": 408144.125,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "outer",
+      "arm": "native",
+      "rate": 408000,
+      "p99": 213.702,
+      "achieved": 408156.5,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "outer",
+      "arm": "native",
+      "rate": 408000,
+      "p99": 207.715,
+      "achieved": 408376.625,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "outer",
+      "arm": "native",
+      "rate": 408000,
+      "p99": 212.658,
+      "achieved": 407905.75,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "outer",
+      "arm": "native",
+      "rate": 408000,
+      "p99": 209.474,
+      "achieved": 407919.5,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "outer",
+      "arm": "native",
+      "rate": 408000,
+      "p99": 234.811,
+      "achieved": 408143.125,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 500000,
+      "p99": 278.366,
+      "achieved": 499534.375,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 500000,
+      "p99": 300.093,
+      "achieved": 499534.875,
+      "classification": "p99-fail"
+    },
+    {
+      "phase": "calibration",
+      "arm": "libevent",
+      "rate": 640000,
+      "p99": 456.566,
+      "achieved": 639843.75,
+      "classification": "unqualified"
+    },
+    {
+      "phase": "calibration",
+      "arm": "native",
+      "rate": 640000,
+      "p99": 439.465,
+      "achieved": 639843.5,
+      "classification": "unqualified"
+    },
+    {
+      "phase": "pilot",
+      "arm": "native",
+      "rate": 75000,
+      "p99": 92.076,
+      "achieved": 74993.875,
+      "classification": "pass"
+    }
+  ]
+}

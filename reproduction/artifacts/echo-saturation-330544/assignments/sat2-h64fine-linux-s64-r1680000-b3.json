@@ -1,0 +1,12 @@
+{
+  "case": "sat2-h64fine-linux-s64-r1680000-b3",
+  "mode": "linux",
+  "size": 64,
+  "rate": 1680000,
+  "port": 45289,
+  "kind": "endpoint-confirmation",
+  "queue_policy": "napi",
+  "flight_window": 8,
+  "rx_depth": 1024,
+  "max_rows": 6000000
+}

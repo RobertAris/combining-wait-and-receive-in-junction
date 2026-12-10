@@ -1,0 +1,1276 @@
+{
+  "postrun": {
+    "hold_ms": 50,
+    "shards": [
+      {
+        "role": "amd239",
+        "shard": 0,
+        "scheduled_end_ns": 35722256492956,
+        "run_return_ns": 35722256493243,
+        "start_close_ns": 35722306557651,
+        "finish_close_ns": 35722307128471,
+        "last_validated_ns": 35722256458868,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd239",
+        "shard": 2,
+        "scheduled_end_ns": 35722256492956,
+        "run_return_ns": 35722256523530,
+        "start_close_ns": 35722306550337,
+        "finish_close_ns": 35722306975454,
+        "last_validated_ns": 35722256522818,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd239",
+        "shard": 4,
+        "scheduled_end_ns": 35722256492956,
+        "run_return_ns": 35722256493393,
+        "start_close_ns": 35722306552371,
+        "finish_close_ns": 35722306981696,
+        "last_validated_ns": 35722256487252,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd239",
+        "shard": 6,
+        "scheduled_end_ns": 35722256492956,
+        "run_return_ns": 35722256529300,
+        "start_close_ns": 35722306550738,
+        "finish_close_ns": 35722306982146,
+        "last_validated_ns": 35722256528519,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd239",
+        "shard": 8,
+        "scheduled_end_ns": 35722256492956,
+        "run_return_ns": 35722256493303,
+        "start_close_ns": 35722306552972,
+        "finish_close_ns": 35722307019567,
+        "last_validated_ns": 35722256486881,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd239",
+        "shard": 10,
+        "scheduled_end_ns": 35722256492956,
+        "run_return_ns": 35722256493243,
+        "start_close_ns": 35722306552992,
+        "finish_close_ns": 35722307019587,
+        "last_validated_ns": 35722256460511,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd239",
+        "shard": 12,
+        "scheduled_end_ns": 35722256492956,
+        "run_return_ns": 35722256534711,
+        "start_close_ns": 35722306555527,
+        "finish_close_ns": 35722307142487,
+        "last_validated_ns": 35722256533839,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd239",
+        "shard": 14,
+        "scheduled_end_ns": 35722256492956,
+        "run_return_ns": 35722256551091,
+        "start_close_ns": 35722306553974,
+        "finish_close_ns": 35722307147376,
+        "last_validated_ns": 35722256550300,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd239",
+        "shard": 16,
+        "scheduled_end_ns": 35722256492956,
+        "run_return_ns": 35722256493644,
+        "start_close_ns": 35722306550948,
+        "finish_close_ns": 35722306994099,
+        "last_validated_ns": 35722256423793,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd239",
+        "shard": 18,
+        "scheduled_end_ns": 35722256492956,
+        "run_return_ns": 35722256514573,
+        "start_close_ns": 35722306550227,
+        "finish_close_ns": 35722306996303,
+        "last_validated_ns": 35722256513861,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd239",
+        "shard": 20,
+        "scheduled_end_ns": 35722256492956,
+        "run_return_ns": 35722256513020,
+        "start_close_ns": 35722306550628,
+        "finish_close_ns": 35722306995592,
+        "last_validated_ns": 35722256512309,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd239",
+        "shard": 22,
+        "scheduled_end_ns": 35722256492956,
+        "run_return_ns": 35722256493543,
+        "start_close_ns": 35722306552191,
+        "finish_close_ns": 35722306992416,
+        "last_validated_ns": 35722256490808,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd205",
+        "shard": 1,
+        "scheduled_end_ns": 35720157502971,
+        "run_return_ns": 35720157545732,
+        "start_close_ns": 35720207564342,
+        "finish_close_ns": 35720208104275,
+        "last_validated_ns": 35720157544871,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd205",
+        "shard": 3,
+        "scheduled_end_ns": 35720157502971,
+        "run_return_ns": 35720157503713,
+        "start_close_ns": 35720207562919,
+        "finish_close_ns": 35720208054161,
+        "last_validated_ns": 35720157501559,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd205",
+        "shard": 5,
+        "scheduled_end_ns": 35720157502971,
+        "run_return_ns": 35720157549399,
+        "start_close_ns": 35720207561797,
+        "finish_close_ns": 35720208055734,
+        "last_validated_ns": 35720157548518,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd205",
+        "shard": 7,
+        "scheduled_end_ns": 35720157502971,
+        "run_return_ns": 35720157561251,
+        "start_close_ns": 35720207561517,
+        "finish_close_ns": 35720208047459,
+        "last_validated_ns": 35720157560400,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd205",
+        "shard": 9,
+        "scheduled_end_ns": 35720157502971,
+        "run_return_ns": 35720157553367,
+        "start_close_ns": 35720207561366,
+        "finish_close_ns": 35720208061665,
+        "last_validated_ns": 35720157552405,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd205",
+        "shard": 11,
+        "scheduled_end_ns": 35720157502971,
+        "run_return_ns": 35720157503443,
+        "start_close_ns": 35720207562228,
+        "finish_close_ns": 35720208063158,
+        "last_validated_ns": 35720157454942,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd205",
+        "shard": 13,
+        "scheduled_end_ns": 35720157502971,
+        "run_return_ns": 35720157503323,
+        "start_close_ns": 35720207565664,
+        "finish_close_ns": 35720208145903,
+        "last_validated_ns": 35720157502551,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd205",
+        "shard": 15,
+        "scheduled_end_ns": 35720157502971,
+        "run_return_ns": 35720157561211,
+        "start_close_ns": 35720207567197,
+        "finish_close_ns": 35720208251171,
+        "last_validated_ns": 35720157560440,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd205",
+        "shard": 17,
+        "scheduled_end_ns": 35720157502971,
+        "run_return_ns": 35720157503573,
+        "start_close_ns": 35720207562288,
+        "finish_close_ns": 35720208058249,
+        "last_validated_ns": 35720157262501,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd205",
+        "shard": 19,
+        "scheduled_end_ns": 35720157502971,
+        "run_return_ns": 35720157546594,
+        "start_close_ns": 35720207561226,
+        "finish_close_ns": 35720208062627,
+        "last_validated_ns": 35720157545732,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd205",
+        "shard": 21,
+        "scheduled_end_ns": 35720157502971,
+        "run_return_ns": 35720157531435,
+        "start_close_ns": 35720207561877,
+        "finish_close_ns": 35720208063499,
+        "last_validated_ns": 35720157530514,
+        "hold_ms": 50
+      },
+      {
+        "role": "amd205",
+        "shard": 23,
+        "scheduled_end_ns": 35720157502971,
+        "run_return_ns": 35720157503313,
+        "start_close_ns": 35720207562028,
+        "finish_close_ns": 35720208059511,
+        "last_validated_ns": 35720157497382,
+        "hold_ms": 50
+      }
+    ],
+    "diagnostic_ending_plus_50ms": {
+      "offset_ns": 12050000000,
+      "delta_low_ns": -242962,
+      "delta_high_ns": 2301868,
+      "qualified": false
+    }
+  },
+  "port_counters": {
+    "amd239": {
+      "valid": true,
+      "clean": true,
+      "clean_scope": "Named mlx5 physical loss counters and rx_out_of_buffer, plus observed host netdev drop and error deltas. Missing netdev deltas remain unknown.",
+      "problems": [],
+      "identity": {
+        "ssh_host": "amd239.utah.cloudlab.us",
+        "boot": "d6646b94-ca5c-476f-8035-76fde707fae3",
+        "interface": "enp65s0f0np0",
+        "bdf": "0000:41:00.0",
+        "driver": "mlx5_core",
+        "ifindex": 4,
+        "speed_mbps": 25000,
+        "carrier_changes": 33,
+        "device_path": "/sys/devices/pci0000:40/0000:40:03.1/0000:41:00.0",
+        "device_link": "../../../0000:41:00.0"
+      },
+      "commands": {
+        "driver": [
+          "ethtool",
+          "-i",
+          "enp65s0f0np0"
+        ],
+        "statistics": [
+          "ethtool",
+          "-S",
+          "enp65s0f0np0"
+        ]
+      },
+      "interval": {
+        "min_ns": 18102781599,
+        "max_ns": 18115895077,
+        "midpoint_ns": 18109338338.0
+      },
+      "time_basis": "Average between the midpoints of the two host-monotonic ethtool -S call brackets. The interval can include setup, teardown and other port traffic. Fractions use the negotiated per-direction link rate. Ethernet capacity checks use the longest interval between the brackets.",
+      "rx_bps": 137787297.65979815,
+      "tx_bps": 117889275.03332397,
+      "rx_link_fraction": 0.005511491906391926,
+      "tx_link_fraction": 0.004715571001332959,
+      "physical_bytes_complete": true,
+      "physical_packets_complete": true,
+      "loss_counters_complete": true,
+      "netdev_counters_complete": true,
+      "ethtool_deltas": {
+        "rx_bytes_phy": 311904599,
+        "tx_bytes_phy": 266862096,
+        "rx_packets_phy": 3155034,
+        "tx_packets_phy": 3182584,
+        "rx_discards_phy": 0,
+        "rx_crc_errors_phy": 0,
+        "rx_symbol_err_phy": 0,
+        "tx_discards_phy": 0,
+        "rx_out_of_buffer": 0
+      },
+      "netdev_deltas": {
+        "rx_bytes": 299284094,
+        "tx_bytes": 254131692,
+        "rx_packets": 3155033,
+        "tx_packets": 3182583,
+        "rx_dropped": 0,
+        "tx_dropped": 0,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "mlx5_losses": {},
+      "netdev_losses": {},
+      "complete_named_netdev_losses": true
+    },
+    "amd205": {
+      "valid": true,
+      "clean": true,
+      "clean_scope": "Named mlx5 physical loss counters and rx_out_of_buffer, plus observed host netdev drop and error deltas. Missing netdev deltas remain unknown.",
+      "problems": [],
+      "identity": {
+        "ssh_host": "amd205.utah.cloudlab.us",
+        "boot": "0d2c6112-73df-4018-a962-387cfa5640ec",
+        "interface": "enp65s0f0np0",
+        "bdf": "0000:41:00.0",
+        "driver": "mlx5_core",
+        "ifindex": 4,
+        "speed_mbps": 25000,
+        "carrier_changes": 3,
+        "device_path": "/sys/devices/pci0000:40/0000:40:03.1/0000:41:00.0",
+        "device_link": "../../../0000:41:00.0"
+      },
+      "commands": {
+        "driver": [
+          "ethtool",
+          "-i",
+          "enp65s0f0np0"
+        ],
+        "statistics": [
+          "ethtool",
+          "-S",
+          "enp65s0f0np0"
+        ]
+      },
+      "interval": {
+        "min_ns": 18096266243,
+        "max_ns": 18109327918,
+        "midpoint_ns": 18102797080.5
+      },
+      "time_basis": "Average between the midpoints of the two host-monotonic ethtool -S call brackets. The interval can include setup, teardown and other port traffic. Fractions use the negotiated per-direction link rate. Ethernet capacity checks use the longest interval between the brackets.",
+      "rx_bps": 137757000.80548665,
+      "tx_bps": 118217902.7077119,
+      "rx_link_fraction": 0.005510280032219466,
+      "tx_link_fraction": 0.004728716108308476,
+      "physical_bytes_complete": true,
+      "physical_packets_complete": true,
+      "loss_counters_complete": true,
+      "netdev_counters_complete": true,
+      "ethtool_deltas": {
+        "rx_bytes_phy": 311723379,
+        "tx_bytes_phy": 267509338,
+        "rx_packets_phy": 3151905,
+        "tx_packets_phy": 3194510,
+        "rx_discards_phy": 0,
+        "rx_crc_errors_phy": 0,
+        "rx_symbol_err_phy": 0,
+        "tx_discards_phy": 0,
+        "rx_out_of_buffer": 0
+      },
+      "netdev_deltas": {
+        "rx_bytes": 299115390,
+        "tx_bytes": 254731230,
+        "rx_packets": 3151904,
+        "tx_packets": 3194509,
+        "rx_dropped": 0,
+        "tx_dropped": 0,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "mlx5_losses": {},
+      "netdev_losses": {},
+      "complete_named_netdev_losses": true
+    },
+    "amd211": {
+      "valid": true,
+      "clean": true,
+      "clean_scope": "Named mlx5 physical loss counters and rx_out_of_buffer, plus observed host netdev drop and error deltas. Missing netdev deltas remain unknown.",
+      "problems": [],
+      "identity": {
+        "ssh_host": "amd211.utah.cloudlab.us",
+        "boot": "792db699-8c0c-4798-b3a9-27d5b8473780",
+        "interface": "enp65s0f0np0",
+        "bdf": "0000:41:00.0",
+        "driver": "mlx5_core",
+        "ifindex": 4,
+        "speed_mbps": 25000,
+        "carrier_changes": 1,
+        "device_path": "/sys/devices/pci0000:40/0000:40:03.1/0000:41:00.0",
+        "device_link": "../../../0000:41:00.0"
+      },
+      "commands": {
+        "driver": [
+          "ethtool",
+          "-i",
+          "enp65s0f0np0"
+        ],
+        "statistics": [
+          "ethtool",
+          "-S",
+          "enp65s0f0np0"
+        ]
+      },
+      "interval": {
+        "min_ns": 18102938296,
+        "max_ns": 18116828338,
+        "midpoint_ns": 18109883317.0
+      },
+      "time_basis": "Average between the midpoints of the two host-monotonic ethtool -S call brackets. The interval can include setup, teardown and other port traffic. Fractions use the negotiated per-direction link rate. Ethernet capacity checks use the longest interval between the brackets.",
+      "rx_bps": 236057473.2133709,
+      "tx_bps": 275485838.1288819,
+      "rx_link_fraction": 0.009442298928534836,
+      "tx_link_fraction": 0.011019433525155276,
+      "physical_bytes_complete": true,
+      "physical_packets_complete": true,
+      "loss_counters_complete": true,
+      "netdev_counters_complete": true,
+      "ethtool_deltas": {
+        "rx_bytes_phy": 534371662,
+        "tx_bytes_phy": 623627048,
+        "rx_packets_phy": 6377093,
+        "tx_packets_phy": 6306934,
+        "rx_discards_phy": 0,
+        "rx_crc_errors_phy": 0,
+        "rx_symbol_err_phy": 0,
+        "tx_discards_phy": 0,
+        "rx_out_of_buffer": 0
+      },
+      "netdev_deltas": {
+        "rx_bytes": 0,
+        "tx_bytes": 0,
+        "rx_packets": 0,
+        "tx_packets": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_missed_errors": 0
+      },
+      "mlx5_losses": {},
+      "netdev_losses": {},
+      "complete_named_netdev_losses": true
+    }
+  },
+  "data_ports_clean": true,
+  "sender_precise": true,
+  "case": "du-end50-grid-native-r525000-s110691",
+  "arm": "native",
+  "rate": 525000,
+  "seed": 110691,
+  "plan_sha256": "4a14a178c1d0a187d638bd577182e7f5cf16b9310b988017a919c4998cd12d0e",
+  "physically_timing_qualified": true,
+  "physically_slo_qualified": true,
+  "role_archives": {
+    "amd239": "1513355cea71992ffe3b9473b29c76a548de79578a62a046720dc9c998c61874",
+    "amd205": "dec9fcf5fdc6e43e22ea80e1821187965250fc41cc357c683d633333d64abeb3"
+  },
+  "causal_bounds": {
+    "case": "du-end50-grid-native-r525000-s110691",
+    "rounds": 3352,
+    "boundaries": [
+      {
+        "offset_ns": 0,
+        "delta_low_ns": -143704,
+        "delta_high_ns": 320796,
+        "qualified": true
+      },
+      {
+        "offset_ns": 4000000000,
+        "delta_low_ns": -661004,
+        "delta_high_ns": 252829,
+        "qualified": true
+      },
+      {
+        "offset_ns": 12000000000,
+        "delta_low_ns": -485313,
+        "delta_high_ns": 138927,
+        "qualified": true
+      }
+    ],
+    "qualified": true
+  },
+  "score": {
+    "version": 1,
+    "scope": "offline_conditional_on_outer_launch_nic_and_clock_proof",
+    "case": "du-end50-grid-native-r525000-s110691",
+    "token": "c359ea7d6285240d29160bf03c900b91",
+    "service": [
+      "10.10.1.1",
+      44251
+    ],
+    "target_utc_ns": 1796565663744904932,
+    "rate": 525000,
+    "seed": 110691,
+    "plan_sha256": "4a14a178c1d0a187d638bd577182e7f5cf16b9310b988017a919c4998cd12d0e",
+    "schedule_sha256": "defdf9b41a117a94f3976842ba6f41194dd459fc655be1693f2c261c5715d8da",
+    "plan_shard_sha256": {
+      "shard-0.bin": "988d9faeecab2c38468aaa785fb337c4a396a3259300632f6ae6172da723f205",
+      "shard-1.bin": "1066906f177cf2f59b2ae31c3a219548bf206fdcda060b503d2a318aeec6462c",
+      "shard-2.bin": "897036c29cf86e3eab73ff0117b0a50cc066df189e4db7136ba6c9eab5eb0143",
+      "shard-3.bin": "efd765121c3ffbdf47a7c445d599ad9d555e36aadd552a6f6ff44508f9feea9d",
+      "shard-4.bin": "78f673e81a21772144aadd4e4a63e565a7d429d0b4996e548cff1b42dbea687d",
+      "shard-5.bin": "f306225a582ae03f5985ebb4b36c75088d26cce2f37b51f4525e17d1045ebcb3",
+      "shard-6.bin": "79e03eb20043467a892376c4934cce2c5e886bc8f2dbe510be91943e3b335931",
+      "shard-7.bin": "b7d6dd1d639cac27f85189eb52301a2b079dded8134b537283742070388e242c",
+      "shard-8.bin": "87f7e6e7e5c6d1c4bf6597d907c1acfc10f1deabe9784d360fa37fe001dc7b5a",
+      "shard-9.bin": "4eb109ff13aa981f21a3fc10d9c7addb84cc7feadeaee76ec7b3916e8cb48a84",
+      "shard-10.bin": "666e060ab7b09cd9986ee1d3d22a44c573da3412ce37de2447b277da83631cce",
+      "shard-11.bin": "214074487b4e86d12251ae5e62a05afdbc41aa91c6786f8f9168d9bbe05ea56f",
+      "shard-12.bin": "ee397360466d09acd22a99d50388a4be47954b91d7e867163f28e7fae2181dc5",
+      "shard-13.bin": "bde3af4757978977b5e669b4629d49f0301e30f64aa0220bde31488880b4229f",
+      "shard-14.bin": "6a579cc35323f9222844dd55735ef38e4e7042165ba1530aa8d0af62f798f0c3",
+      "shard-15.bin": "59c8867830a60118614be8d5b5a62f7a3d03dc50c8772cc00c37f41a4d7026e0",
+      "shard-16.bin": "5e565c78516b7235895a1cf8ae750ab0dfc2151ce786336f29dea603b5ed45b2",
+      "shard-17.bin": "8cd8329fca288aa598729fc6d2cae2266208977c864bc113e8fd1cf6d774b668",
+      "shard-18.bin": "859d65150ed4e6b62c6fa4b3f8f189426471a208601b7bacb04cfc5b6a111c5a",
+      "shard-19.bin": "f08c624711383c737b01d0e1c50700e4519868d711b193340fdd981fd539672c",
+      "shard-20.bin": "0657206bfcb8959a31ec174059b9dddd0b9aa620a21f951d79f5dd32afdd2e02",
+      "shard-21.bin": "9b6b3c998250c8a3b8a729bf121300ed2ec8918b7f7bca91a98ae34efdb329e0",
+      "shard-22.bin": "aa56c0361944731f5e69c05e50adfef9ed4792325d29b9e549b51ba8a1d98519",
+      "shard-23.bin": "e68abdc6dfb9c5ef62788748f5914f52560457760a0bcdd0b1f8d59a2c8453c2"
+    },
+    "counters_sha256": "6efdcee171a7cb61767f24c4764091a8c762fbbb5bf20826097b3a94576040b2",
+    "binary_sha256": "f22dd155ef06b9c8ced21051aa228b5b40790c6b9cb4ae18a8afa5f95303200b",
+    "roles": {
+      "amd239": {
+        "measured_scheduled": 2100601,
+        "scheduled_get": 2096490,
+        "scheduled_set": 4111,
+        "attempted": 2100601,
+        "fully_written": 2100601,
+        "validated": 2100601,
+        "timeouts": 0,
+        "errors": 0,
+        "writes_within_20us": 2099276,
+        "start_offset_ns": 4000000000,
+        "end_offset_ns": 12000000000,
+        "seconds": 8.0,
+        "failure_count": 0,
+        "completed_by_end": 2100591,
+        "attempted_by_end": 2100601,
+        "fully_written_by_end": 2100601,
+        "backlog": [
+          {
+            "offset_ns": 5000000000,
+            "scheduled": 262836,
+            "completed_by_end": 262822,
+            "attempted_by_end": 262834,
+            "fully_written_by_end": 262830,
+            "unattempted": 2,
+            "attempted_not_fully_written": 4,
+            "fully_written_without_validated_reply": 8
+          },
+          {
+            "offset_ns": 6000000000,
+            "scheduled": 524474,
+            "completed_by_end": 524466,
+            "attempted_by_end": 524474,
+            "fully_written_by_end": 524474,
+            "unattempted": 0,
+            "attempted_not_fully_written": 0,
+            "fully_written_without_validated_reply": 8
+          },
+          {
+            "offset_ns": 7000000000,
+            "scheduled": 787588,
+            "completed_by_end": 787573,
+            "attempted_by_end": 787588,
+            "fully_written_by_end": 787586,
+            "unattempted": 0,
+            "attempted_not_fully_written": 2,
+            "fully_written_without_validated_reply": 13
+          },
+          {
+            "offset_ns": 8000000000,
+            "scheduled": 1049923,
+            "completed_by_end": 1049892,
+            "attempted_by_end": 1049923,
+            "fully_written_by_end": 1049921,
+            "unattempted": 0,
+            "attempted_not_fully_written": 2,
+            "fully_written_without_validated_reply": 29
+          },
+          {
+            "offset_ns": 9000000000,
+            "scheduled": 1312193,
+            "completed_by_end": 1312163,
+            "attempted_by_end": 1312193,
+            "fully_written_by_end": 1312192,
+            "unattempted": 0,
+            "attempted_not_fully_written": 1,
+            "fully_written_without_validated_reply": 29
+          },
+          {
+            "offset_ns": 10000000000,
+            "scheduled": 1575004,
+            "completed_by_end": 1574989,
+            "attempted_by_end": 1575004,
+            "fully_written_by_end": 1575002,
+            "unattempted": 0,
+            "attempted_not_fully_written": 2,
+            "fully_written_without_validated_reply": 13
+          },
+          {
+            "offset_ns": 11000000000,
+            "scheduled": 1837792,
+            "completed_by_end": 1837773,
+            "attempted_by_end": 1837791,
+            "fully_written_by_end": 1837789,
+            "unattempted": 1,
+            "attempted_not_fully_written": 2,
+            "fully_written_without_validated_reply": 16
+          },
+          {
+            "offset_ns": 12000000000,
+            "scheduled": 2100601,
+            "completed_by_end": 2100591,
+            "attempted_by_end": 2100601,
+            "fully_written_by_end": 2100601,
+            "unattempted": 0,
+            "attempted_not_fully_written": 0,
+            "fully_written_without_validated_reply": 10
+          }
+        ],
+        "achieved_ops_s": 262573.875,
+        "realized_offered_ops_s": 262575.125,
+        "achieved_fraction": 0.99999523945766,
+        "write_within_20us": 0.9993692281399467,
+        "latency_us": {
+          "0.5": 34.114,
+          "0.95": 124.18,
+          "0.99": 172.423,
+          "0.999": 268.813
+        },
+        "get_latency_us": {
+          "0.5": 34.114,
+          "0.95": 124.185,
+          "0.99": 172.416,
+          "0.999": 268.812
+        },
+        "set_latency_us": {
+          "0.5": 34.156,
+          "0.95": 121.783,
+          "0.99": 176.975,
+          "0.999": 289.128
+        },
+        "write_lag_us": {
+          "0.5": 5.788,
+          "0.95": 10.047,
+          "0.99": 13.172,
+          "0.999": 18.413
+        },
+        "attempt_lag_us": {
+          "0.5": 0.234,
+          "0.95": 4.772,
+          "0.99": 7.829,
+          "0.999": 12.927
+        },
+        "common_interval_sensitivity": {
+          "measured_scheduled": 2099550,
+          "scheduled_get": 2095440,
+          "scheduled_set": 4110,
+          "attempted": 2099550,
+          "fully_written": 2099550,
+          "validated": 2099550,
+          "timeouts": 0,
+          "errors": 0,
+          "writes_within_20us": 2098225,
+          "start_offset_ns": 4002000000,
+          "end_offset_ns": 11998000000,
+          "seconds": 7.996,
+          "failure_count": 0,
+          "completed_by_end": 2099540,
+          "attempted_by_end": 2099549,
+          "fully_written_by_end": 2099546,
+          "backlog": [
+            {
+              "offset_ns": 11998000000,
+              "scheduled": 2099550,
+              "completed_by_end": 2099540,
+              "attempted_by_end": 2099549,
+              "fully_written_by_end": 2099546,
+              "unattempted": 1,
+              "attempted_not_fully_written": 3,
+              "fully_written_without_validated_reply": 6
+            }
+          ],
+          "achieved_ops_s": 262573.7868934467,
+          "realized_offered_ops_s": 262575.0375187594,
+          "achieved_fraction": 0.9999952370746112,
+          "write_within_20us": 0.9993689123859875,
+          "latency_us": {
+            "0.5": 34.114,
+            "0.95": 124.185,
+            "0.99": 172.423,
+            "0.999": 268.824
+          },
+          "get_latency_us": {
+            "0.5": 34.114,
+            "0.95": 124.188,
+            "0.99": 172.415,
+            "0.999": 268.813
+          },
+          "set_latency_us": {
+            "0.5": 34.149,
+            "0.95": 121.783,
+            "0.99": 176.975,
+            "0.999": 289.128
+          },
+          "write_lag_us": {
+            "0.5": 5.788,
+            "0.95": 10.047,
+            "0.99": 13.172,
+            "0.999": 18.413
+          },
+          "attempt_lag_us": {
+            "0.5": 0.234,
+            "0.95": 4.772,
+            "0.99": 7.829,
+            "0.999": 12.929
+          }
+        },
+        "start_ns": 35710256492956,
+        "start_released_ns": 35707344882348,
+        "boot": "d6646b94-ca5c-476f-8035-76fde707fae3",
+        "hostname": "node1.jahnke-330544.cis-7000-fa26-pg0.utah.cloudlab.us",
+        "time_namespace": "time:[4026531834]",
+        "role_sha256": "8b97f6a0aed8495a746c1a3bc5c17dc8d8ff7af1f01fec230f94692b46fc191b",
+        "result_sha256": {
+          "0": "22ec4d9333b6145a0ff4228205587bdc474d56fd24896cf1353dfb6d936cebef",
+          "2": "caf37f0cea9d2eacf2d9b66a52861f1c6999f18e2b62bdebaa357f0442499a8e",
+          "4": "1e7c3731841c1de94f305424ecd8fcd24c6f1830cc8d765228cb5b3f584fa26f",
+          "6": "c054550c56c6a175586238af8b22dd6d815e448d2ad9ff53d7f819077b881f60",
+          "8": "cd33a5b325a4749a744928768fcff91aa2f08b507f1294fd83e4e68107c8dd51",
+          "10": "1c684f1f94f507eb68e28e4735ca1b53234456984fea953ef48856a909c35c1b",
+          "12": "c88573642c66f56c26bd3b66b48a37495b7974134951f098d4c4d51bab25858e",
+          "14": "a15f9fa8ed136fdbdb89fb3248b631654b6a17f4f6d52c7f06d17a2ea03ec0a8",
+          "16": "f91eaa4b1acd02c5cf23bd008fc22620198ac25b76b721d0330243d36fddc2c5",
+          "18": "35e0e9099b6825c0595e788de8ea72a82c9989899a789bc066612b2c231f7308",
+          "20": "e8fa2c3b8a0349d45cedf21737c0c115b539a58d9fb30e577c8ec027396af66a",
+          "22": "93bb63d5c4d70a60e09ec75ac4ab04c25adba77e57130c95c424dc4bf1d02fd0"
+        },
+        "total_scheduled": 3147618,
+        "total_validated": 3147618,
+        "complete": true,
+        "error": null,
+        "exits": {
+          "0": 0,
+          "2": 0,
+          "4": 0,
+          "6": 0,
+          "8": 0,
+          "10": 0,
+          "12": 0,
+          "14": 0,
+          "16": 0,
+          "18": 0,
+          "20": 0,
+          "22": 0
+        }
+      },
+      "amd205": {
+        "measured_scheduled": 2096883,
+        "scheduled_get": 2092760,
+        "scheduled_set": 4123,
+        "attempted": 2096883,
+        "fully_written": 2096883,
+        "validated": 2096883,
+        "timeouts": 0,
+        "errors": 0,
+        "writes_within_20us": 2094021,
+        "start_offset_ns": 4000000000,
+        "end_offset_ns": 12000000000,
+        "seconds": 8.0,
+        "failure_count": 0,
+        "completed_by_end": 2096871,
+        "attempted_by_end": 2096883,
+        "fully_written_by_end": 2096879,
+        "backlog": [
+          {
+            "offset_ns": 5000000000,
+            "scheduled": 261973,
+            "completed_by_end": 261958,
+            "attempted_by_end": 261972,
+            "fully_written_by_end": 261970,
+            "unattempted": 1,
+            "attempted_not_fully_written": 2,
+            "fully_written_without_validated_reply": 12
+          },
+          {
+            "offset_ns": 6000000000,
+            "scheduled": 523728,
+            "completed_by_end": 523713,
+            "attempted_by_end": 523728,
+            "fully_written_by_end": 523726,
+            "unattempted": 0,
+            "attempted_not_fully_written": 2,
+            "fully_written_without_validated_reply": 13
+          },
+          {
+            "offset_ns": 7000000000,
+            "scheduled": 786235,
+            "completed_by_end": 786226,
+            "attempted_by_end": 786235,
+            "fully_written_by_end": 786233,
+            "unattempted": 0,
+            "attempted_not_fully_written": 2,
+            "fully_written_without_validated_reply": 7
+          },
+          {
+            "offset_ns": 8000000000,
+            "scheduled": 1048529,
+            "completed_by_end": 1048498,
+            "attempted_by_end": 1048526,
+            "fully_written_by_end": 1048526,
+            "unattempted": 3,
+            "attempted_not_fully_written": 0,
+            "fully_written_without_validated_reply": 28
+          },
+          {
+            "offset_ns": 9000000000,
+            "scheduled": 1310941,
+            "completed_by_end": 1310908,
+            "attempted_by_end": 1310941,
+            "fully_written_by_end": 1310938,
+            "unattempted": 0,
+            "attempted_not_fully_written": 3,
+            "fully_written_without_validated_reply": 30
+          },
+          {
+            "offset_ns": 10000000000,
+            "scheduled": 1572633,
+            "completed_by_end": 1572615,
+            "attempted_by_end": 1572632,
+            "fully_written_by_end": 1572630,
+            "unattempted": 1,
+            "attempted_not_fully_written": 2,
+            "fully_written_without_validated_reply": 15
+          },
+          {
+            "offset_ns": 11000000000,
+            "scheduled": 1835663,
+            "completed_by_end": 1835644,
+            "attempted_by_end": 1835662,
+            "fully_written_by_end": 1835660,
+            "unattempted": 1,
+            "attempted_not_fully_written": 2,
+            "fully_written_without_validated_reply": 16
+          },
+          {
+            "offset_ns": 12000000000,
+            "scheduled": 2096883,
+            "completed_by_end": 2096871,
+            "attempted_by_end": 2096883,
+            "fully_written_by_end": 2096879,
+            "unattempted": 0,
+            "attempted_not_fully_written": 4,
+            "fully_written_without_validated_reply": 8
+          }
+        ],
+        "achieved_ops_s": 262108.875,
+        "realized_offered_ops_s": 262110.375,
+        "achieved_fraction": 0.9999942772200452,
+        "write_within_20us": 0.9986351169807758,
+        "latency_us": {
+          "0.5": 51.555,
+          "0.95": 148.138,
+          "0.99": 205.295,
+          "0.999": 305.937
+        },
+        "get_latency_us": {
+          "0.5": 51.553,
+          "0.95": 148.145,
+          "0.99": 205.327,
+          "0.999": 305.937
+        },
+        "set_latency_us": {
+          "0.5": 52.196,
+          "0.95": 143.685,
+          "0.99": 198.902,
+          "0.999": 276.688
+        },
+        "write_lag_us": {
+          "0.5": 6.423,
+          "0.95": 11.554,
+          "0.99": 15.225,
+          "0.999": 20.789
+        },
+        "attempt_lag_us": {
+          "0.5": 0.261,
+          "0.95": 5.697,
+          "0.99": 9.26,
+          "0.999": 14.697
+        },
+        "common_interval_sensitivity": {
+          "measured_scheduled": 2095874,
+          "scheduled_get": 2091752,
+          "scheduled_set": 4122,
+          "attempted": 2095874,
+          "fully_written": 2095874,
+          "validated": 2095874,
+          "timeouts": 0,
+          "errors": 0,
+          "writes_within_20us": 2093014,
+          "start_offset_ns": 4002000000,
+          "end_offset_ns": 11998000000,
+          "seconds": 7.996,
+          "failure_count": 0,
+          "completed_by_end": 2095859,
+          "attempted_by_end": 2095873,
+          "fully_written_by_end": 2095868,
+          "backlog": [
+            {
+              "offset_ns": 11998000000,
+              "scheduled": 2095874,
+              "completed_by_end": 2095859,
+              "attempted_by_end": 2095873,
+              "fully_written_by_end": 2095868,
+              "unattempted": 1,
+              "attempted_not_fully_written": 5,
+              "fully_written_without_validated_reply": 9
+            }
+          ],
+          "achieved_ops_s": 262113.4317158579,
+          "realized_offered_ops_s": 262115.3076538269,
+          "achieved_fraction": 0.9999928430812157,
+          "write_within_20us": 0.9986354141518049,
+          "latency_us": {
+            "0.5": 51.556,
+            "0.95": 148.143,
+            "0.99": 205.311,
+            "0.999": 306.021
+          },
+          "get_latency_us": {
+            "0.5": 51.555,
+            "0.95": 148.153,
+            "0.99": 205.332,
+            "0.999": 306.021
+          },
+          "set_latency_us": {
+            "0.5": 52.196,
+            "0.95": 143.685,
+            "0.99": 198.902,
+            "0.999": 276.688
+          },
+          "write_lag_us": {
+            "0.5": 6.423,
+            "0.95": 11.554,
+            "0.99": 15.225,
+            "0.999": 20.788
+          },
+          "attempt_lag_us": {
+            "0.5": 0.261,
+            "0.95": 5.697,
+            "0.99": 9.26,
+            "0.999": 14.697
+          }
+        },
+        "start_ns": 35708157502971,
+        "start_released_ns": 35705250143630,
+        "boot": "0d2c6112-73df-4018-a962-387cfa5640ec",
+        "hostname": "node2.jahnke-330544.cis-7000-fa26-pg0.utah.cloudlab.us",
+        "time_namespace": "time:[4026531834]",
+        "role_sha256": "710e57e99b86202b1d0d93aadf89b07159f1be1b1207d270143e7c467dac963e",
+        "result_sha256": {
+          "1": "8e5572a39f2ae7b5c6921df0d9c340acb3f2a3898694fca68385fe3d4d4e8b9b",
+          "3": "49cce0e214ad74b1bb20103e6561afeca40c3ab4db30fbc0a293aff8c6ae383e",
+          "5": "28c66d97253666b02b3497efda5cffd5caf9c0790fd096f2b987d738d5c2072e",
+          "7": "835cd4a888c3270f897ac790af614ff089f3a499ccb7d62eaf55548e3cbb22f6",
+          "9": "fad4f2a3ef6658fab3dea7a01f896f9a12f1c3fcfa326447fd80d4ee30af0c71",
+          "11": "6a232b9aa666a7834d52882ebf172ad28f3460a6e740a26631cbee2be5504b17",
+          "13": "c6d91e9ca519bbda1e61fd4fb535ae80a62ab9255a2dde264908c074c9985f91",
+          "15": "9090186c968bdee1cd2b5551c9ca26da4b14a38a3f21a289f493cf127e60040c",
+          "17": "41ca2f462e57250a14a6cb6269b1591c536d43bf9ef22dfda8825635937fdca6",
+          "19": "dcb312580f72956cf7f310bedccd54b7b22c0a0b4fd4feefa77200db9b748094",
+          "21": "3357a066c982f858bfcf6df6faa28217dcc9305f00aab8bf024ed5c9c01f854a",
+          "23": "2e133b42e3f5b6c422cfb338bb3eb67a76412aeed0fc4b602e21e6b3a7204a25"
+        },
+        "total_scheduled": 3148791,
+        "total_validated": 3148791,
+        "complete": true,
+        "error": null,
+        "exits": {
+          "1": 0,
+          "3": 0,
+          "5": 0,
+          "7": 0,
+          "9": 0,
+          "11": 0,
+          "13": 0,
+          "15": 0,
+          "17": 0,
+          "19": 0,
+          "21": 0,
+          "23": 0
+        }
+      }
+    },
+    "combined": {
+      "measured_scheduled": 4197484,
+      "scheduled_get": 4189250,
+      "scheduled_set": 8234,
+      "attempted": 4197484,
+      "fully_written": 4197484,
+      "validated": 4197484,
+      "timeouts": 0,
+      "errors": 0,
+      "writes_within_20us": 4193297,
+      "start_offset_ns": 4000000000,
+      "end_offset_ns": 12000000000,
+      "seconds": 8.0,
+      "failure_count": 0,
+      "completed_by_end": 4197462,
+      "attempted_by_end": 4197484,
+      "fully_written_by_end": 4197480,
+      "backlog": [
+        {
+          "offset_ns": 5000000000,
+          "scheduled": 524809,
+          "completed_by_end": 524780,
+          "attempted_by_end": 524806,
+          "fully_written_by_end": 524800,
+          "unattempted": 3,
+          "attempted_not_fully_written": 6,
+          "fully_written_without_validated_reply": 20
+        },
+        {
+          "offset_ns": 6000000000,
+          "scheduled": 1048202,
+          "completed_by_end": 1048179,
+          "attempted_by_end": 1048202,
+          "fully_written_by_end": 1048200,
+          "unattempted": 0,
+          "attempted_not_fully_written": 2,
+          "fully_written_without_validated_reply": 21
+        },
+        {
+          "offset_ns": 7000000000,
+          "scheduled": 1573823,
+          "completed_by_end": 1573799,
+          "attempted_by_end": 1573823,
+          "fully_written_by_end": 1573819,
+          "unattempted": 0,
+          "attempted_not_fully_written": 4,
+          "fully_written_without_validated_reply": 20
+        },
+        {
+          "offset_ns": 8000000000,
+          "scheduled": 2098452,
+          "completed_by_end": 2098390,
+          "attempted_by_end": 2098449,
+          "fully_written_by_end": 2098447,
+          "unattempted": 3,
+          "attempted_not_fully_written": 2,
+          "fully_written_without_validated_reply": 57
+        },
+        {
+          "offset_ns": 9000000000,
+          "scheduled": 2623134,
+          "completed_by_end": 2623071,
+          "attempted_by_end": 2623134,
+          "fully_written_by_end": 2623130,
+          "unattempted": 0,
+          "attempted_not_fully_written": 4,
+          "fully_written_without_validated_reply": 59
+        },
+        {
+          "offset_ns": 10000000000,
+          "scheduled": 3147637,
+          "completed_by_end": 3147604,
+          "attempted_by_end": 3147636,
+          "fully_written_by_end": 3147632,
+          "unattempted": 1,
+          "attempted_not_fully_written": 4,
+          "fully_written_without_validated_reply": 28
+        },
+        {
+          "offset_ns": 11000000000,
+          "scheduled": 3673455,
+          "completed_by_end": 3673417,
+          "attempted_by_end": 3673453,
+          "fully_written_by_end": 3673449,
+          "unattempted": 2,
+          "attempted_not_fully_written": 4,
+          "fully_written_without_validated_reply": 32
+        },
+        {
+          "offset_ns": 12000000000,
+          "scheduled": 4197484,
+          "completed_by_end": 4197462,
+          "attempted_by_end": 4197484,
+          "fully_written_by_end": 4197480,
+          "unattempted": 0,
+          "attempted_not_fully_written": 4,
+          "fully_written_without_validated_reply": 18
+        }
+      ],
+      "achieved_ops_s": 524682.75,
+      "realized_offered_ops_s": 524685.5,
+      "achieved_fraction": 0.9999947587650125,
+      "write_within_20us": 0.9990024976867095,
+      "latency_us": {
+        "0.5": 42.438,
+        "0.95": 137.569,
+        "0.99": 192.296,
+        "0.999": 291.539
+      },
+      "get_latency_us": {
+        "0.5": 42.437,
+        "0.95": 137.577,
+        "0.99": 192.296,
+        "0.999": 291.543
+      },
+      "set_latency_us": {
+        "0.5": 42.554,
+        "0.95": 132.837,
+        "0.99": 191.51,
+        "0.999": 289.128
+      },
+      "write_lag_us": {
+        "0.5": 6.132,
+        "0.95": 10.833,
+        "0.99": 14.361,
+        "0.999": 19.991
+      },
+      "attempt_lag_us": {
+        "0.5": 0.247,
+        "0.95": 5.235,
+        "0.99": 8.605,
+        "0.999": 14.048
+      },
+      "common_interval_sensitivity": {
+        "measured_scheduled": 4195424,
+        "scheduled_get": 4187192,
+        "scheduled_set": 8232,
+        "attempted": 4195424,
+        "fully_written": 4195424,
+        "validated": 4195424,
+        "timeouts": 0,
+        "errors": 0,
+        "writes_within_20us": 4191239,
+        "start_offset_ns": 4002000000,
+        "end_offset_ns": 11998000000,
+        "seconds": 7.996,
+        "failure_count": 0,
+        "completed_by_end": 4195399,
+        "attempted_by_end": 4195422,
+        "fully_written_by_end": 4195414,
+        "backlog": [
+          {
+            "offset_ns": 11998000000,
+            "scheduled": 4195424,
+            "completed_by_end": 4195399,
+            "attempted_by_end": 4195422,
+            "fully_written_by_end": 4195414,
+            "unattempted": 2,
+            "attempted_not_fully_written": 8,
+            "fully_written_without_validated_reply": 15
+          }
+        ],
+        "achieved_ops_s": 524687.2186093046,
+        "realized_offered_ops_s": 524690.3451725863,
+        "achieved_fraction": 0.9999940411267133,
+        "write_within_20us": 0.9990024846118056,
+        "latency_us": {
+          "0.5": 42.438,
+          "0.95": 137.574,
+          "0.99": 192.296,
+          "0.999": 291.551
+        },
+        "get_latency_us": {
+          "0.5": 42.438,
+          "0.95": 137.583,
+          "0.99": 192.298,
+          "0.999": 291.562
+        },
+        "set_latency_us": {
+          "0.5": 42.554,
+          "0.95": 132.837,
+          "0.99": 191.51,
+          "0.999": 289.128
+        },
+        "write_lag_us": {
+          "0.5": 6.132,
+          "0.95": 10.833,
+          "0.99": 14.36,
+          "0.999": 19.991
+        },
+        "attempt_lag_us": {
+          "0.5": 0.247,
+          "0.95": 5.235,
+          "0.99": 8.604,
+          "0.999": 14.048
+        }
+      },
+      "total_scheduled": 6296409,
+      "total_validated": 6296409
+    },
+    "external": {
+      "ok": true,
+      "identity_ok": true,
+      "pids": [
+        1,
+        1,
+        1
+      ],
+      "ready_connection_delta": 1200,
+      "deltas": {
+        "cmd_get": 6283968,
+        "cmd_set": 12441,
+        "get_hits": 6283968,
+        "get_misses": 0,
+        "evictions": 0
+      },
+      "expected": {
+        "cmd_get": 6283968,
+        "cmd_set": 12441,
+        "get_hits": 6283968,
+        "get_misses": 0,
+        "evictions": 0
+      },
+      "ready_deltas": {
+        "cmd_get": 0,
+        "cmd_set": 0,
+        "get_hits": 0,
+        "get_misses": 0,
+        "evictions": 0
+      },
+      "ready_byte_deltas": {
+        "bytes_read": 7,
+        "bytes_written": 2228
+      },
+      "expected_ready_byte_deltas": {
+        "bytes_read": 7,
+        "bytes_written": 2228
+      },
+      "raw_byte_deltas": {
+        "bytes_read": 163831058,
+        "bytes_written": 257746685
+      },
+      "stats_overhead_bytes": {
+        "bytes_read": 14,
+        "bytes_written": 4469
+      },
+      "workload_bytes": {
+        "bytes_read": 163831044,
+        "bytes_written": 257742216
+      },
+      "expected_workload_bytes": {
+        "bytes_read": 163831044,
+        "bytes_written": 257742216
+      }
+    },
+    "clean_client_results": true,
+    "reference_timing_gate": true,
+    "service_p99_le_200us": true,
+    "service_numerical_gate": true
+  }
+}

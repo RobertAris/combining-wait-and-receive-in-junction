@@ -1,0 +1,35 @@
+{
+  "method": "Lead readback of the two independent full-system boots, linked to the preserved uncompressed production ELF digests. Parsed unique GTest results and both guest and peer status delimiters per entry mode.",
+  "native_suite_log_sha256": "5d20b1ea526cd2bcd5f7d96cf209086ef12c4a54cdca6766f00495bd7b93f884",
+  "stock_and_linux_peer_log_sha256": "9ab41584c6d7c6ae9278c2f785b24be8bfe47f3b120113822d61365538249fe1",
+  "entry_modes": {
+    "default": {
+      "native_passed": 13,
+      "native_conditional_skips": 1,
+      "native_exit": 0,
+      "stock_tcp_read_write_exit": 0,
+      "external_guest_exit": 0,
+      "external_linux_peer_exit": 0,
+      "external_reset": {
+        "success": true,
+        "last_count": 1,
+        "terminal": -104,
+        "repeat_count": 0
+      }
+    },
+    "stackswitch": {
+      "native_passed": 13,
+      "native_conditional_skips": 1,
+      "native_exit": 0,
+      "stock_tcp_read_write_exit": 0,
+      "external_guest_exit": 0,
+      "external_linux_peer_exit": 0,
+      "external_reset": {
+        "success": true,
+        "last_count": 1,
+        "terminal": -104,
+        "repeat_count": 0
+      }
+    }
+  }
+}

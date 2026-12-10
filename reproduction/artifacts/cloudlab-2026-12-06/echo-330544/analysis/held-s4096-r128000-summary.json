@@ -1,0 +1,732 @@
+{
+  "manifest_sha256": "54ee3736cdd51e74fe1ba088c88e774ea6ea9fa0ee1cd26e761c0e293a2a6551",
+  "trials": [
+    {
+      "case": "echo-held-s4096-r128000-b1-direct",
+      "arm": "direct",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "fce595bcb07e13e8db6f314c8a2e0bcf7a369b846e66ad47276bf6d414b59af4",
+      "decoded_sha256": "c8d9ccafa6bb92168be5c58e91880f4526e7640ab5bc91fcb2de69b5e8966786",
+      "achieved_ops_s": 127997.71196410002,
+      "within_window_count": 639991,
+      "intended_p99_us": 107.0,
+      "release_p99_us": 105.678,
+      "release_lag_p99_us": 7.093,
+      "release_lag_p999_us": 9.034,
+      "full_send_lag_p99_us": 15.025,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.0625,
+      "guest_cpu_us_per_echo": 2.2893718749999996,
+      "runtime_cpu_us_per_echo": 6.53125,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b1-wrapper",
+      "arm": "wrapper",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "c898556d5fc7fca063d09252a90d50601ffd31e8856946d8f74278f3eca44fc3",
+      "decoded_sha256": "c8b092dd94261e882e00c08233ddeda0bf59e6f3254fe5cbe67501e9603aa2e8",
+      "achieved_ops_s": 127997.8060664049,
+      "within_window_count": 639992,
+      "intended_p99_us": 109.315,
+      "release_p99_us": 107.632,
+      "release_lag_p99_us": 7.528,
+      "release_lag_p999_us": 9.525,
+      "full_send_lag_p99_us": 15.164,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.078125,
+      "guest_cpu_us_per_echo": 2.292875,
+      "runtime_cpu_us_per_echo": 6.546875,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b1-native",
+      "arm": "native",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "e5b90e9c177f6fa9776ab549eda1e32dbe7e4bfd6d6a2e913084e80342a42fe3",
+      "decoded_sha256": "b6ee3307d14fb1fa63bcb8531336cae52698e3df8b1cfcd852bcb18a29568df3",
+      "achieved_ops_s": 127997.21618854512,
+      "within_window_count": 639993,
+      "intended_p99_us": 108.328,
+      "release_p99_us": 106.921,
+      "release_lag_p99_us": 7.38,
+      "release_lag_p999_us": 9.664,
+      "full_send_lag_p99_us": 15.12,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.0625,
+      "guest_cpu_us_per_echo": 2.2379078125,
+      "runtime_cpu_us_per_echo": 6.53125,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b2-wrapper",
+      "arm": "wrapper",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "bb89c6e522518af0c231f649976a82586989bb0ecaa3790df051c9e8d79536ff",
+      "decoded_sha256": "1f9676c8486cd0c483bbd44c62cc913e0d0d85ac0a4b9c1f25550f43e897745b",
+      "achieved_ops_s": 127997.34057365543,
+      "within_window_count": 639994,
+      "intended_p99_us": 147.506,
+      "release_p99_us": 146.244,
+      "release_lag_p99_us": 7.146,
+      "release_lag_p999_us": 9.684,
+      "full_send_lag_p99_us": 15.113,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.109375,
+      "guest_cpu_us_per_echo": 2.310453125,
+      "runtime_cpu_us_per_echo": 6.578125,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b2-native",
+      "arm": "native",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "bce8dc3b998224b146336aeec111eb6d3429f9af4b6bd1d17383d0db1d177847",
+      "decoded_sha256": "88333348056cd78f3ee9546591aba5a5f660b34ad9f3341b3f94214499f4538e",
+      "achieved_ops_s": 127998.09590032538,
+      "within_window_count": 639993,
+      "intended_p99_us": 133.718,
+      "release_p99_us": 132.659,
+      "release_lag_p99_us": 7.353,
+      "release_lag_p999_us": 11.297,
+      "full_send_lag_p99_us": 15.193,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.0625,
+      "guest_cpu_us_per_echo": 2.2379937500000002,
+      "runtime_cpu_us_per_echo": 6.53125,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b2-direct",
+      "arm": "direct",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "84d2c87c44b15d276c81716828e4addf1665d934492d16fab1a64f61ccc4621c",
+      "decoded_sha256": "dc907685c655af0f66c1eb880804b4076cb6aa5a3f15c28035d3193df59bb289",
+      "achieved_ops_s": 127998.38187005608,
+      "within_window_count": 639992,
+      "intended_p99_us": 158.092,
+      "release_p99_us": 157.185,
+      "release_lag_p99_us": 7.236,
+      "release_lag_p999_us": 9.744,
+      "full_send_lag_p99_us": 15.216,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.09375,
+      "guest_cpu_us_per_echo": 2.2924718750000004,
+      "runtime_cpu_us_per_echo": 6.5625,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b3-native",
+      "arm": "native",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "452b8311fd70f8e2e44c40f6dd234668751bf593b86dc41668c064d7e93c740b",
+      "decoded_sha256": "9fb776351567d06bbb6918e847a27fde758219fde40f044a5d92a89d177ac834",
+      "achieved_ops_s": 127998.05407118356,
+      "within_window_count": 639992,
+      "intended_p99_us": 146.525,
+      "release_p99_us": 145.593,
+      "release_lag_p99_us": 7.386,
+      "release_lag_p999_us": 10.875,
+      "full_send_lag_p99_us": 15.287,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.09375,
+      "guest_cpu_us_per_echo": 2.2396781249999997,
+      "runtime_cpu_us_per_echo": 6.5625,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b3-direct",
+      "arm": "direct",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "be88761eaa16380d9e47733131bbc3ebf0dcac57a5e4f0e5439fae9054ac177e",
+      "decoded_sha256": "394d573b40ca4b24e4a01dca94b2cd58e3f111c27517ae88b01827e5183f13e6",
+      "achieved_ops_s": 127997.55729461659,
+      "within_window_count": 639989,
+      "intended_p99_us": 159.376,
+      "release_p99_us": 157.936,
+      "release_lag_p99_us": 7.455,
+      "release_lag_p999_us": 11.832,
+      "full_send_lag_p99_us": 15.358,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.109375,
+      "guest_cpu_us_per_echo": 2.2889703125,
+      "runtime_cpu_us_per_echo": 6.578125,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b3-wrapper",
+      "arm": "wrapper",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "e2644fd8d99a7c86abfa17ccdb2bad7c7719c4057225180459d38939ec5290f4",
+      "decoded_sha256": "4e5bf7bc38e29505187a1318bb9448c6c1ed00426d3091d32270e3ef2cdc9c92",
+      "achieved_ops_s": 127996.98613176575,
+      "within_window_count": 639991,
+      "intended_p99_us": 148.505,
+      "release_p99_us": 147.526,
+      "release_lag_p99_us": 7.279,
+      "release_lag_p999_us": 10.773,
+      "full_send_lag_p99_us": 15.124,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.09375,
+      "guest_cpu_us_per_echo": 2.300115625,
+      "runtime_cpu_us_per_echo": 6.5625,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b4-native",
+      "arm": "native",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "e9f16d260a70b5c34369e3b65621f2f6c326ad50b4a82f63b7eab2afbd8b6ce4",
+      "decoded_sha256": "a9c6416416623d8ff21f71a08ec0b280cbd623c2edb2c0c297df53bf81c1853f",
+      "achieved_ops_s": 127997.24570406805,
+      "within_window_count": 639990,
+      "intended_p99_us": 160.703,
+      "release_p99_us": 159.509,
+      "release_lag_p99_us": 7.431,
+      "release_lag_p999_us": 11.463,
+      "full_send_lag_p99_us": 15.359,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.0625,
+      "guest_cpu_us_per_echo": 2.233921875,
+      "runtime_cpu_us_per_echo": 6.53125,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b4-wrapper",
+      "arm": "wrapper",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "04f6d9bd4c9b354c9d155b3f713128aa66788de9a3b4ede20ba35613194795ed",
+      "decoded_sha256": "471a9096d525c762caab4fb9b03bedb6ed15daa081e7a71f39255ac2c7e7c89e",
+      "achieved_ops_s": 127998.32209559531,
+      "within_window_count": 639991,
+      "intended_p99_us": 107.769,
+      "release_p99_us": 105.908,
+      "release_lag_p99_us": 7.446,
+      "release_lag_p999_us": 9.209,
+      "full_send_lag_p99_us": 15.227,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.046875,
+      "guest_cpu_us_per_echo": 2.303503125,
+      "runtime_cpu_us_per_echo": 6.53125,
+      "iokernel_cpu_us_per_echo": 9.515625
+    },
+    {
+      "case": "echo-held-s4096-r128000-b4-direct",
+      "arm": "direct",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "0c6fefee9dfb1c549ff2dff8c7849dfdda26cfa12a6ed7d789a6ec79b342106b",
+      "decoded_sha256": "087b972ff21cff07be42756f9bc286f1d8d13e84f2ba7b49b8ee37ed7575ec2f",
+      "achieved_ops_s": 127996.78661507268,
+      "within_window_count": 639987,
+      "intended_p99_us": 155.705,
+      "release_p99_us": 154.539,
+      "release_lag_p99_us": 7.396,
+      "release_lag_p999_us": 11.489,
+      "full_send_lag_p99_us": 15.337,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.0625,
+      "guest_cpu_us_per_echo": 2.26803125,
+      "runtime_cpu_us_per_echo": 6.53125,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b5-direct",
+      "arm": "direct",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "d24fd9bd9620befc727a1c79f7c4651fcbcf09230016855f9ad185ddfbfe6903",
+      "decoded_sha256": "9e190d9f71d95eae70c3dae2cea97eca3ecbbfc81718ce1e352208a66db5716c",
+      "achieved_ops_s": 127997.09845937445,
+      "within_window_count": 639992,
+      "intended_p99_us": 125.255,
+      "release_p99_us": 123.912,
+      "release_lag_p99_us": 7.29,
+      "release_lag_p999_us": 9.206,
+      "full_send_lag_p99_us": 15.11,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.09375,
+      "guest_cpu_us_per_echo": 2.2860046874999997,
+      "runtime_cpu_us_per_echo": 6.5625,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b5-native",
+      "arm": "native",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "0d8d75b2c6d15c82458e088b3fc861fccadecbad5259e962b6430b05c2d42675",
+      "decoded_sha256": "7b3e543a3d80a5243505498594b0fbefa1cfba5def90a6b739758a81e7bdbcf9",
+      "achieved_ops_s": 127997.81041825586,
+      "within_window_count": 639991,
+      "intended_p99_us": 102.996,
+      "release_p99_us": 101.641,
+      "release_lag_p99_us": 7.387,
+      "release_lag_p999_us": 10.912,
+      "full_send_lag_p99_us": 15.18,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.078125,
+      "guest_cpu_us_per_echo": 2.22323125,
+      "runtime_cpu_us_per_echo": 6.546875,
+      "iokernel_cpu_us_per_echo": 9.53125
+    },
+    {
+      "case": "echo-held-s4096-r128000-b5-wrapper",
+      "arm": "wrapper",
+      "status": "sustainable",
+      "fully_attributed_capture": true,
+      "sustainable": true,
+      "clean_adverse": false,
+      "receipt_sha256": "6a21bb1ab10b98c3a964c307706bf78d52942062fc0fb3acb07c8fdb759a6126",
+      "decoded_sha256": "5ac00fb6e2b482f0666a1ec84130dfd04fe3001148858f5a7d227ad3a3d99290",
+      "achieved_ops_s": 127996.90303813285,
+      "within_window_count": 639992,
+      "intended_p99_us": 105.338,
+      "release_p99_us": 103.785,
+      "release_lag_p99_us": 7.18,
+      "release_lag_p999_us": 10.96,
+      "full_send_lag_p99_us": 15.035,
+      "runtime_and_iokernel_cpu_us_per_echo": 16.09375,
+      "guest_cpu_us_per_echo": 2.3177453125,
+      "runtime_cpu_us_per_echo": 6.5625,
+      "iokernel_cpu_us_per_echo": 9.53125
+    }
+  ],
+  "comparisons": [
+    {
+      "kind": "held",
+      "size": 4096,
+      "rate": 128000,
+      "complete_sustainable_blocks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "contrasts": {
+        "native_minus_direct": {
+          "achieved_ops_s": {
+            "values": [
+              -0.49577555489668157,
+              -0.2859697306994349,
+              0.4967765669716755,
+              0.459088995368802,
+              0.7119588814093731
+            ],
+            "median": 0.459088995368802,
+            "min": -0.49577555489668157,
+            "max": 0.7119588814093731,
+            "below_zero": 2
+          },
+          "intended_p99_us": {
+            "values": [
+              1.328000000000003,
+              -24.374000000000024,
+              -12.850999999999999,
+              4.9979999999999905,
+              -22.259
+            ],
+            "median": -12.850999999999999,
+            "min": -24.374000000000024,
+            "max": 4.9979999999999905,
+            "below_zero": 3
+          },
+          "release_p99_us": {
+            "values": [
+              1.2430000000000092,
+              -24.52600000000001,
+              -12.343000000000018,
+              4.969999999999999,
+              -22.271
+            ],
+            "median": -12.343000000000018,
+            "min": -24.52600000000001,
+            "max": 4.969999999999999,
+            "below_zero": 3
+          },
+          "release_lag_p99_us": {
+            "values": [
+              0.2869999999999999,
+              0.11699999999999999,
+              -0.06899999999999995,
+              0.03500000000000014,
+              0.09699999999999953
+            ],
+            "median": 0.09699999999999953,
+            "min": -0.06899999999999995,
+            "max": 0.2869999999999999,
+            "below_zero": 1
+          },
+          "release_lag_p999_us": {
+            "values": [
+              0.629999999999999,
+              1.5530000000000008,
+              -0.9570000000000007,
+              -0.026000000000001577,
+              1.7060000000000013
+            ],
+            "median": 0.629999999999999,
+            "min": -0.9570000000000007,
+            "max": 1.7060000000000013,
+            "below_zero": 2
+          },
+          "full_send_lag_p99_us": {
+            "values": [
+              0.09499999999999886,
+              -0.022999999999999687,
+              -0.07099999999999973,
+              0.02200000000000024,
+              0.07000000000000028
+            ],
+            "median": 0.02200000000000024,
+            "min": -0.07099999999999973,
+            "max": 0.09499999999999886,
+            "below_zero": 2
+          },
+          "runtime_and_iokernel_cpu_us_per_echo": {
+            "values": [
+              0.0,
+              -0.03125,
+              -0.015625,
+              0.0,
+              -0.015625
+            ],
+            "median": -0.015625,
+            "min": -0.03125,
+            "max": 0.0,
+            "below_zero": 3
+          },
+          "guest_cpu_us_per_echo": {
+            "values": [
+              -0.051464062499999574,
+              -0.054478125000000155,
+              -0.049292187500000306,
+              -0.034109374999999886,
+              -0.06277343749999975
+            ],
+            "median": -0.051464062499999574,
+            "min": -0.06277343749999975,
+            "max": -0.034109374999999886,
+            "below_zero": 5
+          },
+          "runtime_cpu_us_per_echo": {
+            "values": [
+              0.0,
+              -0.03125,
+              -0.015625,
+              0.0,
+              -0.015625
+            ],
+            "median": -0.015625,
+            "min": -0.03125,
+            "max": 0.0,
+            "below_zero": 3
+          },
+          "iokernel_cpu_us_per_echo": {
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "below_zero": 0
+          }
+        },
+        "wrapper_minus_direct": {
+          "achieved_ops_s": {
+            "values": [
+              0.09410230487992521,
+              -1.041296400653664,
+              -0.5711628508433932,
+              1.535480522637954,
+              -0.1954212416021619
+            ],
+            "median": -0.1954212416021619,
+            "min": -1.041296400653664,
+            "max": 1.535480522637954,
+            "below_zero": 3
+          },
+          "intended_p99_us": {
+            "values": [
+              2.3149999999999977,
+              -10.586000000000013,
+              -10.87100000000001,
+              -47.93600000000001,
+              -19.917
+            ],
+            "median": -10.87100000000001,
+            "min": -47.93600000000001,
+            "max": 2.3149999999999977,
+            "below_zero": 4
+          },
+          "release_p99_us": {
+            "values": [
+              1.9540000000000077,
+              -10.941000000000003,
+              -10.409999999999997,
+              -48.630999999999986,
+              -20.12700000000001
+            ],
+            "median": -10.941000000000003,
+            "min": -48.630999999999986,
+            "max": 1.9540000000000077,
+            "below_zero": 4
+          },
+          "release_lag_p99_us": {
+            "values": [
+              0.4349999999999996,
+              -0.08999999999999986,
+              -0.17600000000000016,
+              0.04999999999999982,
+              -0.11000000000000032
+            ],
+            "median": -0.08999999999999986,
+            "min": -0.17600000000000016,
+            "max": 0.4349999999999996,
+            "below_zero": 3
+          },
+          "release_lag_p999_us": {
+            "values": [
+              0.49099999999999966,
+              -0.0600000000000005,
+              -1.059000000000001,
+              -2.280000000000001,
+              1.7540000000000013
+            ],
+            "median": -0.0600000000000005,
+            "min": -2.280000000000001,
+            "max": 1.7540000000000013,
+            "below_zero": 3
+          },
+          "full_send_lag_p99_us": {
+            "values": [
+              0.13899999999999935,
+              -0.10299999999999976,
+              -0.23399999999999999,
+              -0.10999999999999943,
+              -0.07499999999999929
+            ],
+            "median": -0.10299999999999976,
+            "min": -0.23399999999999999,
+            "max": 0.13899999999999935,
+            "below_zero": 4
+          },
+          "runtime_and_iokernel_cpu_us_per_echo": {
+            "values": [
+              0.015625,
+              0.015625,
+              -0.015625,
+              -0.015625,
+              0.0
+            ],
+            "median": 0.0,
+            "min": -0.015625,
+            "max": 0.015625,
+            "below_zero": 2
+          },
+          "guest_cpu_us_per_echo": {
+            "values": [
+              0.0035031250000003844,
+              0.017981249999999616,
+              0.01114531250000006,
+              0.035471875000000264,
+              0.0317406250000003
+            ],
+            "median": 0.017981249999999616,
+            "min": 0.0035031250000003844,
+            "max": 0.035471875000000264,
+            "below_zero": 0
+          },
+          "runtime_cpu_us_per_echo": {
+            "values": [
+              0.015625,
+              0.015625,
+              -0.015625,
+              0.0,
+              0.0
+            ],
+            "median": 0.0,
+            "min": -0.015625,
+            "max": 0.015625,
+            "below_zero": 1
+          },
+          "iokernel_cpu_us_per_echo": {
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              -0.015625,
+              0.0
+            ],
+            "median": 0.0,
+            "min": -0.015625,
+            "max": 0.0,
+            "below_zero": 1
+          }
+        },
+        "native_minus_wrapper": {
+          "achieved_ops_s": {
+            "values": [
+              -0.5898778597766068,
+              0.7553266699542291,
+              1.0679394178150687,
+              -1.076391527269152,
+              0.907380123011535
+            ],
+            "median": 0.7553266699542291,
+            "min": -1.076391527269152,
+            "max": 1.0679394178150687,
+            "below_zero": 2
+          },
+          "intended_p99_us": {
+            "values": [
+              -0.9869999999999948,
+              -13.788000000000011,
+              -1.9799999999999898,
+              52.934,
+              -2.3419999999999987
+            ],
+            "median": -1.9799999999999898,
+            "min": -13.788000000000011,
+            "max": 52.934,
+            "below_zero": 4
+          },
+          "release_p99_us": {
+            "values": [
+              -0.7109999999999985,
+              -13.585000000000008,
+              -1.9330000000000211,
+              53.600999999999985,
+              -2.1439999999999912
+            ],
+            "median": -1.9330000000000211,
+            "min": -13.585000000000008,
+            "max": 53.600999999999985,
+            "below_zero": 4
+          },
+          "release_lag_p99_us": {
+            "values": [
+              -0.1479999999999997,
+              0.20699999999999985,
+              0.1070000000000002,
+              -0.01499999999999968,
+              0.20699999999999985
+            ],
+            "median": 0.1070000000000002,
+            "min": -0.1479999999999997,
+            "max": 0.20699999999999985,
+            "below_zero": 2
+          },
+          "release_lag_p999_us": {
+            "values": [
+              0.13899999999999935,
+              1.6130000000000013,
+              0.10200000000000031,
+              2.2539999999999996,
+              -0.04800000000000004
+            ],
+            "median": 0.13899999999999935,
+            "min": -0.04800000000000004,
+            "max": 2.2539999999999996,
+            "below_zero": 1
+          },
+          "full_send_lag_p99_us": {
+            "values": [
+              -0.04400000000000048,
+              0.08000000000000007,
+              0.16300000000000026,
+              0.13199999999999967,
+              0.14499999999999957
+            ],
+            "median": 0.13199999999999967,
+            "min": -0.04400000000000048,
+            "max": 0.16300000000000026,
+            "below_zero": 1
+          },
+          "runtime_and_iokernel_cpu_us_per_echo": {
+            "values": [
+              -0.015625,
+              -0.046875,
+              0.0,
+              0.015625,
+              -0.015625
+            ],
+            "median": -0.015625,
+            "min": -0.046875,
+            "max": 0.015625,
+            "below_zero": 3
+          },
+          "guest_cpu_us_per_echo": {
+            "values": [
+              -0.05496718749999996,
+              -0.07245937499999977,
+              -0.060437500000000366,
+              -0.06958125000000015,
+              -0.09451406250000005
+            ],
+            "median": -0.06958125000000015,
+            "min": -0.09451406250000005,
+            "max": -0.05496718749999996,
+            "below_zero": 5
+          },
+          "runtime_cpu_us_per_echo": {
+            "values": [
+              -0.015625,
+              -0.046875,
+              0.0,
+              0.0,
+              -0.015625
+            ],
+            "median": -0.015625,
+            "min": -0.046875,
+            "max": 0.0,
+            "below_zero": 3
+          },
+          "iokernel_cpu_us_per_echo": {
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.015625,
+              0.0
+            ],
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.015625,
+            "below_zero": 0
+          }
+        }
+      }
+    }
+  ]
+}
