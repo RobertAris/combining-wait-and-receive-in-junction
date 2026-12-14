@@ -1,0 +1,128 @@
+[
+  {
+    "block": 1,
+    "rate": 300000,
+    "arm": "ordinary",
+    "plan": "b1-r300000",
+    "id": "prof-b1-r300000-ordinary"
+  },
+  {
+    "block": 1,
+    "rate": 300000,
+    "arm": "native",
+    "plan": "b1-r300000",
+    "id": "prof-b1-r300000-native"
+  },
+  {
+    "block": 1,
+    "rate": 300000,
+    "arm": "epoll",
+    "plan": "b1-r300000",
+    "id": "prof-b1-r300000-epoll"
+  },
+  {
+    "block": 1,
+    "rate": 850000,
+    "arm": "epoll",
+    "plan": "b1-r850000",
+    "id": "prof-b1-r850000-epoll"
+  },
+  {
+    "block": 1,
+    "rate": 850000,
+    "arm": "native",
+    "plan": "b1-r850000",
+    "id": "prof-b1-r850000-native"
+  },
+  {
+    "block": 1,
+    "rate": 850000,
+    "arm": "ordinary",
+    "plan": "b1-r850000",
+    "id": "prof-b1-r850000-ordinary"
+  },
+  {
+    "block": 2,
+    "rate": 850000,
+    "arm": "ordinary",
+    "plan": "b2-r850000",
+    "id": "prof-b2-r850000-ordinary"
+  },
+  {
+    "block": 2,
+    "rate": 850000,
+    "arm": "epoll",
+    "plan": "b2-r850000",
+    "id": "prof-b2-r850000-epoll"
+  },
+  {
+    "block": 2,
+    "rate": 850000,
+    "arm": "native",
+    "plan": "b2-r850000",
+    "id": "prof-b2-r850000-native"
+  },
+  {
+    "block": 2,
+    "rate": 300000,
+    "arm": "native",
+    "plan": "b2-r300000",
+    "id": "prof-b2-r300000-native"
+  },
+  {
+    "block": 2,
+    "rate": 300000,
+    "arm": "epoll",
+    "plan": "b2-r300000",
+    "id": "prof-b2-r300000-epoll"
+  },
+  {
+    "block": 2,
+    "rate": 300000,
+    "arm": "ordinary",
+    "plan": "b2-r300000",
+    "id": "prof-b2-r300000-ordinary"
+  },
+  {
+    "block": 3,
+    "rate": 300000,
+    "arm": "epoll",
+    "plan": "b3-r300000",
+    "id": "prof-b3-r300000-epoll"
+  },
+  {
+    "block": 3,
+    "rate": 300000,
+    "arm": "ordinary",
+    "plan": "b3-r300000",
+    "id": "prof-b3-r300000-ordinary"
+  },
+  {
+    "block": 3,
+    "rate": 300000,
+    "arm": "native",
+    "plan": "b3-r300000",
+    "id": "prof-b3-r300000-native"
+  },
+  {
+    "block": 3,
+    "rate": 850000,
+    "arm": "native",
+    "plan": "b3-r850000",
+    "id": "prof-b3-r850000-native"
+  },
+  {
+    "block": 3,
+    "rate": 850000,
+    "arm": "ordinary",
+    "plan": "b3-r850000",
+    "id": "prof-b3-r850000-ordinary"
+  },
+  {
+    "block": 3,
+    "rate": 850000,
+    "arm": "epoll",
+    "plan": "b3-r850000",
+    "id": "prof-b3-r850000-epoll"
+  }
+]

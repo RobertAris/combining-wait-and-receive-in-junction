@@ -1,0 +1,15 @@
+{
+  "paths_relative_to_project_root": {
+    "artifacts/cloudlab-2026-12-13-echo-shapes/analysis/early-pilot/verified.json": "8d75345e2f54bd010fb3de078efa1411efe856e67d78f50ef1d5cfb63bede492",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/early-native-arrivals/assignment.json": "05a9df4dc7b04e9e9a71e49fe1bbf2b2757b2e489e3bfeea5888e7431d77860b",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/capture-audit.md": "e6e2e29ceb6faa06a505a19d9fa65bbef6dccc0e702081545c9008a5f29ee2fd",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/engineering.md": "e7dceb4a74f271a8b4c7068353742c91868454fc9c7eb9825b54fcae9b328a5d",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/failing-linux-4k-across8-inspection.json": "98df407434dadcb6e00bc2c4f2e5b2b02e9e6836ca723b1956bee00f48236a34",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/freeze-audit.md": "42e24783d71fa70b48ab21a1bed0948f542c03dbfbc08bc9c8ceedb2cce10061",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/linux-4k-low-tuple-summary.json": "814ec3096b1a5b6301a4aa12018049501be121cb7ed4b24c8edb805097f41f72",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/linux-canonical-panel.json": "7302d7e9ed63ff749f3e25c56ef9143c821a5388732056a3f31fd341e1196236",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/order-relay-vm-two-swaps/verified.json": "a1f09771d1688653b9fc4a8862886eeea2274686124cbe6344321ae90dc33bfc",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/vm-arrivals/SHA256SUMS.json": "7b93728107616d31940ca0ae3360006d667aaa3dddf1bfd43707ac7c35194e5b",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/vm/row-scorer/physical-cross-platform.json": "1b9bc473a9f33b071fc630ae22748b9f78bb3d063b9b2437cfca3a5820795465"
+  }
+}

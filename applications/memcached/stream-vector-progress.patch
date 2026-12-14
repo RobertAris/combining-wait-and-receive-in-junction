@@ -1,0 +1,39 @@
+diff --git a/memcached.c b/memcached.c
+--- a/memcached.c
++++ b/memcached.c
+@@ -2718,6 +2718,20 @@
+     }
+ }
+ 
++static int compact_stream_iov(struct iovec *iovs, int iovcnt) {
++    int used = 0;
++    while (used < iovcnt && iovs[used].iov_len != 0) {
++        used++;
++    }
++
++    for (int i = used; i < iovcnt; i++) {
++        if (iovs[i].iov_len != 0) {
++            iovs[used++] = iovs[i];
++        }
++    }
++    return used;
++}
++
+ /*
+  * Transmit the next chunk of data from our list of msgbuf structures.
+  *
+@@ -2738,11 +2752,11 @@
+     msg.msg_iov = iovs;
+ 
+     iovused = _transmit_pre(c, iovs, iovused, TRANSMIT_ALL_RESP);
++    iovused = compact_stream_iov(iovs, iovused);
+     if (iovused == 0) {
+-        // Avoid the syscall if we're only handling a noreply.
+-        // Return the response object.
++        // Finish empty responses and retry any payload beyond this batch.
+         _transmit_post(c, 0);
+-        return TRANSMIT_COMPLETE;
++        return c->resp_head ? TRANSMIT_INCOMPLETE : TRANSMIT_COMPLETE;
+     }
+ 
+     // Alright, send.

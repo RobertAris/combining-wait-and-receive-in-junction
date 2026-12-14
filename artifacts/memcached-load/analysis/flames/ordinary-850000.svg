@@ -1,0 +1,3146 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" width="1500" height="526" onload="init(evt)" viewBox="0 0 1500 526" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- Flame graph stack visualization. See https://github.com/brendangregg/FlameGraph for latest version, and http://www.brendangregg.com/flamegraphs.html for examples. -->
+<!-- NOTES:  -->
+<defs>
+	<linearGradient id="background" y1="0" y2="1" x1="0" x2="0" >
+		<stop stop-color="#eeeeee" offset="5%" />
+		<stop stop-color="#eeeeb0" offset="95%" />
+	</linearGradient>
+</defs>
+<style type="text/css">
+	text { font-family:Verdana; font-size:12px; fill:rgb(0,0,0); }
+	#search, #ignorecase { opacity:0.1; cursor:pointer; }
+	#search:hover, #search.show, #ignorecase:hover, #ignorecase.show { opacity:1; }
+	#subtitle { text-anchor:middle; font-color:rgb(160,160,160); }
+	#title { text-anchor:middle; font-size:17px}
+	#unzoom { cursor:pointer; }
+	#frames > *:hover { stroke:black; stroke-width:0.5; cursor:pointer; }
+	.hide { display:none; }
+	.parent { opacity:0.5; }
+</style>
+<script type="text/ecmascript">
+<![CDATA[
+	"use strict";
+	var details, searchbtn, unzoombtn, matchedtxt, svg, searching, currentSearchTerm, ignorecase, ignorecaseBtn;
+	function init(evt) {
+		details = document.getElementById("details").firstChild;
+		searchbtn = document.getElementById("search");
+		ignorecaseBtn = document.getElementById("ignorecase");
+		unzoombtn = document.getElementById("unzoom");
+		matchedtxt = document.getElementById("matched");
+		svg = document.getElementsByTagName("svg")[0];
+		searching = 0;
+		currentSearchTerm = null;
+
+		// use GET parameters to restore a flamegraphs state.
+		var params = get_params();
+		if (params.x && params.y)
+			zoom(find_group(document.querySelector('[x="' + params.x + '"][y="' + params.y + '"]')));
+                if (params.s) search(params.s);
+	}
+
+	// event listeners
+	window.addEventListener("click", function(e) {
+		var target = find_group(e.target);
+		if (target) {
+			if (target.nodeName == "a") {
+				if (e.ctrlKey === false) return;
+				e.preventDefault();
+			}
+			if (target.classList.contains("parent")) unzoom(true);
+			zoom(target);
+			if (!document.querySelector('.parent')) {
+				// we have basically done a clearzoom so clear the url
+				var params = get_params();
+				if (params.x) delete params.x;
+				if (params.y) delete params.y;
+				history.replaceState(null, null, parse_params(params));
+				unzoombtn.classList.add("hide");
+				return;
+			}
+
+			// set parameters for zoom state
+			var el = target.querySelector("rect");
+			if (el && el.attributes && el.attributes.y && el.attributes._orig_x) {
+				var params = get_params()
+				params.x = el.attributes._orig_x.value;
+				params.y = el.attributes.y.value;
+				history.replaceState(null, null, parse_params(params));
+			}
+		}
+		else if (e.target.id == "unzoom") clearzoom();
+		else if (e.target.id == "search") search_prompt();
+		else if (e.target.id == "ignorecase") toggle_ignorecase();
+	}, false)
+
+	// mouse-over for info
+	// show
+	window.addEventListener("mouseover", function(e) {
+		var target = find_group(e.target);
+		if (target) details.nodeValue = "Function: " + g_to_text(target);
+	}, false)
+
+	// clear
+	window.addEventListener("mouseout", function(e) {
+		var target = find_group(e.target);
+		if (target) details.nodeValue = ' ';
+	}, false)
+
+	// ctrl-F for search
+	// ctrl-I to toggle case-sensitive search
+	window.addEventListener("keydown",function (e) {
+		if (e.keyCode === 114 || (e.ctrlKey && e.keyCode === 70)) {
+			e.preventDefault();
+			search_prompt();
+		}
+		else if (e.ctrlKey && e.keyCode === 73) {
+			e.preventDefault();
+			toggle_ignorecase();
+		}
+	}, false)
+
+	// functions
+	function get_params() {
+		var params = {};
+		var paramsarr = window.location.search.substr(1).split('&');
+		for (var i = 0; i < paramsarr.length; ++i) {
+			var tmp = paramsarr[i].split("=");
+			if (!tmp[0] || !tmp[1]) continue;
+			params[tmp[0]]  = decodeURIComponent(tmp[1]);
+		}
+		return params;
+	}
+	function parse_params(params) {
+		var uri = "?";
+		for (var key in params) {
+			uri += key + '=' + encodeURIComponent(params[key]) + '&';
+		}
+		if (uri.slice(-1) == "&")
+			uri = uri.substring(0, uri.length - 1);
+		if (uri == '?')
+			uri = window.location.href.split('?')[0];
+		return uri;
+	}
+	function find_child(node, selector) {
+		var children = node.querySelectorAll(selector);
+		if (children.length) return children[0];
+	}
+	function find_group(node) {
+		var parent = node.parentElement;
+		if (!parent) return;
+		if (parent.id == "frames") return node;
+		return find_group(parent);
+	}
+	function orig_save(e, attr, val) {
+		if (e.attributes["_orig_" + attr] != undefined) return;
+		if (e.attributes[attr] == undefined) return;
+		if (val == undefined) val = e.attributes[attr].value;
+		e.setAttribute("_orig_" + attr, val);
+	}
+	function orig_load(e, attr) {
+		if (e.attributes["_orig_"+attr] == undefined) return;
+		e.attributes[attr].value = e.attributes["_orig_" + attr].value;
+		e.removeAttribute("_orig_"+attr);
+	}
+	function g_to_text(e) {
+		var text = find_child(e, "title").firstChild.nodeValue;
+		return (text)
+	}
+	function g_to_func(e) {
+		var func = g_to_text(e);
+		// if there's any manipulation we want to do to the function
+		// name before it's searched, do it here before returning.
+		return (func);
+	}
+	function update_text(e) {
+		var r = find_child(e, "rect");
+		var t = find_child(e, "text");
+		var w = parseFloat(r.attributes.width.value) -3;
+		var txt = find_child(e, "title").textContent.replace(/\([^(]*\)$/,"");
+		t.attributes.x.value = parseFloat(r.attributes.x.value) + 3;
+
+		// Smaller than this size won't fit anything
+		if (w < 2 * 12 * 0.59) {
+			t.textContent = "";
+			return;
+		}
+
+		t.textContent = txt;
+		var sl = t.getSubStringLength(0, txt.length);
+		// check if only whitespace or if we can fit the entire string into width w
+		if (/^ *$/.test(txt) || sl < w)
+			return;
+
+		// this isn't perfect, but gives a good starting point
+		// and avoids calling getSubStringLength too often
+		var start = Math.floor((w/sl) * txt.length);
+		for (var x = start; x > 0; x = x-2) {
+			if (t.getSubStringLength(0, x + 2) <= w) {
+				t.textContent = txt.substring(0, x) + "..";
+				return;
+			}
+		}
+		t.textContent = "";
+	}
+
+	// zoom
+	function zoom_reset(e) {
+		if (e.attributes != undefined) {
+			orig_load(e, "x");
+			orig_load(e, "width");
+		}
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_reset(c[i]);
+		}
+	}
+	function zoom_child(e, x, ratio) {
+		if (e.attributes != undefined) {
+			if (e.attributes.x != undefined) {
+				orig_save(e, "x");
+				e.attributes.x.value = (parseFloat(e.attributes.x.value) - x - 10) * ratio + 10;
+				if (e.tagName == "text")
+					e.attributes.x.value = find_child(e.parentNode, "rect[x]").attributes.x.value + 3;
+			}
+			if (e.attributes.width != undefined) {
+				orig_save(e, "width");
+				e.attributes.width.value = parseFloat(e.attributes.width.value) * ratio;
+			}
+		}
+
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_child(c[i], x - 10, ratio);
+		}
+	}
+	function zoom_parent(e) {
+		if (e.attributes) {
+			if (e.attributes.x != undefined) {
+				orig_save(e, "x");
+				e.attributes.x.value = 10;
+			}
+			if (e.attributes.width != undefined) {
+				orig_save(e, "width");
+				e.attributes.width.value = parseInt(svg.width.baseVal.value) - (10 * 2);
+			}
+		}
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_parent(c[i]);
+		}
+	}
+	function zoom(node) {
+		var attr = find_child(node, "rect").attributes;
+		var width = parseFloat(attr.width.value);
+		var xmin = parseFloat(attr.x.value);
+		var xmax = parseFloat(xmin + width);
+		var ymin = parseFloat(attr.y.value);
+		var ratio = (svg.width.baseVal.value - 2 * 10) / width;
+
+		// XXX: Workaround for JavaScript float issues (fix me)
+		var fudge = 0.0001;
+
+		unzoombtn.classList.remove("hide");
+
+		var el = document.getElementById("frames").children;
+		for (var i = 0; i < el.length; i++) {
+			var e = el[i];
+			var a = find_child(e, "rect").attributes;
+			var ex = parseFloat(a.x.value);
+			var ew = parseFloat(a.width.value);
+			var upstack;
+			// Is it an ancestor
+			if (0 == 0) {
+				upstack = parseFloat(a.y.value) > ymin;
+			} else {
+				upstack = parseFloat(a.y.value) < ymin;
+			}
+			if (upstack) {
+				// Direct ancestor
+				if (ex <= xmin && (ex+ew+fudge) >= xmax) {
+					e.classList.add("parent");
+					zoom_parent(e);
+					update_text(e);
+				}
+				// not in current path
+				else
+					e.classList.add("hide");
+			}
+			// Children maybe
+			else {
+				// no common path
+				if (ex < xmin || ex + fudge >= xmax) {
+					e.classList.add("hide");
+				}
+				else {
+					zoom_child(e, xmin, ratio);
+					update_text(e);
+				}
+			}
+		}
+		search();
+	}
+	function unzoom(dont_update_text) {
+		unzoombtn.classList.add("hide");
+		var el = document.getElementById("frames").children;
+		for(var i = 0; i < el.length; i++) {
+			el[i].classList.remove("parent");
+			el[i].classList.remove("hide");
+			zoom_reset(el[i]);
+			if(!dont_update_text) update_text(el[i]);
+		}
+		search();
+	}
+	function clearzoom() {
+		unzoom();
+
+		// remove zoom state
+		var params = get_params();
+		if (params.x) delete params.x;
+		if (params.y) delete params.y;
+		history.replaceState(null, null, parse_params(params));
+	}
+
+	// search
+	function toggle_ignorecase() {
+		ignorecase = !ignorecase;
+		if (ignorecase) {
+			ignorecaseBtn.classList.add("show");
+		} else {
+			ignorecaseBtn.classList.remove("show");
+		}
+		reset_search();
+		search();
+	}
+	function reset_search() {
+		var el = document.querySelectorAll("#frames rect");
+		for (var i = 0; i < el.length; i++) {
+			orig_load(el[i], "fill")
+		}
+		var params = get_params();
+		delete params.s;
+		history.replaceState(null, null, parse_params(params));
+	}
+	function search_prompt() {
+		if (!searching) {
+			var term = prompt("Enter a search term (regexp " +
+			    "allowed, eg: ^ext4_)"
+			    + (ignorecase ? ", ignoring case" : "")
+			    + "\nPress Ctrl-i to toggle case sensitivity", "");
+			if (term != null) search(term);
+		} else {
+			reset_search();
+			searching = 0;
+			currentSearchTerm = null;
+			searchbtn.classList.remove("show");
+			searchbtn.firstChild.nodeValue = "Search"
+			matchedtxt.classList.add("hide");
+			matchedtxt.firstChild.nodeValue = ""
+		}
+	}
+	function search(term) {
+		if (term) currentSearchTerm = term;
+
+		var re = new RegExp(currentSearchTerm, ignorecase ? 'i' : '');
+		var el = document.getElementById("frames").children;
+		var matches = new Object();
+		var maxwidth = 0;
+		for (var i = 0; i < el.length; i++) {
+			var e = el[i];
+			var func = g_to_func(e);
+			var rect = find_child(e, "rect");
+			if (func == null || rect == null)
+				continue;
+
+			// Save max width. Only works as we have a root frame
+			var w = parseFloat(rect.attributes.width.value);
+			if (w > maxwidth)
+				maxwidth = w;
+
+			if (func.match(re)) {
+				// highlight
+				var x = parseFloat(rect.attributes.x.value);
+				orig_save(rect, "fill");
+				rect.attributes.fill.value = "rgb(230,0,230)";
+
+				// remember matches
+				if (matches[x] == undefined) {
+					matches[x] = w;
+				} else {
+					if (w > matches[x]) {
+						// overwrite with parent
+						matches[x] = w;
+					}
+				}
+				searching = 1;
+			}
+		}
+		if (!searching)
+			return;
+		var params = get_params();
+		params.s = currentSearchTerm;
+		history.replaceState(null, null, parse_params(params));
+
+		searchbtn.classList.add("show");
+		searchbtn.firstChild.nodeValue = "Reset Search";
+
+		// calculate percent matched, excluding vertical overlap
+		var count = 0;
+		var lastx = -1;
+		var lastw = 0;
+		var keys = Array();
+		for (k in matches) {
+			if (matches.hasOwnProperty(k))
+				keys.push(k);
+		}
+		// sort the matched frames by their x location
+		// ascending, then width descending
+		keys.sort(function(a, b){
+			return a - b;
+		});
+		// Step through frames saving only the biggest bottom-up frames
+		// thanks to the sort order. This relies on the tree property
+		// where children are always smaller than their parents.
+		var fudge = 0.0001;	// JavaScript floating point
+		for (var k in keys) {
+			var x = parseFloat(keys[k]);
+			var w = matches[keys[k]];
+			if (x >= lastx + lastw - fudge) {
+				count += w;
+				lastx = x;
+				lastw = w;
+			}
+		}
+		// display matched percent
+		matchedtxt.classList.remove("hide");
+		var pct = 100 * count / maxwidth;
+		if (pct != 100) pct = pct.toFixed(1)
+		matchedtxt.firstChild.nodeValue = "Matched: " + pct + "%";
+	}
+]]>
+</script>
+<rect x="0.0" y="0" width="1500.0" height="526.0" fill="url(#background)"  />
+<text id="title" x="750.00" y="24" >Ordinary Memcached at 850,000 offered ops/s</text>
+<text id="subtitle" x="750.00" y="48" >On-CPU user samples | horizontal width = sampled cycles | click to zoom</text>
+<text id="details" x="10.00" y="509" > </text>
+<text id="unzoom" x="10.00" y="24" class="hide">Reset Zoom</text>
+<text id="search" x="1390.00" y="24" >Search</text>
+<text id="ignorecase" x="1474.00" y="24" >ic</text>
+<text id="matched" x="1390.00" y="509" > </text>
+<g id="frames">
+<g >
+<title>junction_run!boost::intrusive::list_node_traits&lt;void*&gt;::set_next(boost::intrusive::list_node&lt;void*&gt;*, boost::intrusive::list_node&lt;void*&gt;*) (3 samples, 0.01%)</title><rect x="1066.0" y="237" width="0.1" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1068.97" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!PollSourceSet (38 samples, 0.15%)</title><rect x="221.9" y="365" width="2.2" height="15.0" fill="rgb(234,140,32)" rx="2" ry="2" />
+<text  x="224.93" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!rx_poll_locked (82 samples, 0.32%)</title><rect x="275.6" y="413" width="4.7" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="278.57" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!list_pop_ (16 samples, 0.06%)</title><rect x="269.0" y="365" width="0.9" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="271.97" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_rx_append_text (3 samples, 0.01%)</title><rect x="204.1" y="349" width="0.2" height="15.0" fill="rgb(230,140,27)" rx="2" ry="2" />
+<text  x="207.14" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Timer&lt;std::function&lt;void ()&gt; &gt;::Timer(std::function&lt;void ()&gt;&amp;&amp;) (5 samples, 0.02%)</title><rect x="1069.4" y="285" width="0.3" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="1072.41" y="295.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_link_q (9 samples, 0.03%)</title><rect x="943.4" y="349" width="0.5" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="946.43" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!atomic_sub_and_fetch (6 samples, 0.02%)</title><rect x="471.8" y="189" width="0.3" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="474.78" y="199.5" ></text>
+</g>
+<g >
+<title>junction_run!enter_schedule (7 samples, 0.03%)</title><rect x="1060.5" y="237" width="0.4" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="1063.52" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock_np (63 samples, 0.24%)</title><rect x="362.1" y="285" width="3.7" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="365.14" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!std::variant_alternative&lt;0ul, std::variant&lt;junction::rt::TCPConn, junction::rt::TCPQueue, junction::rt::BindToken&gt; &gt;::type&amp; std::get&lt;0ul, junction::rt::TCPConn, junction::rt::TCPQueue, junction::rt::BindToken&gt;(std::variant&lt;junction::rt::TCPConn, junction::rt::TCPQueue, junction::rt::BindToken&gt;&amp;) (10 samples, 0.04%)</title><rect x="350.9" y="317" width="0.6" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="353.90" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!__timer_sleep (2 samples, 0.01%)</title><rect x="284.7" y="397" width="0.2" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="287.75" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::TCPSocket::Read(std::span&lt;std::byte, 18446744073709551615ul&gt;, long*) (746 samples, 2.89%)</title><rect x="1436.4" y="301" width="42.8" height="15.0" fill="rgb(238,140,36)" rx="2" ry="2" />
+<text  x="1439.36" y="311.5" >junc..</text>
+</g>
+<g >
+<title>junction_run!net_push_iphdr (17 samples, 0.07%)</title><rect x="448.2" y="285" width="1.0" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="451.20" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!cqe_status (15 samples, 0.06%)</title><rect x="208.3" y="269" width="0.8" height="15.0" fill="rgb(233,140,30)" rx="2" ry="2" />
+<text  x="211.27" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!junction_fncall_enter (198 samples, 0.77%)</title><rect x="1058.6" y="365" width="11.4" height="15.0" fill="rgb(240,140,38)" rx="2" ry="2" />
+<text  x="1061.63" y="375.5" ></text>
+</g>
+<g >
+<title>memcached!event_handler (67 samples, 0.26%)</title><rect x="1485.6" y="381" width="3.9" height="15.0" fill="rgb(245,144,44)" rx="2" ry="2" />
+<text  x="1488.64" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!preempt_enable (3 samples, 0.01%)</title><rect x="174.3" y="349" width="0.2" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="177.31" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run![unknown] (53 samples, 0.21%)</title><rect x="336.7" y="381" width="3.0" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="339.67" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_raw (60 samples, 0.23%)</title><rect x="265.4" y="333" width="3.5" height="15.0" fill="rgb(225,140,22)" rx="2" ry="2" />
+<text  x="268.42" y="343.5" ></text>
+</g>
+<g >
+<title>memcached![unknown] (231 samples, 0.90%)</title><rect x="866.3" y="429" width="13.3" height="15.0" fill="rgb(242,144,40)" rx="2" ry="2" />
+<text  x="869.32" y="439.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (289 samples, 1.12%)</title><rect x="1270.0" y="237" width="16.6" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1272.98" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!list_empty (4 samples, 0.02%)</title><rect x="209.5" y="333" width="0.2" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="212.48" y="343.5" ></text>
+</g>
+<g >
+<title>memcached!lru_maintainer_thread (2,016 samples, 7.81%)</title><rect x="928.1" y="429" width="115.6" height="15.0" fill="rgb(241,144,40)" rx="2" ry="2" />
+<text  x="931.05" y="439.5" >memcached!lru_..</text>
+</g>
+<g >
+<title>junction_run![unknown] (337 samples, 1.31%)</title><rect x="360.4" y="317" width="19.4" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="363.42" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::AddEvent(junction::detail::EPollObserver&amp;) (110 samples, 0.43%)</title><rect x="229.4" y="301" width="6.4" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="232.44" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!list_pop_ (5 samples, 0.02%)</title><rect x="210.3" y="365" width="0.3" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="213.34" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!net_rx_batch (2,976 samples, 11.54%)</title><rect x="99.5" y="429" width="170.7" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="102.50" y="439.5" >junction_run!net_rx_ba..</text>
+</g>
+<g >
+<title>junction_run!atomic_sub_and_fetch (2 samples, 0.01%)</title><rect x="190.8" y="301" width="0.1" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="193.83" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::PollSource::get_events() const (20 samples, 0.08%)</title><rect x="228.3" y="333" width="1.1" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="231.30" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!hash_crc32c_two (8 samples, 0.03%)</title><rect x="136.6" y="349" width="0.4" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="139.56" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_release_mbuf (8 samples, 0.03%)</title><rect x="187.2" y="333" width="0.4" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="190.16" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::Notify(junction::PollSource&amp;) (51 samples, 0.20%)</title><rect x="231.3" y="237" width="3.0" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="234.34" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Spin::Lock() (65 samples, 0.25%)</title><rect x="1468.1" y="93" width="3.8" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1471.14" y="103.5" ></text>
+</g>
+<g >
+<title>junction_run!__bswap16 (3 samples, 0.01%)</title><rect x="106.3" y="381" width="0.1" height="15.0" fill="rgb(239,140,38)" rx="2" ry="2" />
+<text  x="109.27" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!item_unlock (90 samples, 0.35%)</title><rect x="1286.6" y="253" width="5.1" height="15.0" fill="rgb(240,144,39)" rx="2" ry="2" />
+<text  x="1289.56" y="263.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_link_q (3 samples, 0.01%)</title><rect x="1114.5" y="269" width="0.2" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="1117.51" y="279.5" ></text>
+</g>
+<g >
+<title>libevent!event_active_nolock_ (40 samples, 0.16%)</title><rect x="1094.7" y="365" width="2.3" height="15.0" fill="rgb(235,129,33)" rx="2" ry="2" />
+<text  x="1097.71" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!__mm_crc32_u64 (8 samples, 0.03%)</title><rect x="136.6" y="333" width="0.4" height="15.0" fill="rgb(234,140,32)" rx="2" ry="2" />
+<text  x="139.56" y="343.5" ></text>
+</g>
+<g >
+<title>guest-libc!__strlen_avx2 (135 samples, 0.52%)</title><rect x="1328.1" y="285" width="7.7" height="15.0" fill="rgb(237,154,35)" rx="2" ry="2" />
+<text  x="1331.10" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!tcache_alloc (12 samples, 0.05%)</title><rect x="69.7" y="381" width="0.7" height="15.0" fill="rgb(238,140,36)" rx="2" ry="2" />
+<text  x="72.67" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_node_traits&lt;void*&gt;::set_previous(boost::intrusive::list_node&lt;void*&gt;*, boost::intrusive::list_node&lt;void*&gt;*) (18 samples, 0.07%)</title><rect x="1066.1" y="237" width="1.1" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1069.14" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_unlock_np (4 samples, 0.02%)</title><rect x="1476.9" y="189" width="0.2" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1479.92" y="199.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_read2 (695 samples, 2.69%)</title><rect x="1439.3" y="253" width="39.9" height="15.0" fill="rgb(253,140,53)" rx="2" ry="2" />
+<text  x="1442.28" y="263.5" >jun..</text>
+</g>
+<g >
+<title>memcached!bipbuf_push (11 samples, 0.04%)</title><rect x="1267.3" y="189" width="0.6" height="15.0" fill="rgb(236,144,34)" rx="2" ry="2" />
+<text  x="1270.29" y="199.5" ></text>
+</g>
+<g >
+<title>junction_run!list_pop_ (49 samples, 0.19%)</title><rect x="258.9" y="349" width="2.8" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="261.88" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!usys_read (1,027 samples, 3.98%)</title><rect x="1420.2" y="317" width="59.0" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1423.24" y="327.5" >juncti..</text>
+</g>
+<g >
+<title>junction_run!junction::DoSendMsg(junction::Socket&amp;, msghdr const*, bool) (2,837 samples, 11.00%)</title><rect x="345.0" y="381" width="162.8" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="348.05" y="391.5" >junction_run!junctio..</text>
+</g>
+<g >
+<title>[unknown]![unknown] (16,002 samples, 62.03%)</title><rect x="10.0" y="461" width="918.1" height="15.0" fill="rgb(242,180,40)" rx="2" ry="2" />
+<text  x="13.00" y="471.5" >[unknown]![unknown]</text>
+</g>
+<g >
+<title>junction_run!list_add_tail (230 samples, 0.89%)</title><rect x="245.7" y="349" width="13.2" height="15.0" fill="rgb(233,140,31)" rx="2" ry="2" />
+<text  x="248.68" y="359.5" ></text>
+</g>
+<g >
+<title>memcached!strlen@plt (5 samples, 0.02%)</title><rect x="1335.8" y="285" width="0.3" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="1338.84" y="295.5" ></text>
+</g>
+<g >
+<title>memcached!item_lock (3 samples, 0.01%)</title><rect x="953.7" y="397" width="0.2" height="15.0" fill="rgb(240,144,39)" rx="2" ry="2" />
+<text  x="956.70" y="407.5" ></text>
+</g>
+<g >
+<title>guest-libc!__GI___pthread_enable_asynccancel (2 samples, 0.01%)</title><rect x="324.5" y="413" width="0.1" height="15.0" fill="rgb(236,154,34)" rx="2" ry="2" />
+<text  x="327.45" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::us_to_timespec(unsigned long) (3 samples, 0.01%)</title><rect x="1070.8" y="317" width="0.2" height="15.0" fill="rgb(247,140,46)" rx="2" ry="2" />
+<text  x="1073.79" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ScopedLock&lt;junction::rt::Spin&gt;::ScopedLock(junction::rt::Spin&amp;) (2 samples, 0.01%)</title><rect x="1068.9" y="301" width="0.1" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="1071.90" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::Wait(std::span&lt;epoll_event, 18446744073709551615ul&gt;, std::optional&lt;junction::Duration&gt;, std::optional&lt;unsigned long&gt;) (172 samples, 0.67%)</title><rect x="1060.1" y="317" width="9.9" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="1063.12" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!__bswap_16 (2 samples, 0.01%)</title><rect x="70.4" y="413" width="0.1" height="15.0" fill="rgb(234,140,32)" rx="2" ry="2" />
+<text  x="73.35" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!atomic_sub_and_fetch (2 samples, 0.01%)</title><rect x="214.0" y="317" width="0.1" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="217.01" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!arp_lookup (5 samples, 0.02%)</title><rect x="206.1" y="333" width="0.3" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="209.09" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_read2 (689 samples, 2.67%)</title><rect x="1439.3" y="221" width="39.5" height="15.0" fill="rgb(253,140,53)" rx="2" ry="2" />
+<text  x="1442.28" y="231.5" >jun..</text>
+</g>
+<g >
+<title>junction_run!mlx5_qs_rx_poll_locked (7 samples, 0.03%)</title><rect x="274.0" y="365" width="0.4" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="276.96" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_eth (61 samples, 0.24%)</title><rect x="265.4" y="349" width="3.5" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="268.36" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run![unknown] (4 samples, 0.02%)</title><rect x="184.8" y="365" width="0.2" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="187.75" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::FileTable::Get(int) (141 samples, 0.55%)</title><rect x="1428.3" y="301" width="8.1" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="1431.27" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!thread_ready_prepare (6 samples, 0.02%)</title><rect x="235.4" y="237" width="0.4" height="15.0" fill="rgb(248,140,47)" rx="2" ry="2" />
+<text  x="238.41" y="247.5" ></text>
+</g>
+<g >
+<title>memcached!drive_machine (6,689 samples, 25.93%)</title><rect x="1101.9" y="381" width="383.7" height="15.0" fill="rgb(246,144,46)" rx="2" ry="2" />
+<text  x="1104.89" y="391.5" >memcached!drive_machine</text>
+</g>
+<g >
+<title>junction_run!mempool_member (2 samples, 0.01%)</title><rect x="210.7" y="333" width="0.2" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="213.74" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!std::expected&lt;unsigned long, junction::Error&gt;::expected&lt;long&gt;(long&amp;&amp;) (30 samples, 0.12%)</title><rect x="505.6" y="365" width="1.7" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="508.63" y="375.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (43 samples, 0.17%)</title><rect x="1264.8" y="189" width="2.5" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1267.82" y="199.5" ></text>
+</g>
+<g >
+<title>memcached!memcpy (112 samples, 0.43%)</title><rect x="1294.7" y="285" width="6.4" height="15.0" fill="rgb(248,144,48)" rx="2" ry="2" />
+<text  x="1297.71" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!tcache_alloc (18 samples, 0.07%)</title><rect x="262.5" y="333" width="1.1" height="15.0" fill="rgb(238,140,36)" rx="2" ry="2" />
+<text  x="265.55" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_alloc_mbuf_small (41 samples, 0.16%)</title><rect x="282.1" y="381" width="2.3" height="15.0" fill="rgb(230,140,28)" rx="2" ry="2" />
+<text  x="285.05" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!jmp_runtime (6 samples, 0.02%)</title><rect x="1060.6" y="221" width="0.3" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="1063.58" y="231.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_rx_text (45 samples, 0.17%)</title><rect x="201.8" y="365" width="2.6" height="15.0" fill="rgb(230,140,27)" rx="2" ry="2" />
+<text  x="204.79" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!thread_park_and_unlock_np (2 samples, 0.01%)</title><rect x="284.7" y="381" width="0.2" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="287.75" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_push_tcphdr (114 samples, 0.44%)</title><rect x="499.1" y="301" width="6.5" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="502.09" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!tcache_free (2 samples, 0.01%)</title><rect x="186.5" y="333" width="0.1" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="189.53" y="343.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_unlock@@GLIBC_2.2.5 (110 samples, 0.43%)</title><rect x="932.2" y="397" width="6.3" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="935.24" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!microtime (206 samples, 0.80%)</title><rect x="421.1" y="301" width="11.8" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="424.12" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!jmp_thread_direct (2 samples, 0.01%)</title><rect x="284.9" y="429" width="0.1" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="287.86" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ScopedLock&lt;junction::rt::Preempt&gt;::ScopedLock(junction::rt::Preempt&amp;) (6 samples, 0.02%)</title><rect x="1429.7" y="285" width="0.3" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1432.70" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!memcpy (253 samples, 0.98%)</title><rect x="406.6" y="301" width="14.5" height="15.0" fill="rgb(248,140,48)" rx="2" ry="2" />
+<text  x="409.61" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_conn_ack (388 samples, 1.50%)</title><rect x="240.0" y="381" width="22.3" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="243.00" y="391.5" >j..</text>
+</g>
+<g >
+<title>memcached!read (4 samples, 0.02%)</title><rect x="1480.8" y="333" width="0.2" height="15.0" fill="rgb(241,144,40)" rx="2" ry="2" />
+<text  x="1483.76" y="343.5" ></text>
+</g>
+<g >
+<title>memcached!item_is_flushed (3 samples, 0.01%)</title><rect x="1268.2" y="237" width="0.2" height="15.0" fill="rgb(247,144,46)" rx="2" ry="2" />
+<text  x="1271.20" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock_np (2 samples, 0.01%)</title><rect x="1067.9" y="253" width="0.1" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1070.92" y="263.5" ></text>
+</g>
+<g >
+<title>memcached!pthread_mutex_lock@plt (5 samples, 0.02%)</title><rect x="1043.0" y="381" width="0.3" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="1045.97" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_rx_conn (2,315 samples, 8.97%)</title><rect x="137.4" y="397" width="132.8" height="15.0" fill="rgb(252,140,52)" rx="2" ry="2" />
+<text  x="140.42" y="407.5" >junction_run!tcp..</text>
+</g>
+<g >
+<title>junction_run!memcpy (4 samples, 0.02%)</title><rect x="266.7" y="301" width="0.2" height="15.0" fill="rgb(248,140,48)" rx="2" ry="2" />
+<text  x="269.68" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock (63 samples, 0.24%)</title><rect x="362.1" y="269" width="3.7" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="365.14" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_write_finish (265 samples, 1.03%)</title><rect x="360.4" y="301" width="15.2" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="363.42" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!trans_hash_5tuple (17 samples, 0.07%)</title><rect x="136.0" y="365" width="1.0" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="139.04" y="375.5" ></text>
+</g>
+<g >
+<title>libevent![unknown] (77 samples, 0.30%)</title><rect x="1071.0" y="381" width="4.4" height="15.0" fill="rgb(242,129,40)" rx="2" ry="2" />
+<text  x="1073.96" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!item_unlock (3 samples, 0.01%)</title><rect x="919.8" y="381" width="0.2" height="15.0" fill="rgb(240,144,39)" rx="2" ry="2" />
+<text  x="922.79" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!thread_ready_head_locked (77 samples, 0.30%)</title><rect x="275.9" y="349" width="4.4" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="278.86" y="359.5" ></text>
+</g>
+<g >
+<title>host-libc![unknown] (104 samples, 0.40%)</title><rect x="1446.7" y="189" width="6.0" height="15.0" fill="rgb(242,170,40)" rx="2" ry="2" />
+<text  x="1449.74" y="199.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (71 samples, 0.28%)</title><rect x="1400.4" y="349" width="4.1" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1403.44" y="359.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_unlock@@GLIBC_2.2.5 (338 samples, 1.31%)</title><rect x="974.8" y="381" width="19.4" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="977.81" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_softirq (4,591 samples, 17.80%)</title><rect x="10.0" y="445" width="263.4" height="15.0" fill="rgb(239,140,37)" rx="2" ry="2" />
+<text  x="13.00" y="455.5" >junction_run!mlx5_softirq</text>
+</g>
+<g >
+<title>junction_run!spin_unlock_np (5 samples, 0.02%)</title><rect x="234.7" y="253" width="0.3" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="237.72" y="263.5" ></text>
+</g>
+<g >
+<title>memcached!memcpy (178 samples, 0.69%)</title><rect x="869.4" y="397" width="10.2" height="15.0" fill="rgb(248,144,48)" rx="2" ry="2" />
+<text  x="872.36" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_unlock_np (18 samples, 0.07%)</title><rect x="365.8" y="285" width="1.0" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="368.76" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_pull (7 samples, 0.03%)</title><rect x="214.7" y="381" width="0.4" height="15.0" fill="rgb(224,140,21)" rx="2" ry="2" />
+<text  x="217.70" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_alloc (5 samples, 0.02%)</title><rect x="1336.1" y="301" width="0.3" height="15.0" fill="rgb(238,144,36)" rx="2" ry="2" />
+<text  x="1339.13" y="311.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_unlock@@GLIBC_2.2.5 (2 samples, 0.01%)</title><rect x="1114.7" y="253" width="0.2" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1117.74" y="263.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_update (258 samples, 1.00%)</title><rect x="938.8" y="381" width="14.8" height="15.0" fill="rgb(245,144,45)" rx="2" ry="2" />
+<text  x="941.84" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_unlink (4 samples, 0.02%)</title><rect x="1114.7" y="285" width="0.2" height="15.0" fill="rgb(236,144,34)" rx="2" ry="2" />
+<text  x="1117.68" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::TCPSocket::WritevTo(std::span&lt;iovec const, 18446744073709551615ul&gt;, junction::SockAddrPtr, bool, aux_tx_pkt_data*) (2,718 samples, 10.54%)</title><rect x="349.7" y="365" width="155.9" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="352.69" y="375.5" >junction_run!junctio..</text>
+</g>
+<g >
+<title>junction_run!enter_schedule (8 samples, 0.03%)</title><rect x="929.1" y="285" width="0.5" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="932.14" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!__tcp_add_tcphdr (114 samples, 0.44%)</title><rect x="499.1" y="285" width="6.5" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="502.09" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!list_pop_ (30 samples, 0.12%)</title><rect x="199.4" y="333" width="1.8" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="202.44" y="343.5" ></text>
+</g>
+<g >
+<title>memcached!pthread_mutex_lock@plt (5 samples, 0.02%)</title><rect x="953.3" y="349" width="0.3" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="956.29" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!__tcache_free (6 samples, 0.02%)</title><rect x="1445.6" y="157" width="0.3" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="1448.59" y="167.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_release_mbuf (11 samples, 0.04%)</title><rect x="210.7" y="349" width="0.7" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="213.74" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!arp_lookup (39 samples, 0.15%)</title><rect x="445.8" y="285" width="2.3" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="448.85" y="295.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (87 samples, 0.34%)</title><rect x="914.8" y="365" width="5.0" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="917.80" y="375.5" ></text>
+</g>
+<g >
+<title>memcached!pthread_mutex_unlock@plt (6 samples, 0.02%)</title><rect x="920.0" y="397" width="0.3" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="922.96" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!std::expected&lt;std::reference_wrapper&lt;junction::Socket&gt;, junction::Error&gt;::expected&lt;std::reference_wrapper&lt;junction::Socket&gt; &gt;(std::reference_wrapper&lt;junction::Socket&gt;&amp;&amp;) (2 samples, 0.01%)</title><rect x="339.6" y="349" width="0.1" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="342.60" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!list_empty (4 samples, 0.02%)</title><rect x="210.1" y="381" width="0.2" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="213.11" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!poll_set (6 samples, 0.02%)</title><rect x="192.0" y="365" width="0.3" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="194.98" y="375.5" ></text>
+</g>
+<g >
+<title>memcached!item_unlink_q (4 samples, 0.02%)</title><rect x="1114.7" y="269" width="0.2" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="1117.68" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!waitq_release_finish (6 samples, 0.02%)</title><rect x="209.4" y="365" width="0.3" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="212.36" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!rdtsc (3 samples, 0.01%)</title><rect x="432.8" y="285" width="0.1" height="15.0" fill="rgb(228,140,25)" rx="2" ry="2" />
+<text  x="435.77" y="295.5" ></text>
+</g>
+<g >
+<title>memcached!lru_pull_tail (1,544 samples, 5.99%)</title><rect x="955.1" y="397" width="88.6" height="15.0" fill="rgb(233,144,31)" rx="2" ry="2" />
+<text  x="958.07" y="407.5" >memcached!..</text>
+</g>
+<g >
+<title>junction_run!mbuf_list_free (75 samples, 0.29%)</title><rect x="186.6" y="365" width="4.3" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="189.65" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_node_traits&lt;void*&gt;::set_next(boost::intrusive::list_node&lt;void*&gt;*, boost::intrusive::list_node&lt;void*&gt;*) (2 samples, 0.01%)</title><rect x="192.2" y="237" width="0.1" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="195.15" y="247.5" ></text>
+</g>
+<g >
+<title>guest-libc!epoll_wait (216 samples, 0.84%)</title><rect x="1057.6" y="381" width="12.4" height="15.0" fill="rgb(237,154,35)" rx="2" ry="2" />
+<text  x="1060.59" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_unlock (2 samples, 0.01%)</title><rect x="377.2" y="253" width="0.1" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="380.23" y="263.5" ></text>
+</g>
+<g >
+<title>memcached!item_trylock (341 samples, 1.32%)</title><rect x="1023.2" y="381" width="19.6" height="15.0" fill="rgb(240,144,39)" rx="2" ry="2" />
+<text  x="1026.23" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_remove (9 samples, 0.03%)</title><rect x="912.4" y="381" width="0.5" height="15.0" fill="rgb(242,144,41)" rx="2" ry="2" />
+<text  x="915.39" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_tx_release_mbuf (9 samples, 0.03%)</title><rect x="207.1" y="269" width="0.5" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="210.13" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!wraps_lte (3 samples, 0.01%)</title><rect x="270.1" y="381" width="0.1" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="273.06" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollObserver::Notify(unsigned int) (69 samples, 0.27%)</title><rect x="1468.0" y="141" width="3.9" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="1470.97" y="151.5" ></text>
+</g>
+<g >
+<title>junction_run!cqe_status (240 samples, 0.93%)</title><rect x="479.9" y="221" width="13.7" height="15.0" fill="rgb(233,140,30)" rx="2" ry="2" />
+<text  x="482.87" y="231.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::Time::TimespecUnixTime() const (6 samples, 0.02%)</title><rect x="1070.6" y="333" width="0.4" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="1073.62" y="343.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (71 samples, 0.28%)</title><rect x="1194.6" y="285" width="4.1" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1197.60" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!__mbuf_pull (6 samples, 0.02%)</title><rect x="106.9" y="365" width="0.3" height="15.0" fill="rgb(224,140,21)" rx="2" ry="2" />
+<text  x="109.90" y="375.5" ></text>
+</g>
+<g >
+<title>memcached!worker_libevent (7,770 samples, 30.12%)</title><rect x="1043.7" y="429" width="445.8" height="15.0" fill="rgb(241,144,39)" rx="2" ry="2" />
+<text  x="1046.71" y="439.5" >memcached!worker_libevent</text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::circular_list_algorithms&lt;boost::intrusive::list_node_traits&lt;void*&gt; &gt;::transfer(boost::intrusive::list_node&lt;void*&gt;*, boost::intrusive::list_node&lt;void*&gt;*, boost::intrusive::list_node&lt;void*&gt;*) (4 samples, 0.02%)</title><rect x="1067.2" y="269" width="0.3" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1070.23" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!std::span&lt;iovec const, 18446744073709551615ul&gt;::span&lt;iovec*&gt;(iovec*, unsigned long) (8 samples, 0.03%)</title><rect x="507.3" y="365" width="0.5" height="15.0" fill="rgb(247,140,46)" rx="2" ry="2" />
+<text  x="510.35" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run![unknown] (446 samples, 1.73%)</title><rect x="111.4" y="397" width="25.6" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="114.43" y="407.5" >j..</text>
+</g>
+<g >
+<title>memcached!transmit (103 samples, 0.40%)</title><rect x="1141.8" y="365" width="5.9" height="15.0" fill="rgb(237,144,35)" rx="2" ry="2" />
+<text  x="1144.82" y="375.5" ></text>
+</g>
+<g >
+<title>memcached!complete_nread_ascii (15 samples, 0.06%)</title><rect x="1114.0" y="349" width="0.9" height="15.0" fill="rgb(237,144,35)" rx="2" ry="2" />
+<text  x="1117.05" y="359.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_unlock@@GLIBC_2.2.5 (145 samples, 0.56%)</title><rect x="1346.5" y="317" width="8.3" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1349.52" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_tx_send (2,194 samples, 8.50%)</title><rect x="379.8" y="317" width="125.8" height="15.0" fill="rgb(251,140,51)" rx="2" ry="2" />
+<text  x="382.76" y="327.5" >junction_run!tc..</text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::PollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::PollObserver::node_&gt;, unsigned long, false, void&gt;::begin() (4 samples, 0.02%)</title><rect x="228.0" y="333" width="0.2" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="231.01" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!atomic_dec_and_test (6 samples, 0.02%)</title><rect x="471.8" y="205" width="0.3" height="15.0" fill="rgb(235,140,33)" rx="2" ry="2" />
+<text  x="474.78" y="215.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::TCPConn::Read(std::span&lt;std::byte, 18446744073709551615ul&gt;) (696 samples, 2.70%)</title><rect x="1439.2" y="285" width="40.0" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="1442.23" y="295.5" >jun..</text>
+</g>
+<g >
+<title>junction_run!list_del (9 samples, 0.03%)</title><rect x="1441.8" y="189" width="0.5" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="1444.75" y="199.5" ></text>
+</g>
+<g >
+<title>junction_run!getk (8 samples, 0.03%)</title><rect x="466.0" y="237" width="0.4" height="15.0" fill="rgb(232,140,30)" rx="2" ry="2" />
+<text  x="468.98" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!thread_self (2 samples, 0.01%)</title><rect x="273.3" y="429" width="0.1" height="15.0" fill="rgb(238,140,36)" rx="2" ry="2" />
+<text  x="276.28" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_put (21 samples, 0.08%)</title><rect x="405.4" y="301" width="1.2" height="15.0" fill="rgb(234,140,31)" rx="2" ry="2" />
+<text  x="408.40" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_tx_retransmit (3 samples, 0.01%)</title><rect x="280.4" y="429" width="0.2" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="283.39" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ThreadWaker::Wake(bool) (13 samples, 0.05%)</title><rect x="235.0" y="285" width="0.8" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="238.01" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::MicroTime() (3 samples, 0.01%)</title><rect x="1070.4" y="317" width="0.2" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1073.45" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollObserver::Notify(unsigned int) (3 samples, 0.01%)</title><rect x="192.2" y="301" width="0.1" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="195.15" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ScopedLock&lt;junction::rt::Spin&gt;::ScopedLock(junction::rt::Spin&amp;) (65 samples, 0.25%)</title><rect x="1468.1" y="109" width="3.8" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="1471.14" y="119.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_gather_completions (297 samples, 1.15%)</title><rect x="476.6" y="237" width="17.0" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="479.60" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!on_sched (5 samples, 0.02%)</title><rect x="14.0" y="413" width="0.2" height="15.0" fill="rgb(247,140,46)" rx="2" ry="2" />
+<text  x="16.96" y="423.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_link_q (13 samples, 0.05%)</title><rect x="1013.2" y="381" width="0.7" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="1016.19" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!list_add_tail (56 samples, 0.22%)</title><rect x="402.2" y="301" width="3.2" height="15.0" fill="rgb(233,140,31)" rx="2" ry="2" />
+<text  x="405.19" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_conn_ack (97 samples, 0.38%)</title><rect x="366.8" y="269" width="5.6" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="369.79" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_rx_poll_locked (81 samples, 0.31%)</title><rect x="275.6" y="365" width="4.7" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="278.63" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_ip (57 samples, 0.22%)</title><rect x="206.0" y="349" width="3.3" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="209.04" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock (27 samples, 0.10%)</title><rect x="1475.4" y="173" width="1.5" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="1478.37" y="183.5" ></text>
+</g>
+<g >
+<title>guest-libc!__strcmp_avx2 (193 samples, 0.75%)</title><rect x="1172.8" y="317" width="11.1" height="15.0" fill="rgb(237,154,35)" rx="2" ry="2" />
+<text  x="1175.80" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_rx_poll_locked (7 samples, 0.03%)</title><rect x="274.0" y="349" width="0.4" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="276.96" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!list_pop_ (6 samples, 0.02%)</title><rect x="375.3" y="269" width="0.3" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="378.28" y="279.5" ></text>
+</g>
+<g >
+<title>memcached!fmix32 (63 samples, 0.24%)</title><rect x="906.3" y="365" width="3.6" height="15.0" fill="rgb(247,144,46)" rx="2" ry="2" />
+<text  x="909.31" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!waitq_signal_finish (3 samples, 0.01%)</title><rect x="269.9" y="381" width="0.2" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="272.89" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::PollSource::Notify() (233 samples, 0.90%)</title><rect x="224.1" y="365" width="13.4" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="227.11" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_tx_ack (117 samples, 0.45%)</title><rect x="262.3" y="381" width="6.7" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="265.26" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Timer&lt;std::function&lt;void ()&gt; &gt;::~Timer() (2 samples, 0.01%)</title><rect x="1069.8" y="285" width="0.1" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1072.81" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, unsigned long, false, void&gt;::empty() const (4 samples, 0.02%)</title><rect x="1065.7" y="285" width="0.2" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="1068.68" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!list_add_tail (66 samples, 0.26%)</title><rect x="195.7" y="333" width="3.7" height="15.0" fill="rgb(233,140,31)" rx="2" ry="2" />
+<text  x="198.65" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ScopedLock&lt;junction::rt::Spin&gt;::ScopedLock(junction::rt::Spin&amp;) (59 samples, 0.23%)</title><rect x="1471.9" y="157" width="3.4" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="1474.93" y="167.5" ></text>
+</g>
+<g >
+<title>junction_run!jmp_thread (6 samples, 0.02%)</title><rect x="274.4" y="429" width="0.3" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="277.37" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!tcache_alloc (70 samples, 0.27%)</title><rect x="95.5" y="397" width="4.0" height="15.0" fill="rgb(238,140,36)" rx="2" ry="2" />
+<text  x="98.48" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!usys_epoll_wait (172 samples, 0.67%)</title><rect x="1060.1" y="333" width="9.9" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="1063.12" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!std::optional&lt;unsigned long&gt;::optional(std::nullopt_t) (2 samples, 0.01%)</title><rect x="1060.0" y="333" width="0.1" height="15.0" fill="rgb(238,140,37)" rx="2" ry="2" />
+<text  x="1063.00" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!list_empty (2 samples, 0.01%)</title><rect x="210.5" y="349" width="0.1" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="213.51" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ScopedLock&lt;junction::rt::Preempt&gt;::~ScopedLock() (18 samples, 0.07%)</title><rect x="343.9" y="349" width="1.0" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="346.90" y="359.5" ></text>
+</g>
+<g >
+<title>memcached!transmit (11,206 samples, 43.44%)</title><rect x="285.2" y="445" width="642.9" height="15.0" fill="rgb(237,144,35)" rx="2" ry="2" />
+<text  x="288.15" y="455.5" >memcached!transmit</text>
+</g>
+<g >
+<title>junction_run!std::_Optional_payload_base&lt;unsigned long&gt;::_Storage&lt;unsigned long, true&gt;::_Storage() (2 samples, 0.01%)</title><rect x="1060.0" y="269" width="0.1" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1063.00" y="279.5" ></text>
+</g>
+<g >
+<title>memcached!item_unlink_q (167 samples, 0.65%)</title><rect x="944.1" y="365" width="9.5" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="947.06" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Preempt::Unlock() (18 samples, 0.07%)</title><rect x="343.9" y="333" width="1.0" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="346.90" y="343.5" ></text>
+</g>
+<g >
+<title>memcached!store_item (11 samples, 0.04%)</title><rect x="1114.3" y="333" width="0.6" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="1117.28" y="343.5" ></text>
+</g>
+<g >
+<title>guest-libc!clone3 (9,786 samples, 37.93%)</title><rect x="928.1" y="461" width="561.4" height="15.0" fill="rgb(249,154,49)" rx="2" ry="2" />
+<text  x="931.05" y="471.5" >guest-libc!clone3</text>
+</g>
+<g >
+<title>junction_run!enter_schedule (53 samples, 0.21%)</title><rect x="270.2" y="413" width="3.1" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="273.23" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::PollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::PollObserver::node_&gt;, unsigned long, false, void&gt;::get_root_node() (3 samples, 0.01%)</title><rect x="1467.1" y="125" width="0.2" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1470.11" y="135.5" ></text>
+</g>
+<g >
+<title>junction_run!__timer_sleep_interruptible (10 samples, 0.04%)</title><rect x="929.1" y="317" width="0.6" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="932.08" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::SigMaskGuard::~SigMaskGuard() (2 samples, 0.01%)</title><rect x="1061.0" y="301" width="0.1" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="1063.98" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_free (8 samples, 0.03%)</title><rect x="186.2" y="365" width="0.4" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="189.19" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::TCPConn&amp; std::get&lt;junction::rt::TCPConn, junction::rt::TCPConn, junction::rt::TCPQueue, junction::rt::BindToken&gt;(std::variant&lt;junction::rt::TCPConn, junction::rt::TCPQueue, junction::rt::BindToken&gt;&amp;) (10 samples, 0.04%)</title><rect x="350.9" y="333" width="0.6" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="353.90" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::PollSource::Notify() (6 samples, 0.02%)</title><rect x="192.0" y="349" width="0.3" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="194.98" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_write_wait (72 samples, 0.28%)</title><rect x="375.6" y="301" width="4.2" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="378.63" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::circular_list_algorithms&lt;boost::intrusive::list_node_traits&lt;void*&gt; &gt;::unlink(boost::intrusive::list_node&lt;void*&gt;*) (3 samples, 0.01%)</title><rect x="1468.0" y="77" width="0.1" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1470.97" y="87.5" ></text>
+</g>
+<g >
+<title>junction_run!bool junction::is_most_derived&lt;junction::detail::EPollFile, junction::File&gt;(junction::File const&amp;) (6 samples, 0.02%)</title><rect x="1059.7" y="301" width="0.3" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1062.66" y="311.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_update (263 samples, 1.02%)</title><rect x="938.6" y="397" width="15.1" height="15.0" fill="rgb(245,144,45)" rx="2" ry="2" />
+<text  x="941.61" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!list_empty (15 samples, 0.06%)</title><rect x="269.0" y="349" width="0.9" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="272.03" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::detail::default_header_holder&lt;boost::intrusive::list_node_traits&lt;void*&gt; &gt;::get_node() (3 samples, 0.01%)</title><rect x="1467.1" y="109" width="0.2" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1470.11" y="119.5" ></text>
+</g>
+<g >
+<title>junction_run!tcache_free (2 samples, 0.01%)</title><rect x="19.2" y="365" width="0.2" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="22.24" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_writev2 (2,683 samples, 10.40%)</title><rect x="351.7" y="333" width="153.9" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="354.70" y="343.5" >junction_run!tcp_wr..</text>
+</g>
+<g >
+<title>junction_run!net_tx_alloc_mbuf_sz (184 samples, 0.71%)</title><rect x="432.9" y="301" width="10.6" height="15.0" fill="rgb(238,140,36)" rx="2" ry="2" />
+<text  x="435.94" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!FDToSocket (53 samples, 0.21%)</title><rect x="336.7" y="365" width="3.0" height="15.0" fill="rgb(234,140,32)" rx="2" ry="2" />
+<text  x="339.67" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock (8 samples, 0.03%)</title><rect x="234.3" y="237" width="0.4" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="237.26" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_free (62 samples, 0.24%)</title><rect x="1442.4" y="205" width="3.5" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="1445.38" y="215.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Preempt::Unlock() (2 samples, 0.01%)</title><rect x="1059.5" y="285" width="0.2" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1062.55" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!memcpy (118 samples, 0.46%)</title><rect x="1445.9" y="205" width="6.8" height="15.0" fill="rgb(248,140,48)" rx="2" ry="2" />
+<text  x="1448.94" y="215.5" ></text>
+</g>
+<g >
+<title>junction_run!preempt_enable (2 samples, 0.01%)</title><rect x="1444.0" y="173" width="0.2" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1447.05" y="183.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile* junction::most_derived_cast&lt;junction::detail::EPollFile, junction::File&gt;(junction::File*) (6 samples, 0.02%)</title><rect x="1059.7" y="317" width="0.3" height="15.0" fill="rgb(239,140,38)" rx="2" ry="2" />
+<text  x="1062.66" y="327.5" ></text>
+</g>
+<g >
+<title>guest-libc!clock_nanosleep@GLIBC_2.2.5 (13 samples, 0.05%)</title><rect x="928.9" y="381" width="0.8" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="931.91" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_free (93 samples, 0.36%)</title><rect x="466.8" y="237" width="5.3" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="469.79" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!atomic_write (11 samples, 0.04%)</title><rect x="401.6" y="301" width="0.6" height="15.0" fill="rgb(240,140,38)" rx="2" ry="2" />
+<text  x="404.56" y="311.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_unlock@@GLIBC_2.2.5 (91 samples, 0.35%)</title><rect x="861.1" y="429" width="5.2" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="864.10" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run![unknown] (17 samples, 0.07%)</title><rect x="1070.0" y="381" width="1.0" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1072.99" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!conn_set_state (113 samples, 0.44%)</title><rect x="1135.3" y="349" width="6.5" height="15.0" fill="rgb(245,144,45)" rx="2" ry="2" />
+<text  x="1138.33" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!net_rx_one (81 samples, 0.31%)</title><rect x="103.1" y="397" width="4.7" height="15.0" fill="rgb(251,140,50)" rx="2" ry="2" />
+<text  x="106.11" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!list_head_init (13 samples, 0.05%)</title><rect x="361.3" y="285" width="0.8" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="364.34" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::circular_list_algorithms&lt;boost::intrusive::list_node_traits&lt;void*&gt; &gt;::link_before(boost::intrusive::list_node&lt;void*&gt;*, boost::intrusive::list_node&lt;void*&gt;*) (2 samples, 0.01%)</title><rect x="192.2" y="253" width="0.1" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="195.15" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!rdtsc (4 samples, 0.02%)</title><rect x="280.0" y="317" width="0.3" height="15.0" fill="rgb(228,140,25)" rx="2" ry="2" />
+<text  x="283.05" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_free (67 samples, 0.26%)</title><rect x="187.1" y="349" width="3.8" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="190.10" y="359.5" ></text>
+</g>
+<g >
+<title>memcached!process_command_ascii (1,072 samples, 4.16%)</title><rect x="1337.1" y="349" width="61.5" height="15.0" fill="rgb(237,144,35)" rx="2" ry="2" />
+<text  x="1340.11" y="359.5" >memcac..</text>
+</g>
+<g >
+<title>junction_run!junction::rt::WakeOnTimeout&lt;junction::rt::ThreadWaker&gt;::~WakeOnTimeout() (5 samples, 0.02%)</title><rect x="1069.7" y="301" width="0.3" height="15.0" fill="rgb(239,140,38)" rx="2" ry="2" />
+<text  x="1072.70" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_init (3 samples, 0.01%)</title><rect x="436.0" y="269" width="0.2" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="438.98" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Preempt::Unlock() (110 samples, 0.43%)</title><rect x="1430.0" y="269" width="6.4" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1433.05" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!__tcp_rx_conn (616 samples, 2.39%)</title><rect x="174.5" y="381" width="35.3" height="15.0" fill="rgb(252,140,52)" rx="2" ry="2" />
+<text  x="177.48" y="391.5" >ju..</text>
+</g>
+<g >
+<title>memcached!tcp_sendmsg (21 samples, 0.08%)</title><rect x="926.8" y="429" width="1.3" height="15.0" fill="rgb(243,144,42)" rx="2" ry="2" />
+<text  x="929.85" y="439.5" ></text>
+</g>
+<g >
+<title>memcached!item_is_flushed (9 samples, 0.03%)</title><rect x="1016.7" y="381" width="0.6" height="15.0" fill="rgb(247,144,46)" rx="2" ry="2" />
+<text  x="1019.75" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!process_command_ascii (3,004 samples, 11.64%)</title><rect x="1164.4" y="333" width="172.4" height="15.0" fill="rgb(237,144,35)" rx="2" ry="2" />
+<text  x="1167.42" y="343.5" >memcached!process_comm..</text>
+</g>
+<g >
+<title>junction_run!net_rx_trans (2,832 samples, 10.98%)</title><rect x="107.8" y="413" width="162.4" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="110.76" y="423.5" >junction_run!net_rx_..</text>
+</g>
+<g >
+<title>junction_run!junction::(anonymous namespace)::FDToSocket(int) (93 samples, 0.36%)</title><rect x="339.7" y="381" width="5.3" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="342.71" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_bump (117 samples, 0.45%)</title><rect x="1261.5" y="237" width="6.7" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="1264.49" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!jmp_runtime (8 samples, 0.03%)</title><rect x="1068.2" y="221" width="0.5" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="1071.21" y="231.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_init (2 samples, 0.01%)</title><rect x="262.4" y="333" width="0.1" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="265.43" y="343.5" ></text>
+</g>
+<g >
+<title>memcached!lru_maintainer_juggle (1,564 samples, 6.06%)</title><rect x="954.0" y="413" width="89.7" height="15.0" fill="rgb(238,144,36)" rx="2" ry="2" />
+<text  x="956.98" y="423.5" >memcached!..</text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_node_traits&lt;void*&gt;::get_next(boost::intrusive::list_node&lt;void*&gt; const*) (4 samples, 0.02%)</title><rect x="1065.7" y="253" width="0.2" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1068.68" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Spin::Lock() (59 samples, 0.23%)</title><rect x="1471.9" y="141" width="3.4" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1474.93" y="151.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_node_traits&lt;void*&gt;::set_previous(boost::intrusive::list_node&lt;void*&gt;*, boost::intrusive::list_node&lt;void*&gt;*) (3 samples, 0.01%)</title><rect x="1468.0" y="61" width="0.1" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1470.97" y="71.5" ></text>
+</g>
+<g >
+<title>memcached!__check_for_switch_to_b (3 samples, 0.01%)</title><rect x="1267.6" y="173" width="0.1" height="15.0" fill="rgb(231,144,28)" rx="2" ry="2" />
+<text  x="1270.57" y="183.5" ></text>
+</g>
+<g >
+<title>junction_run!preempt_enable (4 samples, 0.02%)</title><rect x="377.0" y="253" width="0.2" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="380.00" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollObserver::Notify(unsigned int) (110 samples, 0.43%)</title><rect x="229.4" y="317" width="6.4" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="232.44" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!__tcp_add_tcphdr (2 samples, 0.01%)</title><rect x="268.9" y="349" width="0.1" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="271.86" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!thread_ready_head_locked (7 samples, 0.03%)</title><rect x="274.0" y="333" width="0.4" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="276.96" y="343.5" ></text>
+</g>
+<g >
+<title>guest-libc!__memcmp_avx2_movbe (185 samples, 0.72%)</title><rect x="1250.9" y="221" width="10.6" height="15.0" fill="rgb(235,154,33)" rx="2" ry="2" />
+<text  x="1253.88" y="231.5" ></text>
+</g>
+<g >
+<title>junction_run!is_acceptable (5 samples, 0.02%)</title><rect x="185.0" y="365" width="0.3" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="187.98" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!list_top_ (9 samples, 0.03%)</title><rect x="202.9" y="349" width="0.6" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="205.94" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!list_node_from_off_ (5 samples, 0.02%)</title><rect x="280.7" y="429" width="0.3" height="15.0" fill="rgb(238,140,37)" rx="2" ry="2" />
+<text  x="283.68" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!lookup_entry (9 samples, 0.03%)</title><rect x="264.3" y="333" width="0.5" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="267.33" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_pull_or_null (9 samples, 0.03%)</title><rect x="215.1" y="381" width="0.5" height="15.0" fill="rgb(224,140,21)" rx="2" ry="2" />
+<text  x="218.10" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Preempt::Lock() (12 samples, 0.05%)</title><rect x="343.2" y="333" width="0.7" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="346.21" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_init (10 samples, 0.04%)</title><rect x="19.4" y="381" width="0.5" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="22.35" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_transmit_one (2 samples, 0.01%)</title><rect x="280.4" y="349" width="0.2" height="15.0" fill="rgb(251,140,50)" rx="2" ry="2" />
+<text  x="283.45" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_push (13 samples, 0.05%)</title><rect x="504.7" y="269" width="0.7" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="507.65" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock (4 samples, 0.02%)</title><rect x="1471.6" y="61" width="0.3" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="1474.64" y="71.5" ></text>
+</g>
+<g >
+<title>junction_run!__mbuf_pull (2 samples, 0.01%)</title><rect x="215.5" y="365" width="0.1" height="15.0" fill="rgb(224,140,21)" rx="2" ry="2" />
+<text  x="218.50" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::RemoveEvent(junction::detail::EPollObserver&amp;) (69 samples, 0.27%)</title><rect x="1468.0" y="125" width="3.9" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1470.97" y="135.5" ></text>
+</g>
+<g >
+<title>junction_run!list_del (5 samples, 0.02%)</title><rect x="202.7" y="349" width="0.2" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="205.65" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run![unknown] (6 samples, 0.02%)</title><rect x="377.0" y="285" width="0.3" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="380.00" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!memcpy@plt (5 samples, 0.02%)</title><rect x="420.8" y="285" width="0.3" height="15.0" fill="rgb(231,140,29)" rx="2" ry="2" />
+<text  x="423.83" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!unsigned int junction::read_once&lt;unsigned int&gt;(unsigned int const&amp;) (20 samples, 0.08%)</title><rect x="228.3" y="317" width="1.1" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="231.30" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Preempt::Unlock() (17 samples, 0.07%)</title><rect x="338.6" y="317" width="1.0" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="341.62" y="327.5" ></text>
+</g>
+<g >
+<title>memcached!conn_set_state (47 samples, 0.18%)</title><rect x="1118.3" y="365" width="2.7" height="15.0" fill="rgb(245,144,45)" rx="2" ry="2" />
+<text  x="1121.29" y="375.5" ></text>
+</g>
+<g >
+<title>memcached!MurmurHash3_x86_32 (266 samples, 1.03%)</title><rect x="897.1" y="381" width="15.3" height="15.0" fill="rgb(239,144,38)" rx="2" ry="2" />
+<text  x="900.13" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!__tcache_free (2 samples, 0.01%)</title><rect x="187.5" y="301" width="0.1" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="190.51" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!list_del (5 samples, 0.02%)</title><rect x="186.7" y="333" width="0.3" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="189.70" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!list_del (30 samples, 0.12%)</title><rect x="199.4" y="317" width="1.8" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="202.44" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!softirq_run_locked (89 samples, 0.35%)</title><rect x="275.2" y="429" width="5.1" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="278.17" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock (44 samples, 0.17%)</title><rect x="237.5" y="365" width="2.5" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="240.48" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_length (2 samples, 0.01%)</title><rect x="472.1" y="237" width="0.1" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="475.12" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!preempt_enable (4 samples, 0.02%)</title><rect x="137.2" y="381" width="0.2" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="140.19" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::DeliverEvents(std::span&lt;epoll_event, 18446744073709551615ul&gt;) (115 samples, 0.45%)</title><rect x="1061.1" y="301" width="6.6" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="1064.09" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!usys_clock_gettime (15 samples, 0.06%)</title><rect x="1070.1" y="349" width="0.9" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="1073.10" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_eth (6 samples, 0.02%)</title><rect x="284.4" y="381" width="0.3" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="287.41" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_transmit_one (41 samples, 0.16%)</title><rect x="207.0" y="301" width="2.3" height="15.0" fill="rgb(251,140,50)" rx="2" ry="2" />
+<text  x="209.95" y="311.5" ></text>
+</g>
+<g >
+<title>memcached!item_unlock (2 samples, 0.01%)</title><rect x="953.9" y="397" width="0.1" height="15.0" fill="rgb(240,144,39)" rx="2" ry="2" />
+<text  x="956.87" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!list_top_ (3 samples, 0.01%)</title><rect x="205.8" y="349" width="0.2" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="208.81" y="359.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_unlock@@GLIBC_2.2.5 (71 samples, 0.28%)</title><rect x="1287.6" y="237" width="4.1" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1290.60" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!directpath_rx_completion (13 samples, 0.05%)</title><rect x="18.6" y="381" width="0.8" height="15.0" fill="rgb(247,140,46)" rx="2" ry="2" />
+<text  x="21.61" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_alloc_mbuf_sz (20 samples, 0.08%)</title><rect x="262.4" y="365" width="1.2" height="15.0" fill="rgb(238,140,36)" rx="2" ry="2" />
+<text  x="265.43" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!list_pop_ (8 samples, 0.03%)</title><rect x="186.6" y="349" width="0.5" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="189.65" y="359.5" ></text>
+</g>
+<g >
+<title>memcached![unknown] (763 samples, 2.96%)</title><rect x="1354.8" y="317" width="43.8" height="15.0" fill="rgb(242,144,40)" rx="2" ry="2" />
+<text  x="1357.83" y="327.5" >memc..</text>
+</g>
+<g >
+<title>junction_run!poll_set (283 samples, 1.10%)</title><rect x="221.2" y="381" width="16.3" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="224.24" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!std::function&lt;void ()&gt;::function(std::function&lt;void ()&gt;&amp;&amp;) (5 samples, 0.02%)</title><rect x="1069.4" y="269" width="0.3" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="1072.41" y="279.5" ></text>
+</g>
+<g >
+<title>memcached!item_remove (403 samples, 1.56%)</title><rect x="896.8" y="397" width="23.2" height="15.0" fill="rgb(242,144,41)" rx="2" ry="2" />
+<text  x="899.84" y="407.5" >m..</text>
+</g>
+<g >
+<title>junction_run!spin_lock (8 samples, 0.03%)</title><rect x="929.1" y="269" width="0.5" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="932.14" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!junction_fncall_enter_postcall (41 samples, 0.16%)</title><rect x="507.8" y="413" width="2.4" height="15.0" fill="rgb(230,140,28)" rx="2" ry="2" />
+<text  x="510.81" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_handle_timeouts (62 samples, 0.24%)</title><rect x="281.2" y="429" width="3.5" height="15.0" fill="rgb(233,140,31)" rx="2" ry="2" />
+<text  x="284.19" y="439.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_unlock@@GLIBC_2.2.5 (98 samples, 0.38%)</title><rect x="1404.5" y="349" width="5.6" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1407.52" y="359.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_unlock@@GLIBC_2.2.5 (39 samples, 0.15%)</title><rect x="1020.2" y="365" width="2.3" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1023.25" y="375.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_unlock@@GLIBC_2.2.5 (72 samples, 0.28%)</title><rect x="947.1" y="349" width="4.1" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="950.10" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!rdtsc (5 samples, 0.02%)</title><rect x="272.9" y="397" width="0.3" height="15.0" fill="rgb(228,140,25)" rx="2" ry="2" />
+<text  x="275.93" y="407.5" ></text>
+</g>
+<g >
+<title>memcached!memset (667 samples, 2.59%)</title><rect x="1360.3" y="285" width="38.3" height="15.0" fill="rgb(237,144,35)" rx="2" ry="2" />
+<text  x="1363.34" y="295.5" >mem..</text>
+</g>
+<g >
+<title>guest-libc!clock_gettime@@GLIBC_2.17 (10 samples, 0.04%)</title><rect x="1101.1" y="365" width="0.6" height="15.0" fill="rgb(233,154,31)" rx="2" ry="2" />
+<text  x="1104.08" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!enter_schedule (2 samples, 0.01%)</title><rect x="284.7" y="365" width="0.2" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="287.75" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!std::_Optional_payload&lt;unsigned long, true, true, true&gt;::_Optional_payload() (2 samples, 0.01%)</title><rect x="1060.0" y="301" width="0.1" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="1063.00" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::circular_list_algorithms&lt;boost::intrusive::list_node_traits&lt;void*&gt; &gt;::transfer(boost::intrusive::list_node&lt;void*&gt;*, boost::intrusive::list_node&lt;void*&gt;*, boost::intrusive::list_node&lt;void*&gt;*) (3 samples, 0.01%)</title><rect x="1067.3" y="253" width="0.2" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1070.29" y="263.5" ></text>
+</g>
+<g >
+<title>guest-libc!usleep (16 samples, 0.06%)</title><rect x="928.7" y="413" width="1.0" height="15.0" fill="rgb(245,154,44)" rx="2" ry="2" />
+<text  x="931.74" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Preempt::Lock() (6 samples, 0.02%)</title><rect x="1429.7" y="269" width="0.3" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1432.70" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock_np (37 samples, 0.14%)</title><rect x="377.3" y="285" width="2.2" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="380.35" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::circular_list_algorithms&lt;boost::intrusive::list_node_traits&lt;void*&gt; &gt;::link_before(boost::intrusive::list_node&lt;void*&gt;*, boost::intrusive::list_node&lt;void*&gt;*) (32 samples, 0.12%)</title><rect x="229.5" y="269" width="1.8" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="232.50" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::SleepInterruptibleUntil(junction::Time) (10 samples, 0.04%)</title><rect x="929.1" y="333" width="0.6" height="15.0" fill="rgb(250,140,49)" rx="2" ry="2" />
+<text  x="932.08" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!wraps_lte (2 samples, 0.01%)</title><rect x="209.7" y="365" width="0.1" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="212.71" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_transmit_one (718 samples, 2.78%)</title><rect x="457.8" y="253" width="41.2" height="15.0" fill="rgb(251,140,50)" rx="2" ry="2" />
+<text  x="460.84" y="263.5" >jun..</text>
+</g>
+<g >
+<title>junction_run!net_get_ip_route (2 samples, 0.01%)</title><rect x="448.1" y="285" width="0.1" height="15.0" fill="rgb(240,140,38)" rx="2" ry="2" />
+<text  x="451.09" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!tcache_free (31 samples, 0.12%)</title><rect x="1444.2" y="173" width="1.7" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="1447.16" y="183.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_timer_update (29 samples, 0.11%)</title><rect x="204.4" y="365" width="1.6" height="15.0" fill="rgb(245,140,45)" rx="2" ry="2" />
+<text  x="207.37" y="375.5" ></text>
+</g>
+<g >
+<title>memcached!item_link_q_warm (71 samples, 0.28%)</title><rect x="940.0" y="365" width="4.1" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="942.98" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!list_del (25 samples, 0.10%)</title><rect x="1462.7" y="173" width="1.4" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="1465.69" y="183.5" ></text>
+</g>
+<g >
+<title>memcached!item_lock (120 samples, 0.47%)</title><rect x="912.9" y="381" width="6.9" height="15.0" fill="rgb(240,144,39)" rx="2" ry="2" />
+<text  x="915.90" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_list_free (66 samples, 0.26%)</title><rect x="210.3" y="381" width="3.8" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="213.34" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!conn_set_state (28 samples, 0.11%)</title><rect x="1207.1" y="285" width="1.6" height="15.0" fill="rgb(245,144,45)" rx="2" ry="2" />
+<text  x="1210.10" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!list_add_tail (64 samples, 0.25%)</title><rect x="1459.0" y="189" width="3.7" height="15.0" fill="rgb(233,140,31)" rx="2" ry="2" />
+<text  x="1462.02" y="199.5" ></text>
+</g>
+<g >
+<title>guest-libc!read (1,219 samples, 4.73%)</title><rect x="1410.1" y="349" width="70.0" height="15.0" fill="rgb(241,154,40)" rx="2" ry="2" />
+<text  x="1413.14" y="359.5" >guest-l..</text>
+</g>
+<g >
+<title>libevent!evutil_gettime_monotonic_ (22 samples, 0.09%)</title><rect x="1100.6" y="381" width="1.3" height="15.0" fill="rgb(240,129,38)" rx="2" ry="2" />
+<text  x="1103.62" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!preempt_enable (4 samples, 0.02%)</title><rect x="210.9" y="333" width="0.2" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="213.86" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!void boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, unsigned long, false, void&gt;::pop_front_and_dispose&lt;boost::intrusive::detail::null_disposer&gt;(boost::intrusive::detail::null_disposer) (22 samples, 0.09%)</title><rect x="1065.9" y="269" width="1.3" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="1068.91" y="279.5" ></text>
+</g>
+<g >
+<title>libevent![unknown] (3 samples, 0.01%)</title><rect x="1489.8" y="461" width="0.2" height="15.0" fill="rgb(242,129,40)" rx="2" ry="2" />
+<text  x="1492.83" y="471.5" ></text>
+</g>
+<g >
+<title>junction_run![unknown] (689 samples, 2.67%)</title><rect x="1439.3" y="237" width="39.5" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1442.28" y="247.5" >jun..</text>
+</g>
+<g >
+<title>junction_run!usys_epoll_wait (189 samples, 0.73%)</title><rect x="1059.1" y="349" width="10.9" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="1062.14" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock (7 samples, 0.03%)</title><rect x="281.7" y="397" width="0.4" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="284.65" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_transmit_one (54 samples, 0.21%)</title><rect x="265.8" y="317" width="3.1" height="15.0" fill="rgb(251,140,50)" rx="2" ry="2" />
+<text  x="268.76" y="327.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_unlink_q (36 samples, 0.14%)</title><rect x="951.2" y="349" width="2.1" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="954.23" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_alloc_mbuf (176 samples, 0.68%)</title><rect x="433.4" y="285" width="10.1" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="436.40" y="295.5" ></text>
+</g>
+<g >
+<title>memcached![unknown] (3,004 samples, 11.64%)</title><rect x="1164.4" y="349" width="172.4" height="15.0" fill="rgb(242,144,40)" rx="2" ry="2" />
+<text  x="1167.42" y="359.5" >memcached![unknown]</text>
+</g>
+<g >
+<title>junction_run!tcp_read2.part.0 (6 samples, 0.02%)</title><rect x="1478.8" y="237" width="0.4" height="15.0" fill="rgb(233,140,31)" rx="2" ry="2" />
+<text  x="1481.81" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!enter_schedule (12 samples, 0.05%)</title><rect x="1068.2" y="237" width="0.7" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="1071.21" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_qs_rx_poll_locked (7 samples, 0.03%)</title><rect x="274.0" y="381" width="0.4" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="276.96" y="391.5" ></text>
+</g>
+<g >
+<title>libevent!event_callback_activate_nolock_ (63 samples, 0.24%)</title><rect x="1097.0" y="365" width="3.6" height="15.0" fill="rgb(235,129,33)" rx="2" ry="2" />
+<text  x="1100.01" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_gather_completions (17 samples, 0.07%)</title><rect x="208.2" y="285" width="0.9" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="211.16" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!junction_fncall_enter (12 samples, 0.05%)</title><rect x="929.0" y="365" width="0.7" height="15.0" fill="rgb(240,140,38)" rx="2" ry="2" />
+<text  x="931.97" y="375.5" ></text>
+</g>
+<g >
+<title>memcached!process_get_command (2,129 samples, 8.25%)</title><rect x="1183.9" y="301" width="122.1" height="15.0" fill="rgb(254,144,54)" rx="2" ry="2" />
+<text  x="1186.87" y="311.5" >memcached!proce..</text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::AddEvent(junction::detail::EPollObserver&amp;) (3 samples, 0.01%)</title><rect x="192.2" y="285" width="0.1" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="195.15" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_eth (870 samples, 3.37%)</title><rect x="449.2" y="285" width="49.9" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="452.18" y="295.5" >junct..</text>
+</g>
+<g >
+<title>memcached!MurmurHash3_x86_32 (331 samples, 1.28%)</title><rect x="994.2" y="381" width="19.0" height="15.0" fill="rgb(239,144,38)" rx="2" ry="2" />
+<text  x="997.20" y="391.5" ></text>
+</g>
+<g >
+<title>guest-libc!__libc_sendmsg (3,832 samples, 14.85%)</title><rect x="290.3" y="429" width="219.9" height="15.0" fill="rgb(243,154,42)" rx="2" ry="2" />
+<text  x="293.31" y="439.5" >guest-libc!__libc_sendmsg</text>
+</g>
+<g >
+<title>junction_run!preempt_enable (2 samples, 0.01%)</title><rect x="204.0" y="317" width="0.1" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="207.03" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::PollSource::Clear(unsigned int) (8 samples, 0.03%)</title><rect x="1465.0" y="157" width="0.5" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="1468.04" y="167.5" ></text>
+</g>
+<g >
+<title>memcached!pthread_mutex_trylock@plt (3 samples, 0.01%)</title><rect x="1042.6" y="365" width="0.2" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="1045.62" y="375.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (38 samples, 0.15%)</title><rect x="930.1" y="397" width="2.1" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="933.06" y="407.5" ></text>
+</g>
+<g >
+<title>memcached!lru_bump_async (76 samples, 0.29%)</title><rect x="1263.8" y="205" width="4.4" height="15.0" fill="rgb(238,144,36)" rx="2" ry="2" />
+<text  x="1266.84" y="215.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::Wait(std::span&lt;epoll_event, 18446744073709551615ul&gt;, std::optional&lt;junction::Duration&gt;, std::optional&lt;unsigned long&gt;) (21 samples, 0.08%)</title><rect x="1067.7" y="301" width="1.2" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="1070.69" y="311.5" ></text>
+</g>
+<g >
+<title>memcached!item_get (1,431 samples, 5.55%)</title><rect x="1209.6" y="269" width="82.1" height="15.0" fill="rgb(237,144,35)" rx="2" ry="2" />
+<text  x="1212.63" y="279.5" >memcached..</text>
+</g>
+<g >
+<title>memcached!conn_release_items (11 samples, 0.04%)</title><rect x="1117.7" y="365" width="0.6" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="1120.66" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_unlock_np (6 samples, 0.02%)</title><rect x="377.0" y="269" width="0.3" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="380.00" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_csum_ok (9 samples, 0.03%)</title><rect x="69.1" y="381" width="0.6" height="15.0" fill="rgb(234,140,31)" rx="2" ry="2" />
+<text  x="72.15" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!jmp_thread_direct (74 samples, 0.29%)</title><rect x="10.0" y="429" width="4.2" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="13.00" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!memcpy (9 samples, 0.03%)</title><rect x="207.6" y="285" width="0.6" height="15.0" fill="rgb(248,140,48)" rx="2" ry="2" />
+<text  x="210.64" y="295.5" ></text>
+</g>
+<g >
+<title>memcached!do_store_item (11 samples, 0.04%)</title><rect x="1114.3" y="317" width="0.6" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="1117.28" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_conn_ack (386 samples, 1.50%)</title><rect x="240.1" y="365" width="22.2" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="243.12" y="375.5" >j..</text>
+</g>
+<g >
+<title>junction_run!list_pop_ (13 samples, 0.05%)</title><rect x="1441.6" y="205" width="0.8" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1444.64" y="215.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_unlock@@GLIBC_2.2.5 (147 samples, 0.57%)</title><rect x="1198.7" y="285" width="8.4" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1201.67" y="295.5" ></text>
+</g>
+<g >
+<title>memcached!pthread_mutex_lock@plt (2 samples, 0.01%)</title><rect x="1480.1" y="349" width="0.1" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="1483.07" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!std::variant&lt;junction::rt::TCPConn, junction::rt::TCPQueue, junction::rt::BindToken&gt;::index() const (10 samples, 0.04%)</title><rect x="350.9" y="301" width="0.6" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="353.90" y="311.5" ></text>
+</g>
+<g >
+<title>guest-libc!__nanosleep (15 samples, 0.06%)</title><rect x="928.8" y="397" width="0.9" height="15.0" fill="rgb(245,154,44)" rx="2" ry="2" />
+<text  x="931.80" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ScopedLock&lt;junction::rt::Spin&gt;::ScopedLock(junction::rt::Spin&amp;) (59 samples, 0.23%)</title><rect x="231.3" y="285" width="3.4" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="234.34" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!__bswap32 (6 samples, 0.02%)</title><rect x="265.0" y="333" width="0.3" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="267.96" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!usys_sendmsg (3,059 samples, 11.86%)</title><rect x="332.3" y="397" width="175.5" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="335.31" y="407.5" >junction_run!usys_send..</text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (2 samples, 0.01%)</title><rect x="955.0" y="397" width="0.1" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="957.96" y="407.5" ></text>
+</g>
+<g >
+<title>memcached!itoa (12 samples, 0.05%)</title><rect x="1294.0" y="253" width="0.7" height="15.0" fill="rgb(236,144,34)" rx="2" ry="2" />
+<text  x="1297.02" y="263.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_bump (90 samples, 0.35%)</title><rect x="1263.0" y="221" width="5.2" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="1266.04" y="231.5" ></text>
+</g>
+<g >
+<title>junction_run!hash_ip (8 samples, 0.03%)</title><rect x="447.4" y="269" width="0.5" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="450.40" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!cqe_status (23 samples, 0.09%)</title><rect x="267.4" y="285" width="1.3" height="15.0" fill="rgb(233,140,30)" rx="2" ry="2" />
+<text  x="270.37" y="295.5" ></text>
+</g>
+<g >
+<title>libevent![unknown] (7,744 samples, 30.02%)</title><rect x="1045.2" y="397" width="444.3" height="15.0" fill="rgb(242,129,40)" rx="2" ry="2" />
+<text  x="1048.20" y="407.5" >libevent![unknown]</text>
+</g>
+<g >
+<title>junction_run!net_tx_alloc_mbuf_small (20 samples, 0.08%)</title><rect x="262.4" y="349" width="1.2" height="15.0" fill="rgb(230,140,28)" rx="2" ry="2" />
+<text  x="265.43" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::FileTable::Get(int) (51 samples, 0.20%)</title><rect x="336.7" y="349" width="2.9" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="339.67" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, unsigned long, false, void&gt;::pop_front() (22 samples, 0.09%)</title><rect x="1065.9" y="285" width="1.3" height="15.0" fill="rgb(239,140,38)" rx="2" ry="2" />
+<text  x="1068.91" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!preempt_enable (16 samples, 0.06%)</title><rect x="365.8" y="269" width="0.9" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="368.76" y="279.5" ></text>
+</g>
+<g >
+<title>memcached!safe_strtol (3 samples, 0.01%)</title><rect x="1336.4" y="301" width="0.2" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="1339.42" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_fill_cqe.lto_priv.1 (419 samples, 1.62%)</title><rect x="70.6" y="413" width="24.0" height="15.0" fill="rgb(230,140,27)" rx="2" ry="2" />
+<text  x="73.58" y="423.5" >j..</text>
+</g>
+<g >
+<title>junction_run!mbuf_push (12 samples, 0.05%)</title><rect x="452.1" y="269" width="0.7" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="455.10" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::Wait(std::span&lt;epoll_event, 18446744073709551615ul&gt;, std::optional&lt;junction::Duration&gt;, std::optional&lt;unsigned long&gt;) (2 samples, 0.01%)</title><rect x="1068.9" y="253" width="0.1" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="1071.90" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!tcache_free (7 samples, 0.03%)</title><rect x="187.2" y="317" width="0.4" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="190.22" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!list_pop_ (6 samples, 0.02%)</title><rect x="209.4" y="349" width="0.3" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="212.36" y="359.5" ></text>
+</g>
+<g >
+<title>memcached!resp_start (1,060 samples, 4.11%)</title><rect x="1337.8" y="333" width="60.8" height="15.0" fill="rgb(239,144,37)" rx="2" ry="2" />
+<text  x="1340.79" y="343.5" >memcac..</text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::circular_list_algorithms&lt;boost::intrusive::list_node_traits&lt;void*&gt; &gt;::unique(boost::intrusive::list_node&lt;void*&gt; const*) (4 samples, 0.02%)</title><rect x="1065.7" y="269" width="0.2" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1068.68" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!ip_hdr_supported (3 samples, 0.01%)</title><rect x="106.4" y="381" width="0.2" height="15.0" fill="rgb(247,140,46)" rx="2" ry="2" />
+<text  x="109.44" y="391.5" ></text>
+</g>
+<g >
+<title>guest-libc!__GI___pthread_enable_asynccancel (10 samples, 0.04%)</title><rect x="1414.2" y="333" width="0.5" height="15.0" fill="rgb(236,154,34)" rx="2" ry="2" />
+<text  x="1417.16" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock_np (59 samples, 0.23%)</title><rect x="1471.9" y="125" width="3.4" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1474.93" y="135.5" ></text>
+</g>
+<g >
+<title>memcached!itoa_u32 (14 samples, 0.05%)</title><rect x="1293.9" y="269" width="0.8" height="15.0" fill="rgb(241,144,39)" rx="2" ry="2" />
+<text  x="1296.91" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_node_traits&lt;void*&gt;::set_next(boost::intrusive::list_node&lt;void*&gt;*, boost::intrusive::list_node&lt;void*&gt;*) (32 samples, 0.12%)</title><rect x="229.5" y="253" width="1.8" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="232.50" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_iterator&lt;boost::intrusive::mhtraits&lt;junction::PollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::PollObserver::node_&gt;, false&gt;::operator++() (5 samples, 0.02%)</title><rect x="1467.3" y="141" width="0.3" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="1470.28" y="151.5" ></text>
+</g>
+<g >
+<title>memcached!tcp_read (13 samples, 0.05%)</title><rect x="1480.2" y="349" width="0.8" height="15.0" fill="rgb(241,144,40)" rx="2" ry="2" />
+<text  x="1483.25" y="359.5" ></text>
+</g>
+<g >
+<title>memcached!_transmit_pre (231 samples, 0.90%)</title><rect x="866.3" y="413" width="13.3" height="15.0" fill="rgb(246,144,45)" rx="2" ry="2" />
+<text  x="869.32" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ThreadReady(thread*) (13 samples, 0.05%)</title><rect x="235.0" y="269" width="0.8" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="238.01" y="279.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (93 samples, 0.36%)</title><rect x="1341.2" y="317" width="5.3" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1344.18" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!thread_park_and_unlock_np (15 samples, 0.06%)</title><rect x="1068.0" y="253" width="0.9" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1071.04" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!list_head_init (16 samples, 0.06%)</title><rect x="185.3" y="365" width="0.9" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="188.27" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::Notify(junction::PollSource&amp;) (6 samples, 0.02%)</title><rect x="192.0" y="333" width="0.3" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="194.98" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_tx_ack (47 samples, 0.18%)</title><rect x="282.1" y="413" width="2.6" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="285.05" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!tcache_free (5 samples, 0.02%)</title><rect x="211.1" y="333" width="0.3" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="214.09" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_unlock_np (4 samples, 0.02%)</title><rect x="184.8" y="349" width="0.2" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="187.75" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!bool junction::rt::WaitInterruptible&lt;junction::rt::Spin, junction::rt::ThreadWaker&gt;(junction::rt::Spin&amp;, junction::rt::ThreadWaker&amp;) (7 samples, 0.03%)</title><rect x="1060.5" y="285" width="0.4" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1063.52" y="295.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_trylock@@GLIBC_2.34 (276 samples, 1.07%)</title><rect x="1026.8" y="365" width="15.8" height="15.0" fill="rgb(236,154,35)" rx="2" ry="2" />
+<text  x="1029.79" y="375.5" ></text>
+</g>
+<g >
+<title>memcached!compact_stream_iov (26 samples, 0.10%)</title><rect x="924.8" y="429" width="1.5" height="15.0" fill="rgb(233,144,31)" rx="2" ry="2" />
+<text  x="927.78" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock_np (27 samples, 0.10%)</title><rect x="1475.4" y="189" width="1.5" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1478.37" y="199.5" ></text>
+</g>
+<g >
+<title>memcached!limited_get (1,447 samples, 5.61%)</title><rect x="1208.7" y="285" width="83.0" height="15.0" fill="rgb(237,144,35)" rx="2" ry="2" />
+<text  x="1211.71" y="295.5" >memcached..</text>
+</g>
+<g >
+<title>junction_run!unsigned int junction::read_once&lt;unsigned int&gt;(unsigned int const&amp;) (7 samples, 0.03%)</title><rect x="1467.6" y="125" width="0.4" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1470.57" y="135.5" ></text>
+</g>
+<g >
+<title>junction_run!arp_lookup (14 samples, 0.05%)</title><rect x="264.0" y="349" width="0.8" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="267.04" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!timer_softirq (5 samples, 0.02%)</title><rect x="284.9" y="445" width="0.3" height="15.0" fill="rgb(239,140,37)" rx="2" ry="2" />
+<text  x="287.86" y="455.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::circular_list_algorithms&lt;boost::intrusive::list_node_traits&lt;void*&gt; &gt;::unlink(boost::intrusive::list_node&lt;void*&gt;*) (22 samples, 0.09%)</title><rect x="1065.9" y="253" width="1.3" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1068.91" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!microtime (92 samples, 0.36%)</title><rect x="215.6" y="381" width="5.3" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="218.62" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_timer_update (51 samples, 0.20%)</title><rect x="372.4" y="285" width="2.9" height="15.0" fill="rgb(245,140,45)" rx="2" ry="2" />
+<text  x="375.36" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_unlock_np (3 samples, 0.01%)</title><rect x="174.3" y="365" width="0.2" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="177.31" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_release_mbuf (2 samples, 0.01%)</title><rect x="266.1" y="285" width="0.1" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="269.10" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!cqe_status (2 samples, 0.01%)</title><rect x="70.5" y="413" width="0.1" height="15.0" fill="rgb(233,140,30)" rx="2" ry="2" />
+<text  x="73.47" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_conn_ack (163 samples, 0.63%)</title><rect x="192.3" y="365" width="9.4" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="195.33" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!usys_epoll_wait (2 samples, 0.01%)</title><rect x="1059.5" y="269" width="0.2" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="1062.55" y="279.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_unlink_q (45 samples, 0.17%)</title><rect x="1014.2" y="381" width="2.5" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="1017.16" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!lru_maintainer_bumps (424 samples, 1.64%)</title><rect x="929.7" y="413" width="24.3" height="15.0" fill="rgb(243,144,42)" rx="2" ry="2" />
+<text  x="932.66" y="423.5" >m..</text>
+</g>
+<g >
+<title>junction_run!net_tx_ip (6 samples, 0.02%)</title><rect x="284.4" y="397" width="0.3" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="287.41" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!__bswap16 (4 samples, 0.02%)</title><rect x="135.2" y="365" width="0.3" height="15.0" fill="rgb(239,140,38)" rx="2" ry="2" />
+<text  x="138.24" y="375.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (52 samples, 0.20%)</title><rect x="944.1" y="349" width="3.0" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="947.11" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ScopedLock&lt;junction::rt::Preempt&gt;::~ScopedLock() (17 samples, 0.07%)</title><rect x="338.6" y="333" width="1.0" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="341.62" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_iterator&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, false&gt; boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, unsigned long, false, void&gt;::erase_and_dispose&lt;boost::intrusive::detail::null_disposer&gt;(boost::intrusive::list_iterator&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, true&gt;, boost::intrusive::detail::null_disposer) (3 samples, 0.01%)</title><rect x="1468.0" y="93" width="0.1" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="1470.97" y="103.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_rx_inl_completion (8 samples, 0.03%)</title><rect x="186.2" y="349" width="0.4" height="15.0" fill="rgb(247,140,46)" rx="2" ry="2" />
+<text  x="189.19" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!junction_fncall_enter (16 samples, 0.06%)</title><rect x="1070.0" y="365" width="1.0" height="15.0" fill="rgb(240,140,38)" rx="2" ry="2" />
+<text  x="1073.04" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock_np (29 samples, 0.11%)</title><rect x="235.8" y="317" width="1.6" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="238.75" y="327.5" ></text>
+</g>
+<g >
+<title>memcached!resp_allocate (763 samples, 2.96%)</title><rect x="1354.8" y="301" width="43.8" height="15.0" fill="rgb(245,144,45)" rx="2" ry="2" />
+<text  x="1357.83" y="311.5" >memc..</text>
+</g>
+<g >
+<title>memcached!item_trylock_unlock (3 samples, 0.01%)</title><rect x="1042.8" y="381" width="0.2" height="15.0" fill="rgb(240,144,39)" rx="2" ry="2" />
+<text  x="1045.79" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!rotl32 (44 samples, 0.17%)</title><rect x="1010.7" y="365" width="2.5" height="15.0" fill="rgb(247,144,46)" rx="2" ry="2" />
+<text  x="1013.67" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!bool junction::rt::WaitInterruptible&lt;junction::rt::Spin, junction::rt::ThreadWaker&gt;(junction::rt::Spin&amp;, junction::rt::ThreadWaker&amp;) (21 samples, 0.08%)</title><rect x="1067.7" y="285" width="1.2" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1070.69" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_free (10 samples, 0.04%)</title><rect x="266.1" y="301" width="0.6" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="269.10" y="311.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_unlock@@GLIBC_2.2.5 (255 samples, 0.99%)</title><rect x="882.2" y="397" width="14.6" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="885.21" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock_np (7 samples, 0.03%)</title><rect x="281.7" y="413" width="0.4" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="284.65" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_conn_put (2 samples, 0.01%)</title><rect x="280.3" y="429" width="0.1" height="15.0" fill="rgb(234,140,31)" rx="2" ry="2" />
+<text  x="283.27" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_ip (969 samples, 3.76%)</title><rect x="443.5" y="301" width="55.6" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="446.50" y="311.5" >junct..</text>
+</g>
+<g >
+<title>junction_run!junction::RseqState::fixup(junction::Thread&amp;, junction::Trapframe*) (5 samples, 0.02%)</title><rect x="14.0" y="397" width="0.2" height="15.0" fill="rgb(239,140,38)" rx="2" ry="2" />
+<text  x="16.96" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!thread_ready_prepare (4 samples, 0.02%)</title><rect x="280.0" y="333" width="0.3" height="15.0" fill="rgb(248,140,47)" rx="2" ry="2" />
+<text  x="283.05" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!microtime (18 samples, 0.07%)</title><rect x="190.9" y="365" width="1.1" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="193.95" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!std::variant_alternative&lt;0ul, std::variant&lt;junction::rt::TCPConn, junction::rt::TCPQueue, junction::rt::BindToken&gt; &gt;::type&amp; std::get&lt;0ul, junction::rt::TCPConn, junction::rt::TCPQueue, junction::rt::BindToken&gt;(std::variant&lt;junction::rt::TCPConn, junction::rt::TCPQueue, junction::rt::BindToken&gt;&amp;) (5 samples, 0.02%)</title><rect x="1438.9" y="253" width="0.3" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="1441.94" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_ip (92 samples, 0.36%)</title><rect x="263.6" y="365" width="5.3" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="266.58" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!rx_poll_locked (7 samples, 0.03%)</title><rect x="274.0" y="397" width="0.4" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="276.96" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!memcpy (76 samples, 0.29%)</title><rect x="472.2" y="237" width="4.4" height="15.0" fill="rgb(248,140,48)" rx="2" ry="2" />
+<text  x="475.24" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!myk_stable (6 samples, 0.02%)</title><rect x="220.9" y="381" width="0.3" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="223.90" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_transmit_one (4 samples, 0.02%)</title><rect x="284.5" y="349" width="0.2" height="15.0" fill="rgb(251,140,50)" rx="2" ry="2" />
+<text  x="287.52" y="359.5" ></text>
+</g>
+<g >
+<title>memcached!rotl32 (23 samples, 0.09%)</title><rect x="1220.8" y="237" width="1.3" height="15.0" fill="rgb(247,144,46)" rx="2" ry="2" />
+<text  x="1223.82" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Spin::UnlockAndPark() (15 samples, 0.06%)</title><rect x="1068.0" y="269" width="0.9" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1071.04" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_is_snd_full (5 samples, 0.02%)</title><rect x="379.5" y="285" width="0.3" height="15.0" fill="rgb(224,140,21)" rx="2" ry="2" />
+<text  x="382.47" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollObserver::Notify(unsigned int) (3 samples, 0.01%)</title><rect x="192.2" y="317" width="0.1" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="195.15" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!tcache_free (3 samples, 0.01%)</title><rect x="467.1" y="205" width="0.2" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="470.13" y="215.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_rx_inl_completion (62 samples, 0.24%)</title><rect x="1442.4" y="189" width="3.5" height="15.0" fill="rgb(247,140,46)" rx="2" ry="2" />
+<text  x="1445.38" y="199.5" ></text>
+</g>
+<g >
+<title>memcached!_transmit_post (788 samples, 3.05%)</title><rect x="879.6" y="429" width="45.2" height="15.0" fill="rgb(236,144,35)" rx="2" ry="2" />
+<text  x="882.57" y="439.5" >memc..</text>
+</g>
+<g >
+<title>junction_run!lookup_entry (3 samples, 0.01%)</title><rect x="206.2" y="317" width="0.2" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="209.21" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_qs_rx_poll_locked (81 samples, 0.31%)</title><rect x="275.6" y="381" width="4.7" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="278.63" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::Notify(junction::PollSource&amp;) (197 samples, 0.76%)</title><rect x="224.5" y="349" width="11.3" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="227.45" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock_np (59 samples, 0.23%)</title><rect x="231.3" y="253" width="3.4" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="234.34" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ScopedLock&lt;junction::rt::Spin&gt;::ScopedLock(junction::rt::Spin&amp;) (29 samples, 0.11%)</title><rect x="235.8" y="349" width="1.6" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="238.75" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::(anonymous namespace)::FDToSocket(int) (18 samples, 0.07%)</title><rect x="343.9" y="317" width="1.0" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="346.90" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock_np (2 samples, 0.01%)</title><rect x="1068.9" y="269" width="0.1" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1071.90" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!rcu_read_unlock (4 samples, 0.02%)</title><rect x="137.2" y="397" width="0.2" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="140.19" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollObserver::Notify(unsigned int) (110 samples, 0.43%)</title><rect x="229.4" y="333" width="6.4" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="232.44" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::PollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::PollObserver::node_&gt;, unsigned long, false, void&gt;::end() (3 samples, 0.01%)</title><rect x="1467.1" y="141" width="0.2" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="1470.11" y="151.5" ></text>
+</g>
+<g >
+<title>libevent!event_base_loop (7,770 samples, 30.12%)</title><rect x="1043.7" y="413" width="445.8" height="15.0" fill="rgb(248,129,47)" rx="2" ry="2" />
+<text  x="1046.71" y="423.5" >libevent!event_base_loop</text>
+</g>
+<g >
+<title>memcached!complete_nread (16 samples, 0.06%)</title><rect x="1114.0" y="365" width="0.9" height="15.0" fill="rgb(241,144,40)" rx="2" ry="2" />
+<text  x="1116.99" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Spin::UnlockAndPark() (7 samples, 0.03%)</title><rect x="1060.5" y="269" width="0.4" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1063.52" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!do_watchdog (9 samples, 0.03%)</title><rect x="273.8" y="429" width="0.6" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="276.85" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!mempool_member (2 samples, 0.01%)</title><rect x="467.0" y="205" width="0.1" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="469.96" y="215.5" ></text>
+</g>
+<g >
+<title>junction_run!thread_park_and_unlock_np (7 samples, 0.03%)</title><rect x="1060.5" y="253" width="0.4" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1063.52" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!preempt_disable (7 samples, 0.03%)</title><rect x="466.0" y="221" width="0.4" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="468.98" y="231.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_alloc_pull (4 samples, 0.02%)</title><rect x="1336.2" y="285" width="0.2" height="15.0" fill="rgb(224,144,21)" rx="2" ry="2" />
+<text  x="1339.19" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!list_empty (2 samples, 0.01%)</title><rect x="187.0" y="333" width="0.1" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="189.99" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!thread_ready (12 samples, 0.05%)</title><rect x="235.1" y="253" width="0.7" height="15.0" fill="rgb(251,140,51)" rx="2" ry="2" />
+<text  x="238.07" y="263.5" ></text>
+</g>
+<g >
+<title>memcached![unknown] (2,654 samples, 10.29%)</title><rect x="1183.9" y="317" width="152.2" height="15.0" fill="rgb(242,144,40)" rx="2" ry="2" />
+<text  x="1186.87" y="327.5" >memcached![unknown]</text>
+</g>
+<g >
+<title>junction_run!tcp_is_snd_full (2 samples, 0.01%)</title><rect x="201.7" y="365" width="0.1" height="15.0" fill="rgb(224,140,21)" rx="2" ry="2" />
+<text  x="204.68" y="375.5" ></text>
+</g>
+<g >
+<title>all (25,797 samples, 100%)</title><rect x="10.0" y="477" width="1480.0" height="15.0" fill="rgb(255,230,55)" rx="2" ry="2" />
+<text  x="13.00" y="487.5" ></text>
+</g>
+<g >
+<title>memcached!memchr@plt (6 samples, 0.02%)</title><rect x="1336.8" y="349" width="0.3" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="1339.76" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!atomic_dec_and_test (2 samples, 0.01%)</title><rect x="190.8" y="317" width="0.1" height="15.0" fill="rgb(235,140,33)" rx="2" ry="2" />
+<text  x="193.83" y="327.5" ></text>
+</g>
+<g >
+<title>memcached!fmix32 (59 samples, 0.23%)</title><rect x="1217.4" y="237" width="3.4" height="15.0" fill="rgb(247,144,46)" rx="2" ry="2" />
+<text  x="1220.43" y="247.5" ></text>
+</g>
+<g >
+<title>memcached!slabs_alloc (4 samples, 0.02%)</title><rect x="1336.2" y="269" width="0.2" height="15.0" fill="rgb(238,144,36)" rx="2" ry="2" />
+<text  x="1339.19" y="279.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (2 samples, 0.01%)</title><rect x="1336.3" y="253" width="0.1" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1339.30" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_tx_retransmit_one (3 samples, 0.01%)</title><rect x="280.4" y="413" width="0.2" height="15.0" fill="rgb(251,140,50)" rx="2" ry="2" />
+<text  x="283.39" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_node_traits&lt;void*&gt;::set_previous(boost::intrusive::list_node&lt;void*&gt;*, boost::intrusive::list_node&lt;void*&gt;*) (2 samples, 0.01%)</title><rect x="1067.3" y="237" width="0.2" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1070.35" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ScopedLock&lt;junction::rt::Preempt&gt;::ScopedLock(junction::rt::Preempt&amp;) (12 samples, 0.05%)</title><rect x="343.2" y="349" width="0.7" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="346.21" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_free (12 samples, 0.05%)</title><rect x="203.5" y="349" width="0.6" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="206.46" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!trans_lookup (446 samples, 1.73%)</title><rect x="111.4" y="381" width="25.6" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="114.43" y="391.5" >j..</text>
+</g>
+<g >
+<title>junction_run!memcpy (858 samples, 3.33%)</title><rect x="19.9" y="381" width="49.2" height="15.0" fill="rgb(248,140,48)" rx="2" ry="2" />
+<text  x="22.93" y="391.5" >junc..</text>
+</g>
+<g >
+<title>junction_run!__jmp_thread (3 samples, 0.01%)</title><rect x="1489.5" y="461" width="0.2" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1492.48" y="471.5" ></text>
+</g>
+<g >
+<title>junction_run!bool junction::rt::WaitInterruptible&lt;junction::rt::Spin, junction::rt::ThreadWaker&gt;(junction::rt::Spin&amp;, junction::rt::ThreadWaker&amp;) (2 samples, 0.01%)</title><rect x="1067.9" y="237" width="0.1" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1070.92" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock (37 samples, 0.14%)</title><rect x="377.3" y="269" width="2.2" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="380.35" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!tcache_alloc (126 samples, 0.49%)</title><rect x="436.3" y="269" width="7.2" height="15.0" fill="rgb(238,140,36)" rx="2" ry="2" />
+<text  x="439.27" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock (2 samples, 0.01%)</title><rect x="284.7" y="349" width="0.2" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="287.75" y="359.5" ></text>
+</g>
+<g >
+<title>memcached!item_lock (317 samples, 1.23%)</title><rect x="1268.4" y="253" width="18.2" height="15.0" fill="rgb(240,144,39)" rx="2" ry="2" />
+<text  x="1271.38" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_conn_ack (97 samples, 0.38%)</title><rect x="366.8" y="285" width="5.6" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="369.79" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!rdtsc (6 samples, 0.02%)</title><rect x="235.4" y="221" width="0.4" height="15.0" fill="rgb(228,140,25)" rx="2" ry="2" />
+<text  x="238.41" y="231.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_pull_or_null (10 samples, 0.04%)</title><rect x="106.7" y="381" width="0.5" height="15.0" fill="rgb(224,140,21)" rx="2" ry="2" />
+<text  x="109.67" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run![unknown] (2 samples, 0.01%)</title><rect x="284.7" y="413" width="0.2" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="287.75" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_free (61 samples, 0.24%)</title><rect x="210.6" y="365" width="3.5" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="213.63" y="375.5" ></text>
+</g>
+<g >
+<title>memcached!conn_cleanup (48 samples, 0.19%)</title><rect x="1114.9" y="349" width="2.8" height="15.0" fill="rgb(242,144,41)" rx="2" ry="2" />
+<text  x="1117.91" y="359.5" ></text>
+</g>
+<g >
+<title>libevent!evmap_io_active_ (439 samples, 1.70%)</title><rect x="1075.4" y="381" width="25.2" height="15.0" fill="rgb(237,129,35)" rx="2" ry="2" />
+<text  x="1078.44" y="391.5" >l..</text>
+</g>
+<g >
+<title>junction_run!getk (11 samples, 0.04%)</title><rect x="455.8" y="253" width="0.6" height="15.0" fill="rgb(232,140,30)" rx="2" ry="2" />
+<text  x="458.77" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_push (8 samples, 0.03%)</title><rect x="448.7" y="269" width="0.5" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="451.72" y="279.5" ></text>
+</g>
+<g >
+<title>memcached!conn_cleanup (48 samples, 0.19%)</title><rect x="1114.9" y="365" width="2.8" height="15.0" fill="rgb(242,144,41)" rx="2" ry="2" />
+<text  x="1117.91" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Spin::Lock() (29 samples, 0.11%)</title><rect x="235.8" y="333" width="1.6" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="238.75" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_hdr_chksum (4 samples, 0.02%)</title><rect x="505.4" y="269" width="0.2" height="15.0" fill="rgb(226,140,23)" rx="2" ry="2" />
+<text  x="508.40" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_ip (3 samples, 0.01%)</title><rect x="280.4" y="397" width="0.2" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="283.39" y="407.5" ></text>
+</g>
+<g >
+<title>host-libc![unknown] (419 samples, 1.62%)</title><rect x="70.6" y="397" width="24.0" height="15.0" fill="rgb(242,170,40)" rx="2" ry="2" />
+<text  x="73.58" y="407.5" >h..</text>
+</g>
+<g >
+<title>junction_run!junction_fncall_enter_postcall (16 samples, 0.06%)</title><rect x="1479.2" y="333" width="0.9" height="15.0" fill="rgb(230,140,28)" rx="2" ry="2" />
+<text  x="1482.16" y="343.5" ></text>
+</g>
+<g >
+<title>host-libc![unknown] (241 samples, 0.93%)</title><rect x="407.0" y="285" width="13.8" height="15.0" fill="rgb(242,170,40)" rx="2" ry="2" />
+<text  x="410.01" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!list_top_ (10 samples, 0.04%)</title><rect x="261.7" y="349" width="0.6" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="264.69" y="359.5" ></text>
+</g>
+<g >
+<title>memcached!fmix32 (106 samples, 0.41%)</title><rect x="1004.6" y="365" width="6.1" height="15.0" fill="rgb(247,144,46)" rx="2" ry="2" />
+<text  x="1007.58" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ScopedLock&lt;junction::rt::Preempt&gt;::~ScopedLock() (2 samples, 0.01%)</title><rect x="1059.5" y="301" width="0.2" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1062.55" y="311.5" ></text>
+</g>
+<g >
+<title>memcached!resp_add_iov (85 samples, 0.33%)</title><rect x="1301.1" y="285" width="4.9" height="15.0" fill="rgb(233,144,31)" rx="2" ry="2" />
+<text  x="1304.13" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!wraps_gte (3 samples, 0.01%)</title><rect x="1478.6" y="189" width="0.2" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1481.64" y="199.5" ></text>
+</g>
+<g >
+<title>junction_run!thread_park_and_preempt_enable (53 samples, 0.21%)</title><rect x="270.2" y="429" width="3.1" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="273.23" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!usys_clock_gettime (3 samples, 0.01%)</title><rect x="1070.4" y="301" width="0.2" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="1073.45" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!timer_softirq_one (3 samples, 0.01%)</title><rect x="285.0" y="429" width="0.2" height="15.0" fill="rgb(251,140,50)" rx="2" ry="2" />
+<text  x="287.98" y="439.5" ></text>
+</g>
+<g >
+<title>guest-libc!__memchr_avx2 (244 samples, 0.95%)</title><rect x="1150.4" y="349" width="14.0" height="15.0" fill="rgb(237,154,35)" rx="2" ry="2" />
+<text  x="1153.42" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!list_empty (3 samples, 0.01%)</title><rect x="201.5" y="317" width="0.2" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="204.50" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_qs_rx_poll_locked (81 samples, 0.31%)</title><rect x="275.6" y="397" width="4.7" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="278.63" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::TCPConn::Writev(std::span&lt;iovec const, 18446744073709551615ul&gt;, bool) (2,686 samples, 10.41%)</title><rect x="351.5" y="349" width="154.1" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="354.53" y="359.5" >junction_run!juncti..</text>
+</g>
+<g >
+<title>junction_run!junction::rt::Spin::Lock() (2 samples, 0.01%)</title><rect x="1068.9" y="285" width="0.1" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1071.90" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_tx_release_mbuf (48 samples, 0.19%)</title><rect x="211.4" y="349" width="2.7" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="214.37" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!schedule (120 samples, 0.47%)</title><rect x="273.4" y="445" width="6.9" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="276.39" y="455.5" ></text>
+</g>
+<g >
+<title>memcached!assoc_find (562 samples, 2.18%)</title><rect x="1229.2" y="237" width="32.3" height="15.0" fill="rgb(248,144,48)" rx="2" ry="2" />
+<text  x="1232.25" y="247.5" >me..</text>
+</g>
+<g >
+<title>junction_run!__jmp_thread_direct (3 samples, 0.01%)</title><rect x="1489.7" y="461" width="0.1" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="1492.66" y="471.5" ></text>
+</g>
+<g >
+<title>memcached!rbuf_alloc (111 samples, 0.43%)</title><rect x="1121.0" y="365" width="6.4" height="15.0" fill="rgb(238,144,36)" rx="2" ry="2" />
+<text  x="1124.05" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_raw (43 samples, 0.17%)</title><rect x="206.8" y="317" width="2.5" height="15.0" fill="rgb(225,140,22)" rx="2" ry="2" />
+<text  x="209.84" y="327.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (46 samples, 0.18%)</title><rect x="1017.6" y="365" width="2.6" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1020.61" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_raw (2 samples, 0.01%)</title><rect x="280.4" y="365" width="0.2" height="15.0" fill="rgb(225,140,22)" rx="2" ry="2" />
+<text  x="283.45" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_network_offset (3 samples, 0.01%)</title><rect x="135.9" y="365" width="0.1" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="138.87" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_unlock (2 samples, 0.01%)</title><rect x="366.7" y="269" width="0.1" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="369.68" y="279.5" ></text>
+</g>
+<g >
+<title>memcached!make_ascii_get_suffix (52 samples, 0.20%)</title><rect x="1291.7" y="285" width="3.0" height="15.0" fill="rgb(244,144,43)" rx="2" ry="2" />
+<text  x="1294.73" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_mark_transport_offset (5 samples, 0.02%)</title><rect x="504.4" y="269" width="0.3" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="507.37" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_rx_inl_completion (5 samples, 0.02%)</title><rect x="203.9" y="333" width="0.2" height="15.0" fill="rgb(247,140,46)" rx="2" ry="2" />
+<text  x="206.86" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::(anonymous namespace)::FDToSocket(int) (17 samples, 0.07%)</title><rect x="338.6" y="301" width="1.0" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="341.62" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!kthread_idx (6 samples, 0.02%)</title><rect x="466.4" y="237" width="0.4" height="15.0" fill="rgb(247,140,46)" rx="2" ry="2" />
+<text  x="469.44" y="247.5" ></text>
+</g>
+<g >
+<title>memcached!out_string (3 samples, 0.01%)</title><rect x="1114.1" y="333" width="0.2" height="15.0" fill="rgb(243,144,42)" rx="2" ry="2" />
+<text  x="1117.11" y="343.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (54 samples, 0.21%)</title><rect x="921.7" y="381" width="3.1" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="924.68" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_read (695 samples, 2.69%)</title><rect x="1439.3" y="269" width="39.9" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1442.28" y="279.5" >jun..</text>
+</g>
+<g >
+<title>guest-libc!start_thread (9,786 samples, 37.93%)</title><rect x="928.1" y="445" width="561.4" height="15.0" fill="rgb(241,154,40)" rx="2" ry="2" />
+<text  x="931.05" y="455.5" >guest-libc!start_thread</text>
+</g>
+<g >
+<title>memcached!do_item_get (806 samples, 3.12%)</title><rect x="1222.1" y="253" width="46.3" height="15.0" fill="rgb(237,144,35)" rx="2" ry="2" />
+<text  x="1225.13" y="263.5" >memc..</text>
+</g>
+<g >
+<title>junction_run!usys_clock_nanosleep (10 samples, 0.04%)</title><rect x="929.1" y="349" width="0.6" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="932.08" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!list_top_ (9 samples, 0.03%)</title><rect x="201.2" y="333" width="0.5" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="204.16" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Spin::Unlock() (5 samples, 0.02%)</title><rect x="234.7" y="269" width="0.3" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="237.72" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run![unknown] (932 samples, 3.61%)</title><rect x="16.9" y="413" width="53.5" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="19.88" y="423.5" >junct..</text>
+</g>
+<g >
+<title>memcached!do_item_replace (4 samples, 0.02%)</title><rect x="1114.7" y="301" width="0.2" height="15.0" fill="rgb(252,144,52)" rx="2" ry="2" />
+<text  x="1117.68" y="311.5" ></text>
+</g>
+<g >
+<title>memcached!try_read_network (1,436 samples, 5.57%)</title><rect x="1398.6" y="365" width="82.4" height="15.0" fill="rgb(236,144,34)" rx="2" ry="2" />
+<text  x="1401.61" y="375.5" >memcached..</text>
+</g>
+<g >
+<title>guest-libc!__GI___pthread_disable_asynccancel (4 samples, 0.02%)</title><rect x="324.2" y="413" width="0.3" height="15.0" fill="rgb(236,154,34)" rx="2" ry="2" />
+<text  x="327.22" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::TCPConn&amp; std::get&lt;junction::rt::TCPConn, junction::rt::TCPConn, junction::rt::TCPQueue, junction::rt::BindToken&gt;(std::variant&lt;junction::rt::TCPConn, junction::rt::TCPQueue, junction::rt::BindToken&gt;&amp;) (5 samples, 0.02%)</title><rect x="1438.9" y="269" width="0.3" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="1441.94" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ScopedLock&lt;junction::rt::Preempt&gt;::~ScopedLock() (110 samples, 0.43%)</title><rect x="1430.0" y="285" width="6.4" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1433.05" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::PollSource::Set(unsigned int, bool) (38 samples, 0.15%)</title><rect x="221.9" y="349" width="2.2" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="224.93" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!usys_read (6 samples, 0.02%)</title><rect x="1429.7" y="253" width="0.3" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1432.70" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_mark_transport_offset (2 samples, 0.01%)</title><rect x="137.0" y="397" width="0.1" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="140.02" y="407.5" ></text>
+</g>
+<g >
+<title>memcached!bipbuf_request (5 samples, 0.02%)</title><rect x="1267.9" y="189" width="0.3" height="15.0" fill="rgb(235,144,33)" rx="2" ry="2" />
+<text  x="1270.92" y="199.5" ></text>
+</g>
+<g >
+<title>memcached!item_link_q (5 samples, 0.02%)</title><rect x="1114.4" y="285" width="0.3" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="1117.39" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!preempt_disable (2 samples, 0.01%)</title><rect x="436.2" y="269" width="0.1" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="439.15" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!list_del_from (25 samples, 0.10%)</title><rect x="1462.7" y="189" width="1.4" height="15.0" fill="rgb(234,140,31)" rx="2" ry="2" />
+<text  x="1465.69" y="199.5" ></text>
+</g>
+<g >
+<title>memcached!rbuf_release (100 samples, 0.39%)</title><rect x="1127.4" y="365" width="5.8" height="15.0" fill="rgb(247,144,46)" rx="2" ry="2" />
+<text  x="1130.42" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_raw (807 samples, 3.13%)</title><rect x="452.8" y="269" width="46.3" height="15.0" fill="rgb(225,140,22)" rx="2" ry="2" />
+<text  x="455.79" y="279.5" >junc..</text>
+</g>
+<g >
+<title>junction_run!mbuf_fill_cqe (932 samples, 3.61%)</title><rect x="16.9" y="397" width="53.5" height="15.0" fill="rgb(247,140,47)" rx="2" ry="2" />
+<text  x="19.88" y="407.5" >junct..</text>
+</g>
+<g >
+<title>junction_run!mbuf_free (10 samples, 0.04%)</title><rect x="207.1" y="285" width="0.5" height="15.0" fill="rgb(246,140,46)" rx="2" ry="2" />
+<text  x="210.07" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!preempt_enable (3 samples, 0.01%)</title><rect x="19.1" y="365" width="0.1" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="22.06" y="375.5" ></text>
+</g>
+<g >
+<title>memcached!rotl32 (43 samples, 0.17%)</title><rect x="909.9" y="365" width="2.5" height="15.0" fill="rgb(247,144,46)" rx="2" ry="2" />
+<text  x="912.92" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_conn_ack (163 samples, 0.63%)</title><rect x="192.3" y="349" width="9.4" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="195.33" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!list_empty (3 samples, 0.01%)</title><rect x="205.8" y="333" width="0.2" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="208.81" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!usys_read (110 samples, 0.43%)</title><rect x="1430.0" y="253" width="6.4" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1433.05" y="263.5" ></text>
+</g>
+<g >
+<title>memcached!pthread_mutex_unlock@plt (7 samples, 0.03%)</title><rect x="1043.3" y="381" width="0.4" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="1046.25" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!PollSourceClear (12 samples, 0.05%)</title><rect x="1464.8" y="173" width="0.7" height="15.0" fill="rgb(234,140,32)" rx="2" ry="2" />
+<text  x="1467.81" y="183.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::FileTable::Get(int) (2 samples, 0.01%)</title><rect x="1059.5" y="317" width="0.2" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="1062.55" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_raw (4 samples, 0.02%)</title><rect x="284.5" y="365" width="0.2" height="15.0" fill="rgb(225,140,22)" rx="2" ry="2" />
+<text  x="287.52" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::ScopedLock&lt;junction::rt::Spin&gt;::~ScopedLock() (5 samples, 0.02%)</title><rect x="234.7" y="285" width="0.3" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="237.72" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!list_del (49 samples, 0.19%)</title><rect x="258.9" y="333" width="2.8" height="15.0" fill="rgb(236,140,34)" rx="2" ry="2" />
+<text  x="261.88" y="343.5" ></text>
+</g>
+<g >
+<title>memcached!drive_machine (3 samples, 0.01%)</title><rect x="1489.8" y="445" width="0.2" height="15.0" fill="rgb(246,144,46)" rx="2" ry="2" />
+<text  x="1492.83" y="455.5" ></text>
+</g>
+<g >
+<title>junction_run!rdtsc (2 samples, 0.01%)</title><rect x="220.8" y="365" width="0.1" height="15.0" fill="rgb(228,140,25)" rx="2" ry="2" />
+<text  x="223.78" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::FileTable::Get(int) (45 samples, 0.17%)</title><rect x="342.4" y="365" width="2.5" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="345.35" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run![unknown] (81 samples, 0.31%)</title><rect x="103.1" y="413" width="4.7" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="106.11" y="423.5" ></text>
+</g>
+<g >
+<title>memcached!do_cache_free (48 samples, 0.19%)</title><rect x="1129.7" y="349" width="2.7" height="15.0" fill="rgb(246,144,46)" rx="2" ry="2" />
+<text  x="1132.65" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Spin::Lock() (2 samples, 0.01%)</title><rect x="1067.9" y="269" width="0.1" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1070.92" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock (23 samples, 0.09%)</title><rect x="1474.0" y="109" width="1.3" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="1476.99" y="119.5" ></text>
+</g>
+<g >
+<title>junction_run!std::_Optional_payload_base&lt;unsigned long&gt;::_Optional_payload_base() (2 samples, 0.01%)</title><rect x="1060.0" y="285" width="0.1" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1063.00" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::circular_list_algorithms&lt;boost::intrusive::list_node_traits&lt;void*&gt; &gt;::unique(boost::intrusive::list_node&lt;void*&gt; const*) (4 samples, 0.02%)</title><rect x="1067.5" y="253" width="0.2" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1070.46" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock (10 samples, 0.04%)</title><rect x="236.8" y="301" width="0.6" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="239.84" y="311.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_link_q (11 samples, 0.04%)</title><rect x="1022.5" y="365" width="0.6" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="1025.48" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::PollSource::Notify() (19 samples, 0.07%)</title><rect x="235.8" y="301" width="1.0" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="238.75" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!lookup_entry (3 samples, 0.01%)</title><rect x="447.9" y="269" width="0.1" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="450.86" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_tx_release_mbuf (84 samples, 0.33%)</title><rect x="467.3" y="221" width="4.8" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="470.30" y="231.5" ></text>
+</g>
+<g >
+<title>junction_run!WaitInterruptible&lt;junction::rt::Spin, junction::rt::ThreadWaker, junction::detail::EPollFile::Wait(std::span&lt;epoll_event&gt;, std::optional&lt;junction::Duration&gt;, std::optional&lt;long unsigned int&gt;)::&lt;lambda()&gt; &gt; (12 samples, 0.05%)</title><rect x="1060.3" y="301" width="0.7" height="15.0" fill="rgb(239,140,37)" rx="2" ry="2" />
+<text  x="1063.29" y="311.5" ></text>
+</g>
+<g >
+<title>memcached!try_read_command_ascii (4,373 samples, 16.95%)</title><rect x="1147.7" y="365" width="250.9" height="15.0" fill="rgb(237,144,35)" rx="2" ry="2" />
+<text  x="1150.72" y="375.5" >memcached!try_read_command_ascii</text>
+</g>
+<g >
+<title>memcached!memset (7 samples, 0.03%)</title><rect x="926.3" y="429" width="0.4" height="15.0" fill="rgb(237,144,35)" rx="2" ry="2" />
+<text  x="929.27" y="439.5" ></text>
+</g>
+<g >
+<title>memcached!resp_free (78 samples, 0.30%)</title><rect x="920.3" y="397" width="4.5" height="15.0" fill="rgb(246,144,46)" rx="2" ry="2" />
+<text  x="923.31" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::PollSource::Notify() (172 samples, 0.67%)</title><rect x="1465.5" y="173" width="9.9" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="1468.50" y="183.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_trim (6 samples, 0.02%)</title><rect x="107.2" y="381" width="0.4" height="15.0" fill="rgb(228,140,25)" rx="2" ry="2" />
+<text  x="110.24" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_wait_rx (26 samples, 0.10%)</title><rect x="1477.1" y="189" width="1.5" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="1480.15" y="199.5" ></text>
+</g>
+<g >
+<title>memcached!safe_strtoul (3 samples, 0.01%)</title><rect x="1336.6" y="301" width="0.2" height="15.0" fill="rgb(231,144,28)" rx="2" ry="2" />
+<text  x="1339.59" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!std::type_info::operator==(std::type_info const&amp;) const (6 samples, 0.02%)</title><rect x="1059.7" y="285" width="0.3" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="1062.66" y="295.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (184 samples, 0.71%)</title><rect x="964.3" y="381" width="10.5" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="967.25" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, unsigned long, false, void&gt;::splice(boost::intrusive::list_iterator&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, true&gt;, boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, unsigned long, false, void&gt;&amp;) (8 samples, 0.03%)</title><rect x="1067.2" y="285" width="0.5" height="15.0" fill="rgb(246,140,45)" rx="2" ry="2" />
+<text  x="1070.23" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_gather_rx (1,486 samples, 5.76%)</title><rect x="14.2" y="429" width="85.3" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="17.25" y="439.5" >junction_r..</text>
+</g>
+<g >
+<title>junction_run!poll_clear (189 samples, 0.73%)</title><rect x="1464.5" y="189" width="10.9" height="15.0" fill="rgb(234,140,32)" rx="2" ry="2" />
+<text  x="1467.53" y="199.5" ></text>
+</g>
+<g >
+<title>junction_run!list_add_tail (5 samples, 0.02%)</title><rect x="209.8" y="381" width="0.3" height="15.0" fill="rgb(233,140,31)" rx="2" ry="2" />
+<text  x="212.82" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_link (6 samples, 0.02%)</title><rect x="1114.3" y="301" width="0.4" height="15.0" fill="rgb(236,144,34)" rx="2" ry="2" />
+<text  x="1117.33" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!rdtsc (3 samples, 0.01%)</title><rect x="1068.7" y="221" width="0.2" height="15.0" fill="rgb(228,140,25)" rx="2" ry="2" />
+<text  x="1071.72" y="231.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_refill_rxqueue (85 samples, 0.33%)</title><rect x="94.6" y="413" width="4.9" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="97.62" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::Spin::Lock() (59 samples, 0.23%)</title><rect x="231.3" y="269" width="3.4" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="234.34" y="279.5" ></text>
+</g>
+<g >
+<title>memcached!do_cache_alloc (39 samples, 0.15%)</title><rect x="1125.2" y="349" width="2.2" height="15.0" fill="rgb(238,144,36)" rx="2" ry="2" />
+<text  x="1128.18" y="359.5" ></text>
+</g>
+<g >
+<title>memcached!reset_cmd_handler (151 samples, 0.59%)</title><rect x="1133.2" y="365" width="8.6" height="15.0" fill="rgb(245,144,44)" rx="2" ry="2" />
+<text  x="1136.15" y="375.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (58 samples, 0.22%)</title><rect x="940.1" y="349" width="3.3" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="943.10" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_retransmit (5 samples, 0.02%)</title><rect x="280.3" y="445" width="0.3" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="283.27" y="455.5" ></text>
+</g>
+<g >
+<title>memcached!do_item_remove (4 samples, 0.02%)</title><rect x="1013.9" y="381" width="0.3" height="15.0" fill="rgb(242,144,41)" rx="2" ry="2" />
+<text  x="1016.94" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!net_push_iphdr (9 samples, 0.03%)</title><rect x="264.8" y="349" width="0.6" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="267.84" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!preempt_needed (4 samples, 0.02%)</title><rect x="281.0" y="429" width="0.2" height="15.0" fill="rgb(250,140,49)" rx="2" ry="2" />
+<text  x="283.96" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::PollSource::Notify() (36 samples, 0.14%)</title><rect x="1471.9" y="109" width="2.1" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="1474.93" y="119.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_node_traits&lt;void*&gt;::get_next(boost::intrusive::list_node&lt;void*&gt;*) (4 samples, 0.02%)</title><rect x="228.0" y="317" width="0.2" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="231.01" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, unsigned long, false, void&gt;::empty() const (4 samples, 0.02%)</title><rect x="1067.5" y="269" width="0.2" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="1070.46" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!DoEPollWait (9 samples, 0.03%)</title><rect x="1059.5" y="333" width="0.5" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="1062.49" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_eth (48 samples, 0.19%)</title><rect x="206.6" y="333" width="2.7" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="209.55" y="343.5" ></text>
+</g>
+<g >
+<title>host-libc![unknown] (858 samples, 3.33%)</title><rect x="19.9" y="365" width="49.2" height="15.0" fill="rgb(242,170,40)" rx="2" ry="2" />
+<text  x="22.93" y="375.5" >host..</text>
+</g>
+<g >
+<title>junction_run!tcp_tx_release_mbuf (58 samples, 0.22%)</title><rect x="187.6" y="333" width="3.3" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="190.62" y="343.5" ></text>
+</g>
+<g >
+<title>memcached!process_update_command (11 samples, 0.04%)</title><rect x="1336.1" y="317" width="0.7" height="15.0" fill="rgb(254,144,54)" rx="2" ry="2" />
+<text  x="1339.13" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_tx_ack (58 samples, 0.22%)</title><rect x="206.0" y="365" width="3.4" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="209.04" y="375.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_lock@@GLIBC_2.2.5 (6,117 samples, 23.71%)</title><rect x="510.2" y="429" width="350.9" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="513.16" y="439.5" >guest-libc!pthread_mutex_lock@@GLIBC_2.2.5</text>
+</g>
+<g >
+<title>junction_run!mmio_write64_be (88 samples, 0.34%)</title><rect x="493.6" y="237" width="5.1" height="15.0" fill="rgb(234,140,32)" rx="2" ry="2" />
+<text  x="496.64" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!rdtsc (8 samples, 0.03%)</title><rect x="274.7" y="429" width="0.5" height="15.0" fill="rgb(228,140,25)" rx="2" ry="2" />
+<text  x="277.71" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run![unknown] (3 samples, 0.01%)</title><rect x="174.3" y="381" width="0.2" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="177.31" y="391.5" ></text>
+</g>
+<g >
+<title>memcached!conn_set_state (48 samples, 0.19%)</title><rect x="1114.9" y="333" width="2.8" height="15.0" fill="rgb(245,144,45)" rx="2" ry="2" />
+<text  x="1117.91" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!__mm_crc32_u64 (8 samples, 0.03%)</title><rect x="447.4" y="237" width="0.5" height="15.0" fill="rgb(234,140,32)" rx="2" ry="2" />
+<text  x="450.40" y="247.5" ></text>
+</g>
+<g >
+<title>memcached!item_link_q (104 samples, 0.40%)</title><rect x="1017.3" y="381" width="5.9" height="15.0" fill="rgb(234,144,32)" rx="2" ry="2" />
+<text  x="1020.26" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!kref_put (2 samples, 0.01%)</title><rect x="280.3" y="413" width="0.1" height="15.0" fill="rgb(234,140,31)" rx="2" ry="2" />
+<text  x="283.27" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!__tcache_alloc (4 samples, 0.02%)</title><rect x="443.3" y="253" width="0.2" height="15.0" fill="rgb(238,140,36)" rx="2" ry="2" />
+<text  x="446.27" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock_np (65 samples, 0.25%)</title><rect x="1468.1" y="77" width="3.8" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1471.14" y="87.5" ></text>
+</g>
+<g >
+<title>junction_run!std::_Optional_base&lt;unsigned long, true, true&gt;::_Optional_base() (2 samples, 0.01%)</title><rect x="1060.0" y="317" width="0.1" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1063.00" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!myk_stable (3 samples, 0.01%)</title><rect x="107.6" y="381" width="0.2" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="110.59" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!hash_crc32c_one (8 samples, 0.03%)</title><rect x="447.4" y="253" width="0.5" height="15.0" fill="rgb(251,140,50)" rx="2" ry="2" />
+<text  x="450.40" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::PollSource::get_events() const (7 samples, 0.03%)</title><rect x="1467.6" y="141" width="0.4" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="1470.57" y="151.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_node_traits&lt;void*&gt;::get_next(boost::intrusive::list_node&lt;void*&gt;*) (5 samples, 0.02%)</title><rect x="1467.3" y="125" width="0.3" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1470.28" y="135.5" ></text>
+</g>
+<g >
+<title>junction_run!junction_fncall_enter (3,194 samples, 12.38%)</title><rect x="324.6" y="413" width="183.2" height="15.0" fill="rgb(240,140,38)" rx="2" ry="2" />
+<text  x="327.57" y="423.5" >junction_run!junction_f..</text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, unsigned long, false, void&gt;::push_back(junction::detail::EPollObserver&amp;) (32 samples, 0.12%)</title><rect x="229.5" y="285" width="1.8" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="232.50" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!junction_fncall_enter (1,123 samples, 4.35%)</title><rect x="1414.7" y="333" width="64.5" height="15.0" fill="rgb(240,140,38)" rx="2" ry="2" />
+<text  x="1417.73" y="343.5" >junctio..</text>
+</g>
+<g >
+<title>memcached!rbuf_release (13 samples, 0.05%)</title><rect x="1132.4" y="349" width="0.8" height="15.0" fill="rgb(247,144,46)" rx="2" ry="2" />
+<text  x="1135.41" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!waitq_signal (16 samples, 0.06%)</title><rect x="269.0" y="381" width="0.9" height="15.0" fill="rgb(229,140,27)" rx="2" ry="2" />
+<text  x="271.97" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::Notify(junction::PollSource&amp;) (61 samples, 0.24%)</title><rect x="1468.1" y="61" width="3.5" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="1471.14" y="71.5" ></text>
+</g>
+<g >
+<title>junction_run!mmio_write64_be (3 samples, 0.01%)</title><rect x="209.1" y="285" width="0.2" height="15.0" fill="rgb(234,140,32)" rx="2" ry="2" />
+<text  x="212.13" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_eth (2 samples, 0.01%)</title><rect x="280.4" y="381" width="0.2" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="283.45" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!this_thread_id (11 samples, 0.04%)</title><rect x="455.8" y="237" width="0.6" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="458.77" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, unsigned long, false, void&gt;::erase(boost::intrusive::list_iterator&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, true&gt;) (3 samples, 0.01%)</title><rect x="1468.0" y="109" width="0.1" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1470.97" y="119.5" ></text>
+</g>
+<g >
+<title>memcached!resp_finish (760 samples, 2.95%)</title><rect x="881.2" y="413" width="43.6" height="15.0" fill="rgb(236,144,34)" rx="2" ry="2" />
+<text  x="884.18" y="423.5" >memc..</text>
+</g>
+<g >
+<title>junction_run!mmio_write64_be (3 samples, 0.01%)</title><rect x="284.6" y="333" width="0.1" height="15.0" fill="rgb(234,140,32)" rx="2" ry="2" />
+<text  x="287.58" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!boost::intrusive::list_impl&lt;boost::intrusive::mhtraits&lt;junction::detail::EPollObserver, boost::intrusive::list_member_hook&lt;boost::intrusive::link_mode&lt;(boost::intrusive::link_mode_type)0&gt; &gt;, &amp;junction::detail::EPollObserver::node_&gt;, unsigned long, false, void&gt;::push_back(junction::detail::EPollObserver&amp;) (2 samples, 0.01%)</title><rect x="192.2" y="269" width="0.1" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="195.15" y="279.5" ></text>
+</g>
+<g >
+<title>junction_run!mbufq_empty (25 samples, 0.10%)</title><rect x="456.4" y="253" width="1.4" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="459.40" y="263.5" ></text>
+</g>
+<g >
+<title>libevent!clock_gettime@plt (4 samples, 0.02%)</title><rect x="1101.7" y="365" width="0.2" height="15.0" fill="rgb(231,129,29)" rx="2" ry="2" />
+<text  x="1104.66" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::(anonymous namespace)::FDToSocket(int) (12 samples, 0.05%)</title><rect x="343.2" y="317" width="0.7" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="346.21" y="327.5" ></text>
+</g>
+<g >
+<title>junction_run!list_top_ (7 samples, 0.03%)</title><rect x="1464.1" y="189" width="0.4" height="15.0" fill="rgb(242,140,40)" rx="2" ry="2" />
+<text  x="1467.13" y="199.5" ></text>
+</g>
+<g >
+<title>memcached!tokenize_command (525 samples, 2.04%)</title><rect x="1306.0" y="301" width="30.1" height="15.0" fill="rgb(254,144,54)" rx="2" ry="2" />
+<text  x="1309.01" y="311.5" >me..</text>
+</g>
+<g >
+<title>junction_run!__bswap32 (6 samples, 0.02%)</title><rect x="135.5" y="365" width="0.3" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="138.47" y="375.5" ></text>
+</g>
+<g >
+<title>memcached!MurmurHash3_x86_32 (194 samples, 0.75%)</title><rect x="1211.0" y="253" width="11.1" height="15.0" fill="rgb(239,144,38)" rx="2" ry="2" />
+<text  x="1214.00" y="263.5" ></text>
+</g>
+<g >
+<title>junction_run!__gnu_cxx::__normal_iterator&lt;epoll_event*, std::span&lt;epoll_event, 18446744073709551615ul&gt; &gt;::operator++() (3 samples, 0.01%)</title><rect x="1065.5" y="285" width="0.2" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="1068.51" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!list_empty (2 samples, 0.01%)</title><rect x="1442.3" y="189" width="0.1" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="1445.27" y="199.5" ></text>
+</g>
+<g >
+<title>junction_run!spin_lock_np (44 samples, 0.17%)</title><rect x="237.5" y="381" width="2.5" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="240.48" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!mbuf_network_offset (9 samples, 0.03%)</title><rect x="214.2" y="381" width="0.5" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="217.18" y="391.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::Notify(junction::PollSource&amp;) (5 samples, 0.02%)</title><rect x="234.7" y="237" width="0.3" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="237.72" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_alloc_mbuf_sz (41 samples, 0.16%)</title><rect x="282.1" y="397" width="2.3" height="15.0" fill="rgb(238,140,36)" rx="2" ry="2" />
+<text  x="285.05" y="407.5" ></text>
+</g>
+<g >
+<title>junction_run!thread_park_and_unlock_np (8 samples, 0.03%)</title><rect x="929.1" y="301" width="0.5" height="15.0" fill="rgb(243,140,42)" rx="2" ry="2" />
+<text  x="932.14" y="311.5" ></text>
+</g>
+<g >
+<title>memcached!pthread_mutex_lock@plt (2 samples, 0.01%)</title><rect x="943.9" y="349" width="0.2" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="946.94" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_read_wait (455 samples, 1.76%)</title><rect x="1452.7" y="205" width="26.1" height="15.0" fill="rgb(237,140,35)" rx="2" ry="2" />
+<text  x="1455.71" y="215.5" >j..</text>
+</g>
+<g >
+<title>memcached!bipbuf_unused (3 samples, 0.01%)</title><rect x="1267.7" y="173" width="0.2" height="15.0" fill="rgb(247,144,47)" rx="2" ry="2" />
+<text  x="1270.74" y="183.5" ></text>
+</g>
+<g >
+<title>junction_run!net_push_iphdr (3 samples, 0.01%)</title><rect x="206.4" y="333" width="0.2" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="209.38" y="343.5" ></text>
+</g>
+<g >
+<title>memcached!pthread_mutex_lock@plt (3 samples, 0.01%)</title><rect x="926.7" y="429" width="0.1" height="15.0" fill="rgb(231,144,29)" rx="2" ry="2" />
+<text  x="929.67" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::rt::WakeOnTimeout&lt;junction::rt::ThreadWaker&gt;::WakeOnTimeout(junction::rt::Spin&amp;, junction::rt::ThreadWaker&amp;, std::optional&lt;junction::Duration&gt;) (11 samples, 0.04%)</title><rect x="1069.1" y="301" width="0.6" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="1072.07" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::TCPSocket::TcpConn() (10 samples, 0.04%)</title><rect x="350.9" y="349" width="0.6" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="353.90" y="359.5" ></text>
+</g>
+<g >
+<title>junction_run!net_tx_release_mbuf (9 samples, 0.03%)</title><rect x="466.8" y="221" width="0.5" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="469.79" y="231.5" ></text>
+</g>
+<g >
+<title>junction_run!waitq_release_start (6 samples, 0.02%)</title><rect x="375.3" y="285" width="0.3" height="15.0" fill="rgb(239,140,37)" rx="2" ry="2" />
+<text  x="378.28" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!nr_inflight_tx (6 samples, 0.02%)</title><rect x="498.7" y="237" width="0.3" height="15.0" fill="rgb(240,140,39)" rx="2" ry="2" />
+<text  x="501.69" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::TCPSocket::TcpConn() (5 samples, 0.02%)</title><rect x="1438.9" y="285" width="0.3" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="1441.94" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!preempt_enable (4 samples, 0.02%)</title><rect x="1476.9" y="173" width="0.2" height="15.0" fill="rgb(241,140,40)" rx="2" ry="2" />
+<text  x="1479.92" y="183.5" ></text>
+</g>
+<g >
+<title>junction_run!timer_sleep (2 samples, 0.01%)</title><rect x="284.7" y="429" width="0.2" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="287.75" y="439.5" ></text>
+</g>
+<g >
+<title>junction_run!mlx5_gather_completions (31 samples, 0.12%)</title><rect x="266.9" y="301" width="1.8" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="269.91" y="311.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_worker (75 samples, 0.29%)</title><rect x="280.6" y="445" width="4.3" height="15.0" fill="rgb(238,140,36)" rx="2" ry="2" />
+<text  x="283.56" y="455.5" ></text>
+</g>
+<g >
+<title>memcached!update_event (81 samples, 0.31%)</title><rect x="1481.0" y="365" width="4.6" height="15.0" fill="rgb(241,144,39)" rx="2" ry="2" />
+<text  x="1483.99" y="375.5" ></text>
+</g>
+<g >
+<title>guest-libc!pthread_mutex_unlock@@GLIBC_2.2.5 (57 samples, 0.22%)</title><rect x="1226.0" y="237" width="3.2" height="15.0" fill="rgb(246,154,45)" rx="2" ry="2" />
+<text  x="1228.98" y="247.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::Time::Now() (3 samples, 0.01%)</title><rect x="1070.4" y="333" width="0.2" height="15.0" fill="rgb(237,140,36)" rx="2" ry="2" />
+<text  x="1073.45" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!__mbuf_pull (5 samples, 0.02%)</title><rect x="214.8" y="365" width="0.3" height="15.0" fill="rgb(224,140,21)" rx="2" ry="2" />
+<text  x="217.81" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!junction::detail::EPollFile::Notify(junction::PollSource&amp;) (105 samples, 0.41%)</title><rect x="1465.9" y="157" width="6.0" height="15.0" fill="rgb(244,140,43)" rx="2" ry="2" />
+<text  x="1468.90" y="167.5" ></text>
+</g>
+<g >
+<title>junction_run!softirq_run_locked (8 samples, 0.03%)</title><rect x="273.9" y="413" width="0.5" height="15.0" fill="rgb(245,140,44)" rx="2" ry="2" />
+<text  x="276.91" y="423.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_push_tcphdr (2 samples, 0.01%)</title><rect x="268.9" y="365" width="0.1" height="15.0" fill="rgb(241,140,39)" rx="2" ry="2" />
+<text  x="271.86" y="375.5" ></text>
+</g>
+<g >
+<title>junction_run!atomic_dec_and_test (2 samples, 0.01%)</title><rect x="214.0" y="333" width="0.1" height="15.0" fill="rgb(235,140,33)" rx="2" ry="2" />
+<text  x="217.01" y="343.5" ></text>
+</g>
+<g >
+<title>junction_run!tcp_tx_release_mbuf (8 samples, 0.03%)</title><rect x="266.2" y="285" width="0.5" height="15.0" fill="rgb(242,140,41)" rx="2" ry="2" />
+<text  x="269.22" y="295.5" ></text>
+</g>
+<g >
+<title>junction_run!mmio_write64_be (3 samples, 0.01%)</title><rect x="268.7" y="301" width="0.2" height="15.0" fill="rgb(234,140,32)" rx="2" ry="2" />
+<text  x="271.69" y="311.5" ></text>
+</g>
+</g>
+</svg>

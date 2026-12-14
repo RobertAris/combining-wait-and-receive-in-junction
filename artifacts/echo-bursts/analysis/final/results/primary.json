@@ -1,0 +1,400 @@
+{
+  "by_payload": {
+    "4096": {
+      "block_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "blocks": [
+        {
+          "block": 1,
+          "direct": {
+            "loop_ns": 2786538000,
+            "verified": 1594880
+          },
+          "native": {
+            "loop_ns": 2739643000,
+            "verified": 1594880
+          },
+          "planned_count": 1594880,
+          "reason": null
+        },
+        {
+          "block": 2,
+          "direct": {
+            "loop_ns": 2770865000,
+            "verified": 1594880
+          },
+          "native": {
+            "loop_ns": 2726034000,
+            "verified": 1594880
+          },
+          "planned_count": 1594880,
+          "reason": null
+        },
+        {
+          "block": 3,
+          "direct": {
+            "loop_ns": 2787707000,
+            "verified": 1594880
+          },
+          "native": {
+            "loop_ns": 2732005000,
+            "verified": 1594880
+          },
+          "planned_count": 1594880,
+          "reason": null
+        },
+        {
+          "block": 4,
+          "direct": {
+            "loop_ns": 2793732000,
+            "verified": 1594880
+          },
+          "native": {
+            "loop_ns": 2730929000,
+            "verified": 1594880
+          },
+          "planned_count": 1594880,
+          "reason": null
+        },
+        {
+          "block": 5,
+          "direct": {
+            "loop_ns": 2794129000,
+            "verified": 1594880
+          },
+          "native": {
+            "loop_ns": 2763234000,
+            "verified": 1594880
+          },
+          "planned_count": 1594880,
+          "reason": null
+        },
+        {
+          "block": 6,
+          "direct": {
+            "loop_ns": 2780788000,
+            "verified": 1594880
+          },
+          "native": {
+            "loop_ns": 2750510000,
+            "verified": 1594880
+          },
+          "planned_count": 1594880,
+          "reason": null
+        },
+        {
+          "block": 7,
+          "direct": {
+            "loop_ns": 2771101000,
+            "verified": 1594880
+          },
+          "native": {
+            "loop_ns": 2731597000,
+            "verified": 1594880
+          },
+          "planned_count": 1594880,
+          "reason": null
+        },
+        {
+          "block": 8,
+          "direct": {
+            "loop_ns": 2786085000,
+            "verified": 1594880
+          },
+          "native": {
+            "loop_ns": 2747108000,
+            "verified": 1594880
+          },
+          "planned_count": 1594880,
+          "reason": null
+        }
+      ],
+      "complete_blocks": 8,
+      "differences_exact": [
+        {
+          "denominator": 39872,
+          "numerator": 1172375
+        },
+        {
+          "denominator": 39872,
+          "numerator": 1120775
+        },
+        {
+          "denominator": 19936,
+          "numerator": 696275
+        },
+        {
+          "denominator": 39872,
+          "numerator": 1570075
+        },
+        {
+          "denominator": 39872,
+          "numerator": 772375
+        },
+        {
+          "denominator": 19936,
+          "numerator": 378475
+        },
+        {
+          "denominator": 2492,
+          "numerator": 61725
+        },
+        {
+          "denominator": 39872,
+          "numerator": 974425
+        }
+      ],
+      "differences_ns": [
+        29.403466091492778,
+        28.109324839486355,
+        34.92551163723917,
+        39.37788422953451,
+        19.371363362760835,
+        18.98450040128411,
+        24.769261637239165,
+        24.43882925361156
+      ],
+      "direction": "direct-minus-native",
+      "extreme": 2,
+      "holm_p": 0.015625,
+      "holm_p_exact": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "median_exact": {
+        "denominator": 79744,
+        "numerator": 2108375
+      },
+      "median_ns": 26.43929323836276,
+      "orientations": 256,
+      "p": 0.0078125,
+      "p_exact": {
+        "denominator": 128,
+        "numerator": 1
+      },
+      "range_exact": [
+        {
+          "denominator": 19936,
+          "numerator": 378475
+        },
+        {
+          "denominator": 39872,
+          "numerator": 1570075
+        }
+      ],
+      "range_ns": [
+        18.98450040128411,
+        39.37788422953451
+      ],
+      "reason": null,
+      "tested": true
+    },
+    "64": {
+      "block_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "blocks": [
+        {
+          "block": 1,
+          "direct": {
+            "loop_ns": 2100716000,
+            "verified": 3194880
+          },
+          "native": {
+            "loop_ns": 1970780000,
+            "verified": 3194880
+          },
+          "planned_count": 3194880,
+          "reason": null
+        },
+        {
+          "block": 2,
+          "direct": {
+            "loop_ns": 2031208000,
+            "verified": 3194880
+          },
+          "native": {
+            "loop_ns": 1984613000,
+            "verified": 3194880
+          },
+          "planned_count": 3194880,
+          "reason": null
+        },
+        {
+          "block": 3,
+          "direct": {
+            "loop_ns": 2088015000,
+            "verified": 3194880
+          },
+          "native": {
+            "loop_ns": 1972406000,
+            "verified": 3194880
+          },
+          "planned_count": 3194880,
+          "reason": null
+        },
+        {
+          "block": 4,
+          "direct": {
+            "loop_ns": 2063831000,
+            "verified": 3194880
+          },
+          "native": {
+            "loop_ns": 1962753000,
+            "verified": 3194880
+          },
+          "planned_count": 3194880,
+          "reason": null
+        },
+        {
+          "block": 5,
+          "direct": {
+            "loop_ns": 2038979000,
+            "verified": 3194880
+          },
+          "native": {
+            "loop_ns": 1969102000,
+            "verified": 3194880
+          },
+          "planned_count": 3194880,
+          "reason": null
+        },
+        {
+          "block": 6,
+          "direct": {
+            "loop_ns": 2049577000,
+            "verified": 3194880
+          },
+          "native": {
+            "loop_ns": 1977752000,
+            "verified": 3194880
+          },
+          "planned_count": 3194880,
+          "reason": null
+        },
+        {
+          "block": 7,
+          "direct": {
+            "loop_ns": 2031011000,
+            "verified": 3194880
+          },
+          "native": {
+            "loop_ns": 1958236000,
+            "verified": 3194880
+          },
+          "planned_count": 3194880,
+          "reason": null
+        },
+        {
+          "block": 8,
+          "direct": {
+            "loop_ns": 2082107000,
+            "verified": 3194880
+          },
+          "native": {
+            "loop_ns": 1990757000,
+            "verified": 3194880
+          },
+          "planned_count": 3194880,
+          "reason": null
+        }
+      ],
+      "complete_blocks": 8,
+      "differences_exact": [
+        {
+          "denominator": 1664,
+          "numerator": 67675
+        },
+        {
+          "denominator": 79872,
+          "numerator": 1164875
+        },
+        {
+          "denominator": 6144,
+          "numerator": 222325
+        },
+        {
+          "denominator": 39936,
+          "numerator": 1263475
+        },
+        {
+          "denominator": 79872,
+          "numerator": 1746925
+        },
+        {
+          "denominator": 6144,
+          "numerator": 138125
+        },
+        {
+          "denominator": 79872,
+          "numerator": 1819375
+        },
+        {
+          "denominator": 13312,
+          "numerator": 380625
+        }
+      ],
+      "differences_ns": [
+        40.67007211538461,
+        14.584272335737179,
+        36.185709635416664,
+        31.63749499198718,
+        21.871556991185898,
+        22.481282552083332,
+        22.77863331330128,
+        28.592623197115383
+      ],
+      "direction": "direct-minus-native",
+      "extreme": 2,
+      "holm_p": 0.015625,
+      "holm_p_exact": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "median_exact": {
+        "denominator": 12288,
+        "numerator": 315625
+      },
+      "median_ns": 25.685628255208332,
+      "orientations": 256,
+      "p": 0.0078125,
+      "p_exact": {
+        "denominator": 128,
+        "numerator": 1
+      },
+      "range_exact": [
+        {
+          "denominator": 79872,
+          "numerator": 1164875
+        },
+        {
+          "denominator": 1664,
+          "numerator": 67675
+        }
+      ],
+      "range_ns": [
+        14.584272335737179,
+        40.67007211538461
+      ],
+      "reason": null,
+      "tested": true
+    }
+  },
+  "release_sha256": "1ed79950b3173bb5c2b883dcd337d2b06d945008243a84c7be29b8c0edd1d491",
+  "scores_lock_sha256": "988510edaaed47e306c53c1cd9654e89ff0bc72546bb663bef58284086b31acc"
+}

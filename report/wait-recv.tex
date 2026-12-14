@@ -1,0 +1,117 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.78in,bottom=.8in,left=.96in,right=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,caption}
+\usepackage[hidelinks]{hyperref}
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\graphicspath{{../artifacts/memcached-load/figures/}{../artifacts/echo-bursts/analysis/final/figures/}}
+\captionsetup{font=small,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false,hypcap=false}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{plain}
+\newcommand{\api}{\texttt{wait\_recv}}
+\newcommand{\us}{\ensuremath{\mu\mathrm{s}}}
+\begin{document}
+{\LARGE\bfseries Combining wait and receive in Junction\par}
+Robert Jahnke, University of Pennsylvania\\
+{\small CIS 7000\par}
+
+\subsection*{Abstract}
+An echo server that gets eight readable sockets from \texttt{epoll\_wait} can make eight more calls into Junction to read them. \api{} returns the bytes in the same call that waits for readiness. Compared with direct epoll, it reduced median event-loop CPU per echo by 1.5--5.7\% across 36 workloads. Under synchronized bursts it saved about 26 ns per echo, but median p99 latency rose. At 850,000 offered operations/s, a Memcached worker completed more replies with \api{} than with ordinary libevent in all eight pairs, a median gain of 1.17\%. A one-way telemetry receiver also used less guest CPU per record. Both receive paths kept up with a 27.6 million-record/s offer.
+
+\section*{The receive path}
+Junction's epoll path already has a reference to a socket when it reports that socket ready~\cite{junction}. The application gets a descriptor back and calls \texttt{recv}, which enters Junction and looks up the socket again. \api{} keeps the socket reference and performs the nonblocking read before returning to the application. Like Demikernel's completion interface~\cite{demikernel}, the wait can deliver data. Here the application registers the destination buffer in advance.
+
+One event-loop thread owns the socket set. For each connection it registers a buffer and a cookie. A wait returns up to eight results, one per ready socket. Each result contains the cookie and a byte count, EOF or a socket error. The application consumes the bytes before the next wait can reuse the buffer. Junction uses the same TCP receive routine in both paths. The send path and scheduler are the same.
+
+Two details matter for TCP. A read that fills its buffer leaves the socket eligible for another wait if more data remains, even when FIN arrived with the payload. If a socket yields \texttt{EAGAIN} after it was marked ready, the dispatcher continues with the deadline set when the wait began. The owner removes the registration before closing the socket. Tests on x86 Junction exercised short reads, payload followed by EOF, reset and removal. Eight dispatcher tests covered deadlines, polling and indefinite waits.
+
+\section*{Measurements}
+The echo tests compare native \api{} with level-triggered epoll and one nonblocking receive per ready socket. A third path wraps those same epoll and receive calls in the result format used by \api{}. All three use the same framing, byte budget and send code. The servers and load generators ran on separate CloudLab hosts with 25-Gb/s Ethernet. Within a block, each receive path saw the same request stream. Reported differences are medians of the within-block differences unless specified otherwise.
+
+\clearpage
+\section*{TCP echo}
+The echo workload varied payload size (64 B or 4 KiB), registered connections (64 or 256), active connections (1, 16 or 64), and offered load (three rates). Each of the 36 settings ran five times per receive path. Latency starts when an echo was due to be sent. Time the sender spent waiting to issue it therefore counts toward p99.
+
+\begin{center}
+\includegraphics[page=3,width=.98\linewidth]{figures/qs-grid-grid.pdf}
+\captionof{figure}{4-KiB echoes on 64 registered sockets. Each column varies the offered load for a fixed number of active connections. Points show the median for each receive path across five blocks. Whiskers span the five observations. The lower panels include Junction's transport and scheduler CPU and exclude the dedicated NIC poller. The \href{https://github.com/RobertAris/combining-wait-and-receive-in-junction/blob/main/report/figures/qs-grid-grid.pdf}{full grid} includes both payload sizes and connection counts.}\label{fig:grid}
+\end{center}
+
+In all 36 settings the median paired difference in event-loop CPU per echo favored \api{} over direct epoll. Across the whole Junction process, CPU per echo fell in eight settings, tied in 23 and rose in five. Median p99 held steady or fell in 19 of the 36 settings.
+
+The grid used the same echo executable across receive paths, but the direct and native runtimes shipped different guest libc builds. A comparison with the same libc and loader on all paths used eight active connections, 4-KiB echoes and 6,000 echoes/s. Across five blocks, \api{} saved 3.28\% of event-loop CPU per echo compared with direct epoll. The saving was 0.665\% for the whole runtime and 0.059\% with the poller included.
+
+An alternative to copying was to lend the application a read-only TCP span. TCP then had to keep the buffer and defer receive-window credit until the application released it. Borrowing cost more loop CPU than copying in \href{https://github.com/RobertAris/combining-wait-and-receive-in-junction/blob/main/artifacts/borrowed-spans/paired.csv}{all 20 pairs}. With 4-KiB echoes and a 50-\us{} hold per batch, median p99 rose by 164\,\us{}.
+
+\clearpage
+\section*{Batching across sockets}
+A burst creates an opportunity to save several receive calls if it makes several sockets readable at once. At 16,000 echoes/s, eight 64-B requests sent to eight sockets yielded an average of 7.83 sockets per successful \api{} call. Sending all eight requests to one socket yielded one. With 4-KiB echoes, the corresponding averages were 4.17 and one.
+
+To measure the value of returning multiple sockets, both direct epoll and \api{} ran with a return limit of one and with a limit of eight. The native path used a single lock acquisition to finish one ready-queue entry and take the next. For 64-B bursts across eight sockets at 16,000 echoes/s, native saved 2.95\% of loop CPU per echo with a limit of one and 4.97\% with a limit of eight. Raising the limit increased the saving in five of six blocks, by a median of 10.2 ns/echo.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{primary-loop-savings.pdf}
+\captionof{figure}{Bursts across 32 sockets at 639,000 echoes/s (64 B) and 319,000/s (4 KiB). Here \api{} takes and completes ready-queue entries in separate operations. Each point gives the loop CPU saved per echo relative to direct epoll in one matched pair.}\label{fig:burst}
+\end{center}
+
+At the higher rates in Figure~\ref{fig:burst}, the median saving was 25.7 ns per 64-B echo and 26.4 ns per 4-KiB echo. All eight pairs at each size favored \api{} on loop CPU. The two paths delivered nearly the same number of echoes per second. Median paired p99 rose by 34\,\us{} at 64 B and 52\,\us{} at 4 KiB. The increases occurred in four and five pairs, respectively.
+
+At 1.2 million 64-B echoes/s, bursts of eight requests rotated across 64 active sockets. A Linux echo server sustained 25\% more load with the same senders. Across eight pairs of five-second runs, \api{} saved 1.88\% of event-loop CPU per echo. The median throughput difference was 0.6 echoes/s, with four pairs favoring each path.
+
+\clearpage
+\section*{Memcached}
+Memcached 1.6.24 ran one foreground worker with a dedicated poller on another core. The ordinary libevent callback reads from each ready connection. The \api{} adapter gives the same parser bytes from a registered buffer and keeps libevent for writable and control descriptors. Twelve sender cores shared 1,200 persistent TCP connections, with up to four outstanding requests per connection. When all four slots were in use, the sender needed a reply before it could send the next request. The workload was 99.8\% GETs, with 4,096 keys and two-byte values. Each trial used four seconds of warm-up, eight seconds to count valid replies and two seconds to drain.
+
+\begin{center}
+\includegraphics[width=.92\linewidth]{memcached-load-curves.pdf}
+\captionof{figure}{Ordinary libevent and native receive ran five times at each load. Staged epoll uses the adapter's buffers with separate receives. Stock runtime runs ordinary libevent on a separate Junction build. Goodput counts valid replies during the eight-second window. Latency is measured from the intended arrival of each request. At 950,000/s, crosses mark p99 for both ordinary libevent and native receive as unresolved. More than 1\% of requests still had no reply after the drain.}\label{fig:cache}
+\end{center}
+
+At 75,000 operations/s the worker used about 42\% of a core in either mode. \api{} cost 0.67\% more foreground CPU per reply. At 750,000/s the worker used about a full core in both modes. With \api{} it completed a median of 8,680 more replies/s (+1.18\%), and paired p99 fell by a median of 34.4\%. At 850,000/s it completed 0.73\% more replies than ordinary libevent.
+
+Eight randomized blocks at 850,000/s compared the two receive paths on the same binaries, using the dispatcher that enforces the deadline across stale reads. \api{} delivered more replies in all eight pairs. The median gain was 8,805 replies/s (+1.17\%), with gains from 0.12\% to 2.08\% (exact two-sided $p=0.0078$). Foreground CPU per reply fell in all eight pairs. P99 latency from intended arrival, including replies during the drain, fell in five of the eight pairs.
+
+\clearpage
+\section*{Where Memcached spends its time}
+At 850,000 offered operations/s, readiness bookkeeping accounted for about 151 sampled foreground cycles per valid reply with ordinary libevent and eight with \api{}. Total foreground cost was about 4,352 and 4,311 cycles per reply, respectively. These profiles used the binaries from the seven-load comparison in Figure~\ref{fig:cache}, with three runs per mode. With batching counters enabled, the median run returned data from eight sockets in 70\% of nonempty native waits over the life of the worker.
+
+\begin{center}
+\includegraphics[width=.86\linewidth]{memcached-transmit-stacks.pdf}
+\captionof{figure}{Transmit call stacks at 850,000 operations/s. Frame widths are relative to transmit samples in each panel. The heading gives transmit's share of all foreground samples. A parent frame includes its callees.}\label{fig:flame}
+\end{center}
+
+Sending replies accounted for about 44\% of foreground samples with either receiver (Figure~\ref{fig:flame}). About 24\% of all samples in each mode fell in the call from \texttt{transmit} to \texttt{pthread\_mutex\_lock}. Memcached takes this lock to update its bytes-written statistic. Batching reads leaves this part of the send path unchanged.
+
+The size of the receive buffer also mattered for these small values. With 1,200 connections, a 16-KiB buffer per connection reserves 18.75 MiB. A 512-byte buffer reserves 0.59 MiB. Switching to the smaller buffer improved median goodput by 0.27\% at 850,000/s. Combining two ready-queue operations under one lock improved goodput by 0.56\% in a separate five-block comparison.
+
+\clearpage
+\section*{One-way telemetry}
+To take per-request replies out of the workload, two senders streamed 64-B records on 64 active TCP connections. The receiver checked each stream and sent one summary after the drain. Each wait could serve eight sockets and read up to 4 KiB per socket. A trial counted records validated during five seconds of scheduled arrivals.
+
+With one record per write at 1 million records/s, both receivers validated all five million records by the end of the drain in every trial. \api{} used a median of 6.16\% less guest CPU per record across eight pairs. At 6 million/s, both paths validated 5.998 million records/s in one pair. Flame graphs for \href{https://github.com/RobertAris/combining-wait-and-receive-in-junction/blob/main/report/telemetry-capacity/direct.svg}{direct epoll} and \href{https://github.com/RobertAris/combining-wait-and-receive-in-junction/blob/main/report/telemetry-capacity/native.svg}{\api{}} show where the foreground thread spent its cycles at 6 million/s, across three profile runs per mode.
+
+Grouping up to eight records per write let the senders drive the receiver harder. Both paths kept up with the 27.6 million-record/s offer in all six pairs (Table~\ref{tab:telemetry}). The median throughput difference was $-1.4$ records/s, with three pairs favoring each path. \api{} used less guest CPU per validated record in every pair. Allowing for clock uncertainty puts the median saving between 2.39\% and 2.47\%.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Offered (M records/s) & Direct epoll & \api{} & Valid pairs \\
+\midrule
+27.6 & 27.593 & 27.593 & 6/6 \\
+39.0 & 35.52--36.03 & 35.52--36.34 & 3/6 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Validated throughput in millions of records/s with grouped writes. Values are the lower clock bounds for individual valid trials, rounded to the precision shown. At 39 million/s, four of twelve trials had missed receives at the sender NICs.}\label{tab:telemetry}
+\end{center}
+
+At the 39 million/s offer, the senders still had 12--16 million records to write when the five seconds expired. Another 0.88--1.61 million had been written and were awaiting validation. The higher offer exceeded the rate for which the Linux controls demonstrated 25\% sender headroom. The six pairs at the lower offer establish that each receiver could validate at least 27.59 million records/s.
+
+\begin{thebibliography}{2}\small
+\bibitem{junction} J. Fried et al. \href{https://www.usenix.org/conference/nsdi24/presentation/fried}{Making Kernel Bypass Practical for the Cloud with Junction.} NSDI, 2024.
+\bibitem{demikernel} I. Zhang et al. \href{https://www.microsoft.com/en-us/research/publication/the-demikernel-datapath-os-architecture-for-microsecond-scale-datacenter-systems/}{The Demikernel Datapath OS Architecture for Microsecond-scale Datacenter Systems.} SOSP, 2021, \S4.2.
+\end{thebibliography}
+\vfill
+\noindent{\small AI assisted with drafting the report and writing some experiment code.\par}
+\end{document}

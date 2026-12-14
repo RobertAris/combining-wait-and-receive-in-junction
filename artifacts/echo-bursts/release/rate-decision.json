@@ -1,0 +1,73 @@
+{
+  "by_size": {
+    "4096": {
+      "confirmed_direct_blocks": [
+        10,
+        12
+      ],
+      "direct_shapes": [
+        "one8",
+        "across8",
+        "across32",
+        "spaced"
+      ],
+      "first_adverse": null,
+      "limiting_linux_shape": "across8",
+      "linux_reference_offer": 400000,
+      "minimum_linux_realized_rate": 399962.19758064515,
+      "qualification": "Highest qualified common load, ahead of any confirmed adverse point. A server throughput ceiling was not identified."
+    },
+    "64": {
+      "confirmed_direct_blocks": [
+        9,
+        11
+      ],
+      "direct_shapes": [
+        "one8",
+        "across8",
+        "across32",
+        "spaced"
+      ],
+      "first_adverse": null,
+      "limiting_linux_shape": "spaced",
+      "linux_reference_offer": 800000,
+      "minimum_linux_realized_rate": 799869.391641065,
+      "qualification": "Highest qualified common load, ahead of any confirmed adverse point. A server throughput ceiling was not identified."
+    }
+  },
+  "independent_confirmation": true,
+  "optional_low": false,
+  "releases": {
+    "build": {
+      "path": "build.json",
+      "sha256": "3e915313a5851084a362fc227c37637823e7b92c1c99ded21bbc2d57e0d1b5e8"
+    },
+    "direct": {
+      "path": "direct.json",
+      "sha256": "2958c2b30302cea3e56bf252c80efc9d3cbc2911cc61fc9f517d0405ea9d18f6"
+    },
+    "linux": {
+      "path": "linux.json",
+      "sha256": "0bad7f516ad53c6067b3586c675594e5aedaa749a8d57fb5ed0e7ce91ec352f3"
+    },
+    "pilots": {
+      "path": "pilots.json",
+      "sha256": "e2360225df997c825c25cc643623679ed40d4aa3c65d2d14c5623a6d9e42197c"
+    }
+  },
+  "scope": "332 held +64 primary diagnostics (32 low already scored). Optional 32 low repetitions exceeded their original time-allocation criterion.",
+  "selected_rates": {
+    "4096": 319000,
+    "64": 639000
+  },
+  "selection_rule": "Common baseline delivery and 25% independent generator reserve. Latency is an outcome.",
+  "time_amendment": {
+    "path": "../preflight/time-amendment.md",
+    "sha256": "e2371e8154767c9b81aa3f51730844f812a9162607b6947b5090c2f9ed5395c7"
+  },
+  "time_and_independent_release_review": {
+    "path": "preflight/numeric-rate-audit.json",
+    "relative_to": "study root",
+    "sha256": "e9f61ad91223d11f4511c666e3b7c3d542ff555390341a89f3e44e916dcdaa60"
+  }
+}

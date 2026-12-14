@@ -1,0 +1,6994 @@
+{
+  "checked_pairs": [
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c15-scout-r6000000-b1-direct",
+        "tcp-j-c15-scout-r6000000-b1-native"
+      ],
+      "cohort": "coarse",
+      "complete": true,
+      "configuration": "dca61f18fe0297a96e715cb8be71f381bef0088da430cf2ba1ea0cd320f9120d",
+      "order": [
+        "direct",
+        "native"
+      ],
+      "phase": "scout",
+      "rate": 6000000,
+      "seed": 13324283369645248869,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c15-scout-r7500000-b1-direct",
+        "tcp-j-c15-scout-r7500000-b1-native"
+      ],
+      "cohort": "coarse",
+      "complete": true,
+      "configuration": "dca61f18fe0297a96e715cb8be71f381bef0088da430cf2ba1ea0cd320f9120d",
+      "order": [
+        "direct",
+        "native"
+      ],
+      "phase": "scout",
+      "rate": 7500000,
+      "seed": 3686320367927264701,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c15-scout-r9600000-b1-native",
+        "tcp-j-c15-scout-r9600000-b1-direct"
+      ],
+      "cohort": "coarse",
+      "complete": true,
+      "configuration": "dca61f18fe0297a96e715cb8be71f381bef0088da430cf2ba1ea0cd320f9120d",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "scout",
+      "rate": 9600000,
+      "seed": 863395529117215841,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c16-scout-r6000000-b1-direct",
+        "tcp-j-c16-scout-r6000000-b1-native"
+      ],
+      "cohort": "batch8",
+      "complete": true,
+      "configuration": "c29f8b2f0b8b47f79968f7c04e473cbc19ab110d6e228e4344253901d163247f",
+      "order": [
+        "direct",
+        "native"
+      ],
+      "phase": "scout",
+      "rate": 6000000,
+      "seed": 17509445964242930416,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c16-scout-r7500000-b1-direct",
+        "tcp-j-c16-scout-r7500000-b1-native"
+      ],
+      "cohort": "batch8",
+      "complete": true,
+      "configuration": "c29f8b2f0b8b47f79968f7c04e473cbc19ab110d6e228e4344253901d163247f",
+      "order": [
+        "direct",
+        "native"
+      ],
+      "phase": "scout",
+      "rate": 7500000,
+      "seed": 12519862000395032607,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c16-scout-r9600000-b1-native",
+        "tcp-j-c16-scout-r9600000-b1-direct"
+      ],
+      "cohort": "batch8",
+      "complete": true,
+      "configuration": "c29f8b2f0b8b47f79968f7c04e473cbc19ab110d6e228e4344253901d163247f",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "scout",
+      "rate": 9600000,
+      "seed": 7697891045728743197,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c16-scout-r12000000-b1-native",
+        "tcp-j-c16-scout-r12000000-b1-direct"
+      ],
+      "cohort": "batch8",
+      "complete": true,
+      "configuration": "c29f8b2f0b8b47f79968f7c04e473cbc19ab110d6e228e4344253901d163247f",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "scout",
+      "rate": 12000000,
+      "seed": 1000833155347972587,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c16-scout-r19200000-b1-direct",
+        "tcp-j-c16-scout-r19200000-b1-native"
+      ],
+      "cohort": "batch8",
+      "complete": true,
+      "configuration": "c29f8b2f0b8b47f79968f7c04e473cbc19ab110d6e228e4344253901d163247f",
+      "order": [
+        "direct",
+        "native"
+      ],
+      "phase": "scout",
+      "rate": 19200000,
+      "seed": 17539843144397684623,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c16-scout-r24000000-b1-direct",
+        "tcp-j-c16-scout-r24000000-b1-native"
+      ],
+      "cohort": "batch8",
+      "complete": true,
+      "configuration": "c29f8b2f0b8b47f79968f7c04e473cbc19ab110d6e228e4344253901d163247f",
+      "order": [
+        "direct",
+        "native"
+      ],
+      "phase": "scout",
+      "rate": 24000000,
+      "seed": 16710495979604645599,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c16-scout-r26249920-b1-direct",
+        "tcp-j-c16-scout-r26249920-b1-native"
+      ],
+      "cohort": "batch8",
+      "complete": true,
+      "configuration": "c29f8b2f0b8b47f79968f7c04e473cbc19ab110d6e228e4344253901d163247f",
+      "order": [
+        "direct",
+        "native"
+      ],
+      "phase": "scout",
+      "rate": 26249920,
+      "seed": 15677344664107034174,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c16-held-r19200000-b1-native",
+        "tcp-j-c16-held-r19200000-b1-direct"
+      ],
+      "cohort": "batch8",
+      "complete": true,
+      "configuration": "c29f8b2f0b8b47f79968f7c04e473cbc19ab110d6e228e4344253901d163247f",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "held",
+      "rate": 19200000,
+      "seed": 605463523036368397,
+      "selected_release_sha256": "fc2b846c086211d79ad44c3c909d83f2f09c2b8eef623f196c22cddd02a01ffa"
+    },
+    {
+      "block": 2,
+      "cases": [
+        "tcp-j-c16-held-r19200000-b2-direct",
+        "tcp-j-c16-held-r19200000-b2-native"
+      ],
+      "cohort": "batch8",
+      "complete": true,
+      "configuration": "c29f8b2f0b8b47f79968f7c04e473cbc19ab110d6e228e4344253901d163247f",
+      "order": [
+        "direct",
+        "native"
+      ],
+      "phase": "held",
+      "rate": 19200000,
+      "seed": 1655837332146999467,
+      "selected_release_sha256": "fc2b846c086211d79ad44c3c909d83f2f09c2b8eef623f196c22cddd02a01ffa"
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c18-scout-r26400000-b1-native",
+        "tcp-j-c18-scout-r26400000-b1-direct"
+      ],
+      "cohort": "wide",
+      "complete": true,
+      "configuration": "79e092c2d4055128929aa276168d87a59c7f44ad94d6146a8388d985feb4b381",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "scout",
+      "rate": 26400000,
+      "seed": 3798315338471444274,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c18-scout-r30000000-b1-native",
+        "tcp-j-c18-scout-r30000000-b1-direct"
+      ],
+      "cohort": "wide",
+      "complete": true,
+      "configuration": "79e092c2d4055128929aa276168d87a59c7f44ad94d6146a8388d985feb4b381",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "scout",
+      "rate": 30000000,
+      "seed": 17120523877888989184,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c18-scout-r36000000-b1-native",
+        "tcp-j-c18-scout-r36000000-b1-direct"
+      ],
+      "cohort": "wide",
+      "complete": false,
+      "invalid_or_missing": [
+        "tcp-j-c18-scout-r36000000-b1-native"
+      ],
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "scout",
+      "rate": 36000000,
+      "reason": "missing or invalid attempt",
+      "seed": 16744892617019329545
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c18-scout-r39000000-b1-direct",
+        "tcp-j-c18-scout-r39000000-b1-native"
+      ],
+      "cohort": "wide",
+      "complete": true,
+      "configuration": "79e092c2d4055128929aa276168d87a59c7f44ad94d6146a8388d985feb4b381",
+      "order": [
+        "direct",
+        "native"
+      ],
+      "phase": "scout",
+      "rate": 39000000,
+      "seed": 15565101565010304164,
+      "selected_release_sha256": null
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c18-held-r27600000-b1-native",
+        "tcp-j-c18-held-r27600000-b1-direct"
+      ],
+      "cohort": "wide",
+      "complete": true,
+      "configuration": "79e092c2d4055128929aa276168d87a59c7f44ad94d6146a8388d985feb4b381",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "held",
+      "rate": 27600000,
+      "seed": 8682658762148937973,
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f"
+    },
+    {
+      "block": 2,
+      "cases": [
+        "tcp-j-c18-held-r27600000-b2-native",
+        "tcp-j-c18-held-r27600000-b2-direct"
+      ],
+      "cohort": "wide",
+      "complete": true,
+      "configuration": "79e092c2d4055128929aa276168d87a59c7f44ad94d6146a8388d985feb4b381",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "held",
+      "rate": 27600000,
+      "seed": 3324246520399727152,
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f"
+    },
+    {
+      "block": 3,
+      "cases": [
+        "tcp-j-c18-held-r27600000-b3-native",
+        "tcp-j-c18-held-r27600000-b3-direct"
+      ],
+      "cohort": "wide",
+      "complete": true,
+      "configuration": "79e092c2d4055128929aa276168d87a59c7f44ad94d6146a8388d985feb4b381",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "held",
+      "rate": 27600000,
+      "seed": 12562612952095922776,
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f"
+    },
+    {
+      "block": 4,
+      "cases": [
+        "tcp-j-c18-held-r27600000-b4-native",
+        "tcp-j-c18-held-r27600000-b4-direct"
+      ],
+      "cohort": "wide",
+      "complete": true,
+      "configuration": "79e092c2d4055128929aa276168d87a59c7f44ad94d6146a8388d985feb4b381",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "held",
+      "rate": 27600000,
+      "seed": 10599245364222158576,
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f"
+    },
+    {
+      "block": 5,
+      "cases": [
+        "tcp-j-c18-held-r27600000-b5-direct",
+        "tcp-j-c18-held-r27600000-b5-native"
+      ],
+      "cohort": "wide",
+      "complete": true,
+      "configuration": "79e092c2d4055128929aa276168d87a59c7f44ad94d6146a8388d985feb4b381",
+      "order": [
+        "direct",
+        "native"
+      ],
+      "phase": "held",
+      "rate": 27600000,
+      "seed": 2278147912921181072,
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f"
+    },
+    {
+      "block": 6,
+      "cases": [
+        "tcp-j-c18-held-r27600000-b6-native",
+        "tcp-j-c18-held-r27600000-b6-direct"
+      ],
+      "cohort": "wide",
+      "complete": true,
+      "configuration": "79e092c2d4055128929aa276168d87a59c7f44ad94d6146a8388d985feb4b381",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "held",
+      "rate": 27600000,
+      "seed": 2004884308870079681,
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f"
+    },
+    {
+      "block": 1,
+      "cases": [
+        "tcp-j-c18-held-r39000000-b1-native",
+        "tcp-j-c18-held-r39000000-b1-direct"
+      ],
+      "cohort": "wide",
+      "complete": true,
+      "configuration": "79e092c2d4055128929aa276168d87a59c7f44ad94d6146a8388d985feb4b381",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "held",
+      "rate": 39000000,
+      "seed": 17989882367518312340,
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f"
+    },
+    {
+      "block": 2,
+      "cases": [
+        "tcp-j-c18-held-r39000000-b2-direct",
+        "tcp-j-c18-held-r39000000-b2-native"
+      ],
+      "cohort": "wide",
+      "complete": false,
+      "invalid_or_missing": [
+        "tcp-j-c18-held-r39000000-b2-native"
+      ],
+      "order": [
+        "direct",
+        "native"
+      ],
+      "phase": "held",
+      "rate": 39000000,
+      "reason": "missing or invalid attempt",
+      "seed": 3332790293216770962
+    },
+    {
+      "block": 3,
+      "cases": [
+        "tcp-j-c18-held-r39000000-b3-direct",
+        "tcp-j-c18-held-r39000000-b3-native"
+      ],
+      "cohort": "wide",
+      "complete": false,
+      "invalid_or_missing": [
+        "tcp-j-c18-held-r39000000-b3-direct",
+        "tcp-j-c18-held-r39000000-b3-native"
+      ],
+      "order": [
+        "direct",
+        "native"
+      ],
+      "phase": "held",
+      "rate": 39000000,
+      "reason": "missing or invalid attempt",
+      "seed": 9067469934763032872
+    },
+    {
+      "block": 4,
+      "cases": [
+        "tcp-j-c18-held-r39000000-b4-native",
+        "tcp-j-c18-held-r39000000-b4-direct"
+      ],
+      "cohort": "wide",
+      "complete": true,
+      "configuration": "79e092c2d4055128929aa276168d87a59c7f44ad94d6146a8388d985feb4b381",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "held",
+      "rate": 39000000,
+      "seed": 15703416944030775685,
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f"
+    },
+    {
+      "block": 5,
+      "cases": [
+        "tcp-j-c18-held-r39000000-b5-native",
+        "tcp-j-c18-held-r39000000-b5-direct"
+      ],
+      "cohort": "wide",
+      "complete": false,
+      "invalid_or_missing": [
+        "tcp-j-c18-held-r39000000-b5-direct"
+      ],
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "held",
+      "rate": 39000000,
+      "reason": "missing or invalid attempt",
+      "seed": 18123281862883439953
+    },
+    {
+      "block": 6,
+      "cases": [
+        "tcp-j-c18-held-r39000000-b6-native",
+        "tcp-j-c18-held-r39000000-b6-direct"
+      ],
+      "cohort": "wide",
+      "complete": true,
+      "configuration": "79e092c2d4055128929aa276168d87a59c7f44ad94d6146a8388d985feb4b381",
+      "order": [
+        "native",
+        "direct"
+      ],
+      "phase": "held",
+      "rate": 39000000,
+      "seed": 14472671277062813988,
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f"
+    }
+  ],
+  "guest_trials": [
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c15-scout-r6000000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 1,
+        "rate": 6000000,
+        "seed": 13324283369645248869
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          2321,
+          2355
+        ],
+        "source_unsent": [
+          -672,
+          621
+        ],
+        "written_minus_validated_signed": [
+          -534,
+          642
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c15-scout-r6000000-b1-direct",
+      "classification": "sustained",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "cutoff_unwritten": [
+        0,
+        626
+      ],
+      "cutoff_written_unvalidated": [
+        319,
+        953
+      ],
+      "design_sha256": "1cffbfa1720d2b2151639d3973e606e5218bf1cb31f7ec8ccb33e338a7d9434c",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 1322657000,
+        "upper": 1323197000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c15-r7500000-b1",
+          "tcp-ref-c15-r7500000-b2",
+          "tcp-ref-c15-r7500000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4134800935,
+          4151093587
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979803579,
+          5019804948
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4134800935,
+          4151093587
+        ]
+      },
+      "original_archives": {
+        "amd111": "8d715233b70d9e4318d582b77eeed31fab23aa2bcfd8ff39606b2cfa2ca073d8",
+        "amd119": "b0e30fa61c90faf9792cb9fb7f1173937e0459c17cf34525f8f0707e5b0286ae",
+        "amd121": "3d725b7960b6d3a6703b8b2245f837dd7254f9d9a7e8d46f3de726a8e5cf87f6"
+      },
+      "score_sha256": "0847f6d992d7560c6a4057412fe6192ff13d426dd92e3c698ededfb51c1f8bd9",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 30000000,
+        "upper": 30000000
+      },
+      "validated_in_window": [
+        29992357,
+        29992423
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c15-scout-r6000000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 2,
+        "rate": 6000000,
+        "seed": 13324283369645248869
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          2503,
+          2562
+        ],
+        "source_unsent": [
+          -630,
+          695
+        ],
+        "written_minus_validated_signed": [
+          -361,
+          803
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c15-scout-r6000000-b1-native",
+      "classification": "sustained",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "cutoff_unwritten": [
+        0,
+        673
+      ],
+      "cutoff_written_unvalidated": [
+        314,
+        954
+      ],
+      "design_sha256": "1cffbfa1720d2b2151639d3973e606e5218bf1cb31f7ec8ccb33e338a7d9434c",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 1269514000,
+        "upper": 1270030000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c15-r7500000-b1",
+          "tcp-ref-c15-r7500000-b2",
+          "tcp-ref-c15-r7500000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4117345566,
+          4133355877
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979776246,
+          5018766519
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4117345566,
+          4133355877
+        ]
+      },
+      "original_archives": {
+        "amd111": "896ad610b1d5f6e2f14afca9c4f33ac07d182058cf4dfcc417109772eab44707",
+        "amd119": "557ae2c3382406babcdd2bdbe7cdef04c8776afaa9d8da6dd8b3935b06ac9f10",
+        "amd121": "df7b4ae9d500b5e28ed79d59e63d19aa883025ddf4eb404b777789d8e215bb30"
+      },
+      "score_sha256": "d47c01fd27143e650d814d4d849bae2eb3b68abbfd4e43dc9d294f7e4e7e42d1",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 30000000,
+        "upper": 30000000
+      },
+      "validated_in_window": [
+        29992385,
+        29992421
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c15-scout-r7500000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 1,
+        "rate": 7500000,
+        "seed": 3686320367927264701
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          112645,
+          112759
+        ],
+        "source_unsent": [
+          108290,
+          111214
+        ],
+        "written_minus_validated_signed": [
+          -689,
+          853
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c15-scout-r7500000-b1-direct",
+      "classification": "sustained",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "cutoff_unwritten": [
+        407875,
+        409373
+      ],
+      "cutoff_written_unvalidated": [
+        216,
+        1025
+      ],
+      "design_sha256": "1cffbfa1720d2b2151639d3973e606e5218bf1cb31f7ec8ccb33e338a7d9434c",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 1522067000,
+        "upper": 1522671000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4287813824,
+          4308636231
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979839238,
+          5019836630
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4287813824,
+          4308636231
+        ]
+      },
+      "original_archives": {
+        "amd111": "f47999711d29a084f333e6949b546505ea882fe22aab0a3780a987c9c7727f35",
+        "amd119": "db87361fb9714999cdd163f38874f2f836d9e02577c2a1606c995c21ea03ae17",
+        "amd121": "b53ff39f27958e9ca011368618dd6e76db6bc5ab53ae27b82372a4406a55e200"
+      },
+      "score_sha256": "a62fedf234fc8fed0d11d6e8d34be4ec13688ac36f5b5dbab7eb9ce0952d5144",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 37499968,
+        "upper": 37499968
+      },
+      "validated_in_window": [
+        37082074,
+        37082131
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c15-scout-r7500000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 2,
+        "rate": 7500000,
+        "seed": 3686320367927264701
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          77200,
+          77257
+        ],
+        "source_unsent": [
+          72638,
+          75780
+        ],
+        "written_minus_validated_signed": [
+          -644,
+          987
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c15-scout-r7500000-b1-native",
+      "classification": "sustained",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "cutoff_unwritten": [
+        293459,
+        295041
+      ],
+      "cutoff_written_unvalidated": [
+        219,
+        994
+      ],
+      "design_sha256": "1cffbfa1720d2b2151639d3973e606e5218bf1cb31f7ec8ccb33e338a7d9434c",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 1448427000,
+        "upper": 1449044000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4266068438,
+          4289256952
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979741615,
+          5019742954
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4266068438,
+          4289256952
+        ]
+      },
+      "original_archives": {
+        "amd111": "e5b542ba7ab071f5c5817cd460ead45c5fecf6840c30a6dce3d9f7de7c54bc51",
+        "amd119": "4741e6ff802af8c699cf0a6e7bc2f69db1ba2010a968bea1854f1daa07fce349",
+        "amd121": "009c22a280a1d36a6fae6fe973455ef30754b1d294145ab64c25fccdbf92fe5d"
+      },
+      "score_sha256": "7ac6f74f8245f8b90ddb419212c8cce1549b268c69cb0ddcdf585a3d3c978171",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 37499968,
+        "upper": 37499968
+      },
+      "validated_in_window": [
+        37196555,
+        37196556
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c15-scout-r9600000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 2,
+        "rate": 9600000,
+        "seed": 863395529117215841
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          5989062,
+          5989109
+        ],
+        "source_unsent": [
+          5983827,
+          5987107
+        ],
+        "written_minus_validated_signed": [
+          -725,
+          714
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c15-scout-r9600000-b1-direct",
+      "classification": "adverse",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "cutoff_unwritten": [
+        10122976,
+        10124696
+      ],
+      "cutoff_written_unvalidated": [
+        182,
+        1020
+      ],
+      "design_sha256": "1cffbfa1720d2b2151639d3973e606e5218bf1cb31f7ec8ccb33e338a7d9434c",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 1503967000,
+        "upper": 1504585000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4267264125,
+          4287997463
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979819790,
+          5019821680
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4267264125,
+          4287997463
+        ]
+      },
+      "original_archives": {
+        "amd111": "42975d424aa33146374925f545e191b761959a98098524418532aecfa8f23bbd",
+        "amd119": "f85463aa25ad935e35a5e31c0fccf883b4a6a99ea3222964d6fb8f9a6bfca21f",
+        "amd121": "8dc138fc85bfae8f558e4d412a457192b6585e0353240bbfaf4cf5b753d20290"
+      },
+      "score_sha256": "0607dcfcb4c0ecf5ed118e12fb4c118a98611cec128454bb287de5d8c1db6452",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 48000000,
+        "upper": 48000000
+      },
+      "validated_in_window": [
+        37864305,
+        37864410
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c15-scout-r9600000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 1,
+        "rate": 9600000,
+        "seed": 863395529117215841
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          5729774,
+          5729877
+        ],
+        "source_unsent": [
+          5723902,
+          5727253
+        ],
+        "written_minus_validated_signed": [
+          -191,
+          1367
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c15-scout-r9600000-b1-native",
+      "classification": "adverse",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "cutoff_unwritten": [
+        9793316,
+        9794941
+      ],
+      "cutoff_written_unvalidated": [
+        259,
+        1021
+      ],
+      "design_sha256": "1cffbfa1720d2b2151639d3973e606e5218bf1cb31f7ec8ccb33e338a7d9434c",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 1433715000,
+        "upper": 1434296000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4242599583,
+          4263335130
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979838003,
+          5019838730
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4242599583,
+          4263335130
+        ]
+      },
+      "original_archives": {
+        "amd111": "3547a0595f0dc8b204c855174a01e778ea5dbc0fae2fcec66e2ab44c6a41e93e",
+        "amd119": "7d5592c0a7d4ead0f32dc29dfd7739e64a0f6a35f9682d2b6049fd7984c0db7b",
+        "amd121": "14f269df78105f7ea26a94dcd60202c3eacefa6e8a3a6fee00fa5238875107e0"
+      },
+      "score_sha256": "87b15b30daab561cc03610c5d35c3944552bdcff7cd11f285b31cffe37245a8d",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 48000000,
+        "upper": 48000000
+      },
+      "validated_in_window": [
+        38194167,
+        38194256
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-held-r19200000-b1-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 2,
+        "rate": 19200000,
+        "seed": 605463523036368397
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          7176,
+          7275
+        ],
+        "source_unsent": [
+          -2320,
+          2440
+        ],
+        "written_minus_validated_signed": [
+          -2192,
+          2051
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-held-r19200000-b1-direct",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        2424
+      ],
+      "cutoff_written_unvalidated": [
+        290,
+        2375
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2310402000,
+        "upper": 2311337000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4837909392,
+          4857168753
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4980813303,
+          5019813184
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4837909392,
+          4857168753
+        ]
+      },
+      "original_archives": {
+        "amd111": "a9acf9f8a17cb1a70910870631cf8346359f49efd3fc4b58919ff5392e3dbc01",
+        "amd119": "6c0b05173b8161dfbbb834d9a5568a673b2d36c6cdb4cc7bf45d1aaa7d126585",
+        "amd121": "871118c9ca7875d17ca7b6cd058181fb596371873e8653a19b706388979b3439"
+      },
+      "score_sha256": "ae5beddd582421efe1333453cc39a9fb11897e75c02ace8a70aeed094352ce93",
+      "selected_release_sha256": "fc2b846c086211d79ad44c3c909d83f2f09c2b8eef623f196c22cddd02a01ffa",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 96000000,
+        "upper": 96000000
+      },
+      "validated_in_window": [
+        95976217,
+        95976342
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-held-r19200000-b1-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 1,
+        "rate": 19200000,
+        "seed": 605463523036368397
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          7172,
+          7377
+        ],
+        "source_unsent": [
+          -2232,
+          2424
+        ],
+        "written_minus_validated_signed": [
+          -2052,
+          2121
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-held-r19200000-b1-native",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        2312
+      ],
+      "cutoff_written_unvalidated": [
+        353,
+        2153
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2232012000,
+        "upper": 2232894000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4816611898,
+          4836098896
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4978682956,
+          5018655431
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4816611898,
+          4836098896
+        ]
+      },
+      "original_archives": {
+        "amd111": "62f08805580bbdf171bfe06413fc05417d9bbb334af27b261d56fb881ea3ae7d",
+        "amd119": "93d8a1dea8c684d1492f00377dffdcc1b1021a6975171fb7d45b29342584bc18",
+        "amd121": "762accf074a32a1190182a8775451e7a30f8c10e9954a1b75e80cf1989fafd98"
+      },
+      "score_sha256": "90f779c39c8459694be6595166b8f5da7e122603d16fcb3d4142179911d2a999",
+      "selected_release_sha256": "fc2b846c086211d79ad44c3c909d83f2f09c2b8eef623f196c22cddd02a01ffa",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 96000000,
+        "upper": 96000000
+      },
+      "validated_in_window": [
+        95976399,
+        95976423
+      ]
+    },
+    {
+      "assignment": {
+        "block": 2,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-held-r19200000-b2-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 1,
+        "rate": 19200000,
+        "seed": 1655837332146999467
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          6966,
+          7083
+        ],
+        "source_unsent": [
+          -2384,
+          2408
+        ],
+        "written_minus_validated_signed": [
+          -2330,
+          1899
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-held-r19200000-b2-direct",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        2408
+      ],
+      "cutoff_written_unvalidated": [
+        352,
+        2368
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2295897000,
+        "upper": 2296805000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4825368604,
+          4864457326
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4959846647,
+          5039846880
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4825368604,
+          4864457326
+        ]
+      },
+      "original_archives": {
+        "amd111": "a2b72db10a6d3d652d06d384adea85df404a83925b14c816a56080655d0d0ec7",
+        "amd119": "fbc69b8f47dafa538be5cefef3af8118df72e0199fcfa514a6f806aad7b7ea5b",
+        "amd121": "5a42884fd98a4c9a622c521941be3a765903e9e28e361f758bf8879fa8dee5b1"
+      },
+      "score_sha256": "2fc20b4f1f18f17175d4d8c4135099d838f9f67bcf3db2275899a538d0e4e798",
+      "selected_release_sha256": "fc2b846c086211d79ad44c3c909d83f2f09c2b8eef623f196c22cddd02a01ffa",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 96000000,
+        "upper": 96000000
+      },
+      "validated_in_window": [
+        95976168,
+        95976296
+      ]
+    },
+    {
+      "assignment": {
+        "block": 2,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-held-r19200000-b2-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 2,
+        "rate": 19200000,
+        "seed": 1655837332146999467
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          7348,
+          7492
+        ],
+        "source_unsent": [
+          -2144,
+          2248
+        ],
+        "written_minus_validated_signed": [
+          -1772,
+          1996
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-held-r19200000-b2-native",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        2216
+      ],
+      "cutoff_written_unvalidated": [
+        368,
+        2211
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2230476000,
+        "upper": 2231366000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4834420395,
+          4853989787
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979806758,
+          5019789502
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4834420395,
+          4853989787
+        ]
+      },
+      "original_archives": {
+        "amd111": "d180a2cf5fc503aba5933589fa48b0d4c3b3c7792486330068436f101550778f",
+        "amd119": "984150e9686a6338af0aa0ac78cddac37174eab1f864a5a613247196bb55a7e8",
+        "amd121": "eccd27dd38455491cafd7680739b7a66e8e317869b1cd2b6134bd2d1e079658d"
+      },
+      "score_sha256": "7c694e5e2fabda5127d4f68e9874cd0d1a6215909e3eb858790ab0686479aa7f",
+      "selected_release_sha256": "fc2b846c086211d79ad44c3c909d83f2f09c2b8eef623f196c22cddd02a01ffa",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 96000000,
+        "upper": 96000000
+      },
+      "validated_in_window": [
+        95976293,
+        95976408
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r12000000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 2,
+        "rate": 12000000,
+        "seed": 1000833155347972587
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          4424,
+          4584
+        ],
+        "source_unsent": [
+          -1472,
+          1688
+        ],
+        "written_minus_validated_signed": [
+          -1432,
+          1256
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-scout-r12000000-b1-direct",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        1504
+      ],
+      "cutoff_written_unvalidated": [
+        544,
+        1616
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 1536502000,
+        "upper": 1537127000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4537383081,
+          4555585234
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979815041,
+          5019811611
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4537383081,
+          4555585234
+        ]
+      },
+      "original_archives": {
+        "amd111": "44e723afcd242cffda654f9852f2b4ea2c53a0d04da978efe17736636dd557fa",
+        "amd119": "6a778fa8b807468979f905dcfa85b32f55e5af5f0bed427635a743cfd8565abf",
+        "amd121": "e23850917ef85b6fe3e332fe643828d26c4b2d9ce6debf3740965a8c2d1314b8"
+      },
+      "score_sha256": "10101f6bc0b0df3c9b6309cac7314e48087f7bc627b073fe342ec3f100bb6a97",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 60000000,
+        "upper": 60000000
+      },
+      "validated_in_window": [
+        59984784,
+        59984840
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r12000000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 1,
+        "rate": 12000000,
+        "seed": 1000833155347972587
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          4408,
+          4528
+        ],
+        "source_unsent": [
+          -1600,
+          1640
+        ],
+        "written_minus_validated_signed": [
+          -1384,
+          1328
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-scout-r12000000-b1-native",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        1424
+      ],
+      "cutoff_written_unvalidated": [
+        472,
+        1528
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 1472140000,
+        "upper": 1472734000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4500058015,
+          4518360674
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4978764061,
+          5018763076
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4500058015,
+          4518360674
+        ]
+      },
+      "original_archives": {
+        "amd111": "d8e718f0fa959cc1dc3a2c0b743caf5f3e003198752698a6f4d5353ab4777660",
+        "amd119": "ea71c43bde59b9e50be5ab05691b1dee73bc5f4f4deb83769fee6ac7d44eea6a",
+        "amd121": "4d3f9a04c5c36ee882265a5a7ab48fa489ae3eaa6e2dc791b8dd2cba363dd101"
+      },
+      "score_sha256": "e1aa5bc09f869a44ad532ef54766353a32ac0f6de5acaa70897b7f53680b623f",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 60000000,
+        "upper": 60000000
+      },
+      "validated_in_window": [
+        59984872,
+        59984928
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r19200000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 1,
+        "rate": 19200000,
+        "seed": 17539843144397684623
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          7142,
+          7273
+        ],
+        "source_unsent": [
+          -2240,
+          2328
+        ],
+        "written_minus_validated_signed": [
+          -2090,
+          1801
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-scout-r19200000-b1-direct",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        2240
+      ],
+      "cutoff_written_unvalidated": [
+        336,
+        2160
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2289765000,
+        "upper": 2290699000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4842494048,
+          4862048555
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979751160,
+          5019750916
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4842494048,
+          4862048555
+        ]
+      },
+      "original_archives": {
+        "amd111": "d28444fa3486923ea7a03bf60ffe89569f19896d196672a68d2c7537f46a8d6a",
+        "amd119": "49815b14cf49f4833cbff5626a8fba975e51b92e88437c94b70e248791c3403a",
+        "amd121": "504fbcaa64022b4310f439c9751d6d64b4d3268303bb5cd81771d99e35b0336b"
+      },
+      "score_sha256": "25d9e5a89d3378091e2f63147be113bf3f47bc7cd5ff9e483fa563a91c741a31",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 96000000,
+        "upper": 96000000
+      },
+      "validated_in_window": [
+        95976304,
+        95976320
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r19200000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 2,
+        "rate": 19200000,
+        "seed": 17539843144397684623
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          7115,
+          7235
+        ],
+        "source_unsent": [
+          -2416,
+          2528
+        ],
+        "written_minus_validated_signed": [
+          -2357,
+          2035
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-scout-r19200000-b1-native",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        2288
+      ],
+      "cutoff_written_unvalidated": [
+        392,
+        2320
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2232356000,
+        "upper": 2233252000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4845039362,
+          4864819553
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979814024,
+          5019813740
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4845039362,
+          4864819553
+        ]
+      },
+      "original_archives": {
+        "amd111": "61dcfc18f3acaffdbeebf2171bc9223e217cd1f7d058a9f57ed3319fd8a8da88",
+        "amd119": "a0726a78086dfd6fb038477013f40f530072fd26c7829ffbeb10f37b4d3be6ee",
+        "amd121": "8c1d3eccd2bf33f8a50d28fb1cb51f49a7aa611a87569ec80341295591509fa7"
+      },
+      "score_sha256": "8667e720498e40e6ec2c5be635de62c46356b5be6322932d4573cb9744ef813e",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 96000000,
+        "upper": 96000000
+      },
+      "validated_in_window": [
+        95976208,
+        95976296
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r24000000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 1,
+        "rate": 24000000,
+        "seed": 16710495979604645599
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          9081,
+          9302
+        ],
+        "source_unsent": [
+          -2816,
+          2856
+        ],
+        "written_minus_validated_signed": [
+          -2407,
+          2566
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c16-scout-r24000000-b1-direct",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        2920
+      ],
+      "cutoff_written_unvalidated": [
+        171,
+        2723
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2703147000,
+        "upper": 2704226000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4934745748,
+          4953948241
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979812075,
+          5019812022
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4934745748,
+          4953948241
+        ]
+      },
+      "original_archives": {
+        "amd111": "57dfbe51375c8c665eaafbebc0f04c4d2454d0066ecca401bcd7b7563d1104c7",
+        "amd119": "c737428eb308d7c1ec29fdf2404742010132924e1f67af9b01bb0e7f7db92437",
+        "amd121": "4655bd0b1d65f99a7f9ca590a185c6711b6188046cd9dbbcf5efc70f764645cd"
+      },
+      "score_sha256": "2be28ccf21b89a7ea4d251d1d2706af4cfc086fb69bc2f8e8f81638ed624090b",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 120000000,
+        "upper": 120000000
+      },
+      "validated_in_window": [
+        119970541,
+        119970637
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r24000000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 2,
+        "rate": 24000000,
+        "seed": 16710495979604645599
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          8612,
+          8980
+        ],
+        "source_unsent": [
+          -2648,
+          2808
+        ],
+        "written_minus_validated_signed": [
+          -2780,
+          1964
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c16-scout-r24000000-b1-native",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        2800
+      ],
+      "cutoff_written_unvalidated": [
+        197,
+        2570
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2624770000,
+        "upper": 2625816000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4929938788,
+          4949739701
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979846157,
+          5019846185
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4929938788,
+          4949739701
+        ]
+      },
+      "original_archives": {
+        "amd111": "8ca5f8efa4c37aa5160ec6f2f2e9543840de1ffccd291fb9f925ad75b65d0040",
+        "amd119": "ef1492eec59aca9baea90ef8cab86163adf2018f30c210c883f933101d0b624e",
+        "amd121": "aff46ca1b799c4552471dc90c2cf61891398ad0083404d3198d3b7a37ee73639"
+      },
+      "score_sha256": "a261444bc5e2544eeb26f165009b2ab70dae817e493e9f796fd85cc6f5aec238",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 120000000,
+        "upper": 120000000
+      },
+      "validated_in_window": [
+        119970574,
+        119970675
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r26249920-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 1,
+        "rate": 26249920,
+        "seed": 15677344664107034174
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          9448,
+          9664
+        ],
+        "source_unsent": [
+          -3248,
+          3248
+        ],
+        "written_minus_validated_signed": [
+          -3312,
+          2336
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c16-scout-r26249920-b1-direct",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        3200
+      ],
+      "cutoff_written_unvalidated": [
+        49,
+        3006
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2830192000,
+        "upper": 2831331000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4961688085,
+          4981080453
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979815571,
+          5019803316
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4961688085,
+          4981080453
+        ]
+      },
+      "original_archives": {
+        "amd111": "34e45d8e844d29528be3b50cada9e9ecf8848d34b08ced2d258cfac085440b42",
+        "amd119": "c1d30ce5d4a1bb54a9fd0bd6c1fa7159bec0bd851cd2ec8d3eb64ff47e6ce431",
+        "amd121": "2584d29f88aa0448d16341ce5ec450b338752ec6ca3b1a742dcfb973680bc341"
+      },
+      "score_sha256": "762df7583c652535cf85656e8d04d65c99db88042dbb1d5aa6957dd7195929be",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 131249600,
+        "upper": 131249600
+      },
+      "validated_in_window": [
+        131217346,
+        131217663
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r26249920-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 2,
+        "rate": 26249920,
+        "seed": 15677344664107034174
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          9953,
+          10075
+        ],
+        "source_unsent": [
+          -3992,
+          3832
+        ],
+        "written_minus_validated_signed": [
+          -3543,
+          3499
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c16-scout-r26249920-b1-native",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        2984
+      ],
+      "cutoff_written_unvalidated": [
+        214,
+        2893
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2755804000,
+        "upper": 2756914000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4958722272,
+          4978988737
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979831010,
+          5019830495
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4958722272,
+          4978988737
+        ]
+      },
+      "original_archives": {
+        "amd111": "c738f59d70794e07effbaef89f0c0d7076491aaa7ddf0ce905d487f0e386ac78",
+        "amd119": "c07d04b005f0bfe3275c84d1bdd530ff0673f330c584ecace85df8881d154128",
+        "amd121": "ab5388d9af78d46e75f0c1fed4132121f7c714af1e5a5533d01402796a358e88"
+      },
+      "score_sha256": "470caede70742092901c1ea406e6cb256bbc26702ce9d57f9d9a2dfff5cccece",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 131249600,
+        "upper": 131249600
+      },
+      "validated_in_window": [
+        131216811,
+        131217026
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r6000000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 1,
+        "rate": 6000000,
+        "seed": 17509445964242930416
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          2144,
+          2264
+        ],
+        "source_unsent": [
+          -976,
+          888
+        ],
+        "written_minus_validated_signed": [
+          -736,
+          736
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-scout-r6000000-b1-direct",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        1032
+      ],
+      "cutoff_written_unvalidated": [
+        400,
+        1160
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 826262000,
+        "upper": 826594000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          3959649915,
+          3975446793
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979774466,
+          5019774543
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          3959649915,
+          3975446793
+        ]
+      },
+      "original_archives": {
+        "amd111": "7c09750f7eff4f73e0b174264b77aa8409c1375f57c0ca2d3c276feacfe75ee0",
+        "amd119": "8399757eb61c79b8c9b0d82e104385b14b9619ce41dc5f8c6571c556d6cc51c3",
+        "amd121": "6e439426f6ac6c175e29a7bc97e0ecfee91c681abd22b0b77fb847423450d943"
+      },
+      "score_sha256": "0570a13a0bea520cc9af94518c9cbda520bd76423fd55858a9216a5eadd1a70f",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 30000000,
+        "upper": 30000000
+      },
+      "validated_in_window": [
+        29992048,
+        29992048
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r6000000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 2,
+        "rate": 6000000,
+        "seed": 17509445964242930416
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          2176,
+          2256
+        ],
+        "source_unsent": [
+          -944,
+          856
+        ],
+        "written_minus_validated_signed": [
+          -712,
+          576
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-scout-r6000000-b1-native",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        976
+      ],
+      "cutoff_written_unvalidated": [
+        424,
+        1232
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 783436000,
+        "upper": 783755000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          3964018137,
+          3979537697
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979809432,
+          5019800412
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          3964018137,
+          3979537697
+        ]
+      },
+      "original_archives": {
+        "amd111": "b523aed4a8c0b5a5f8923daf66471bcc846866a0efef7b81046abac73381f31a",
+        "amd119": "320a11d448f063a60c78cdd4360820a78d10d5a79c686cb911f204ba6209ea59",
+        "amd121": "53428c1b58c1af27a9730c4942b299d98a3e404e5931d875a7c7309af19fee39"
+      },
+      "score_sha256": "7f9baf4b4ba9a9e33a3d60ee8d60790a11384d6197e3e44e3be7e35c0eeadd79",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 30000000,
+        "upper": 30000000
+      },
+      "validated_in_window": [
+        29991896,
+        29992024
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r7500000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 1,
+        "rate": 7500000,
+        "seed": 12519862000395032607
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          2848,
+          2928
+        ],
+        "source_unsent": [
+          -968,
+          1048
+        ],
+        "written_minus_validated_signed": [
+          -840,
+          752
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-scout-r7500000-b1-direct",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        1152
+      ],
+      "cutoff_written_unvalidated": [
+        400,
+        1192
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 991352000,
+        "upper": 991737000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4189029031,
+          4206293585
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979790665,
+          5019792054
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4189029031,
+          4206293585
+        ]
+      },
+      "original_archives": {
+        "amd111": "75d2215a371a2d53ae74a68a67b05a069dba34f368e12b6925fffb48b97203c3",
+        "amd119": "eefd14a3929f68b60fbf2b2532c4a7bd3a53976a5ecabc005f55f9f1b666399f",
+        "amd121": "a8a7495855009b9e00900c9c763973aa6607a415194ad7415c8759dddb6072e3"
+      },
+      "score_sha256": "8531f8e74ccc521405577e9f8ccb52612091c70d3072a00c6fe15a8e40c2d8c5",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 37499968,
+        "upper": 37499968
+      },
+      "validated_in_window": [
+        37490216,
+        37490288
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r7500000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 2,
+        "rate": 7500000,
+        "seed": 12519862000395032607
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          2640,
+          2720
+        ],
+        "source_unsent": [
+          -928,
+          920
+        ],
+        "written_minus_validated_signed": [
+          -904,
+          416
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-scout-r7500000-b1-native",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        1056
+      ],
+      "cutoff_written_unvalidated": [
+        448,
+        1240
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 950049000,
+        "upper": 950424000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4189826461,
+          4206902351
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4978812247,
+          5019813422
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4189826461,
+          4206902351
+        ]
+      },
+      "original_archives": {
+        "amd111": "bbc2bbb2299dcbd09d1d18001748e95ce97fdf751f2ae90b3792ecf6f5a5ae66",
+        "amd119": "1199e4e925cda18ee6898584355025c2720397340572cd3da9eda92151afde1f",
+        "amd121": "a14f66b3a2d602078a9456227c63fb1ae139b0af8b3c41a84b3ee64ee70e4474"
+      },
+      "score_sha256": "899f3714d3915b326a60c113fa465573ad52326b0a1e3a51c2dd11dcc8addce6",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 37499968,
+        "upper": 37499968
+      },
+      "validated_in_window": [
+        37490216,
+        37490240
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r9600000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 2,
+        "rate": 9600000,
+        "seed": 7697891045728743197
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          3408,
+          3536
+        ],
+        "source_unsent": [
+          -1288,
+          1224
+        ],
+        "written_minus_validated_signed": [
+          -1200,
+          856
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-scout-r9600000-b1-direct",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        1264
+      ],
+      "cutoff_written_unvalidated": [
+        392,
+        1528
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 1228249000,
+        "upper": 1228759000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4330122089,
+          4347317980
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979803282,
+          5019803549
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4330122089,
+          4347317980
+        ]
+      },
+      "original_archives": {
+        "amd111": "c4b785570f611ddcaa4db3fd9824cbb1adae7fb8d0d4c3738a508d2641795b75",
+        "amd119": "32dd80b12ef5c01c7d3b8850f5c988c48f360d4545d09dab3cb72b3f5003e1dd",
+        "amd121": "7aa75b4b433fed58371871d37bb8845d01841f8555a5973760fc03d127cbb5e7"
+      },
+      "score_sha256": "3242a5f2a81527a2bc024457008ff15266ebd41a84427519335a360a0402bfba",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 48000000,
+        "upper": 48000000
+      },
+      "validated_in_window": [
+        47987696,
+        47987832
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c16-scout-r9600000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 1,
+        "rate": 9600000,
+        "seed": 7697891045728743197
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          3328,
+          3384
+        ],
+        "source_unsent": [
+          -1320,
+          1400
+        ],
+        "written_minus_validated_signed": [
+          -1488,
+          816
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c16-scout-r9600000-b1-native",
+      "classification": "sustained",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "cutoff_unwritten": [
+        0,
+        1224
+      ],
+      "cutoff_written_unvalidated": [
+        472,
+        1480
+      ],
+      "design_sha256": "8b36ab4f7c01a5ace8140bf7a14061bcf406bf4da0b64a2f0b6110db48add1e9",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 1190101000,
+        "upper": 1190572000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c16-r19200000-b1",
+          "tcp-ref-c16-r19200000-b2",
+          "tcp-ref-c16-r19200000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4342001460,
+          4359716373
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979795435,
+          5019763503
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4342001460,
+          4359716373
+        ]
+      },
+      "original_archives": {
+        "amd111": "d007f77abc73dab34c933c7ad36f222a99445c208d21b1c1b09b717167401ced",
+        "amd119": "841891e414f019710bfb99c2a4058102e41704275b927796ac5804737a4a078c",
+        "amd121": "8d88db0b2c60b910fc04d2d669094ca6889ba2e2f9e680eeff503752c636a49c"
+      },
+      "score_sha256": "c51cfcc91cee4dfa39b5770946241bbda105652f7c4620be12ae665d124aa5eb",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 48000000,
+        "upper": 48000000
+      },
+      "validated_in_window": [
+        47987696,
+        47987752
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r27600000-b1-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 2,
+        "rate": 27600000,
+        "seed": 8682658762148937973
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          10363,
+          10595
+        ],
+        "source_unsent": [
+          -3032,
+          3040
+        ],
+        "written_minus_validated_signed": [
+          -2525,
+          2595
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-held-r27600000-b1-direct",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3104
+      ],
+      "cutoff_written_unvalidated": [
+        191,
+        2996
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2874087000,
+        "upper": 2875245000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4974135462,
+          4995067821
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979829069,
+          5019828294
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4974135462,
+          4995067821
+        ]
+      },
+      "original_archives": {
+        "amd111": "ad48601c5144282010d2eddeaee6eb2e98a6a3b1e97f7d70e8c29c2694360976",
+        "amd119": "16b24ea98e87642d67df6a044fbea53af8e9fbe360a79e503aa0beb0b3ef9568",
+        "amd121": "3c4004d49e500484180acfeabb0718c4cb001e035819a0404b794ce731c151d7"
+      },
+      "score_sha256": "775065e8c1d0d2ec70e400673e48f869cf8b7a7e6e97aedec7ce17dfd300d14e",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 138000000,
+        "upper": 138000000
+      },
+      "validated_in_window": [
+        137966196,
+        137966417
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r27600000-b1-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 1,
+        "rate": 27600000,
+        "seed": 8682658762148937973
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          9824,
+          10052
+        ],
+        "source_unsent": [
+          -3024,
+          3016
+        ],
+        "written_minus_validated_signed": [
+          -3152,
+          2076
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-held-r27600000-b1-native",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        2976
+      ],
+      "cutoff_written_unvalidated": [
+        322,
+        2855
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2799180000,
+        "upper": 2800303000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4967875243,
+          4988272253
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979786078,
+          5019787397
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4967875243,
+          4988272253
+        ]
+      },
+      "original_archives": {
+        "amd111": "1453c8516027d37d9738bb5b521bab00374beaf3cba6136716b5175d809b0795",
+        "amd119": "b0d332a465103b46e6462ce8c3c75f815c87b79d4945f0213996eb83ac8b156d",
+        "amd121": "cea3a4f027b998c1643cb182356a035e9881daea8e1672ac1541449f83720986"
+      },
+      "score_sha256": "ca244f5f932aa7aa1684ecde1f9a28d902a2c47391bb3762f509e864a5622c07",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 138000000,
+        "upper": 138000000
+      },
+      "validated_in_window": [
+        137966249,
+        137966294
+      ]
+    },
+    {
+      "assignment": {
+        "block": 2,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r27600000-b2-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 2,
+        "rate": 27600000,
+        "seed": 3324246520399727152
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          9967,
+          10291
+        ],
+        "source_unsent": [
+          -3000,
+          2984
+        ],
+        "written_minus_validated_signed": [
+          -2977,
+          2323
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-held-r27600000-b2-direct",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3072
+      ],
+      "cutoff_written_unvalidated": [
+        427,
+        3088
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2865885000,
+        "upper": 2867041000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4967629868,
+          4987532930
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979826834,
+          5019827471
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4967629868,
+          4987532930
+        ]
+      },
+      "original_archives": {
+        "amd111": "cde1d1d48be77d60a86327ab749e6feb426880166bbf83eb74d96259083bf495",
+        "amd119": "78a2814a603f58c8f4af292df75c3811acd71d6555a8a199880ec324d675b738",
+        "amd121": "14d772900cc27f038287965e9dc1387418b9c87bdecf17f5e96d1ee7cb689558"
+      },
+      "score_sha256": "456b35fd59fbabfa0561f84c297cdec8688f35566bf88685320703ee180d2866",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 138000000,
+        "upper": 138000000
+      },
+      "validated_in_window": [
+        137966128,
+        137966269
+      ]
+    },
+    {
+      "assignment": {
+        "block": 2,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r27600000-b2-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 1,
+        "rate": 27600000,
+        "seed": 3324246520399727152
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          10659,
+          10963
+        ],
+        "source_unsent": [
+          -3328,
+          3440
+        ],
+        "written_minus_validated_signed": [
+          -2733,
+          3291
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-held-r27600000-b2-native",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3216
+      ],
+      "cutoff_written_unvalidated": [
+        256,
+        2984
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2801551000,
+        "upper": 2802680000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4965204413,
+          4985426217
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979832915,
+          5019832260
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4965204413,
+          4985426217
+        ]
+      },
+      "original_archives": {
+        "amd111": "ff66d11f6ceb80afaf15e7efeba33779ec0d866a7bf1a60716608fa174c53ee7",
+        "amd119": "060c384f7ee5d2a5a55a896aa97a78507eb61d62f08c18b5f247ac220bc67c1a",
+        "amd121": "9f4fb1bcbbb60f107878020cf1b628da6c0237a7888a3cc1aca904cb56478260"
+      },
+      "score_sha256": "bcc672fcc734195f656ffb2cce8072f76259c6e26c0bd40b6fe508ee6130c5e2",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 138000000,
+        "upper": 138000000
+      },
+      "validated_in_window": [
+        137966136,
+        137966168
+      ]
+    },
+    {
+      "assignment": {
+        "block": 3,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r27600000-b3-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 2,
+        "rate": 27600000,
+        "seed": 12562612952095922776
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          10404,
+          10698
+        ],
+        "source_unsent": [
+          -3272,
+          3368
+        ],
+        "written_minus_validated_signed": [
+          -2836,
+          2994
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-held-r27600000-b3-direct",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3432
+      ],
+      "cutoff_written_unvalidated": [
+        94,
+        3228
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2878364000,
+        "upper": 2879517000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4971112758,
+          4991390491
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979808883,
+          5019809151
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4971112758,
+          4991390491
+        ]
+      },
+      "original_archives": {
+        "amd111": "a2e690ba24ac7eb893ff4739a448bbcfa207896a142ab88325092b7299c8d295",
+        "amd119": "a7f94154dd33d41d27dc681045f508e13f0f86972ab7e04d3350690572953536",
+        "amd121": "689fc74f1f8d0d90da7d169fbd67ea309d3109e5752c193d7281975eaa018c99"
+      },
+      "score_sha256": "5558a05e3e911273ece27eea7ee8c64ea4f481b29f56389d6203ca6316947cc5",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 138000000,
+        "upper": 138000000
+      },
+      "validated_in_window": [
+        137966164,
+        137966378
+      ]
+    },
+    {
+      "assignment": {
+        "block": 3,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r27600000-b3-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 1,
+        "rate": 27600000,
+        "seed": 12562612952095922776
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          10374,
+          10656
+        ],
+        "source_unsent": [
+          -3104,
+          3216
+        ],
+        "written_minus_validated_signed": [
+          -2810,
+          2760
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-held-r27600000-b3-native",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3184
+      ],
+      "cutoff_written_unvalidated": [
+        99,
+        2946
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2799334000,
+        "upper": 2800455000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4972613081,
+          4992202783
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979868613,
+          5019868780
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4972613081,
+          4992202783
+        ]
+      },
+      "original_archives": {
+        "amd111": "2aa3e7090daf0b629b984b2de3614196a19ce4c04d6d9f44e87762aff8ade866",
+        "amd119": "892877027a5d9e8a2a053c2adcf2f4a428e9bf6be66479a1a6c747b3b1d1463d",
+        "amd121": "d460caecb57d56ee693ccae38f795876d580d95e770e36f6add99e49ba6d2e0a"
+      },
+      "score_sha256": "c666c580c1b88826adbc6b0c0ea3ee2ba5f129bb16ea3c5b7663a4411bb4f8f6",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 138000000,
+        "upper": 138000000
+      },
+      "validated_in_window": [
+        137966142,
+        137966365
+      ]
+    },
+    {
+      "assignment": {
+        "block": 4,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r27600000-b4-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 2,
+        "rate": 27600000,
+        "seed": 10599245364222158576
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          10485,
+          10745
+        ],
+        "source_unsent": [
+          -3272,
+          3312
+        ],
+        "written_minus_validated_signed": [
+          -2755,
+          2921
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-held-r27600000-b4-direct",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3336
+      ],
+      "cutoff_written_unvalidated": [
+        55,
+        2903
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2871544000,
+        "upper": 2872703000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4952755990,
+          4993462141
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4959821403,
+          5019821052
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4952755990,
+          4993462141
+        ]
+      },
+      "original_archives": {
+        "amd111": "47f1e38ff452c50df9e96f8dceb97bae8cc558a1771cd8f2ad312827833e24a1",
+        "amd119": "5eb310ae7bea4a8ac752a77f3f2aa680a8b92408c74d8394fbd17370440bd639",
+        "amd121": "74ecfe61ba70da0715f5d59481679a309caed7b81f5b8c04c91d8db9f9dbfaf3"
+      },
+      "score_sha256": "057072682d0e906cae5dce8435b2c2690ac10a05b4765e25692150f65f50b782",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 138000000,
+        "upper": 138000000
+      },
+      "validated_in_window": [
+        137966041,
+        137966081
+      ]
+    },
+    {
+      "assignment": {
+        "block": 4,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r27600000-b4-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 1,
+        "rate": 27600000,
+        "seed": 10599245364222158576
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          10212,
+          10574
+        ],
+        "source_unsent": [
+          -3272,
+          3360
+        ],
+        "written_minus_validated_signed": [
+          -2948,
+          2974
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-held-r27600000-b4-native",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3504
+      ],
+      "cutoff_written_unvalidated": [
+        7,
+        3128
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2804903000,
+        "upper": 2806049000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4968243832,
+          4988432810
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979804190,
+          5019793006
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4968243832,
+          4988432810
+        ]
+      },
+      "original_archives": {
+        "amd111": "b2d42c1383a45e4a14cf16356f7ea6ac43f9706886f142cd9b3d7da9a32060f3",
+        "amd119": "a61ff9b3ed56c7c4b824089dae29329375f053234f5b1b6cc3fbc6e96d527d1b",
+        "amd121": "47f973965a20d411eab7784f07ee6874651f8a8942036d7508e9e5506eaaf04c"
+      },
+      "score_sha256": "0b1cc0a346fdc3634cbb68a37693fc0df4ee99cf9a6ae9cc68442076a2f9b442",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 138000000,
+        "upper": 138000000
+      },
+      "validated_in_window": [
+        137966272,
+        137966409
+      ]
+    },
+    {
+      "assignment": {
+        "block": 5,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r27600000-b5-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 1,
+        "rate": 27600000,
+        "seed": 2278147912921181072
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          10564,
+          10892
+        ],
+        "source_unsent": [
+          -3288,
+          3464
+        ],
+        "written_minus_validated_signed": [
+          -2756,
+          3212
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-held-r27600000-b5-direct",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3480
+      ],
+      "cutoff_written_unvalidated": [
+        -68,
+        2935
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2878979000,
+        "upper": 2880142000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4970008042,
+          4990145474
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979854064,
+          5019854060
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4970008042,
+          4990145474
+        ]
+      },
+      "original_archives": {
+        "amd111": "097f51fba99c8cca31994594447c6012eda8544b13aa1cd0719bbf251e29648a",
+        "amd119": "82e9125de60473c58392029674bd65d0d87a7531e3c6953ba8b5c4b379244041",
+        "amd121": "3a67aa226a1ca7585559f48726762f127ec30cee2fa6cde04811b03f783da2b1"
+      },
+      "score_sha256": "627728512a9317b47fd8c809e43119d1a12e8087ae74f825ddb16eebb1b0fe47",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 138000000,
+        "upper": 138000000
+      },
+      "validated_in_window": [
+        137966473,
+        137966588
+      ]
+    },
+    {
+      "assignment": {
+        "block": 5,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r27600000-b5-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 2,
+        "rate": 27600000,
+        "seed": 2278147912921181072
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          10224,
+          10593
+        ],
+        "source_unsent": [
+          -3328,
+          3280
+        ],
+        "written_minus_validated_signed": [
+          -2904,
+          3033
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-held-r27600000-b5-native",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3520
+      ],
+      "cutoff_written_unvalidated": [
+        46,
+        2964
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2811140000,
+        "upper": 2812272000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4967150688,
+          4987680715
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979810452,
+          5019811860
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4967150688,
+          4987680715
+        ]
+      },
+      "original_archives": {
+        "amd111": "32b7cebd7bbcf731104650b50a5f372e348a15c8d3213b6937b5880c29581483",
+        "amd119": "c9fb137961ae50b74e2bfea39b450335d645e76cfa148523b3ce10749e0251ca",
+        "amd121": "2034676a40163639ae9c72d7f76318d3d2f901e666eee7e850487c0e9f3485d4"
+      },
+      "score_sha256": "7b4a90ad1ba928e727af78511563be4cf5b70cb831fecde1a94a58ca2e63ded5",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 138000000,
+        "upper": 138000000
+      },
+      "validated_in_window": [
+        137966228,
+        137966282
+      ]
+    },
+    {
+      "assignment": {
+        "block": 6,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r27600000-b6-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 2,
+        "rate": 27600000,
+        "seed": 2004884308870079681
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          10436,
+          10641
+        ],
+        "source_unsent": [
+          -3088,
+          3240
+        ],
+        "written_minus_validated_signed": [
+          -2508,
+          2793
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-held-r27600000-b6-direct",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3224
+      ],
+      "cutoff_written_unvalidated": [
+        243,
+        2862
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2867019000,
+        "upper": 2868180000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4970306467,
+          4990192163
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979860304,
+          5018859975
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4970306467,
+          4990192163
+        ]
+      },
+      "original_archives": {
+        "amd111": "1ac64e117698a0f3ab12f1a8d726f91c23ec82a87891fcb42de0f7027f81b7d6",
+        "amd119": "4e1a8cdb0c531ddd44039319d54fe00041dcc7f17e28db353c22ebf1082dca9b",
+        "amd121": "7c1b20633950e29d76e3ec87779458184e2657322d5db3f30be707fafcbc13ae"
+      },
+      "score_sha256": "d5aa5eb3155f251501b5fda51e706bc2acded89db79c2ce521fa257a95082877",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 138000000,
+        "upper": 138000000
+      },
+      "validated_in_window": [
+        137966050,
+        137966165
+      ]
+    },
+    {
+      "assignment": {
+        "block": 6,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r27600000-b6-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 1,
+        "rate": 27600000,
+        "seed": 2004884308870079681
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          10104,
+          10586
+        ],
+        "source_unsent": [
+          -3264,
+          3352
+        ],
+        "written_minus_validated_signed": [
+          -3192,
+          2866
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-held-r27600000-b6-native",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3512
+      ],
+      "cutoff_written_unvalidated": [
+        410,
+        3410
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2795356000,
+        "upper": 2796478000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4952088931,
+          4991951267
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4959811030,
+          5039810282
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4952088931,
+          4991951267
+        ]
+      },
+      "original_archives": {
+        "amd111": "60f5df4b66cc8f1e1e5925e319da3e251b9dc024165e9ffd7d5efc575fb34516",
+        "amd119": "7121b566dee2623291de83e998ddddcf84035cc9a158a14d6056ce4c4c40b482",
+        "amd121": "58eb9775d99c00b891596ba156df97f5e7a5d08f1a4f8e4a0f736fd3f26bf1b7"
+      },
+      "score_sha256": "1afd5a25f44287d51d8d904653d4bfadcdee27028cdb24a2d49279013e4905d4",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 138000000,
+        "upper": 138000000
+      },
+      "validated_in_window": [
+        137965838,
+        137965926
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r39000000-b1-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 2,
+        "rate": 39000000,
+        "seed": 17989882367518312340
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          7495450,
+          7496025
+        ],
+        "source_unsent": [
+          7152131,
+          7168283
+        ],
+        "written_minus_validated_signed": [
+          316423,
+          324950
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-held-r39000000-b1-direct",
+      "classification": "adverse",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        13898785,
+        13908458
+      ],
+      "cutoff_written_unvalidated": [
+        969248,
+        974577
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2968247000,
+        "upper": 2969537000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4978396859,
+          5004363803
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979860527,
+          5019860975
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4978396859,
+          5004363803
+        ]
+      },
+      "original_archives": {
+        "amd111": "c11cc03fb158d33b10de4c92004058e0c6b4155f7c8b5d57d184e362df1f7c70",
+        "amd119": "745ab445a9b205d6c6fb4b8ff72905ed33e87cce798fcc11a51a1b9623b68633",
+        "amd121": "a9e952d26accd8d518b853bed3b1da1054858dac1ffd2a2db9d09936c1fa2159"
+      },
+      "score_sha256": "6dcb498a8459b9d3904f4c80fc3a791bd5db4cda30fc2ad35ebc1244dfe8425f",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        180079774,
+        180079894
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r39000000-b1-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 1,
+        "rate": 39000000,
+        "seed": 17989882367518312340
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          6260349,
+          6260605
+        ],
+        "source_unsent": [
+          6260109,
+          6276701
+        ],
+        "written_minus_validated_signed": [
+          -27376,
+          -18072
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-held-r39000000-b1-native",
+      "classification": "adverse",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        12187526,
+        12194678
+      ],
+      "cutoff_written_unvalidated": [
+        1080215,
+        1083701
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2966797000,
+        "upper": 2967867000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4978790430,
+          5014040577
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4980791142,
+          5019790301
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4978790430,
+          5014040577
+        ]
+      },
+      "original_archives": {
+        "amd111": "ec094124ebbc7ba46174f8daa76982f56bba4af6e625b25a13517e379e2be7da",
+        "amd119": "b56e240c744495a33ddf913f94efc9acd118ba49dd71475e0441991cf5d10119",
+        "amd121": "be400be15eaba5e4425e31273175826225ae2d84786c292fc90f392108459f0b"
+      },
+      "score_sha256": "883a2f1f8c6c1889421a2aa652e4190e550a15013efa73808b59ebac99820a97",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        181682061,
+        181682251
+      ]
+    },
+    {
+      "assignment": {
+        "block": 2,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r39000000-b2-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 1,
+        "rate": 39000000,
+        "seed": 3332790293216770962
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          9218070,
+          9218265
+        ],
+        "source_unsent": [
+          8647202,
+          8661546
+        ],
+        "written_minus_validated_signed": [
+          545844,
+          551991
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-held-r39000000-b2-direct",
+      "classification": "adverse",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        14013304,
+        14021545
+      ],
+      "cutoff_written_unvalidated": [
+        1241948,
+        1246018
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2955643000,
+        "upper": 2956904000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4977278888,
+          5004757909
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4980833270,
+          5020825403
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4977278888,
+          5004757909
+        ]
+      },
+      "original_archives": {
+        "amd111": "0e29f03646e3a0d4ae418c028262552e5bce82e6046ee5d5b074cc27aeea0b4e",
+        "amd119": "3684a200043f353cca1d7b792656e4189a4a6db6ac667fa079d01d14ab5c4bb7",
+        "amd121": "c85546d9aa4650a8d5a6dd3a1d03564af40ea24fa40c71b812ab4e0dc87c914e"
+      },
+      "score_sha256": "f2c6e216bec5b788dfb76e1fe3c24494a3ce8ca4cb24fcd9763da56cafb8eec0",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        179692862,
+        179693099
+      ]
+    },
+    {
+      "assignment": {
+        "block": 2,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r39000000-b2-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 2,
+        "rate": 39000000,
+        "seed": 3332790293216770962
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          7476092,
+          7476739
+        ],
+        "source_unsent": [
+          7130615,
+          7145447
+        ],
+        "written_minus_validated_signed": [
+          319797,
+          327412
+        ]
+      },
+      "capacity_use": "unclassified",
+      "case": "tcp-j-c18-held-r39000000-b2-native",
+      "classification": "unclassified",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        13179769,
+        13186377
+      ],
+      "cutoff_written_unvalidated": [
+        678471,
+        681386
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [
+        "amd119 NIC {'rx_missed_errors': 104}"
+      ],
+      "guest_cpu_ns": {
+        "lower": 2945352000,
+        "upper": 2946600000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4978220171,
+          5013383065
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979770357,
+          5019770294
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4978220171,
+          5013383065
+        ]
+      },
+      "original_archives": {
+        "amd111": "6d7dac761bc39a7543b94fc5e34615b1acdb9fcdf2a5c764834aca40ec2ee71f",
+        "amd119": "fa5417a22a3c010643c0a8670aaeb260a631baef853baf809d05da393b54dc5d",
+        "amd121": "dc6dbc4bb2dbeca1f95eef555bd08d590015ace900c890f8317eb4a851d7d890"
+      },
+      "score_sha256": "3612e6321406d5c6da3bf10fdc2e02403b2a244b26984ddf3a1667dd8b641d30",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": false,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        181092157,
+        181092584
+      ]
+    },
+    {
+      "assignment": {
+        "block": 3,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r39000000-b3-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 1,
+        "rate": 39000000,
+        "seed": 9067469934763032872
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          8156634,
+          8157205
+        ],
+        "source_unsent": [
+          7729725,
+          7743997
+        ],
+        "written_minus_validated_signed": [
+          401893,
+          408480
+        ]
+      },
+      "capacity_use": "unclassified",
+      "case": "tcp-j-c18-held-r39000000-b3-direct",
+      "classification": "unclassified",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        14927386,
+        14935314
+      ],
+      "cutoff_written_unvalidated": [
+        1258005,
+        1261885
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [
+        "amd119 NIC {'rx_missed_errors': 34}"
+      ],
+      "guest_cpu_ns": {
+        "lower": 2946785000,
+        "upper": 2947865000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4976837531,
+          5013742328
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4980813935,
+          5019813716
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4976837531,
+          5013742328
+        ]
+      },
+      "original_archives": {
+        "amd111": "7fe93fcff9c0b83c1d20b6a74ce0db8bb2d4578aae5376c95bcb2fcfa9ec6910",
+        "amd119": "3e008874e24a6009da5e780dc6ec8fec332ff99fdee5f322af25b842018c8c29",
+        "amd121": "84af1932309edfb20ac381e711c1ecf126b46d3708e8d2de5cfd136311ae0470"
+      },
+      "score_sha256": "dbfdfb8b0a58414eba4f96a3e61016199104c618fa34dc8c83e61bfa8ee040aa",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": false,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        178763889,
+        178764145
+      ]
+    },
+    {
+      "assignment": {
+        "block": 3,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r39000000-b3-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 2,
+        "rate": 39000000,
+        "seed": 9067469934763032872
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          8143410,
+          8143993
+        ],
+        "source_unsent": [
+          7677514,
+          7691706
+        ],
+        "written_minus_validated_signed": [
+          440776,
+          447855
+        ]
+      },
+      "capacity_use": "unclassified",
+      "case": "tcp-j-c18-held-r39000000-b3-native",
+      "classification": "unclassified",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        14564588,
+        14573844
+      ],
+      "cutoff_written_unvalidated": [
+        1180960,
+        1186566
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [
+        "amd119 NIC {'rx_missed_errors': 73}"
+      ],
+      "guest_cpu_ns": {
+        "lower": 2943504000,
+        "upper": 2944756000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4977738543,
+          4997959139
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979817036,
+          5019813886
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4977738543,
+          4997959139
+        ]
+      },
+      "original_archives": {
+        "amd111": "8c8029a7dd89031093abb9564ed98fdee035ff674463399b3e6925966e3c89d1",
+        "amd119": "b2a15502381da7f45ee115c04b1eb9676c19f9bfed48989f034acf4ba6389889",
+        "amd121": "1ae1f9eb34ba2f6e53c213ea9d30d0a9b566f51e31ee2637c830d395f0c59938"
+      },
+      "score_sha256": "2b84c5b7b36bcbe6be7a1b4ff7b02309747acee059afc0e503baf84cb786fadd",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": false,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        179202038,
+        179202340
+      ]
+    },
+    {
+      "assignment": {
+        "block": 4,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r39000000-b4-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 2,
+        "rate": 39000000,
+        "seed": 15703416944030775685
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          7927806,
+          7928306
+        ],
+        "source_unsent": [
+          7457865,
+          7471441
+        ],
+        "written_minus_validated_signed": [
+          445301,
+          452057
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-held-r39000000-b4-direct",
+      "classification": "adverse",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        13694378,
+        13701466
+      ],
+      "cutoff_written_unvalidated": [
+        1123844,
+        1127462
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2953091000,
+        "upper": 2954196000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4977853049,
+          4999797570
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979801415,
+          5019791463
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4977853049,
+          4999797570
+        ]
+      },
+      "original_archives": {
+        "amd111": "0e4e2279ddd09c1c1f7bce975bcba85195a363266ebcb736c46a5ffabcdf5a8d",
+        "amd119": "9c33060e183218a38542346180caf18b74166df7f09314530423ba09d301e674",
+        "amd121": "3f0bb87eba3680d0af87775428c682e9c7cd5762bd5492f5bafceb90cd6658c1"
+      },
+      "score_sha256": "e7c6502e1d024ad7ebc5a03d994df3b2e89a0ab9813048699e4d42c3f0070fab",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        180131800,
+        180132090
+      ]
+    },
+    {
+      "assignment": {
+        "block": 4,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r39000000-b4-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 1,
+        "rate": 39000000,
+        "seed": 15703416944030775685
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          8329628,
+          8329916
+        ],
+        "source_unsent": [
+          7712882,
+          7728682
+        ],
+        "written_minus_validated_signed": [
+          590266,
+          598146
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-held-r39000000-b4-native",
+      "classification": "adverse",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        14131388,
+        14138572
+      ],
+      "cutoff_written_unvalidated": [
+        1171457,
+        1174667
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2934239000,
+        "upper": 2935232000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4977744496,
+          5005181360
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4980853140,
+          5018852234
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4977744496,
+          5005181360
+        ]
+      },
+      "original_archives": {
+        "amd111": "7e7bdea4eaa5db13d06290ea4235462128eece64c30c826d7e33df19e5e3b5c2",
+        "amd119": "436ffb6b19d8486361eb4005ab962f80a441cf2e0819fd6e0a789d91f790b023",
+        "amd121": "a7f973c4337d0bc51e15cf6ae3ab31617a30ecddf4721b2efb2c5d26f3310fc2"
+      },
+      "score_sha256": "c7dcb477aab2031417993578ced010ce8c137ee5f2fe39e5b7eb64fdfa0171e4",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        179647105,
+        179647347
+      ]
+    },
+    {
+      "assignment": {
+        "block": 5,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r39000000-b5-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 2,
+        "rate": 39000000,
+        "seed": 18123281862883439953
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          8779596,
+          8779769
+        ],
+        "source_unsent": [
+          8054136,
+          8066192
+        ],
+        "written_minus_validated_signed": [
+          702196,
+          707633
+        ]
+      },
+      "capacity_use": "unclassified",
+      "case": "tcp-j-c18-held-r39000000-b5-direct",
+      "classification": "unclassified",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        16311258,
+        16317670
+      ],
+      "cutoff_written_unvalidated": [
+        1543576,
+        1546703
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [
+        "amd121 NIC {'rx_missed_errors': 11}"
+      ],
+      "guest_cpu_ns": {
+        "lower": 2913320000,
+        "upper": 2914600000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4976138809,
+          5000060820
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979785266,
+          5019786475
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4976138809,
+          5000060820
+        ]
+      },
+      "original_archives": {
+        "amd111": "775626cf42d95b648139e52e43e93b71ae3dd3d08bb1272c8281699133eab851",
+        "amd119": "d3572be4badf945a211ae8e85f21c790abd77677beadfd248c631634160f3b7d",
+        "amd121": "780a6f6e0e3235fa087887a51654ae3ecf3dfe2d326322cdcd6ce1c76d9ebf45"
+      },
+      "score_sha256": "d11f60886842ecf74a05b07428e66a1ca605100087e56717c5210fee6c5944cc",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": false,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        177095591,
+        177095938
+      ]
+    },
+    {
+      "assignment": {
+        "block": 5,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r39000000-b5-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 1,
+        "rate": 39000000,
+        "seed": 18123281862883439953
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          8016476,
+          8016826
+        ],
+        "source_unsent": [
+          8333704,
+          8348104
+        ],
+        "written_minus_validated_signed": [
+          -342692,
+          -335454
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-held-r39000000-b5-native",
+      "classification": "adverse",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        16470928,
+        16478256
+      ],
+      "cutoff_written_unvalidated": [
+        883556,
+        887267
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2919463000,
+        "upper": 2920793000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4976286270,
+          5008575943
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4980842536,
+          5020843194
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4976286270,
+          5008575943
+        ]
+      },
+      "original_archives": {
+        "amd111": "5cf03b3ec64de9fb96c354f51a480e0e8022968133fc1684da86151a3af9ff56",
+        "amd119": "3e5e837d4079a95f6f69cec4f03b5707767ee45812cbb8df0158f82e73aaff80",
+        "amd121": "a523ae0793564447ced7a0a3b73eaaba004e062a8d798bc79b93dae737b331bd"
+      },
+      "score_sha256": "fc2f12006da8a5c38e647f42204277073b622b8e52b151647dcad881711978f4",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        177595125,
+        177595412
+      ]
+    },
+    {
+      "assignment": {
+        "block": 6,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r39000000-b6-direct",
+        "mode": "direct",
+        "phase": "held",
+        "position": 2,
+        "rate": 39000000,
+        "seed": 14472671277062813988
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          8642608,
+          8642975
+        ],
+        "source_unsent": [
+          8333731,
+          8348395
+        ],
+        "written_minus_validated_signed": [
+          283557,
+          290268
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-held-r39000000-b6-direct",
+      "classification": "adverse",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        15770467,
+        15778835
+      ],
+      "cutoff_written_unvalidated": [
+        1602960,
+        1607362
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2914820000,
+        "upper": 2915787000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4976525333,
+          5005747014
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979816334,
+          5019816351
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4976525333,
+          5005747014
+        ]
+      },
+      "original_archives": {
+        "amd111": "47b22d4674e70465cc3a024856d1540fb48a45884d57645aa4c8954d24ef2315",
+        "amd119": "d4acd0e16e205d45a1e133fa14aea1257de3eb2f95942312304b840cec37202e",
+        "amd121": "ba138a4c52d420dbb8a89108903bf7597458d6a68aaa51da85748d34ad77372a"
+      },
+      "score_sha256": "d4ea2f92a07122195b79407677ec4592c20a2cadd7455eb45e4d07fc11fdf154",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        177575587,
+        177575741
+      ]
+    },
+    {
+      "assignment": {
+        "block": 6,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-held-r39000000-b6-native",
+        "mode": "native",
+        "phase": "held",
+        "position": 1,
+        "rate": 39000000,
+        "seed": 14472671277062813988
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          9029591,
+          9029874
+        ],
+        "source_unsent": [
+          8332961,
+          8347865
+        ],
+        "written_minus_validated_signed": [
+          670958,
+          678017
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-held-r39000000-b6-native",
+      "classification": "adverse",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        15381529,
+        15389409
+      ],
+      "cutoff_written_unvalidated": [
+        1485164,
+        1489030
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2909486000,
+        "upper": 2910632000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4977460351,
+          5000328273
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979811574,
+          5019811971
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4977460351,
+          5000328273
+        ]
+      },
+      "original_archives": {
+        "amd111": "509a16f4ffac333ffcd8a84534d2809ffae056be216417735369b8827f03f57b",
+        "amd119": "845b6c80bac0e472323a79d09bd6606ac5e1f10c72b0487ef17ca729c0127d8c",
+        "amd121": "d1e795e8c34859436f514d5a5408e777ccabe4f3cfe6e0f3d35307674e2d3a89"
+      },
+      "score_sha256": "83545046d0aa8a9c7097dce8fcbacaf99aa9213c548597310c3245b0e2ba933e",
+      "selected_release_sha256": "d2c76ebed7155668635bc15e42491cc38c6c66e170312a1ca26bc60bb6fb544f",
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        178082465,
+        178082707
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-scout-r26400000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 2,
+        "rate": 26400000,
+        "seed": 3798315338471444274
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          9719,
+          10017
+        ],
+        "source_unsent": [
+          -3216,
+          3288
+        ],
+        "written_minus_validated_signed": [
+          -3073,
+          2729
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-scout-r26400000-b1-direct",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3016
+      ],
+      "cutoff_written_unvalidated": [
+        370,
+        3045
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2839113000,
+        "upper": 2840266000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r30000000-b1",
+          "tcp-ref-c18-r30000000-b2",
+          "tcp-ref-c18-r30000000-b3"
+        ],
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4966974865,
+          4986950135
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979854604,
+          5019855231
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4966974865,
+          4986950135
+        ]
+      },
+      "original_archives": {
+        "amd111": "02e73a902dedb2952f0f5c7319964dc4791061faeba34f22c0c6d4fa4503eb10",
+        "amd119": "e2e14dcbf2edc1e154b11977c97630c6fb985c7de366d22690c9402c4070dc22",
+        "amd121": "76c4f1c7523a1502b134c9c145a3b9d6ec04b148641939f58bd33e755a3f3b2b"
+      },
+      "score_sha256": "5961f3482e54b06102ee01bc37e6a0b8057f7f3ef537c9eb605b8f95b194ecf3",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 132000000,
+        "upper": 132000000
+      },
+      "validated_in_window": [
+        131967627,
+        131967790
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-scout-r26400000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 1,
+        "rate": 26400000,
+        "seed": 3798315338471444274
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          9822,
+          10146
+        ],
+        "source_unsent": [
+          -2952,
+          2864
+        ],
+        "written_minus_validated_signed": [
+          -2570,
+          2642
+        ]
+      },
+      "capacity_use": "sustained",
+      "case": "tcp-j-c18-scout-r26400000-b1-native",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        2960
+      ],
+      "cutoff_written_unvalidated": [
+        93,
+        2581
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2773508000,
+        "upper": 2774623000
+      },
+      "matching_reserve_cases": [
+        [
+          "tcp-ref-c18-r30000000-b1",
+          "tcp-ref-c18-r30000000-b2",
+          "tcp-ref-c18-r30000000-b3"
+        ],
+        [
+          "tcp-ref-c18-r36000000-b1",
+          "tcp-ref-c18-r36000000-b2",
+          "tcp-ref-c18-r36000000-b3"
+        ]
+      ],
+      "observer_cpu_ns": {
+        "foreground": [
+          4959311770,
+          4979162606
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979830772,
+          5019830808
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4959311770,
+          4979162606
+        ]
+      },
+      "original_archives": {
+        "amd111": "958fd6cc3328b292fcfa7774a21b3c9c3966aed74f7e5a2f7f0298269b572710",
+        "amd119": "c82e1419060af18c9d814660b769cd4212c71bc919b0a40c7465af69f58c5956",
+        "amd121": "8623521cacdc2a292eb59d757563a8b0a46fcd7f0dbbf5b6ffe2594221849091"
+      },
+      "score_sha256": "0439f9f5fb6ad28e0c824582185ed257dac51394e16b8b11e37ddbcbe086d4fe",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 132000000,
+        "upper": 132000000
+      },
+      "validated_in_window": [
+        131967843,
+        131967915
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-scout-r30000000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 2,
+        "rate": 30000000,
+        "seed": 17120523877888989184
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          11005,
+          11327
+        ],
+        "source_unsent": [
+          -3768,
+          3672
+        ],
+        "written_minus_validated_signed": [
+          -3059,
+          3095
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-scout-r30000000-b1-direct",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3536
+      ],
+      "cutoff_written_unvalidated": [
+        169,
+        3446
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2917444000,
+        "upper": 2918623000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4977453019,
+          4997983579
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4980676996,
+          5018661142
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4977453019,
+          4997983579
+        ]
+      },
+      "original_archives": {
+        "amd111": "fdd11333f10113af57ce6c6ccacb1e3373603a5289298b04cc43aa9a21d0e6c4",
+        "amd119": "ec14ab5df61609050c92fc5f93e75bffe859dd33d3b32e572b6f21628c55acb2",
+        "amd121": "5a141a026380c31463ebfd5e796de60743329b6d95ecc8f55b1715c1bd8006d4"
+      },
+      "score_sha256": "4a8b14ec9622a2cba51477c23eab8d0bee81dff8b85bf96e4fdbaff1cee81859",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 150000000,
+        "upper": 150000000
+      },
+      "validated_in_window": [
+        149963042,
+        149963343
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-scout-r30000000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 1,
+        "rate": 30000000,
+        "seed": 17120523877888989184
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          10996,
+          11311
+        ],
+        "source_unsent": [
+          -3464,
+          3800
+        ],
+        "written_minus_validated_signed": [
+          -3516,
+          2887
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-scout-r30000000-b1-native",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        0,
+        3520
+      ],
+      "cutoff_written_unvalidated": [
+        41,
+        3112
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 2859417000,
+        "upper": 2860564000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4976672824,
+          4997641755
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979806261,
+          5019806509
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4976672824,
+          4997641755
+        ]
+      },
+      "original_archives": {
+        "amd111": "76774fe153acf21b624ed1ab0e3b1eb43ba66455a5ef3d0fe601baac29caef72",
+        "amd119": "4a64ce1fff5673ed65d16eaa73d7c81c8c10e709d35b78efc20dd5d980df0073",
+        "amd121": "335cd827bc07b4de113656bbd339bf8790dc13f931485640bb32602eb78989ec"
+      },
+      "score_sha256": "94eb05242693092f7056a4839a4371616f0fda7b6c3b79ec3b08245a0b117cb9",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 150000000,
+        "upper": 150000000
+      },
+      "validated_in_window": [
+        149963280,
+        149963415
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-scout-r36000000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 2,
+        "rate": 36000000,
+        "seed": 16744892617019329545
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          492902,
+          493277
+        ],
+        "source_unsent": [
+          477696,
+          492056
+        ],
+        "written_minus_validated_signed": [
+          -9250,
+          -1611
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-scout-r36000000-b1-direct",
+      "classification": "sustained",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        900104,
+        907328
+      ],
+      "cutoff_written_unvalidated": [
+        1471,
+        5408
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 3049941000,
+        "upper": 3051151000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4978929770,
+          5005710806
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4980834746,
+          5019834236
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4978929770,
+          5005710806
+        ]
+      },
+      "original_archives": {
+        "amd111": "84c8ba59f4a6b6eafecb8290bc2ef7675518dac40c3b930d8d1a5a2f141151f8",
+        "amd119": "18a93c9bfd9b7e45af25e989d7812e48fbb78bbd29e9d2cb70c8251f8afbab7a",
+        "amd121": "65e7ca15b8bc8fad89071994edb6cadbb0ef8ce71d753275fbe12f583fa25a3a"
+      },
+      "score_sha256": "ce77ce4dd9736793ce66c8a229cce3978db60424fd05ba75901f25263a4c7826",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 180000000,
+        "upper": 180000000
+      },
+      "validated_in_window": [
+        179051480,
+        179051825
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-scout-r36000000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 1,
+        "rate": 36000000,
+        "seed": 16744892617019329545
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          204411,
+          205014
+        ],
+        "source_unsent": [
+          186760,
+          201640
+        ],
+        "written_minus_validated_signed": [
+          -7189,
+          798
+        ]
+      },
+      "capacity_use": "unclassified",
+      "case": "tcp-j-c18-scout-r36000000-b1-native",
+      "classification": "unclassified",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        865920,
+        873800
+      ],
+      "cutoff_written_unvalidated": [
+        1027,
+        5498
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [
+        "amd119 NIC {'rx_missed_errors': 463}"
+      ],
+      "guest_cpu_ns": {
+        "lower": 2996266000,
+        "upper": 2997486000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4978985288,
+          5012200956
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979825539,
+          5020825541
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4978985288,
+          5012200956
+        ]
+      },
+      "original_archives": {
+        "amd111": "43948323941cecaf941d45b11a935a51d15208428a0501e1a4972cc40f818c83",
+        "amd119": "042d5993debcabf776ac094e05b1b5b5cd814ffc043fc1af6377b3715a93895f",
+        "amd121": "b52a2f80e2a29133b2797684332fcaa8164a357ab7e4befbe2c57a730534ea9b"
+      },
+      "score_sha256": "2aba6f099e080000c0c0a2d0de6b86628eb1b2aa7f113b17bd7f5a55a96b84da",
+      "selected_release_sha256": null,
+      "valid": false,
+      "validated_at_drain_end": {
+        "lower": 180000000,
+        "upper": 180000000
+      },
+      "validated_in_window": [
+        179085486,
+        179085861
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-scout-r39000000-b1-direct",
+        "mode": "direct",
+        "phase": "scout",
+        "position": 1,
+        "rate": 39000000,
+        "seed": 15565101565010304164
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          4303979,
+          4304363
+        ],
+        "source_unsent": [
+          3960775,
+          3976303
+        ],
+        "written_minus_validated_signed": [
+          316932,
+          324932
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-scout-r39000000-b1-direct",
+      "classification": "adverse",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        8640267,
+        8647499
+      ],
+      "cutoff_written_unvalidated": [
+        641203,
+        644817
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 3051730000,
+        "upper": 3052934000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4977906277,
+          5009026657
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979831632,
+          5019828232
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4977906277,
+          5009026657
+        ]
+      },
+      "original_archives": {
+        "amd111": "09473f44bd1a52e0a50a71373cbe8d9983158ff85c45d2cf9914ee018f123c83",
+        "amd119": "69def97cb4e1345525e8c380ebda811430eaaa7ff334ac237d638c1f298066d7",
+        "amd121": "50fd648b8be320fea989c127c84bf5c19c2aba724d1d2c8ae2d17c4cb1756ea0"
+      },
+      "score_sha256": "95ef21e3e4866246c00e93cc88b5ea1fbe21407ca302bbcead92977501cd0d76",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        185668220,
+        185668586
+      ]
+    },
+    {
+      "assignment": {
+        "block": 1,
+        "diagnostic": 0,
+        "id": "tcp-j-c18-scout-r39000000-b1-native",
+        "mode": "native",
+        "phase": "scout",
+        "position": 2,
+        "rate": 39000000,
+        "seed": 15565101565010304164
+      },
+      "backlog_growth": {
+        "nominal_minus_validated_signed": [
+          5715123,
+          5715592
+        ],
+        "source_unsent": [
+          5311453,
+          5326717
+        ],
+        "written_minus_validated_signed": [
+          377502,
+          385371
+        ]
+      },
+      "capacity_use": "reserve limited",
+      "case": "tcp-j-c18-scout-r39000000-b1-native",
+      "classification": "adverse",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "cutoff_unwritten": [
+        10365085,
+        10372069
+      ],
+      "cutoff_written_unvalidated": [
+        550186,
+        553452
+      ],
+      "design_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+      "duration_s": 5,
+      "errors": [],
+      "guest_cpu_ns": {
+        "lower": 3016066000,
+        "upper": 3017370000
+      },
+      "matching_reserve_cases": [],
+      "observer_cpu_ns": {
+        "foreground": [
+          4977705177,
+          5001915441
+        ],
+        "ias_control": [
+          0,
+          0
+        ],
+        "ias_poll": [
+          4979837373,
+          5019829685
+        ],
+        "other_runtime_threads": [
+          0,
+          0
+        ],
+        "runtime": [
+          4977705177,
+          5001915441
+        ]
+      },
+      "original_archives": {
+        "amd111": "b6856997c0b194dce7679be5d1083507e60f73a9b0ab508aa129905c6001bb6e",
+        "amd119": "d4bb339570a9eeed30004ba017d9443c258ffad3a5b9a0a9e28e92c6488c7f77",
+        "amd121": "10222e19bedd26ba52a23f10201eaca8d431964e9f613c29f03e2179d9359952"
+      },
+      "score_sha256": "50cb2490d9f4cfee7a691337ac5ad8ca542d045d91d0df2cfbb4682607f1dbb0",
+      "selected_release_sha256": null,
+      "valid": true,
+      "validated_at_drain_end": {
+        "lower": 195000000,
+        "upper": 195000000
+      },
+      "validated_in_window": [
+        184034511,
+        184034833
+      ]
+    }
+  ],
+  "linux_controls": [
+    {
+      "assignment": {
+        "commanded_rate": 7575000,
+        "id": "tcp-ref-c15-r6000000-b1",
+        "rate": 6000000,
+        "rep": 1,
+        "seed": 379763015723142169
+      },
+      "case": "tcp-ref-c15-r6000000-b1",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "counts": {
+        "A": {
+          "validated_window": [
+            18816777,
+            18817064
+          ],
+          "written_window": [
+            18817191,
+            18817488
+          ]
+        },
+        "B": {
+          "validated_window": [
+            18752607,
+            18752903
+          ],
+          "written_window": [
+            18752909,
+            18753396
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            37569384,
+            37569967
+          ],
+          "written_window": [
+            37570100,
+            37570884
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd111": "279ed57eedfa976ac713559595ff6d96cc548002d3eb70d574fe2b6bd768f77e",
+        "amd119": "bb6d866e2da91126bc492928852880754746de334924d5009f0131af7f04e942",
+        "amd121": "96cf656c17c177d1b860cfdf8406710b814e99d0c95eefd90ebb366f3ecd5ec1"
+      },
+      "reference_boot": "5c16b849-a068-47c4-857d-aa7b5527a37a",
+      "reference_host": "amd111",
+      "reserve_at_assigned_rate": true,
+      "score_sha256": "707ebb224eae15fa2985e2cda9b16eda0eac970526ba90f79fea0b7d64c0f2c8"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 7575000,
+        "id": "tcp-ref-c15-r6000000-b2",
+        "rate": 6000000,
+        "rep": 2,
+        "seed": 17754130759560037888
+      },
+      "case": "tcp-ref-c15-r6000000-b2",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "counts": {
+        "A": {
+          "validated_window": [
+            18875110,
+            18875403
+          ],
+          "written_window": [
+            18875627,
+            18875842
+          ]
+        },
+        "B": {
+          "validated_window": [
+            18922435,
+            18922837
+          ],
+          "written_window": [
+            18922770,
+            18923158
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            37797545,
+            37798240
+          ],
+          "written_window": [
+            37798397,
+            37799000
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd111": "b120200ce7b781a9badcadc1dfcacbe7bbef5610b08b5b42ac8864a2d9a40d86",
+        "amd119": "76f8219fbe182fd90e790e1875b734a708e46bf28b2a5e4036945fe6eba4b129",
+        "amd121": "2c5e750e559717fc468866b9fe2f7e97bc52c46f7abfbda5326bc9bce450da46"
+      },
+      "reference_boot": "5c16b849-a068-47c4-857d-aa7b5527a37a",
+      "reference_host": "amd111",
+      "reserve_at_assigned_rate": true,
+      "score_sha256": "0afc74bbf1149254e01ea154fa60c2b7c010e93b55a284954cd01f74d906c78e"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 7575000,
+        "id": "tcp-ref-c15-r6000000-b3",
+        "rate": 6000000,
+        "rep": 3,
+        "seed": 3568265991558580623
+      },
+      "case": "tcp-ref-c15-r6000000-b3",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "counts": {
+        "A": {
+          "validated_window": [
+            18886398,
+            18886646
+          ],
+          "written_window": [
+            18886878,
+            18887149
+          ]
+        },
+        "B": {
+          "validated_window": [
+            18749577,
+            18749877
+          ],
+          "written_window": [
+            18749990,
+            18750509
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            37635975,
+            37636523
+          ],
+          "written_window": [
+            37636868,
+            37637658
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd111": "1ea7d9e0798050f8961f121a67c0be15f87e526dc5a8d89acbe6952df540b8ab",
+        "amd119": "dc6693dc5a9d36c6da3a2f801e316699c733282d05a828e266d3214f92b3a38c",
+        "amd121": "39385dcdb945172cc17df74414b830842d1fa67dc1a5d1f0945929c0afc307e3"
+      },
+      "reference_boot": "5c16b849-a068-47c4-857d-aa7b5527a37a",
+      "reference_host": "amd111",
+      "reserve_at_assigned_rate": false,
+      "score_sha256": "fac7168ce4fd84536e1066b485bc7325d008ac064de5f5cc0931087de876d7fb"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 9468750,
+        "id": "tcp-ref-c15-r7500000-b1",
+        "rate": 7500000,
+        "rep": 1,
+        "seed": 2172448750475868654
+      },
+      "case": "tcp-ref-c15-r7500000-b1",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "counts": {
+        "A": {
+          "validated_window": [
+            19671964,
+            19672237
+          ],
+          "written_window": [
+            19672629,
+            19672892
+          ]
+        },
+        "B": {
+          "validated_window": [
+            19583584,
+            19583885
+          ],
+          "written_window": [
+            19583978,
+            19584532
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            39255548,
+            39256122
+          ],
+          "written_window": [
+            39256607,
+            39257424
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd111": "7f7f044c70ef28f50aba1cea01ccf29cb76ca1c81521de98fa1db6b423af46f0",
+        "amd119": "6f0f6bc1f73f1788c1a15f7446eed2425ad9ea7008c5dc5c53942340f796268d",
+        "amd121": "f9c6deeb3c5530e0601e08d99ba8b3c9a5f55836cae2a5e1e5968235b952632e"
+      },
+      "reference_boot": "5c16b849-a068-47c4-857d-aa7b5527a37a",
+      "reference_host": "amd111",
+      "reserve_at_assigned_rate": false,
+      "score_sha256": "3d09d991d9598cd99806128bc8cb14c03a700792ea94dd55ac8f2ac9035e3b34"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 9468750,
+        "id": "tcp-ref-c15-r7500000-b2",
+        "rate": 7500000,
+        "rep": 2,
+        "seed": 2630454868875748579
+      },
+      "case": "tcp-ref-c15-r7500000-b2",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "counts": {
+        "A": {
+          "validated_window": [
+            19437880,
+            19438140
+          ],
+          "written_window": [
+            19438357,
+            19438678
+          ]
+        },
+        "B": {
+          "validated_window": [
+            19375279,
+            19375615
+          ],
+          "written_window": [
+            19375490,
+            19376151
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            38813159,
+            38813755
+          ],
+          "written_window": [
+            38813847,
+            38814829
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd111": "1b68026054b78acaf7764f4601ea7d561d58623d6b034dfe9366d688214bde12",
+        "amd119": "fe619f2d22c928824d9394b5df8d04effa136e2dab60e55a6671d469b4bb872d",
+        "amd121": "0c75b1b46b297fb3223eecc55d14b0e6fcfa393ad8dcbcb398ce559c7b913ff4"
+      },
+      "reference_boot": "5c16b849-a068-47c4-857d-aa7b5527a37a",
+      "reference_host": "amd111",
+      "reserve_at_assigned_rate": false,
+      "score_sha256": "8cc02c4bf77ac4ddce3e4e8c8c8e0e0dbd64860aeb3982460a99eb7e28ab492d"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 9468750,
+        "id": "tcp-ref-c15-r7500000-b3",
+        "rate": 7500000,
+        "rep": 3,
+        "seed": 8783464684954814786
+      },
+      "case": "tcp-ref-c15-r7500000-b3",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "counts": {
+        "A": {
+          "validated_window": [
+            19202721,
+            19202998
+          ],
+          "written_window": [
+            19203234,
+            19203526
+          ]
+        },
+        "B": {
+          "validated_window": [
+            19258144,
+            19258433
+          ],
+          "written_window": [
+            19258513,
+            19259109
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            38460865,
+            38461431
+          ],
+          "written_window": [
+            38461747,
+            38462635
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd111": "daf9c6dc721c498e535f5f0b81452444aed96ab9d19befabb2887e563d6bde78",
+        "amd119": "76ae291e85b89be8311f8d5c36e1df06e61c237c68dc1c705a63a72ad8c2f98b",
+        "amd121": "5a2d17d2d97a76c92f9fad7b4de493ec8e3f3927803d723a20cffd0aa0ab8819"
+      },
+      "reference_boot": "5c16b849-a068-47c4-857d-aa7b5527a37a",
+      "reference_host": "amd111",
+      "reserve_at_assigned_rate": false,
+      "score_sha256": "345106937b3cfecaae976b00545a8d454f81a9cdb3a95583eda8cfac194eb334"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 12120000,
+        "id": "tcp-ref-c15-r9600000-b1",
+        "rate": 9600000,
+        "rep": 1,
+        "seed": 12070472450354866303
+      },
+      "case": "tcp-ref-c15-r9600000-b1",
+      "cohort": "coarse",
+      "configuration": "d703541b1c329f50910328fa63bf34f85ac081e7de0763b296cee4ba620d82e8",
+      "counts": {
+        "A": {
+          "validated_window": [
+            18938719,
+            18939210
+          ],
+          "written_window": [
+            18940180,
+            18940487
+          ]
+        },
+        "B": {
+          "validated_window": [
+            19091868,
+            19092428
+          ],
+          "written_window": [
+            19092750,
+            19093385
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            38030587,
+            38031638
+          ],
+          "written_window": [
+            38032930,
+            38033872
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd111": "ddc24b8df9a5b8f04ffba6655f1f943cb296d7bff8634ae40992a71d13a26a95",
+        "amd119": "96fc432f921ecb13e6258add3f96187ee792745aa739ae967c2af22ca5122a6d",
+        "amd121": "66bb4c3465093ada4d945f4bb94cbc584536de491439591984bfef4cf5f53e34"
+      },
+      "reference_boot": "5c16b849-a068-47c4-857d-aa7b5527a37a",
+      "reference_host": "amd111",
+      "reserve_at_assigned_rate": false,
+      "score_sha256": "6022db37df77cde370766c9caaf268c5cf0402fa4d6ab4d3e41d51913d288af0"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 15150000,
+        "id": "tcp-ref-c16-r12000000-b1",
+        "rate": 12000000,
+        "rep": 1,
+        "seed": 7856424429946283646
+      },
+      "case": "tcp-ref-c16-r12000000-b1",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "counts": {
+        "A": {
+          "validated_window": [
+            37871604,
+            37872874
+          ],
+          "written_window": [
+            37874208,
+            37874875
+          ]
+        },
+        "B": {
+          "validated_window": [
+            37872243,
+            37873769
+          ],
+          "written_window": [
+            37874272,
+            37874976
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            75743847,
+            75746643
+          ],
+          "written_window": [
+            75748480,
+            75749851
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "62262ba66e874ed86c3768b3e8f6021008027a6c1d10cfa4088591caf32630a5",
+        "amd119": "0e4b679fc0cd6398d632701196813668faea29f8ac9409195e1406ca7c062f74",
+        "amd121": "855c9d56e817f0f5be56f5930d949c80c1755da627dcbbd6279683971659ef46"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": true,
+      "score_sha256": "45ee10bbb6298d7aec06facf96da80bdeeda3ae00b2bb09d237d3ccf07d0ea2a"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 18937500,
+        "id": "tcp-ref-c16-r15000000-b1",
+        "rate": 15000000,
+        "rep": 1,
+        "seed": 13702525977370553221
+      },
+      "case": "tcp-ref-c16-r15000000-b1",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "counts": {
+        "A": {
+          "validated_window": [
+            47339622,
+            47340855
+          ],
+          "written_window": [
+            47342840,
+            47343632
+          ]
+        },
+        "B": {
+          "validated_window": [
+            47340086,
+            47341511
+          ],
+          "written_window": [
+            47342992,
+            47343744
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            94679708,
+            94682366
+          ],
+          "written_window": [
+            94685832,
+            94687376
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "3a00a004ae6f3b4a3c75e8efa02dbe5338b0c1811699e20005154716be328ef9",
+        "amd119": "5edb5e3d3f54c94434a275b2534ee7ba5e86c28e8b18ea112b083d4020b9ba8f",
+        "amd121": "82dad6e7dba9bb6c202afbfa0b9cad4697c15ae57611417b92c9da6cd80a1424"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": true,
+      "score_sha256": "4757e0ec7aa6867e2e54d4738a0f883b154f0f6fcce167548ed9529c4779baa1"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 24240000,
+        "id": "tcp-ref-c16-r19200000-b1",
+        "rate": 19200000,
+        "rep": 1,
+        "seed": 572472342320038537
+      },
+      "case": "tcp-ref-c16-r19200000-b1",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "counts": {
+        "A": {
+          "validated_window": [
+            60594441,
+            60595608
+          ],
+          "written_window": [
+            60598856,
+            60599804
+          ]
+        },
+        "B": {
+          "validated_window": [
+            60594772,
+            60596199
+          ],
+          "written_window": [
+            60598912,
+            60600000
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            121189213,
+            121191807
+          ],
+          "written_window": [
+            121197768,
+            121199804
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "83f6358ff003d08fe0cb9313dbbcdfc1f7fe3f5fb045a027e5565246213e7ff5",
+        "amd119": "fda7687e4ab69e64bf488674cc34c253cff1bdf37e3514cf8aae12ff2cd307c4",
+        "amd121": "b82b6d845d3f5b29b603375044bea56923ec4c5757ea778777777db25012f447"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": true,
+      "score_sha256": "e282db20aceb9b0012b43cbc839e06d6b86d97aeb13c650b7e8930e9e44b45ff"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 24240000,
+        "id": "tcp-ref-c16-r19200000-b2",
+        "rate": 19200000,
+        "rep": 2,
+        "seed": 16075275675734416969
+      },
+      "case": "tcp-ref-c16-r19200000-b2",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "counts": {
+        "A": {
+          "validated_window": [
+            60594996,
+            60596048
+          ],
+          "written_window": [
+            60598968,
+            60599640
+          ]
+        },
+        "B": {
+          "validated_window": [
+            60594813,
+            60596212
+          ],
+          "written_window": [
+            60598960,
+            60600000
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            121189809,
+            121192260
+          ],
+          "written_window": [
+            121197928,
+            121199640
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "07fccf61b7192b1a098dd422be1c2e5f8eaf610ae7d0505e50371a03f1af9106",
+        "amd119": "b0f177d82942b0e2287c477da8e526f9a9f7763d44135208d9669e30be7d5e37",
+        "amd121": "d1ba2df0d14966ae68224d6a126710a43a0bfe208e6fbac2c429e9102161a4b5"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": true,
+      "score_sha256": "3d857166bf47b2e05af83d1618be489ef159555683afd997b9ade5de1687a016"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 24240000,
+        "id": "tcp-ref-c16-r19200000-b3",
+        "rate": 19200000,
+        "rep": 3,
+        "seed": 7868574104091156344
+      },
+      "case": "tcp-ref-c16-r19200000-b3",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "counts": {
+        "A": {
+          "validated_window": [
+            60594032,
+            60595580
+          ],
+          "written_window": [
+            60598816,
+            60599672
+          ]
+        },
+        "B": {
+          "validated_window": [
+            60594402,
+            60595813
+          ],
+          "written_window": [
+            60598960,
+            60600000
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            121188434,
+            121191393
+          ],
+          "written_window": [
+            121197776,
+            121199672
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "280e4b9305b33f394efa4163ba583723c31e010779ef72021a95159e07233559",
+        "amd119": "cde19e0b23574e97af26e3ac11bb3aae09ed6979d66bb39f09d47a1608943537",
+        "amd121": "dfea051c5bc9131adb28920d907c746aa1611a3170daeb6e2f8ec2f7a3703b58"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": true,
+      "score_sha256": "54f8bebf2f34b7dc5ca13e36ead7a1924a304d862904b00d7c1af56b959c9774"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 9468750,
+        "id": "tcp-ref-c16-r7500000-b1",
+        "rate": 7500000,
+        "rep": 1,
+        "seed": 7353436154027010288
+      },
+      "case": "tcp-ref-c16-r7500000-b1",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "counts": {
+        "A": {
+          "validated_window": [
+            23670249,
+            23671154
+          ],
+          "written_window": [
+            23671296,
+            23671866
+          ]
+        },
+        "B": {
+          "validated_window": [
+            23670089,
+            23671200
+          ],
+          "written_window": [
+            23671304,
+            23671872
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            47340338,
+            47342354
+          ],
+          "written_window": [
+            47342600,
+            47343738
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "169cd3ac1905f2b3cfe0772c843125d9de7c002df01c88c6a1fe6e7ae8258aab",
+        "amd119": "5a2fbb7517bee37309214c1ce8ef0a2a82cb9b63b865e2fb0ac8f2eec6e137ff",
+        "amd121": "e8854bd800ab94f27ae8f5033d920235311b5bb5faea587646e423c464110740"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": true,
+      "score_sha256": "43410b444bffdc276b44f2ca11ed96802061f80d6ede8fb4ef77e2e841fc881d"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 12120000,
+        "id": "tcp-ref-c16-r9600000-b1",
+        "rate": 9600000,
+        "rep": 1,
+        "seed": 12442105688759156514
+      },
+      "case": "tcp-ref-c16-r9600000-b1",
+      "cohort": "batch8",
+      "configuration": "5f43d3400dcdde0c487685cf194d833daed3973d08a82a47695f58604426303c",
+      "counts": {
+        "A": {
+          "validated_window": [
+            30297342,
+            30298464
+          ],
+          "written_window": [
+            30299384,
+            30299903
+          ]
+        },
+        "B": {
+          "validated_window": [
+            30297105,
+            30298416
+          ],
+          "written_window": [
+            30299392,
+            30300000
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            60594447,
+            60596880
+          ],
+          "written_window": [
+            60598776,
+            60599903
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "e3449373c603223c3e81b745e9f2816d0de3bca1996aa42f4c74e7ff1d3fc50d",
+        "amd119": "77b783a1774df0a942bdb84b92b0be4c9ec0ed6f50440ca5b3e5c12bd21a5174",
+        "amd121": "e8c8bb33afb07fdadd0f280441c2b9e7e84c007a918c2533807093806e30586b"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": true,
+      "score_sha256": "9d10a9e7ea2f1b519e77855b7000d9d537ace1bd5e1cdbe6551ea5727c874137"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 37875000,
+        "id": "tcp-ref-c18-r30000000-b1",
+        "rate": 30000000,
+        "rep": 1,
+        "seed": 109579812415304487
+      },
+      "case": "tcp-ref-c18-r30000000-b1",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "counts": {
+        "A": {
+          "validated_window": [
+            84071188,
+            84072475
+          ],
+          "written_window": [
+            84075968,
+            84077168
+          ]
+        },
+        "B": {
+          "validated_window": [
+            86051095,
+            86052749
+          ],
+          "written_window": [
+            86054632,
+            86057216
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            170122283,
+            170125224
+          ],
+          "written_window": [
+            170130600,
+            170134384
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "12190955a7fb9d1e6ca6e9694f40904d073b8b78bd03fceb00e547db7e2e4746",
+        "amd119": "94424610f1bb177a806d0624aafd76ce76fa455bd6ec46f5c7518edc3d357e07",
+        "amd121": "6196dddd6adf717babbd4df406d0c4753432c0d6e8de945b3323234f98b93b24"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": false,
+      "score_sha256": "6df0962b47d2bdf31fa30ae0b64967dd7029cc1c0380f3b218fc11b8a9b69d76"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 37875000,
+        "id": "tcp-ref-c18-r30000000-b2",
+        "rate": 30000000,
+        "rep": 2,
+        "seed": 10629132415518383444
+      },
+      "case": "tcp-ref-c18-r30000000-b2",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "counts": {
+        "A": {
+          "validated_window": [
+            87664323,
+            87666095
+          ],
+          "written_window": [
+            87668656,
+            87670016
+          ]
+        },
+        "B": {
+          "validated_window": [
+            82703876,
+            82705273
+          ],
+          "written_window": [
+            82709008,
+            82711680
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            170368199,
+            170371368
+          ],
+          "written_window": [
+            170377664,
+            170381696
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "fc256809dc11dbb8e9eecd10e42da65e67bd344b9b6cfbf43fa5ceb71bf74fc3",
+        "amd119": "3a50a87ffe2210ec6ea81841ccce1aef34ea0aa2526c3690d9594a8afdf6f548",
+        "amd121": "f8d2741c8cb36a619ec51d0d15e956fa48153ce2a4b8dd00ea69e309c83796ae"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": false,
+      "score_sha256": "5941a6b785b88b33487f72072ec964804819422af384bd6c63469e14f3aca358"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 37875000,
+        "id": "tcp-ref-c18-r30000000-b3",
+        "rate": 30000000,
+        "rep": 3,
+        "seed": 10799629813593531090
+      },
+      "case": "tcp-ref-c18-r30000000-b3",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "counts": {
+        "A": {
+          "validated_window": [
+            88434221,
+            88435523
+          ],
+          "written_window": [
+            88439616,
+            88440936
+          ]
+        },
+        "B": {
+          "validated_window": [
+            87659228,
+            87660917
+          ],
+          "written_window": [
+            87663016,
+            87665840
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            176093449,
+            176096440
+          ],
+          "written_window": [
+            176102632,
+            176106776
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "ff89f945c0d196003b9d14aed19b917264dcfc52d1b32176d68debcace88f79c",
+        "amd119": "836ca665e9334ea814bd6dd700ab9f6fb1ddd6ebb6ace2137c8b29eb6751abd0",
+        "amd121": "7ba95fa3fd99a62ee470f6e2644479b8fa6ccb5eeba6cca02a4cb9e4803771b4"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": false,
+      "score_sha256": "26179e57508f482d491d8f2cf09dce88a63731f78fe462accd7a1ad4df8a922b"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 45450000,
+        "id": "tcp-ref-c18-r36000000-b1",
+        "rate": 36000000,
+        "rep": 1,
+        "seed": 5083488853060586063
+      },
+      "case": "tcp-ref-c18-r36000000-b1",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "counts": {
+        "A": {
+          "validated_window": [
+            89973761,
+            89975481
+          ],
+          "written_window": [
+            89979192,
+            89980416
+          ]
+        },
+        "B": {
+          "validated_window": [
+            92983346,
+            92984693
+          ],
+          "written_window": [
+            92991832,
+            92994032
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            182957107,
+            182960174
+          ],
+          "written_window": [
+            182971024,
+            182974448
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "9fce1a0c004e516284f95068b102bd42f487740b79df4ea9ad55376701d02713",
+        "amd119": "533909b3e805e37eb476fc9eae7329aae9bbcf5f508a13307dea0aba2ce4db68",
+        "amd121": "d9a22754e28e69d0818dbd24abf75f1880c700c68a0095ad3914fd7fc22f6a41"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": false,
+      "score_sha256": "609e9274cda99bf1846b5f15f110c48e1b652834477542abbc39b92781d150ff"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 45450000,
+        "id": "tcp-ref-c18-r36000000-b2",
+        "rate": 36000000,
+        "rep": 2,
+        "seed": 7455697861610962186
+      },
+      "case": "tcp-ref-c18-r36000000-b2",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "counts": {
+        "A": {
+          "validated_window": [
+            87817264,
+            87818449
+          ],
+          "written_window": [
+            87821720,
+            87822680
+          ]
+        },
+        "B": {
+          "validated_window": [
+            89935110,
+            89936509
+          ],
+          "written_window": [
+            89938192,
+            89940888
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            177752374,
+            177754958
+          ],
+          "written_window": [
+            177759912,
+            177763568
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "4d57e980281e5e9273329b9773c48938254450e746dc15fd4a0f86736b3dfe3e",
+        "amd119": "818800a0af2fdad61bd1c75efe3489d6c8292051f6b8093c1456d47bc3f13978",
+        "amd121": "b7a3dd91e341926074a522f2f64e7bf252a7d8d0cd62bb2c8697838ef1410571"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": false,
+      "score_sha256": "7d3da6ea5089d37d1628e2f4e0d16d0f838cffe60ef1d69df830a99adc8938ee"
+    },
+    {
+      "assignment": {
+        "commanded_rate": 45450000,
+        "id": "tcp-ref-c18-r36000000-b3",
+        "rate": 36000000,
+        "rep": 3,
+        "seed": 6343647868955878106
+      },
+      "case": "tcp-ref-c18-r36000000-b3",
+      "cohort": "wide",
+      "configuration": "0237e604ebee852fb0347b696e35ba02efca7c122281cef3a0f67d8bf2567a34",
+      "counts": {
+        "A": {
+          "validated_window": [
+            91155251,
+            91156539
+          ],
+          "written_window": [
+            91160112,
+            91161448
+          ]
+        },
+        "B": {
+          "validated_window": [
+            92316546,
+            92318010
+          ],
+          "written_window": [
+            92322608,
+            92325120
+          ]
+        },
+        "aggregate": {
+          "validated_window": [
+            183471797,
+            183474549
+          ],
+          "written_window": [
+            183482720,
+            183486568
+          ]
+        }
+      },
+      "eof": 256,
+      "operational_valid": true,
+      "original_archives": {
+        "amd109": "8d9315fc518a110728d856263016a4b9bfcaa1ebd46793e572e91ed4c9746253",
+        "amd119": "4b94e7b2379b916f2c4ad77bb3a1052d6ee726a8bf7f1012cd4e387f2724465f",
+        "amd121": "3cf7d72b1b28d731d60b5f4d3e403f58fd22b64260bbe21cb3d746f31569c97a"
+      },
+      "reference_boot": "5bdea72a-ad8e-45d1-9053-e7fc37070096",
+      "reference_host": "amd109",
+      "reserve_at_assigned_rate": false,
+      "score_sha256": "4058e79ac2087c1536891aa3088356e49967b487b26015231d953110884a9493"
+    }
+  ],
+  "scored_intervals": [
+    [
+      "2026-12-14T15:38:54.435280+00:00",
+      "2026-12-14T15:39:15.390239+00:00",
+      "tcp-ref-c15-r7500000-b1"
+    ],
+    [
+      "2026-12-14T15:39:53.675853+00:00",
+      "2026-12-14T15:40:14.857656+00:00",
+      "tcp-ref-c15-r9600000-b1"
+    ],
+    [
+      "2026-12-14T15:41:02.836495+00:00",
+      "2026-12-14T15:41:23.364156+00:00",
+      "tcp-ref-c15-r6000000-b1"
+    ],
+    [
+      "2026-12-14T15:42:09.669478+00:00",
+      "2026-12-14T15:42:30.419161+00:00",
+      "tcp-ref-c15-r6000000-b2"
+    ],
+    [
+      "2026-12-14T15:43:16.198266+00:00",
+      "2026-12-14T15:43:37.167416+00:00",
+      "tcp-ref-c15-r6000000-b3"
+    ],
+    [
+      "2026-12-14T15:44:14.755828+00:00",
+      "2026-12-14T15:44:35.784779+00:00",
+      "tcp-ref-c15-r7500000-b2"
+    ],
+    [
+      "2026-12-14T15:45:45.932567+00:00",
+      "2026-12-14T15:46:06.594159+00:00",
+      "tcp-ref-c15-r7500000-b3"
+    ],
+    [
+      "2026-12-14T15:48:41.066417+00:00",
+      "2026-12-14T15:49:01.923360+00:00",
+      "tcp-j-c15-scout-r6000000-b1-direct"
+    ],
+    [
+      "2026-12-14T15:49:27.341467+00:00",
+      "2026-12-14T15:49:48.123125+00:00",
+      "tcp-j-c15-scout-r6000000-b1-native"
+    ],
+    [
+      "2026-12-14T15:50:11.568844+00:00",
+      "2026-12-14T15:50:32.755035+00:00",
+      "tcp-j-c15-scout-r7500000-b1-direct"
+    ],
+    [
+      "2026-12-14T15:51:09.039701+00:00",
+      "2026-12-14T15:51:29.960894+00:00",
+      "tcp-j-c15-scout-r7500000-b1-native"
+    ],
+    [
+      "2026-12-14T15:52:12.558703+00:00",
+      "2026-12-14T15:52:37.395675+00:00",
+      "tcp-j-c15-profile-r6000000-b1-native"
+    ],
+    [
+      "2026-12-14T15:53:00.810194+00:00",
+      "2026-12-14T15:53:26.342543+00:00",
+      "tcp-j-c15-profile-r6000000-b1-direct"
+    ],
+    [
+      "2026-12-14T15:53:46.851143+00:00",
+      "2026-12-14T15:54:07.823468+00:00",
+      "tcp-j-c15-scout-r9600000-b1-native"
+    ],
+    [
+      "2026-12-14T15:54:57.515965+00:00",
+      "2026-12-14T15:55:18.702185+00:00",
+      "tcp-j-c15-scout-r9600000-b1-direct"
+    ],
+    [
+      "2026-12-14T15:56:06.682074+00:00",
+      "2026-12-14T15:56:32.011437+00:00",
+      "tcp-j-c15-profile-r6000000-b2-direct"
+    ],
+    [
+      "2026-12-14T15:56:49.797204+00:00",
+      "2026-12-14T15:57:14.868646+00:00",
+      "tcp-j-c15-profile-r6000000-b2-native"
+    ],
+    [
+      "2026-12-14T15:57:37.186671+00:00",
+      "2026-12-14T15:58:02.803232+00:00",
+      "tcp-j-c15-profile-r6000000-b3-native"
+    ],
+    [
+      "2026-12-14T15:58:26.200490+00:00",
+      "2026-12-14T15:58:51.843084+00:00",
+      "tcp-j-c15-profile-r6000000-b3-direct"
+    ],
+    [
+      "2026-12-14T15:59:29.494449+00:00",
+      "2026-12-14T15:59:53.198537+00:00",
+      "tcp-ref-c16-r7500000-b1"
+    ],
+    [
+      "2026-12-14T16:00:15.407802+00:00",
+      "2026-12-14T16:00:36.323873+00:00",
+      "tcp-ref-c16-r9600000-b1"
+    ],
+    [
+      "2026-12-14T16:00:57.935841+00:00",
+      "2026-12-14T16:01:19.225168+00:00",
+      "tcp-ref-c16-r12000000-b1"
+    ],
+    [
+      "2026-12-14T16:02:05.618053+00:00",
+      "2026-12-14T16:02:26.982299+00:00",
+      "tcp-ref-c16-r15000000-b1"
+    ],
+    [
+      "2026-12-14T16:03:20.774947+00:00",
+      "2026-12-14T16:03:42.719649+00:00",
+      "tcp-ref-c16-r19200000-b1"
+    ],
+    [
+      "2026-12-14T16:04:29.808661+00:00",
+      "2026-12-14T16:04:51.789570+00:00",
+      "tcp-ref-c16-r19200000-b2"
+    ],
+    [
+      "2026-12-14T16:05:27.150757+00:00",
+      "2026-12-14T16:05:49.130870+00:00",
+      "tcp-ref-c16-r19200000-b3"
+    ],
+    [
+      "2026-12-14T16:06:27.345345+00:00",
+      "2026-12-14T16:06:47.449091+00:00",
+      "tcp-j-c16-scout-r6000000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:06:57.725007+00:00",
+      "2026-12-14T16:07:17.693137+00:00",
+      "tcp-j-c16-scout-r6000000-b1-native"
+    ],
+    [
+      "2026-12-14T16:07:28.738895+00:00",
+      "2026-12-14T16:07:48.938794+00:00",
+      "tcp-j-c16-scout-r7500000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:07:58.464889+00:00",
+      "2026-12-14T16:08:18.809482+00:00",
+      "tcp-j-c16-scout-r7500000-b1-native"
+    ],
+    [
+      "2026-12-14T16:08:28.994581+00:00",
+      "2026-12-14T16:08:49.383010+00:00",
+      "tcp-j-c16-scout-r9600000-b1-native"
+    ],
+    [
+      "2026-12-14T16:09:03.891743+00:00",
+      "2026-12-14T16:09:24.379027+00:00",
+      "tcp-j-c16-scout-r9600000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:09:36.821459+00:00",
+      "2026-12-14T16:09:57.448335+00:00",
+      "tcp-j-c16-scout-r12000000-b1-native"
+    ],
+    [
+      "2026-12-14T16:10:13.226299+00:00",
+      "2026-12-14T16:10:33.758178+00:00",
+      "tcp-j-c16-scout-r12000000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:11:24.891492+00:00",
+      "2026-12-14T16:11:46.694652+00:00",
+      "tcp-j-c16-scout-r19200000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:12:14.793067+00:00",
+      "2026-12-14T16:12:36.430768+00:00",
+      "tcp-j-c16-scout-r19200000-b1-native"
+    ],
+    [
+      "2026-12-14T16:13:07.994367+00:00",
+      "2026-12-14T16:13:30.066742+00:00",
+      "tcp-j-c16-scout-r24000000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:14:04.668646+00:00",
+      "2026-12-14T16:14:26.741348+00:00",
+      "tcp-j-c16-scout-r24000000-b1-native"
+    ],
+    [
+      "2026-12-14T16:15:15.845455+00:00",
+      "2026-12-14T16:15:38.044737+00:00",
+      "tcp-j-c16-scout-r26249920-b1-direct"
+    ],
+    [
+      "2026-12-14T16:15:57.766265+00:00",
+      "2026-12-14T16:16:19.885232+00:00",
+      "tcp-j-c16-scout-r26249920-b1-native"
+    ],
+    [
+      "2026-12-14T16:16:59.819337+00:00",
+      "2026-12-14T16:17:21.326038+00:00",
+      "tcp-j-c16-held-r19200000-b1-native"
+    ],
+    [
+      "2026-12-14T16:17:47.377953+00:00",
+      "2026-12-14T16:18:09.242057+00:00",
+      "tcp-j-c16-held-r19200000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:18:25.288230+00:00",
+      "2026-12-14T16:18:46.988794+00:00",
+      "tcp-j-c16-held-r19200000-b2-direct"
+    ],
+    [
+      "2026-12-14T16:19:02.836585+00:00",
+      "2026-12-14T16:19:24.532444+00:00",
+      "tcp-j-c16-held-r19200000-b2-native"
+    ],
+    [
+      "2026-12-14T16:19:42.529361+00:00",
+      "2026-12-14T16:20:05.299326+00:00",
+      "tcp-ref-c18-r30000000-b1"
+    ],
+    [
+      "2026-12-14T16:20:49.833894+00:00",
+      "2026-12-14T16:21:12.624802+00:00",
+      "tcp-ref-c18-r30000000-b2"
+    ],
+    [
+      "2026-12-14T16:21:37.445329+00:00",
+      "2026-12-14T16:22:00.107259+00:00",
+      "tcp-ref-c18-r30000000-b3"
+    ],
+    [
+      "2026-12-14T16:22:23.145291+00:00",
+      "2026-12-14T16:22:45.733366+00:00",
+      "tcp-j-c18-scout-r30000000-b1-native"
+    ],
+    [
+      "2026-12-14T16:23:04.228786+00:00",
+      "2026-12-14T16:23:26.634998+00:00",
+      "tcp-j-c18-scout-r30000000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:23:49.612558+00:00",
+      "2026-12-14T16:24:11.834980+00:00",
+      "tcp-j-c18-scout-r26400000-b1-native"
+    ],
+    [
+      "2026-12-14T16:24:45.480539+00:00",
+      "2026-12-14T16:25:07.415785+00:00",
+      "tcp-j-c18-scout-r26400000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:25:31.336798+00:00",
+      "2026-12-14T16:25:54.117254+00:00",
+      "tcp-j-c18-scout-r36000000-b1-native"
+    ],
+    [
+      "2026-12-14T16:26:17.969662+00:00",
+      "2026-12-14T16:26:40.775023+00:00",
+      "tcp-j-c18-scout-r36000000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:27:04.016585+00:00",
+      "2026-12-14T16:27:27.187416+00:00",
+      "tcp-ref-c18-r36000000-b1"
+    ],
+    [
+      "2026-12-14T16:28:26.734905+00:00",
+      "2026-12-14T16:28:50.231173+00:00",
+      "tcp-ref-c18-r36000000-b2"
+    ],
+    [
+      "2026-12-14T16:29:16.769629+00:00",
+      "2026-12-14T16:29:39.962492+00:00",
+      "tcp-ref-c18-r36000000-b3"
+    ],
+    [
+      "2026-12-14T16:30:09.442554+00:00",
+      "2026-12-14T16:30:32.509045+00:00",
+      "tcp-j-c18-scout-r39000000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:31:00.582489+00:00",
+      "2026-12-14T16:31:23.768771+00:00",
+      "tcp-j-c18-scout-r39000000-b1-native"
+    ],
+    [
+      "2026-12-14T16:32:03.724541+00:00",
+      "2026-12-14T16:32:26.672668+00:00",
+      "tcp-j-c18-held-r39000000-b1-native"
+    ],
+    [
+      "2026-12-14T16:32:57.029962+00:00",
+      "2026-12-14T16:33:20.150025+00:00",
+      "tcp-j-c18-held-r39000000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:33:44.161850+00:00",
+      "2026-12-14T16:34:06.350038+00:00",
+      "tcp-j-c18-held-r27600000-b1-native"
+    ],
+    [
+      "2026-12-14T16:34:26.725678+00:00",
+      "2026-12-14T16:34:48.822300+00:00",
+      "tcp-j-c18-held-r27600000-b1-direct"
+    ],
+    [
+      "2026-12-14T16:35:05.950047+00:00",
+      "2026-12-14T16:35:28.144687+00:00",
+      "tcp-j-c18-held-r27600000-b2-native"
+    ],
+    [
+      "2026-12-14T16:35:43.281083+00:00",
+      "2026-12-14T16:36:05.694134+00:00",
+      "tcp-j-c18-held-r27600000-b2-direct"
+    ],
+    [
+      "2026-12-14T16:36:25.840861+00:00",
+      "2026-12-14T16:36:48.909913+00:00",
+      "tcp-j-c18-held-r39000000-b2-direct"
+    ],
+    [
+      "2026-12-14T16:37:12.256850+00:00",
+      "2026-12-14T16:37:35.437736+00:00",
+      "tcp-j-c18-held-r39000000-b2-native"
+    ],
+    [
+      "2026-12-14T16:38:00.006819+00:00",
+      "2026-12-14T16:38:23.658078+00:00",
+      "tcp-j-c18-held-r39000000-b3-direct"
+    ],
+    [
+      "2026-12-14T16:38:46.434474+00:00",
+      "2026-12-14T16:39:09.370888+00:00",
+      "tcp-j-c18-held-r39000000-b3-native"
+    ],
+    [
+      "2026-12-14T16:39:33.335327+00:00",
+      "2026-12-14T16:39:55.522755+00:00",
+      "tcp-j-c18-held-r27600000-b3-native"
+    ],
+    [
+      "2026-12-14T16:40:16.807916+00:00",
+      "2026-12-14T16:40:39.076496+00:00",
+      "tcp-j-c18-held-r27600000-b3-direct"
+    ],
+    [
+      "2026-12-14T16:41:00.523873+00:00",
+      "2026-12-14T16:41:22.607271+00:00",
+      "tcp-j-c18-held-r27600000-b4-native"
+    ],
+    [
+      "2026-12-14T16:41:44.419262+00:00",
+      "2026-12-14T16:42:06.533678+00:00",
+      "tcp-j-c18-held-r27600000-b4-direct"
+    ],
+    [
+      "2026-12-14T16:42:25.459883+00:00",
+      "2026-12-14T16:42:48.453966+00:00",
+      "tcp-j-c18-held-r39000000-b4-native"
+    ],
+    [
+      "2026-12-14T16:43:10.874071+00:00",
+      "2026-12-14T16:43:34.074135+00:00",
+      "tcp-j-c18-held-r39000000-b4-direct"
+    ],
+    [
+      "2026-12-14T16:43:57.576282+00:00",
+      "2026-12-14T16:44:20.746313+00:00",
+      "tcp-j-c18-held-r39000000-b5-native"
+    ],
+    [
+      "2026-12-14T16:44:40.551518+00:00",
+      "2026-12-14T16:45:03.635580+00:00",
+      "tcp-j-c18-held-r39000000-b5-direct"
+    ],
+    [
+      "2026-12-14T16:45:27.586276+00:00",
+      "2026-12-14T16:45:49.791292+00:00",
+      "tcp-j-c18-held-r27600000-b5-direct"
+    ],
+    [
+      "2026-12-14T16:46:06.895105+00:00",
+      "2026-12-14T16:46:29.113762+00:00",
+      "tcp-j-c18-held-r27600000-b5-native"
+    ],
+    [
+      "2026-12-14T16:46:48.322513+00:00",
+      "2026-12-14T16:47:10.527999+00:00",
+      "tcp-j-c18-held-r27600000-b6-native"
+    ],
+    [
+      "2026-12-14T16:47:29.522810+00:00",
+      "2026-12-14T16:47:51.479139+00:00",
+      "tcp-j-c18-held-r27600000-b6-direct"
+    ],
+    [
+      "2026-12-14T16:48:10.306609+00:00",
+      "2026-12-14T16:48:33.373269+00:00",
+      "tcp-j-c18-held-r39000000-b6-native"
+    ],
+    [
+      "2026-12-14T16:48:52.047884+00:00",
+      "2026-12-14T16:49:14.539385+00:00",
+      "tcp-j-c18-held-r39000000-b6-direct"
+    ]
+  ],
+  "window_seconds": 5
+}

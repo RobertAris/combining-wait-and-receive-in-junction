@@ -1,0 +1,7 @@
+# Wider raw-record cap for eight-record telemetry senders
+
+This cohort keeps the batch8 receive and load setup on the original hosts, boots, CPU affinities, IRQ layout, paths, socket allocation, record format, arrival calendar, and batch timing. The sender has a new raw-record allocation limit of 512 MiB per shard and phase. Its code must reproduce the accepted batch8 source hash after reversing that one constant. Both Junction arms and the Linux reserve use the same new binary. Cases have fresh seeds and custody.
+
+Begin reserve screening at 24 million records/s nominal. Consider the 30 million reserve only if both arms sustain the 24 million scout and the lead releases it. Three fresh Linux controls at a common command may establish written and validated 125% reserve at every lower frozen offer they individually clear. Keep conservative per-role and aggregate rates, exact digests, draining and 256 EOF checks. Where a higher candidate is sender limited, report that constraint. The 25 Gb/s link has a payload-only ceiling of 48.828 million 64-byte records/s before framing. The 39 million candidate's 49.2375 million control command already exceeds that payload-only bound.
+
+At each found capacity boundary use the frozen scout order and six fresh matched held blocks at a maximum of two or three lead-selected offers. In each block direct and native use identical bytes. Preserve the earlier cohorts and retain adverse, partial and technical cases and the exact selection release. Keep measured comparisons within each cohort.

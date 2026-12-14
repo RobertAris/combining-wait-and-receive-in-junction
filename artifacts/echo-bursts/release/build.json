@@ -1,0 +1,16 @@
+{
+  "paths_relative_to_project_root": {
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/echo-staged.json": "4c86a1f076afa53de64e429452a82a00bb2413f2003c7f3946c374fb6d89d954",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/guest-integration.json": "999811c0c443671476e4a6a46178c7b97b4b8f9d8566e65cecb59b5528a262d0",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/linux-ordered-wrapper-deployed.json": "ef3f3dc366ab8ac151117955a9285dc1d36e43d58fac7ca16e3a9723d810e8ee",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/ordered-reference-integration.json": "127046aa984804db6772972471c71b6419ac9826e6c6322b78ec8a85105e7bff",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/physical-build-bundle.json": "09e3fc4eca22181c679aeded8992bec19d5c78dbb2857660948adff00fda64e5",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/scorer-integration.json": "4e5683e1ccb7ba7c956f7e432e97a0ee146fa80902fe27a5dfdbc835ed54c8f3",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/preflight/sender-integration.json": "33cd81b93d8bebe40a456cd54876c32ad10de87798730bbbe2cefb35209673ae",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/vm/build/products.sha256": "8fe0ded2cac56bd2cb14d3269903cb3d17ef6c772b3152df4cd96a7e68368425",
+    "artifacts/cloudlab-2026-12-13-echo-shapes/vm/qualified/verified.json": "7e129b3dca2d97b896d3e199cfa30c01d6307d38dbec100f8ae1b908ebe7820e",
+    "artifacts/cloudlab-2026-12-13-optimization/preflight/fused-build.json": "d92a69d54d8e521e620e082e5e68fd05eb0ca5ed68166347db5180f4a9c8fd75",
+    "artifacts/cloudlab-2026-12-13-optimization/preflight/fused-vm-evidence.json": "b65533cd2b998cde8340f4e1f29a57c0cabcb164b8befab85b7933e9d8daec47",
+    "artifacts/cloudlab-2026-12-13-optimization/preflight/fusion-review.json": "60d711e3897cb500e21bee8187e994591fe8f442ae12d76fb95804434abc599a"
+  }
+}

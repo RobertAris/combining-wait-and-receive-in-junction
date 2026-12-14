@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-14T16:32:03.663727+00:00",
+  "rates": [
+    27600000,
+    39000000
+  ],
+  "freeze_sha256": "a857ed245d019d8cd0bf5a9ac5a4bbdbecedcf83c272eda6380128074ca7f75d",
+  "reason": "Six fresh matched blocks at each of two common offers. The 45.45M-command triplet qualified 27.6M/s, the highest frozen offer passing the same-binary 125% rule for both senders and aggregate. Both modes sustained 30M scouts. The direct 39M scout was operationally valid and numerically adverse. Use the largest frozen offer, 39M/s, to measure attained goodput and pre-write versus post-write deficit under heavy load. The frozen 49.2375M control command exceeds 25 Gb/s in payload alone, and the required 48.75M verified rate exceeds wire capacity with TCP framing, so it cannot establish a receiver-only adverse ceiling. Preserve clock, NIC, and missing-case exclusions. No replacement or outcome-driven addition.",
+  "panel_order": "Alternate offer order across shared block indices, high first in odd blocks. Fixed preassigned arm order within each pair. An invalid attempt remains assigned; no replacement."
+}

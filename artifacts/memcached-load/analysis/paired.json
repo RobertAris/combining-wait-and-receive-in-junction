@@ -1,0 +1,4721 @@
+[
+  {
+    "comparator": "ordinary",
+    "rate": 75000,
+    "metric": "goodput_ops_s",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 75150.5,
+        "comparator": 75150.5
+      },
+      {
+        "block": 2,
+        "native": 74793.0,
+        "comparator": 74793.0
+      },
+      {
+        "block": 3,
+        "native": 74982.375,
+        "comparator": 74982.375
+      },
+      {
+        "block": 4,
+        "native": 75005.875,
+        "comparator": 75005.875
+      },
+      {
+        "block": 5,
+        "native": 74786.375,
+        "comparator": 74786.25
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.0,
+    "minimum": 0.0,
+    "maximum": 0.125,
+    "median_percent": 0.0,
+    "native_higher": 1,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 75000,
+    "metric": "worker_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 42.02000012789384,
+        "comparator": 41.77142892017337
+      },
+      {
+        "block": 2,
+        "native": 41.889956466005884,
+        "comparator": 41.614805178990395
+      },
+      {
+        "block": 3,
+        "native": 42.274309299380874,
+        "comparator": 41.71941404571619
+      },
+      {
+        "block": 4,
+        "native": 41.98281878908568,
+        "comparator": 41.70665686374418
+      },
+      {
+        "block": 5,
+        "native": 41.93838990334906,
+        "comparator": 41.55716200540134
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.27616192534149775,
+    "minimum": 0.2485712077204667,
+    "maximum": 0.5548952536646823,
+    "median_percent": 0.6621531096192124,
+    "native_higher": 5,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 75000,
+    "metric": "poller_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 99.99265783591177,
+        "comparator": 100.005181479277
+      },
+      {
+        "block": 2,
+        "native": 99.99202869026011,
+        "comparator": 100.0023663549664
+      },
+      {
+        "block": 3,
+        "native": 99.99222034733157,
+        "comparator": 99.99271308996327
+      },
+      {
+        "block": 4,
+        "native": 99.99022693747953,
+        "comparator": 100.00352813571537
+      },
+      {
+        "block": 5,
+        "native": 99.99166441141985,
+        "comparator": 99.99166293174623
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.0103376647062845,
+    "minimum": -0.013301198235836864,
+    "maximum": 1.4796736138578126e-06,
+    "median_percent": -0.010337420086226068,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 75000,
+    "metric": "foreground_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 5.591153707228094,
+        "comparator": 5.558206674211308
+      },
+      {
+        "block": 2,
+        "native": 5.601321509290454,
+        "comparator": 5.564233961930007
+      },
+      {
+        "block": 3,
+        "native": 5.638449481843557,
+        "comparator": 5.56521230913382
+      },
+      {
+        "block": 4,
+        "native": 5.597469105957068,
+        "comparator": 5.560466011975919
+      },
+      {
+        "block": 5,
+        "native": 5.609201985030019,
+        "comparator": 5.557534524901806
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.03708754736044639,
+    "minimum": 0.03294703301678581,
+    "maximum": 0.07323717270973695,
+    "median_percent": 0.6665346499481473,
+    "native_higher": 5,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 75000,
+    "metric": "poller_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 13.304957588130089,
+        "comparator": 13.306929677126387
+      },
+      {
+        "block": 2,
+        "native": 13.370448391725084,
+        "comparator": 13.371120223977226
+      },
+      {
+        "block": 3,
+        "native": 13.336730802933673,
+        "comparator": 13.338650372753502
+      },
+      {
+        "block": 4,
+        "native": 13.331458494770766,
+        "comparator": 13.332792918238294
+      },
+      {
+        "block": 5,
+        "native": 13.373747628260812,
+        "comparator": 13.372114266929406
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.0013344234675276567,
+    "minimum": -0.0019720889962986377,
+    "maximum": 0.0016333613314056805,
+    "median_percent": -0.010008581665599259,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 75000,
+    "metric": "p50_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 27.452,
+        "comparator": 27.563
+      },
+      {
+        "block": 2,
+        "native": 27.419,
+        "comparator": 27.621
+      },
+      {
+        "block": 3,
+        "native": 27.367,
+        "comparator": 27.514
+      },
+      {
+        "block": 4,
+        "native": 27.394,
+        "comparator": 27.558
+      },
+      {
+        "block": 5,
+        "native": 27.346,
+        "comparator": 27.497
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.1509999999999998,
+    "minimum": -0.20199999999999818,
+    "maximum": -0.1109999999999971,
+    "median_percent": -0.5491508164527037,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 75000,
+    "metric": "p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 96.414,
+        "comparator": 95.015
+      },
+      {
+        "block": 2,
+        "native": 96.115,
+        "comparator": 95.106
+      },
+      {
+        "block": 3,
+        "native": 97.629,
+        "comparator": 95.995
+      },
+      {
+        "block": 4,
+        "native": 94.328,
+        "comparator": 95.753
+      },
+      {
+        "block": 5,
+        "native": 94.864,
+        "comparator": 94.159
+      }
+    ],
+    "n_finite": 5,
+    "median": 1.0090000000000003,
+    "minimum": -1.4249999999999972,
+    "maximum": 1.6340000000000003,
+    "median_percent": 1.060921498117895,
+    "native_higher": 4,
+    "native_lower": 1
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 75000,
+    "metric": "timeout",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 2,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 3,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 4,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 5,
+        "native": 0,
+        "comparator": 0
+      }
+    ],
+    "n_finite": 5,
+    "median": 0,
+    "minimum": 0,
+    "maximum": 0,
+    "median_percent": null,
+    "native_higher": 0,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 75000,
+    "metric": "final_backlog",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 3,
+        "comparator": 3
+      },
+      {
+        "block": 2,
+        "native": 2,
+        "comparator": 2
+      },
+      {
+        "block": 3,
+        "native": 2,
+        "comparator": 2
+      },
+      {
+        "block": 4,
+        "native": 2,
+        "comparator": 2
+      },
+      {
+        "block": 5,
+        "native": 1,
+        "comparator": 2
+      }
+    ],
+    "n_finite": 5,
+    "median": 0,
+    "minimum": -1,
+    "maximum": 0,
+    "median_percent": 0.0,
+    "native_higher": 0,
+    "native_lower": 1
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 75000,
+    "metric": "attempt_lag_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 8.415,
+        "comparator": 8.497
+      },
+      {
+        "block": 2,
+        "native": 8.349,
+        "comparator": 8.261
+      },
+      {
+        "block": 3,
+        "native": 8.426,
+        "comparator": 8.382
+      },
+      {
+        "block": 4,
+        "native": 8.41,
+        "comparator": 8.507
+      },
+      {
+        "block": 5,
+        "native": 8.397,
+        "comparator": 8.477
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.08000000000000007,
+    "minimum": -0.09699999999999953,
+    "maximum": 0.08800000000000097,
+    "median_percent": -0.9437300931933512,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 75000,
+    "metric": "send_to_reply_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 89.739,
+        "comparator": 88.426
+      },
+      {
+        "block": 2,
+        "native": 89.419,
+        "comparator": 88.506
+      },
+      {
+        "block": 3,
+        "native": 90.781,
+        "comparator": 89.228
+      },
+      {
+        "block": 4,
+        "native": 87.795,
+        "comparator": 89.097
+      },
+      {
+        "block": 5,
+        "native": 88.257,
+        "comparator": 87.564
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.9129999999999967,
+    "minimum": -1.3019999999999925,
+    "maximum": 1.5530000000000115,
+    "median_percent": 1.031568481232914,
+    "native_higher": 4,
+    "native_lower": 1
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 300000,
+    "metric": "goodput_ops_s",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 300157.125,
+        "comparator": 300157.625
+      },
+      {
+        "block": 2,
+        "native": 300055.0,
+        "comparator": 300055.0
+      },
+      {
+        "block": 3,
+        "native": 300256.875,
+        "comparator": 300256.625
+      },
+      {
+        "block": 4,
+        "native": 300311.875,
+        "comparator": 300312.0
+      },
+      {
+        "block": 5,
+        "native": 300020.5,
+        "comparator": 300020.25
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.0,
+    "minimum": -0.5,
+    "maximum": 0.25,
+    "median_percent": 0.0,
+    "native_higher": 2,
+    "native_lower": 2
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 300000,
+    "metric": "worker_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 80.79675867131753,
+        "comparator": 80.6308264347154
+      },
+      {
+        "block": 2,
+        "native": 80.85574099648314,
+        "comparator": 80.68120165882783
+      },
+      {
+        "block": 3,
+        "native": 80.91776803294769,
+        "comparator": 80.85346032989108
+      },
+      {
+        "block": 4,
+        "native": 80.86366001864081,
+        "comparator": 80.76979144914105
+      },
+      {
+        "block": 5,
+        "native": 80.85277807322612,
+        "comparator": 80.69425664375507
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.15852142947105108,
+    "minimum": 0.06430770305661326,
+    "maximum": 0.17453933765530394,
+    "median_percent": 0.19644697908411946,
+    "native_higher": 5,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 300000,
+    "metric": "poller_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 99.99057173426468,
+        "comparator": 100.00428387506953
+      },
+      {
+        "block": 2,
+        "native": 100.00386349127665,
+        "comparator": 100.00149509358607
+      },
+      {
+        "block": 3,
+        "native": 100.00172297621512,
+        "comparator": 99.99981268720597
+      },
+      {
+        "block": 4,
+        "native": 99.99037595075288,
+        "comparator": 99.99193313530311
+      },
+      {
+        "block": 5,
+        "native": 100.00100763993919,
+        "comparator": 99.99219643704545
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.0019102890091460267,
+    "minimum": -0.013712140804855721,
+    "maximum": 0.008811202893738823,
+    "median_percent": 0.001910292587359308,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 300000,
+    "metric": "foreground_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 2.692050462913943,
+        "comparator": 2.6864084416415057
+      },
+      {
+        "block": 2,
+        "native": 2.694571762762407,
+        "comparator": 2.688913993146256
+      },
+      {
+        "block": 3,
+        "native": 2.695328040283394,
+        "comparator": 2.6930351752754498
+      },
+      {
+        "block": 4,
+        "native": 2.6927530597541462,
+        "comparator": 2.6896963434533347
+      },
+      {
+        "block": 5,
+        "native": 2.6949734997810975,
+        "comparator": 2.6896158039879765
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.0053576957931209535,
+    "minimum": 0.0022928650079441226,
+    "maximum": 0.005657769616151054,
+    "median_percent": 0.19919929772782563,
+    "native_higher": 5,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 300000,
+    "metric": "poller_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 3.3315651438355838,
+        "comparator": 3.331881419072653
+      },
+      {
+        "block": 2,
+        "native": 3.3326957790475396,
+        "comparator": 3.332813765339707
+      },
+      {
+        "block": 3,
+        "native": 3.331004482287448,
+        "comparator": 3.330754329979394
+      },
+      {
+        "block": 4,
+        "native": 3.3296710874240585,
+        "comparator": 3.3298084853692567
+      },
+      {
+        "block": 5,
+        "native": 3.333219611785812,
+        "comparator": 3.3328343676285788
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.00011798629216741574,
+    "minimum": -0.00031627523706934113,
+    "maximum": 0.00038524415723317773,
+    "median_percent": -0.003540140568136785,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 300000,
+    "metric": "p50_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 32.397,
+        "comparator": 32.775
+      },
+      {
+        "block": 2,
+        "native": 32.534,
+        "comparator": 32.701
+      },
+      {
+        "block": 3,
+        "native": 32.467,
+        "comparator": 32.644
+      },
+      {
+        "block": 4,
+        "native": 32.619,
+        "comparator": 32.626
+      },
+      {
+        "block": 5,
+        "native": 32.452,
+        "comparator": 32.758
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.1769999999999996,
+    "minimum": -0.3780000000000001,
+    "maximum": -0.006999999999997897,
+    "median_percent": -0.5422129640975326,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 300000,
+    "metric": "p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 166.55,
+        "comparator": 161.52
+      },
+      {
+        "block": 2,
+        "native": 166.042,
+        "comparator": 162.905
+      },
+      {
+        "block": 3,
+        "native": 164.093,
+        "comparator": 162.716
+      },
+      {
+        "block": 4,
+        "native": 167.463,
+        "comparator": 168.66
+      },
+      {
+        "block": 5,
+        "native": 165.477,
+        "comparator": 168.239
+      }
+    ],
+    "n_finite": 5,
+    "median": 1.3769999999999811,
+    "minimum": -2.7620000000000005,
+    "maximum": 5.030000000000001,
+    "median_percent": 0.8462597408982475,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 300000,
+    "metric": "timeout",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 2,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 3,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 4,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 5,
+        "native": 0,
+        "comparator": 0
+      }
+    ],
+    "n_finite": 5,
+    "median": 0,
+    "minimum": 0,
+    "maximum": 0,
+    "median_percent": null,
+    "native_higher": 0,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 300000,
+    "metric": "final_backlog",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 14,
+        "comparator": 14
+      },
+      {
+        "block": 2,
+        "native": 10,
+        "comparator": 5
+      },
+      {
+        "block": 3,
+        "native": 7,
+        "comparator": 8
+      },
+      {
+        "block": 4,
+        "native": 6,
+        "comparator": 5
+      },
+      {
+        "block": 5,
+        "native": 9,
+        "comparator": 11
+      }
+    ],
+    "n_finite": 5,
+    "median": 0,
+    "minimum": -2,
+    "maximum": 5,
+    "median_percent": 0.0,
+    "native_higher": 2,
+    "native_lower": 2
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 300000,
+    "metric": "attempt_lag_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 22.677,
+        "comparator": 23.349
+      },
+      {
+        "block": 2,
+        "native": 22.889,
+        "comparator": 23.111
+      },
+      {
+        "block": 3,
+        "native": 23.072,
+        "comparator": 23.011
+      },
+      {
+        "block": 4,
+        "native": 22.992,
+        "comparator": 22.709
+      },
+      {
+        "block": 5,
+        "native": 22.796,
+        "comparator": 22.94
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.1440000000000019,
+    "minimum": -0.6720000000000006,
+    "maximum": 0.28300000000000125,
+    "median_percent": -0.6277244986922503,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 300000,
+    "metric": "send_to_reply_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 157.336,
+        "comparator": 152.006
+      },
+      {
+        "block": 2,
+        "native": 156.915,
+        "comparator": 153.429
+      },
+      {
+        "block": 3,
+        "native": 154.801,
+        "comparator": 153.379
+      },
+      {
+        "block": 4,
+        "native": 158.187,
+        "comparator": 159.249
+      },
+      {
+        "block": 5,
+        "native": 155.854,
+        "comparator": 158.699
+      }
+    ],
+    "n_finite": 5,
+    "median": 1.421999999999997,
+    "minimum": -2.844999999999999,
+    "maximum": 5.3300000000000125,
+    "median_percent": 0.9271151852600301,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 500000,
+    "metric": "goodput_ops_s",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 499942.75,
+        "comparator": 499942.25
+      },
+      {
+        "block": 2,
+        "native": 500075.5,
+        "comparator": 500076.25
+      },
+      {
+        "block": 3,
+        "native": 499515.625,
+        "comparator": 499513.75
+      },
+      {
+        "block": 4,
+        "native": 499809.375,
+        "comparator": 499806.875
+      },
+      {
+        "block": 5,
+        "native": 500043.625,
+        "comparator": 500042.125
+      }
+    ],
+    "n_finite": 5,
+    "median": 1.5,
+    "minimum": -0.75,
+    "maximum": 2.5,
+    "median_percent": 0.00029997472712484097,
+    "native_higher": 4,
+    "native_lower": 1
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 500000,
+    "metric": "worker_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 93.84996142612844,
+        "comparator": 93.6351310879454
+      },
+      {
+        "block": 2,
+        "native": 93.82836640796351,
+        "comparator": 93.73259947570335
+      },
+      {
+        "block": 3,
+        "native": 93.72223876877536,
+        "comparator": 93.65371074331108
+      },
+      {
+        "block": 4,
+        "native": 93.61746793880103,
+        "comparator": 93.6796109843146
+      },
+      {
+        "block": 5,
+        "native": 93.80910345301433,
+        "comparator": 93.72687596379556
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.08222748921876644,
+    "minimum": -0.06214304551357941,
+    "maximum": 0.21483033818304875,
+    "median_percent": 0.08773096123519952,
+    "native_higher": 4,
+    "native_lower": 1
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 500000,
+    "metric": "poller_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 99.99151855416851,
+        "comparator": 100.00301472885644
+      },
+      {
+        "block": 2,
+        "native": 99.99339649136306,
+        "comparator": 100.00233277612293
+      },
+      {
+        "block": 3,
+        "native": 99.98998109190484,
+        "comparator": 99.99091121009108
+      },
+      {
+        "block": 4,
+        "native": 100.00286212825613,
+        "comparator": 99.99031272619594
+      },
+      {
+        "block": 5,
+        "native": 99.99195641985833,
+        "comparator": 99.9899502101959
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.0009301181862468866,
+    "minimum": -0.011496174687934513,
+    "maximum": 0.012549402060187731,
+    "median_percent": -0.0009302027304203264,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 500000,
+    "metric": "foreground_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.877288562012346,
+        "comparator": 1.8708727942954078
+      },
+      {
+        "block": 2,
+        "native": 1.8763889509949152,
+        "comparator": 1.8744538024699642
+      },
+      {
+        "block": 3,
+        "native": 1.8762869528451658,
+        "comparator": 1.8749528384712977
+      },
+      {
+        "block": 4,
+        "native": 1.873219973707597,
+        "comparator": 1.8744501196515504
+      },
+      {
+        "block": 5,
+        "native": 1.8762320350587913,
+        "comparator": 1.8745541918086717
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.0016778432501196594,
+    "minimum": -0.0012301459439534312,
+    "maximum": 0.006415767716938303,
+    "median_percent": 0.08950625473787,
+    "native_higher": 4,
+    "native_lower": 1
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 500000,
+    "metric": "poller_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 2.0001386386049735,
+        "comparator": 1.9981060252696845
+      },
+      {
+        "block": 2,
+        "native": 1.9996778323204705,
+        "comparator": 1.99983521183214
+      },
+      {
+        "block": 3,
+        "native": 2.001764996254873,
+        "comparator": 2.0018239673229585
+      },
+      {
+        "block": 4,
+        "native": 2.000987239785579,
+        "comparator": 2.000721946689083
+      },
+      {
+        "block": 5,
+        "native": 1.999892387598684,
+        "comparator": 1.9998167908387912
+      }
+    ],
+    "n_finite": 5,
+    "median": 7.559675989288195e-05,
+    "minimum": -0.00015737951166960862,
+    "maximum": 0.002032613335289035,
+    "median_percent": 0.0037801842768470095,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 500000,
+    "metric": "p50_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 51.849,
+        "comparator": 52.368
+      },
+      {
+        "block": 2,
+        "native": 52.233,
+        "comparator": 52.464
+      },
+      {
+        "block": 3,
+        "native": 51.901,
+        "comparator": 52.259
+      },
+      {
+        "block": 4,
+        "native": 51.645,
+        "comparator": 52.339
+      },
+      {
+        "block": 5,
+        "native": 52.268,
+        "comparator": 52.441
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.357999999999997,
+    "minimum": -0.6939999999999955,
+    "maximum": -0.17300000000000182,
+    "median_percent": -0.6850494651638894,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 500000,
+    "metric": "p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 313.312,
+        "comparator": 308.581
+      },
+      {
+        "block": 2,
+        "native": 303.927,
+        "comparator": 299.011
+      },
+      {
+        "block": 3,
+        "native": 301.159,
+        "comparator": 316.058
+      },
+      {
+        "block": 4,
+        "native": 320.31,
+        "comparator": 312.166
+      },
+      {
+        "block": 5,
+        "native": 319.83,
+        "comparator": 296.628
+      }
+    ],
+    "n_finite": 5,
+    "median": 4.915999999999997,
+    "minimum": -14.899000000000001,
+    "maximum": 23.201999999999998,
+    "median_percent": 1.6440866723966607,
+    "native_higher": 4,
+    "native_lower": 1
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 500000,
+    "metric": "timeout",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 2,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 3,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 4,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 5,
+        "native": 0,
+        "comparator": 0
+      }
+    ],
+    "n_finite": 5,
+    "median": 0,
+    "minimum": 0,
+    "maximum": 0,
+    "median_percent": null,
+    "native_higher": 0,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 500000,
+    "metric": "final_backlog",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 38,
+        "comparator": 45
+      },
+      {
+        "block": 2,
+        "native": 45,
+        "comparator": 39
+      },
+      {
+        "block": 3,
+        "native": 47,
+        "comparator": 54
+      },
+      {
+        "block": 4,
+        "native": 37,
+        "comparator": 34
+      },
+      {
+        "block": 5,
+        "native": 20,
+        "comparator": 35
+      }
+    ],
+    "n_finite": 5,
+    "median": -7,
+    "minimum": -15,
+    "maximum": 6,
+    "median_percent": -12.962962962962965,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 500000,
+    "metric": "attempt_lag_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 41.553,
+        "comparator": 41.02
+      },
+      {
+        "block": 2,
+        "native": 41.618,
+        "comparator": 41.358
+      },
+      {
+        "block": 3,
+        "native": 41.505,
+        "comparator": 41.363
+      },
+      {
+        "block": 4,
+        "native": 40.494,
+        "comparator": 41.305
+      },
+      {
+        "block": 5,
+        "native": 41.268,
+        "comparator": 42.002
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.142000000000003,
+    "minimum": -0.8109999999999999,
+    "maximum": 0.5329999999999941,
+    "median_percent": 0.34330198486571817,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 500000,
+    "metric": "send_to_reply_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 300.536,
+        "comparator": 295.747
+      },
+      {
+        "block": 2,
+        "native": 290.827,
+        "comparator": 285.968
+      },
+      {
+        "block": 3,
+        "native": 288.142,
+        "comparator": 303.241
+      },
+      {
+        "block": 4,
+        "native": 307.619,
+        "comparator": 299.483
+      },
+      {
+        "block": 5,
+        "native": 307.338,
+        "comparator": 283.403
+      }
+    ],
+    "n_finite": 5,
+    "median": 4.8589999999999804,
+    "minimum": -15.09899999999999,
+    "maximum": 23.935000000000002,
+    "median_percent": 1.699141162647555,
+    "native_higher": 4,
+    "native_lower": 1
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 650000,
+    "metric": "goodput_ops_s",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 649913.625,
+        "comparator": 649909.75
+      },
+      {
+        "block": 2,
+        "native": 650442.125,
+        "comparator": 650441.0
+      },
+      {
+        "block": 3,
+        "native": 649680.0,
+        "comparator": 649692.25
+      },
+      {
+        "block": 4,
+        "native": 650179.75,
+        "comparator": 650187.375
+      },
+      {
+        "block": 5,
+        "native": 650608.0,
+        "comparator": 650604.875
+      }
+    ],
+    "n_finite": 5,
+    "median": 1.125,
+    "minimum": -12.25,
+    "maximum": 3.875,
+    "median_percent": 0.00017295957666085826,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 650000,
+    "metric": "worker_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 98.45065996025802,
+        "comparator": 98.43598682038574
+      },
+      {
+        "block": 2,
+        "native": 98.34451784486131,
+        "comparator": 98.55458301146044
+      },
+      {
+        "block": 3,
+        "native": 98.40365609297845,
+        "comparator": 98.47543298877767
+      },
+      {
+        "block": 4,
+        "native": 98.53263903269183,
+        "comparator": 98.55479131911291
+      },
+      {
+        "block": 5,
+        "native": 98.44080741355944,
+        "comparator": 98.49165693112653
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.05084951756708733,
+    "minimum": -0.21006516659912222,
+    "maximum": 0.014673139872286356,
+    "median_percent": -0.05162824867759319,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 650000,
+    "metric": "poller_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 100.0017192982219,
+        "comparator": 100.00263648200382
+      },
+      {
+        "block": 2,
+        "native": 100.00205360240375,
+        "comparator": 99.9943842649557
+      },
+      {
+        "block": 3,
+        "native": 100.00116013541985,
+        "comparator": 99.99011090063874
+      },
+      {
+        "block": 4,
+        "native": 99.99301004271382,
+        "comparator": 99.99901472534503
+      },
+      {
+        "block": 5,
+        "native": 100.00586414625727,
+        "comparator": 100.00162424978346
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.004239896473805516,
+    "minimum": -0.006004682631214564,
+    "maximum": 0.01104923478111175,
+    "median_percent": 0.00423982760842101,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 650000,
+    "metric": "foreground_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.5149112368132611,
+        "comparator": 1.5146839100516494
+      },
+      {
+        "block": 2,
+        "native": 1.5120946866100535,
+        "comparator": 1.5153126360853215
+      },
+      {
+        "block": 3,
+        "native": 1.514791250711395,
+        "comparator": 1.5158835185965214
+      },
+      {
+        "block": 4,
+        "native": 1.5154852356047415,
+        "comparator": 1.5159306454836479
+      },
+      {
+        "block": 5,
+        "native": 1.5131254613568579,
+        "comparator": 1.513998924276203
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.0008734629193452026,
+    "minimum": -0.0032179494752679894,
+    "maximum": 0.0002273267616117458,
+    "median_percent": -0.05769243989144357,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 650000,
+    "metric": "poller_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.5387781892643075,
+        "comparator": 1.5387907343116702
+      },
+      {
+        "block": 2,
+        "native": 1.5375801032532044,
+        "comparator": 1.5374501051527836
+      },
+      {
+        "block": 3,
+        "native": 1.53938266573138,
+        "comparator": 1.539199742886026
+      },
+      {
+        "block": 4,
+        "native": 1.537946530926987,
+        "comparator": 1.5381451161463997
+      },
+      {
+        "block": 5,
+        "native": 1.537181818196398,
+        "comparator": 1.537209914601378
+      }
+    ],
+    "n_finite": 5,
+    "median": -1.254504736269979e-05,
+    "minimum": -0.00019858521941262808,
+    "maximum": 0.0001829228453540388,
+    "median_percent": -0.0008152536328021043,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 650000,
+    "metric": "p50_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 102.599,
+        "comparator": 104.2
+      },
+      {
+        "block": 2,
+        "native": 102.963,
+        "comparator": 106.102
+      },
+      {
+        "block": 3,
+        "native": 105.221,
+        "comparator": 106.476
+      },
+      {
+        "block": 4,
+        "native": 103.989,
+        "comparator": 107.083
+      },
+      {
+        "block": 5,
+        "native": 103.328,
+        "comparator": 103.894
+      }
+    ],
+    "n_finite": 5,
+    "median": -1.600999999999999,
+    "minimum": -3.13900000000001,
+    "maximum": -0.5660000000000025,
+    "median_percent": -1.5364683301343551,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 650000,
+    "metric": "p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 466.281,
+        "comparator": 477.503
+      },
+      {
+        "block": 2,
+        "native": 486.62,
+        "comparator": 468.853
+      },
+      {
+        "block": 3,
+        "native": 496.348,
+        "comparator": 484.065
+      },
+      {
+        "block": 4,
+        "native": 459.116,
+        "comparator": 511.939
+      },
+      {
+        "block": 5,
+        "native": 466.7,
+        "comparator": 487.503
+      }
+    ],
+    "n_finite": 5,
+    "median": -11.22199999999998,
+    "minimum": -52.823000000000036,
+    "maximum": 17.766999999999996,
+    "median_percent": -2.3501423027708634,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 650000,
+    "metric": "timeout",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 2,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 3,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 4,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 5,
+        "native": 0,
+        "comparator": 0
+      }
+    ],
+    "n_finite": 5,
+    "median": 0,
+    "minimum": 0,
+    "maximum": 0,
+    "median_percent": null,
+    "native_higher": 0,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 650000,
+    "metric": "final_backlog",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 86,
+        "comparator": 69
+      },
+      {
+        "block": 2,
+        "native": 70,
+        "comparator": 65
+      },
+      {
+        "block": 3,
+        "native": 112,
+        "comparator": 62
+      },
+      {
+        "block": 4,
+        "native": 62,
+        "comparator": 62
+      },
+      {
+        "block": 5,
+        "native": 55,
+        "comparator": 53
+      }
+    ],
+    "n_finite": 5,
+    "median": 5,
+    "minimum": 0,
+    "maximum": 50,
+    "median_percent": 7.692307692307687,
+    "native_higher": 4,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 650000,
+    "metric": "attempt_lag_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 65.855,
+        "comparator": 64.879
+      },
+      {
+        "block": 2,
+        "native": 63.951,
+        "comparator": 66.295
+      },
+      {
+        "block": 3,
+        "native": 64.782,
+        "comparator": 64.94
+      },
+      {
+        "block": 4,
+        "native": 65.586,
+        "comparator": 64.749
+      },
+      {
+        "block": 5,
+        "native": 64.187,
+        "comparator": 65.622
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.15800000000000125,
+    "minimum": -2.344000000000001,
+    "maximum": 0.9759999999999991,
+    "median_percent": -0.24330150908531412,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 650000,
+    "metric": "send_to_reply_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 447.792,
+        "comparator": 459.645
+      },
+      {
+        "block": 2,
+        "native": 468.832,
+        "comparator": 449.656
+      },
+      {
+        "block": 3,
+        "native": 478.7,
+        "comparator": 466.137
+      },
+      {
+        "block": 4,
+        "native": 440.138,
+        "comparator": 494.109
+      },
+      {
+        "block": 5,
+        "native": 448.454,
+        "comparator": 468.832
+      }
+    ],
+    "n_finite": 5,
+    "median": -11.853000000000009,
+    "minimum": -53.971000000000004,
+    "maximum": 19.175999999999988,
+    "median_percent": -2.5787292366935333,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 750000,
+    "metric": "goodput_ops_s",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 737590.125,
+        "comparator": 737654.375
+      },
+      {
+        "block": 2,
+        "native": 745991.375,
+        "comparator": 735950.75
+      },
+      {
+        "block": 3,
+        "native": 744599.25,
+        "comparator": 732285.75
+      },
+      {
+        "block": 4,
+        "native": 746081.375,
+        "comparator": 737401.5
+      },
+      {
+        "block": 5,
+        "native": 742669.25,
+        "comparator": 734503.5
+      }
+    ],
+    "n_finite": 5,
+    "median": 8679.875,
+    "minimum": -64.25,
+    "maximum": 12313.5,
+    "median_percent": 1.17708941465402,
+    "native_higher": 4,
+    "native_lower": 1
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 750000,
+    "metric": "worker_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 99.76672224433574,
+        "comparator": 100.00335465457981
+      },
+      {
+        "block": 2,
+        "native": 99.99324933005539,
+        "comparator": 100.00667092469222
+      },
+      {
+        "block": 3,
+        "native": 100.00234726635695,
+        "comparator": 99.99285104752234
+      },
+      {
+        "block": 4,
+        "native": 99.99134751882266,
+        "comparator": 100.00513928458783
+      },
+      {
+        "block": 5,
+        "native": 99.96098502398779,
+        "comparator": 99.9926680634305
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.013791765765162722,
+    "minimum": -0.23663241024407,
+    "maximum": 0.009496218834613046,
+    "median_percent": -0.013791057003498253,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 750000,
+    "metric": "poller_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 99.9899433846754,
+        "comparator": 100.00197779563062
+      },
+      {
+        "block": 2,
+        "native": 99.99247983817791,
+        "comparator": 100.00664001567372
+      },
+      {
+        "block": 3,
+        "native": 100.00171283609363,
+        "comparator": 99.99138253201367
+      },
+      {
+        "block": 4,
+        "native": 99.99210858770464,
+        "comparator": 100.0034963485919
+      },
+      {
+        "block": 5,
+        "native": 99.9934928685105,
+        "comparator": 99.99154494435007
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.011387760887259901,
+    "minimum": -0.014160177495810444,
+    "maximum": 0.010330304079957386,
+    "median_percent": -0.011387362745363117,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 750000,
+    "metric": "foreground_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.352864537227628,
+        "comparator": 1.3557117779582202
+      },
+      {
+        "block": 2,
+        "native": 1.340412286291338,
+        "comparator": 1.358925063884602
+      },
+      {
+        "block": 3,
+        "native": 1.3415864185376516,
+        "comparator": 1.3655263476057087
+      },
+      {
+        "block": 4,
+        "native": 1.3402693884095913,
+        "comparator": 1.3561686578232275
+      },
+      {
+        "block": 5,
+        "native": 1.3450993870742673,
+        "comparator": 1.3614058277763095
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.016306440702042124,
+    "minimum": -0.023939929068057086,
+    "maximum": -0.002847240730592171,
+    "median_percent": -1.1977648669740715,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 750000,
+    "metric": "poller_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.3558914780545046,
+        "comparator": 1.3556931123454468
+      },
+      {
+        "block": 2,
+        "native": 1.3404019712313344,
+        "comparator": 1.358924643882221
+      },
+      {
+        "block": 3,
+        "native": 1.3415779073071852,
+        "comparator": 1.36550629320584
+      },
+      {
+        "block": 4,
+        "native": 1.3402795896655029,
+        "comparator": 1.356146377985207
+      },
+      {
+        "block": 5,
+        "native": 1.3455368205562612,
+        "comparator": 1.3613905364465448
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.015866788319704117,
+    "minimum": -0.023928385898654758,
+    "maximum": 0.00019836570905784612,
+    "median_percent": -1.1699908341219811,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 750000,
+    "metric": "p50_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 470.942,
+        "comparator": 4025.386
+      },
+      {
+        "block": 2,
+        "native": 1467.775,
+        "comparator": 11105.59
+      },
+      {
+        "block": 3,
+        "native": 1633.199,
+        "comparator": 33933.761
+      },
+      {
+        "block": 4,
+        "native": 1416.296,
+        "comparator": 6375.531
+      },
+      {
+        "block": 5,
+        "native": 1392.17,
+        "comparator": 16577.493
+      }
+    ],
+    "n_finite": 5,
+    "median": -9637.815,
+    "minimum": -32300.561999999998,
+    "maximum": -3554.444,
+    "median_percent": -88.3006996099256,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 750000,
+    "metric": "p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 794249.804,
+        "comparator": 1855946.844
+      },
+      {
+        "block": 2,
+        "native": 1360839.208,
+        "comparator": 1968374.415
+      },
+      {
+        "block": 3,
+        "native": 1422264.351,
+        "comparator": 2168633.06
+      },
+      {
+        "block": 4,
+        "native": 1294842.213,
+        "comparator": 1693011.893
+      },
+      {
+        "block": 5,
+        "native": 1339303.747,
+        "comparator": 2063078.896
+      }
+    ],
+    "n_finite": 5,
+    "median": -723775.149,
+    "minimum": -1061697.04,
+    "maximum": -398169.67999999993,
+    "median_percent": -34.41655127216404,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 750000,
+    "metric": "timeout",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 2,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 3,
+        "native": 0,
+        "comparator": 4805
+      },
+      {
+        "block": 4,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 5,
+        "native": 0,
+        "comparator": 0
+      }
+    ],
+    "n_finite": 5,
+    "median": 0,
+    "minimum": -4805,
+    "maximum": 0,
+    "median_percent": -100.0,
+    "native_higher": 0,
+    "native_lower": 1
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 750000,
+    "metric": "final_backlog",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 94652,
+        "comparator": 210598
+      },
+      {
+        "block": 2,
+        "native": 130196,
+        "comparator": 232938
+      },
+      {
+        "block": 3,
+        "native": 147381,
+        "comparator": 274738
+      },
+      {
+        "block": 4,
+        "native": 120006,
+        "comparator": 207315
+      },
+      {
+        "block": 5,
+        "native": 126249,
+        "comparator": 244887
+      }
+    ],
+    "n_finite": 5,
+    "median": -115946,
+    "minimum": -127357,
+    "maximum": -87309,
+    "median_percent": -46.35580079930698,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 750000,
+    "metric": "attempt_lag_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 787998.028,
+        "comparator": 1849151.831
+      },
+      {
+        "block": 2,
+        "native": 1355141.085,
+        "comparator": 1962143.725
+      },
+      {
+        "block": 3,
+        "native": 1415903.868,
+        "comparator": 2106229.043
+      },
+      {
+        "block": 4,
+        "native": 1288592.426,
+        "comparator": 1686595.596
+      },
+      {
+        "block": 5,
+        "native": 1333135.037,
+        "comparator": 2056471.634
+      }
+    ],
+    "n_finite": 5,
+    "median": -690325.175,
+    "minimum": -1061153.8029999998,
+    "maximum": -398003.1699999999,
+    "median_percent": -32.775408604979525,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 750000,
+    "metric": "send_to_reply_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 9616.8,
+        "comparator": 21816.683
+      },
+      {
+        "block": 2,
+        "native": 20965.285,
+        "comparator": 22495.927
+      },
+      {
+        "block": 3,
+        "native": 21175.309,
+        "comparator": 22986.516
+      },
+      {
+        "block": 4,
+        "native": 20686.736,
+        "comparator": 22116.164
+      },
+      {
+        "block": 5,
+        "native": 20813.434,
+        "comparator": 22602.8
+      }
+    ],
+    "n_finite": 5,
+    "median": -1789.3659999999982,
+    "minimum": -12199.883000000002,
+    "maximum": -1429.4279999999999,
+    "median_percent": -7.8794324463959615,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 850000,
+    "metric": "goodput_ops_s",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 759730.25,
+        "comparator": 749017.25
+      },
+      {
+        "block": 2,
+        "native": 757547.875,
+        "comparator": 750100.25
+      },
+      {
+        "block": 3,
+        "native": 756449.125,
+        "comparator": 753713.0
+      },
+      {
+        "block": 4,
+        "native": 757505.125,
+        "comparator": 751987.125
+      },
+      {
+        "block": 5,
+        "native": 758212.5,
+        "comparator": 753542.125
+      }
+    ],
+    "n_finite": 5,
+    "median": 5518.0,
+    "minimum": 2736.125,
+    "maximum": 10713.0,
+    "median_percent": 0.733789158956677,
+    "native_higher": 5,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 850000,
+    "metric": "worker_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 99.99407921578297,
+        "comparator": 100.00607672562005
+      },
+      {
+        "block": 2,
+        "native": 99.99036430940325,
+        "comparator": 100.00449938077615
+      },
+      {
+        "block": 3,
+        "native": 100.0043022615874,
+        "comparator": 100.00338920052664
+      },
+      {
+        "block": 4,
+        "native": 99.98863804031527,
+        "comparator": 99.99050018077874
+      },
+      {
+        "block": 5,
+        "native": 99.99230452352046,
+        "comparator": 99.99158833722645
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.0018621404634728833,
+    "minimum": -0.014135071372905372,
+    "maximum": 0.0009130610607570588,
+    "median_percent": -0.0018623173802523318,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 850000,
+    "metric": "poller_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 99.9927490393975,
+        "comparator": 100.00519740255727
+      },
+      {
+        "block": 2,
+        "native": 99.99037882159469,
+        "comparator": 100.00421302637781
+      },
+      {
+        "block": 3,
+        "native": 100.00315532346825,
+        "comparator": 100.00078262567072
+      },
+      {
+        "block": 4,
+        "native": 99.99120106344255,
+        "comparator": 99.98896205899959
+      },
+      {
+        "block": 5,
+        "native": 99.98983019440165,
+        "comparator": 99.98996605921955
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.00013586481790639482,
+    "minimum": -0.013834204783123027,
+    "maximum": 0.0023726977975258023,
+    "median_percent": -0.00013587845186791014,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 850000,
+    "metric": "foreground_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.3147565160422987,
+        "comparator": 1.335227582041774
+      },
+      {
+        "block": 2,
+        "native": 1.3199452889317986,
+        "comparator": 1.3331786444041547
+      },
+      {
+        "block": 3,
+        "native": 1.3220593543032335,
+        "comparator": 1.3269111835763319
+      },
+      {
+        "block": 4,
+        "native": 1.32004700062389,
+        "comparator": 1.3297817075514895
+      },
+      {
+        "block": 5,
+        "native": 1.3188324889581353,
+        "comparator": 1.3270503777035252
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.009734706927599479,
+    "minimum": -0.020471065999475346,
+    "maximum": -0.0048518292730983514,
+    "median_percent": -0.7320530033101402,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 850000,
+    "metric": "poller_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.3147390264260732,
+        "comparator": 1.3352158417911273
+      },
+      {
+        "block": 2,
+        "native": 1.3199454805032451,
+        "comparator": 1.3331748269602302
+      },
+      {
+        "block": 3,
+        "native": 1.3220441917528736,
+        "comparator": 1.3268765978152408
+      },
+      {
+        "block": 4,
+        "native": 1.320080837578348,
+        "comparator": 1.3297612519461848
+      },
+      {
+        "block": 5,
+        "native": 1.318799854190432,
+        "comparator": 1.3270288474460545
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.009680414367836843,
+    "minimum": -0.02047681536505408,
+    "maximum": -0.004832406062367234,
+    "median_percent": -0.7279813841521543,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 850000,
+    "metric": "p50_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 873065.15,
+        "comparator": 980274.073
+      },
+      {
+        "block": 2,
+        "native": 629629.461,
+        "comparator": 691654.928
+      },
+      {
+        "block": 3,
+        "native": 607403.348,
+        "comparator": 650582.937
+      },
+      {
+        "block": 4,
+        "native": 604389.073,
+        "comparator": 643085.939
+      },
+      {
+        "block": 5,
+        "native": 603774.657,
+        "comparator": 631005.186
+      }
+    ],
+    "n_finite": 5,
+    "median": -43179.589000000036,
+    "minimum": -107208.92299999995,
+    "maximum": -27230.52899999998,
+    "median_percent": -6.637061402057654,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 850000,
+    "metric": "p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 4593891.293,
+        "comparator": 5203783.983
+      },
+      {
+        "block": 2,
+        "native": 4993727.759,
+        "comparator": 5155921.721
+      },
+      {
+        "block": 3,
+        "native": 4980460.653,
+        "comparator": 5054079.552
+      },
+      {
+        "block": 4,
+        "native": 5301177.032,
+        "comparator": 5476142.298
+      },
+      {
+        "block": 5,
+        "native": 5038502.035,
+        "comparator": 5312271.192
+      }
+    ],
+    "n_finite": 5,
+    "median": -174965.26600000076,
+    "minimum": -609892.6900000004,
+    "maximum": -73618.89900000021,
+    "median_percent": -3.1950460101064504,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 850000,
+    "metric": "timeout",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 2165,
+        "comparator": 23583
+      },
+      {
+        "block": 2,
+        "native": 13497,
+        "comparator": 14064
+      },
+      {
+        "block": 3,
+        "native": 1587,
+        "comparator": 13997
+      },
+      {
+        "block": 4,
+        "native": 21849,
+        "comparator": 20159
+      },
+      {
+        "block": 5,
+        "native": 22831,
+        "comparator": 13363
+      }
+    ],
+    "n_finite": 5,
+    "median": -567,
+    "minimum": -21418,
+    "maximum": 9468,
+    "median_percent": -4.0315699658703075,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 850000,
+    "metric": "final_backlog",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1284291,
+        "comparator": 1399590
+      },
+      {
+        "block": 2,
+        "native": 1180752,
+        "comparator": 1270916
+      },
+      {
+        "block": 3,
+        "native": 1189783,
+        "comparator": 1219457
+      },
+      {
+        "block": 4,
+        "native": 1179650,
+        "comparator": 1250010
+      },
+      {
+        "block": 5,
+        "native": 1145176,
+        "comparator": 1225237
+      }
+    ],
+    "n_finite": 5,
+    "median": -80061,
+    "minimum": -115299,
+    "maximum": -29674,
+    "median_percent": -6.534327644365945,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 850000,
+    "metric": "attempt_lag_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 4567030.809,
+        "comparator": 4879162.778
+      },
+      {
+        "block": 2,
+        "native": 4793721.4,
+        "comparator": 4981892.423
+      },
+      {
+        "block": 3,
+        "native": 4951764.992,
+        "comparator": 4850879.915
+      },
+      {
+        "block": 4,
+        "native": 4876500.559,
+        "comparator": 5190829.04
+      },
+      {
+        "block": 5,
+        "native": 4688067.604,
+        "comparator": 5089135.694
+      }
+    ],
+    "n_finite": 5,
+    "median": -312131.9689999996,
+    "minimum": -401068.08999999985,
+    "maximum": 100885.07699999958,
+    "median_percent": -6.055458166273953,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 850000,
+    "metric": "send_to_reply_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 207094.275,
+        "comparator": 207257.614
+      },
+      {
+        "block": 2,
+        "native": 206696.204,
+        "comparator": 206485.497
+      },
+      {
+        "block": 3,
+        "native": 206535.523,
+        "comparator": 206441.07
+      },
+      {
+        "block": 4,
+        "native": 205938.157,
+        "comparator": 206430.653
+      },
+      {
+        "block": 5,
+        "native": 206225.406,
+        "comparator": 206369.747
+      }
+    ],
+    "n_finite": 5,
+    "median": -144.3410000000149,
+    "minimum": -492.49599999998463,
+    "maximum": 210.70699999999488,
+    "median_percent": -0.0699429068932389,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 950000,
+    "metric": "goodput_ops_s",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 762966.5,
+        "comparator": 756354.5
+      },
+      {
+        "block": 2,
+        "native": 760360.375,
+        "comparator": 753661.0
+      },
+      {
+        "block": 3,
+        "native": 766283.75,
+        "comparator": 755666.25
+      },
+      {
+        "block": 4,
+        "native": 760283.875,
+        "comparator": 755088.875
+      },
+      {
+        "block": 5,
+        "native": 758860.125,
+        "comparator": 754489.125
+      }
+    ],
+    "n_finite": 5,
+    "median": 6612.0,
+    "minimum": 4371.0,
+    "maximum": 10617.5,
+    "median_percent": 0.8741932519737761,
+    "native_higher": 5,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 950000,
+    "metric": "worker_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 100.0049699260162,
+        "comparator": 100.00503943683034
+      },
+      {
+        "block": 2,
+        "native": 100.00382929918722,
+        "comparator": 99.99106991264482
+      },
+      {
+        "block": 3,
+        "native": 99.99110103925442,
+        "comparator": 99.99319880084956
+      },
+      {
+        "block": 4,
+        "native": 99.99212729459798,
+        "comparator": 100.0048428068327
+      },
+      {
+        "block": 5,
+        "native": 99.9930763728642,
+        "comparator": 100.00079212175238
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.0020977615951380812,
+    "minimum": -0.01271551223472045,
+    "maximum": 0.012759386542398943,
+    "median_percent": -0.0020979042777868884,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 950000,
+    "metric": "poller_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 100.00513116863361,
+        "comparator": 100.00389599557263
+      },
+      {
+        "block": 2,
+        "native": 100.0029733888098,
+        "comparator": 99.9892878157217
+      },
+      {
+        "block": 3,
+        "native": 99.98995795850739,
+        "comparator": 99.99186676914863
+      },
+      {
+        "block": 4,
+        "native": 99.992189803904,
+        "comparator": 100.00338565665722
+      },
+      {
+        "block": 5,
+        "native": 99.99274317761434,
+        "comparator": 100.00058671451639
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.001908810641239711,
+    "minimum": -0.011195852753218105,
+    "maximum": 0.013685573088110914,
+    "median_percent": -0.0019089659018423077,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 950000,
+    "metric": "foreground_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.31080345940593,
+        "comparator": 1.3222662304806603
+      },
+      {
+        "block": 2,
+        "native": 1.3153318479215872,
+        "comparator": 1.326825903529575
+      },
+      {
+        "block": 3,
+        "native": 1.3049675370397895,
+        "comparator": 1.3233058484600426
+      },
+      {
+        "block": 4,
+        "native": 1.3152460991734036,
+        "comparator": 1.3244749478236533
+      },
+      {
+        "block": 5,
+        "native": 1.316230650939578,
+        "comparator": 1.3255342128782264
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.011462771074730371,
+    "minimum": -0.018338311420253106,
+    "maximum": -0.009228848650249644,
+    "median_percent": -0.8662821231792184,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 950000,
+    "metric": "poller_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.310805572874699,
+        "comparator": 1.3222511119049356
+      },
+      {
+        "block": 2,
+        "native": 1.3153205902908915,
+        "comparator": 1.3268022560942363
+      },
+      {
+        "block": 3,
+        "native": 1.3049526188795575,
+        "comparator": 1.323288220407722
+      },
+      {
+        "block": 4,
+        "native": 1.3152469213893432,
+        "comparator": 1.3244556491692232
+      },
+      {
+        "block": 5,
+        "native": 1.316226265017907,
+        "comparator": 1.3255314901566049
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.011445539030236596,
+    "minimum": -0.018335601528164602,
+    "maximum": -0.009208727779880022,
+    "median_percent": -0.8653637533858172,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 950000,
+    "metric": "p50_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1892590.766,
+        "comparator": 1719388.553
+      },
+      {
+        "block": 2,
+        "native": 1562263.428,
+        "comparator": 1753586.757
+      },
+      {
+        "block": 3,
+        "native": 1530046.516,
+        "comparator": 1669912.008
+      },
+      {
+        "block": 4,
+        "native": 1613121.181,
+        "comparator": 1733845.5
+      },
+      {
+        "block": 5,
+        "native": 1684299.926,
+        "comparator": 1668361.791
+      }
+    ],
+    "n_finite": 5,
+    "median": -120724.3189999999,
+    "minimum": -191323.3289999999,
+    "maximum": 173202.213,
+    "median_percent": -6.962807182070141,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 950000,
+    "metric": "p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": null,
+        "comparator": null
+      },
+      {
+        "block": 2,
+        "native": null,
+        "comparator": null
+      },
+      {
+        "block": 3,
+        "native": null,
+        "comparator": null
+      },
+      {
+        "block": 4,
+        "native": null,
+        "comparator": null
+      },
+      {
+        "block": 5,
+        "native": null,
+        "comparator": null
+      }
+    ],
+    "n_finite": 0,
+    "median": null,
+    "minimum": null,
+    "maximum": null,
+    "median_percent": null,
+    "native_higher": 0,
+    "native_lower": 0
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 950000,
+    "metric": "timeout",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 857642,
+        "comparator": 861595
+      },
+      {
+        "block": 2,
+        "native": 793741,
+        "comparator": 903249
+      },
+      {
+        "block": 3,
+        "native": 719273,
+        "comparator": 852271
+      },
+      {
+        "block": 4,
+        "native": 790327,
+        "comparator": 859033
+      },
+      {
+        "block": 5,
+        "native": 818957,
+        "comparator": 871301
+      }
+    ],
+    "n_finite": 5,
+    "median": -68706,
+    "minimum": -132998,
+    "maximum": -3953,
+    "median_percent": -7.99806293821076,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 950000,
+    "metric": "final_backlog",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 2388373,
+        "comparator": 2383082
+      },
+      {
+        "block": 2,
+        "native": 2328207,
+        "comparator": 2422014
+      },
+      {
+        "block": 3,
+        "native": 2261330,
+        "comparator": 2368172
+      },
+      {
+        "block": 4,
+        "native": 2316191,
+        "comparator": 2377213
+      },
+      {
+        "block": 5,
+        "native": 2345437,
+        "comparator": 2388982
+      }
+    ],
+    "n_finite": 5,
+    "median": -61022,
+    "minimum": -106842,
+    "maximum": 5291,
+    "median_percent": -2.566955506300861,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 950000,
+    "metric": "attempt_lag_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 5794661.372,
+        "comparator": 6205414.919
+      },
+      {
+        "block": 2,
+        "native": 6357916.119,
+        "comparator": 6483572.973
+      },
+      {
+        "block": 3,
+        "native": 6204349.049,
+        "comparator": 6359152.893
+      },
+      {
+        "block": 4,
+        "native": 6380852.627,
+        "comparator": 6233849.799
+      },
+      {
+        "block": 5,
+        "native": 6256822.659,
+        "comparator": 6409464.265
+      }
+    ],
+    "n_finite": 5,
+    "median": -152641.60599999968,
+    "minimum": -410753.5469999993,
+    "maximum": 147002.82800000068,
+    "median_percent": -2.3815033470663938,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "ordinary",
+    "rate": 950000,
+    "metric": "send_to_reply_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 207707.271,
+        "comparator": 207980.778
+      },
+      {
+        "block": 2,
+        "native": 207596.232,
+        "comparator": 207739.038
+      },
+      {
+        "block": 3,
+        "native": 207316.277,
+        "comparator": 207623.875
+      },
+      {
+        "block": 4,
+        "native": 207639.727,
+        "comparator": 207628.857
+      },
+      {
+        "block": 5,
+        "native": 207555.648,
+        "comparator": 207593.36
+      }
+    ],
+    "n_finite": 5,
+    "median": -142.8060000000114,
+    "minimum": -307.59799999999814,
+    "maximum": 10.870000000024447,
+    "median_percent": -0.06874297742729407,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "epoll",
+    "rate": 300000,
+    "metric": "goodput_ops_s",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 300157.125,
+        "comparator": 300157.375
+      },
+      {
+        "block": 2,
+        "native": 300055.0,
+        "comparator": 300055.625
+      },
+      {
+        "block": 3,
+        "native": 300256.875,
+        "comparator": 300256.0
+      },
+      {
+        "block": 4,
+        "native": 300311.875,
+        "comparator": 300311.375
+      },
+      {
+        "block": 5,
+        "native": 300020.5,
+        "comparator": 300020.25
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.25,
+    "minimum": -0.625,
+    "maximum": 0.875,
+    "median_percent": 8.332770871088968e-05,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "epoll",
+    "rate": 300000,
+    "metric": "worker_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 80.79675867131753,
+        "comparator": 81.32825523890212
+      },
+      {
+        "block": 2,
+        "native": 80.85574099648314,
+        "comparator": 81.11324121127754
+      },
+      {
+        "block": 3,
+        "native": 80.91776803294769,
+        "comparator": 81.33635834254947
+      },
+      {
+        "block": 4,
+        "native": 80.86366001864081,
+        "comparator": 81.20834921107242
+      },
+      {
+        "block": 5,
+        "native": 80.85277807322612,
+        "comparator": 81.21794805993643
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.3651699867103133,
+    "minimum": -0.5314965675845826,
+    "maximum": -0.25750021479440477,
+    "median_percent": -0.4496173511313373,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "epoll",
+    "rate": 300000,
+    "metric": "poller_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 99.99057173426468,
+        "comparator": 99.99264376757051
+      },
+      {
+        "block": 2,
+        "native": 100.00386349127665,
+        "comparator": 99.99394896715296
+      },
+      {
+        "block": 3,
+        "native": 100.00172297621512,
+        "comparator": 99.994164839551
+      },
+      {
+        "block": 4,
+        "native": 99.99037595075288,
+        "comparator": 100.00272530199078
+      },
+      {
+        "block": 5,
+        "native": 100.00100763993919,
+        "comparator": 99.99178479567549
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.0075581366641159775,
+    "minimum": -0.012349351237901374,
+    "maximum": 0.009914524123686874,
+    "median_percent": 0.00755857771925772,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "epoll",
+    "rate": 300000,
+    "metric": "foreground_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 2.692050462913943,
+        "comparator": 2.70966899229124
+      },
+      {
+        "block": 2,
+        "native": 2.694571762762407,
+        "comparator": 2.7031059685936496
+      },
+      {
+        "block": 3,
+        "native": 2.695328040283394,
+        "comparator": 2.709091585618658
+      },
+      {
+        "block": 4,
+        "native": 2.6927530597541462,
+        "comparator": 2.7012282702824093
+      },
+      {
+        "block": 5,
+        "native": 2.6949734997810975,
+        "comparator": 2.7070773326374753
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.012103832856377839,
+    "minimum": -0.017618529377297243,
+    "maximum": -0.008475210528263055,
+    "median_percent": -0.44711810447561895,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "epoll",
+    "rate": 300000,
+    "metric": "poller_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 3.3315651438355838,
+        "comparator": 3.331523164714426
+      },
+      {
+        "block": 2,
+        "native": 3.3326957790475396,
+        "comparator": 3.332307231717178
+      },
+      {
+        "block": 3,
+        "native": 3.331004482287448,
+        "comparator": 3.330532078125759
+      },
+      {
+        "block": 4,
+        "native": 3.3296710874240585,
+        "comparator": 3.3263844335625574
+      },
+      {
+        "block": 5,
+        "native": 3.333219611785812,
+        "comparator": 3.3328285254212506
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.0003910863645613105,
+    "minimum": 4.197912115788682e-05,
+    "maximum": 0.0032866538615010654,
+    "median_percent": 0.011734368017379815,
+    "native_higher": 5,
+    "native_lower": 0
+  },
+  {
+    "comparator": "epoll",
+    "rate": 300000,
+    "metric": "p50_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 32.397,
+        "comparator": 32.719
+      },
+      {
+        "block": 2,
+        "native": 32.534,
+        "comparator": 32.571
+      },
+      {
+        "block": 3,
+        "native": 32.467,
+        "comparator": 32.681
+      },
+      {
+        "block": 4,
+        "native": 32.619,
+        "comparator": 32.569
+      },
+      {
+        "block": 5,
+        "native": 32.452,
+        "comparator": 32.379
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.036999999999999034,
+    "minimum": -0.32200000000000273,
+    "maximum": 0.0730000000000004,
+    "median_percent": -0.11359798593840731,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "epoll",
+    "rate": 300000,
+    "metric": "p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 166.55,
+        "comparator": 169.398
+      },
+      {
+        "block": 2,
+        "native": 166.042,
+        "comparator": 172.004
+      },
+      {
+        "block": 3,
+        "native": 164.093,
+        "comparator": 163.403
+      },
+      {
+        "block": 4,
+        "native": 167.463,
+        "comparator": 168.172
+      },
+      {
+        "block": 5,
+        "native": 165.477,
+        "comparator": 168.734
+      }
+    ],
+    "n_finite": 5,
+    "median": -2.8479999999999848,
+    "minimum": -5.961999999999989,
+    "maximum": 0.6899999999999977,
+    "median_percent": -1.6812477124877434,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "epoll",
+    "rate": 300000,
+    "metric": "timeout",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 2,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 3,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 4,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 5,
+        "native": 0,
+        "comparator": 0
+      }
+    ],
+    "n_finite": 5,
+    "median": 0,
+    "minimum": 0,
+    "maximum": 0,
+    "median_percent": null,
+    "native_higher": 0,
+    "native_lower": 0
+  },
+  {
+    "comparator": "epoll",
+    "rate": 300000,
+    "metric": "final_backlog",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 14,
+        "comparator": 16
+      },
+      {
+        "block": 2,
+        "native": 10,
+        "comparator": 4
+      },
+      {
+        "block": 3,
+        "native": 7,
+        "comparator": 11
+      },
+      {
+        "block": 4,
+        "native": 6,
+        "comparator": 9
+      },
+      {
+        "block": 5,
+        "native": 9,
+        "comparator": 11
+      }
+    ],
+    "n_finite": 5,
+    "median": -2,
+    "minimum": -4,
+    "maximum": 6,
+    "median_percent": -18.181818181818176,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "epoll",
+    "rate": 300000,
+    "metric": "attempt_lag_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 22.677,
+        "comparator": 23.021
+      },
+      {
+        "block": 2,
+        "native": 22.889,
+        "comparator": 22.858
+      },
+      {
+        "block": 3,
+        "native": 23.072,
+        "comparator": 22.979
+      },
+      {
+        "block": 4,
+        "native": 22.992,
+        "comparator": 22.931
+      },
+      {
+        "block": 5,
+        "native": 22.796,
+        "comparator": 22.422
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.06099999999999994,
+    "minimum": -0.3440000000000012,
+    "maximum": 0.3739999999999988,
+    "median_percent": 0.26601543761719526,
+    "native_higher": 4,
+    "native_lower": 1
+  },
+  {
+    "comparator": "epoll",
+    "rate": 300000,
+    "metric": "send_to_reply_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 157.336,
+        "comparator": 159.982
+      },
+      {
+        "block": 2,
+        "native": 156.915,
+        "comparator": 162.535
+      },
+      {
+        "block": 3,
+        "native": 154.801,
+        "comparator": 154.18
+      },
+      {
+        "block": 4,
+        "native": 158.187,
+        "comparator": 158.879
+      },
+      {
+        "block": 5,
+        "native": 155.854,
+        "comparator": 159.399
+      }
+    ],
+    "n_finite": 5,
+    "median": -2.6459999999999866,
+    "minimum": -5.6200000000000045,
+    "maximum": 0.6209999999999809,
+    "median_percent": -1.6539360678076154,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "epoll",
+    "rate": 650000,
+    "metric": "goodput_ops_s",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 649913.625,
+        "comparator": 649911.0
+      },
+      {
+        "block": 2,
+        "native": 650442.125,
+        "comparator": 650437.125
+      },
+      {
+        "block": 3,
+        "native": 649680.0,
+        "comparator": 649681.375
+      },
+      {
+        "block": 4,
+        "native": 650179.75,
+        "comparator": 650186.0
+      },
+      {
+        "block": 5,
+        "native": 650608.0,
+        "comparator": 650599.75
+      }
+    ],
+    "n_finite": 5,
+    "median": 2.625,
+    "minimum": -6.25,
+    "maximum": 8.25,
+    "median_percent": 0.00040390145727986493,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "epoll",
+    "rate": 650000,
+    "metric": "worker_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 98.45065996025802,
+        "comparator": 98.67151065575058
+      },
+      {
+        "block": 2,
+        "native": 98.34451784486131,
+        "comparator": 98.69759480851756
+      },
+      {
+        "block": 3,
+        "native": 98.40365609297845,
+        "comparator": 98.67745548566994
+      },
+      {
+        "block": 4,
+        "native": 98.53263903269183,
+        "comparator": 98.68178739200401
+      },
+      {
+        "block": 5,
+        "native": 98.44080741355944,
+        "comparator": 98.6523416776038
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.2208506954925582,
+    "minimum": -0.35307696365624963,
+    "maximum": -0.1491483593121785,
+    "median_percent": -0.22382417581815472,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "epoll",
+    "rate": 650000,
+    "metric": "poller_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 100.0017192982219,
+        "comparator": 99.99021108832007
+      },
+      {
+        "block": 2,
+        "native": 100.00205360240375,
+        "comparator": 100.00215930007683
+      },
+      {
+        "block": 3,
+        "native": 100.00116013541985,
+        "comparator": 100.00036744836657
+      },
+      {
+        "block": 4,
+        "native": 99.99301004271382,
+        "comparator": 99.98992003965094
+      },
+      {
+        "block": 5,
+        "native": 100.00586414625727,
+        "comparator": 99.99847020404795
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.003090003062879987,
+    "minimum": -0.00010569767307799793,
+    "maximum": 0.011508209901833766,
+    "median_percent": 0.003090314565357133,
+    "native_higher": 4,
+    "native_lower": 1
+  },
+  {
+    "comparator": "epoll",
+    "rate": 650000,
+    "metric": "foreground_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.5149112368132611,
+        "comparator": 1.5182768887011546
+      },
+      {
+        "block": 2,
+        "native": 1.5120946866100535,
+        "comparator": 1.5175673180889735
+      },
+      {
+        "block": 3,
+        "native": 1.514791250711395,
+        "comparator": 1.5190209115465918
+      },
+      {
+        "block": 4,
+        "native": 1.5154852356047415,
+        "comparator": 1.5177424483911177
+      },
+      {
+        "block": 5,
+        "native": 1.5131254613568579,
+        "comparator": 1.5164956631534672
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.0033702017966092956,
+    "minimum": -0.005472631478919965,
+    "maximum": -0.0022572127863762503,
+    "median_percent": -0.2222361645005444,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "epoll",
+    "rate": 650000,
+    "metric": "poller_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.5387781892643075,
+        "comparator": 1.538567977553292
+      },
+      {
+        "block": 2,
+        "native": 1.5375801032532044,
+        "comparator": 1.537626210512549
+      },
+      {
+        "block": 3,
+        "native": 1.53938266573138,
+        "comparator": 1.5393855523409945
+      },
+      {
+        "block": 4,
+        "native": 1.537946530926987,
+        "comparator": 1.5378617480099335
+      },
+      {
+        "block": 5,
+        "native": 1.537181818196398,
+        "comparator": 1.5371885127877012
+      }
+    ],
+    "n_finite": 5,
+    "median": -2.8866096144497533e-06,
+    "minimum": -4.610725934472981e-05,
+    "maximum": 0.0002102117110154289,
+    "median_percent": -0.00018751700053831755,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "epoll",
+    "rate": 650000,
+    "metric": "p50_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 102.599,
+        "comparator": 105.41
+      },
+      {
+        "block": 2,
+        "native": 102.963,
+        "comparator": 106.951
+      },
+      {
+        "block": 3,
+        "native": 105.221,
+        "comparator": 105.618
+      },
+      {
+        "block": 4,
+        "native": 103.989,
+        "comparator": 105.565
+      },
+      {
+        "block": 5,
+        "native": 103.328,
+        "comparator": 104.661
+      }
+    ],
+    "n_finite": 5,
+    "median": -1.5759999999999934,
+    "minimum": -3.9879999999999995,
+    "maximum": -0.39699999999999136,
+    "median_percent": -1.4929190546108972,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "epoll",
+    "rate": 650000,
+    "metric": "p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 466.281,
+        "comparator": 477.716
+      },
+      {
+        "block": 2,
+        "native": 486.62,
+        "comparator": 492.19
+      },
+      {
+        "block": 3,
+        "native": 496.348,
+        "comparator": 480.997
+      },
+      {
+        "block": 4,
+        "native": 459.116,
+        "comparator": 505.437
+      },
+      {
+        "block": 5,
+        "native": 466.7,
+        "comparator": 472.258
+      }
+    ],
+    "n_finite": 5,
+    "median": -5.569999999999993,
+    "minimum": -46.321000000000026,
+    "maximum": 15.350999999999999,
+    "median_percent": -1.1768990678823865,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "epoll",
+    "rate": 650000,
+    "metric": "timeout",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 2,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 3,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 4,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 5,
+        "native": 0,
+        "comparator": 0
+      }
+    ],
+    "n_finite": 5,
+    "median": 0,
+    "minimum": 0,
+    "maximum": 0,
+    "median_percent": null,
+    "native_higher": 0,
+    "native_lower": 0
+  },
+  {
+    "comparator": "epoll",
+    "rate": 650000,
+    "metric": "final_backlog",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 86,
+        "comparator": 65
+      },
+      {
+        "block": 2,
+        "native": 70,
+        "comparator": 101
+      },
+      {
+        "block": 3,
+        "native": 112,
+        "comparator": 86
+      },
+      {
+        "block": 4,
+        "native": 62,
+        "comparator": 56
+      },
+      {
+        "block": 5,
+        "native": 55,
+        "comparator": 84
+      }
+    ],
+    "n_finite": 5,
+    "median": 6,
+    "minimum": -31,
+    "maximum": 26,
+    "median_percent": 10.71428571428572,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "epoll",
+    "rate": 650000,
+    "metric": "attempt_lag_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 65.855,
+        "comparator": 64.669
+      },
+      {
+        "block": 2,
+        "native": 63.951,
+        "comparator": 64.622
+      },
+      {
+        "block": 3,
+        "native": 64.782,
+        "comparator": 65.647
+      },
+      {
+        "block": 4,
+        "native": 65.586,
+        "comparator": 63.577
+      },
+      {
+        "block": 5,
+        "native": 64.187,
+        "comparator": 67.618
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.6709999999999994,
+    "minimum": -3.4309999999999974,
+    "maximum": 2.0090000000000003,
+    "median_percent": -1.038346074092411,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "epoll",
+    "rate": 650000,
+    "metric": "send_to_reply_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 447.792,
+        "comparator": 459.174
+      },
+      {
+        "block": 2,
+        "native": 468.832,
+        "comparator": 474.022
+      },
+      {
+        "block": 3,
+        "native": 478.7,
+        "comparator": 462.51
+      },
+      {
+        "block": 4,
+        "native": 440.138,
+        "comparator": 488.289
+      },
+      {
+        "block": 5,
+        "native": 448.454,
+        "comparator": 453.003
+      }
+    ],
+    "n_finite": 5,
+    "median": -5.189999999999998,
+    "minimum": -48.15100000000001,
+    "maximum": 16.189999999999998,
+    "median_percent": -1.0948858913721327,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "epoll",
+    "rate": 850000,
+    "metric": "goodput_ops_s",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 759730.25,
+        "comparator": 745457.375
+      },
+      {
+        "block": 2,
+        "native": 757547.875,
+        "comparator": 748186.25
+      },
+      {
+        "block": 3,
+        "native": 756449.125,
+        "comparator": 744784.0
+      },
+      {
+        "block": 4,
+        "native": 757505.125,
+        "comparator": 745157.375
+      },
+      {
+        "block": 5,
+        "native": 758212.5,
+        "comparator": 750946.5
+      }
+    ],
+    "n_finite": 5,
+    "median": 11665.125,
+    "minimum": 7266.0,
+    "maximum": 14272.875,
+    "median_percent": 1.566242695868869,
+    "native_higher": 5,
+    "native_lower": 0
+  },
+  {
+    "comparator": "epoll",
+    "rate": 850000,
+    "metric": "worker_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 99.99407921578297,
+        "comparator": 100.00076734621199
+      },
+      {
+        "block": 2,
+        "native": 99.99036430940325,
+        "comparator": 99.99153699636551
+      },
+      {
+        "block": 3,
+        "native": 100.0043022615874,
+        "comparator": 99.99365891071713
+      },
+      {
+        "block": 4,
+        "native": 99.98863804031527,
+        "comparator": 100.00295361058737
+      },
+      {
+        "block": 5,
+        "native": 99.99230452352046,
+        "comparator": 99.99256970866902
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.0011726869622634695,
+    "minimum": -0.014315570272103173,
+    "maximum": 0.01064335087026791,
+    "median_percent": -0.0011727862152088875,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "epoll",
+    "rate": 850000,
+    "metric": "poller_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 99.9927490393975,
+        "comparator": 100.00056761624266
+      },
+      {
+        "block": 2,
+        "native": 99.99037882159469,
+        "comparator": 99.9901475433203
+      },
+      {
+        "block": 3,
+        "native": 100.00315532346825,
+        "comparator": 99.99217997728887
+      },
+      {
+        "block": 4,
+        "native": 99.99120106344255,
+        "comparator": 100.00354489297156
+      },
+      {
+        "block": 5,
+        "native": 99.98983019440165,
+        "comparator": 99.99210610634569
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.0022759119440394215,
+    "minimum": -0.012343829529015693,
+    "maximum": 0.010975346179378676,
+    "median_percent": -0.0022760916162933853,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "epoll",
+    "rate": 850000,
+    "metric": "foreground_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.3147565160422987,
+        "comparator": 1.3416053259912093
+      },
+      {
+        "block": 2,
+        "native": 1.3199452889317986,
+        "comparator": 1.3364944394313598
+      },
+      {
+        "block": 3,
+        "native": 1.3220593543032335,
+        "comparator": 1.3426207388406315
+      },
+      {
+        "block": 4,
+        "native": 1.32004700062389,
+        "comparator": 1.342126048102015
+      },
+      {
+        "block": 5,
+        "native": 1.3188324889581353,
+        "comparator": 1.3316085246625167
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.020561384537397975,
+    "minimum": -0.02684880994891059,
+    "maximum": -0.01277603570438135,
+    "median_percent": -1.5314365362144589,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "epoll",
+    "rate": 850000,
+    "metric": "poller_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.3147390264260732,
+        "comparator": 1.341602646423865
+      },
+      {
+        "block": 2,
+        "native": 1.3199454805032451,
+        "comparator": 1.3364758678969628
+      },
+      {
+        "block": 3,
+        "native": 1.3220441917528736,
+        "comparator": 1.342600881114514
+      },
+      {
+        "block": 4,
+        "native": 1.320080837578348,
+        "comparator": 1.3421339836225266
+      },
+      {
+        "block": 5,
+        "native": 1.318799854190432,
+        "comparator": 1.3316023508357255
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.020556689361640457,
+    "minimum": -0.026863619997791854,
+    "maximum": -0.012802496645293537,
+    "median_percent": -1.531109479428916,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "epoll",
+    "rate": 850000,
+    "metric": "p50_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 873065.15,
+        "comparator": 1029355.517
+      },
+      {
+        "block": 2,
+        "native": 629629.461,
+        "comparator": 686448.321
+      },
+      {
+        "block": 3,
+        "native": 607403.348,
+        "comparator": 715361.312
+      },
+      {
+        "block": 4,
+        "native": 604389.073,
+        "comparator": 753438.651
+      },
+      {
+        "block": 5,
+        "native": 603774.657,
+        "comparator": 657566.002
+      }
+    ],
+    "n_finite": 5,
+    "median": -107957.96400000004,
+    "minimum": -156290.36699999997,
+    "maximum": -53791.34499999997,
+    "median_percent": -15.091389789891242,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "epoll",
+    "rate": 850000,
+    "metric": "p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 4593891.293,
+        "comparator": 5116667.266
+      },
+      {
+        "block": 2,
+        "native": 4993727.759,
+        "comparator": 5688078.363
+      },
+      {
+        "block": 3,
+        "native": 4980460.653,
+        "comparator": 6387879.713
+      },
+      {
+        "block": 4,
+        "native": 5301177.032,
+        "comparator": 5472483.07
+      },
+      {
+        "block": 5,
+        "native": 5038502.035,
+        "comparator": 5436452.743
+      }
+    ],
+    "n_finite": 5,
+    "median": -522775.97300000023,
+    "minimum": -1407419.0600000005,
+    "maximum": -171306.03800000064,
+    "median_percent": -10.21711879671795,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "epoll",
+    "rate": 850000,
+    "metric": "timeout",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 2165,
+        "comparator": 18488
+      },
+      {
+        "block": 2,
+        "native": 13497,
+        "comparator": 29641
+      },
+      {
+        "block": 3,
+        "native": 1587,
+        "comparator": 47814
+      },
+      {
+        "block": 4,
+        "native": 21849,
+        "comparator": 16008
+      },
+      {
+        "block": 5,
+        "native": 22831,
+        "comparator": 10379
+      }
+    ],
+    "n_finite": 5,
+    "median": -16144,
+    "minimum": -46227,
+    "maximum": 12452,
+    "median_percent": -54.46509901825174,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "epoll",
+    "rate": 850000,
+    "metric": "final_backlog",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1284291,
+        "comparator": 1433773
+      },
+      {
+        "block": 2,
+        "native": 1180752,
+        "comparator": 1290397
+      },
+      {
+        "block": 3,
+        "native": 1189783,
+        "comparator": 1329673
+      },
+      {
+        "block": 4,
+        "native": 1179650,
+        "comparator": 1325953
+      },
+      {
+        "block": 5,
+        "native": 1145176,
+        "comparator": 1250219
+      }
+    ],
+    "n_finite": 5,
+    "median": -139890,
+    "minimum": -149482,
+    "maximum": -105043,
+    "median_percent": -10.425778697185672,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "epoll",
+    "rate": 850000,
+    "metric": "attempt_lag_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 4567030.809,
+        "comparator": 4898355.537
+      },
+      {
+        "block": 2,
+        "native": 4793721.4,
+        "comparator": 5216724.122
+      },
+      {
+        "block": 3,
+        "native": 4951764.992,
+        "comparator": 5324749.663
+      },
+      {
+        "block": 4,
+        "native": 4876500.559,
+        "comparator": 5224748.167
+      },
+      {
+        "block": 5,
+        "native": 4688067.604,
+        "comparator": 5289077.948
+      }
+    ],
+    "n_finite": 5,
+    "median": -372984.6710000001,
+    "minimum": -601010.3439999996,
+    "maximum": -331324.7279999992,
+    "median_percent": -7.004736271298395,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "epoll",
+    "rate": 850000,
+    "metric": "send_to_reply_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 207094.275,
+        "comparator": 207261.52
+      },
+      {
+        "block": 2,
+        "native": 206696.204,
+        "comparator": 206036.624
+      },
+      {
+        "block": 3,
+        "native": 206535.523,
+        "comparator": 206240.022
+      },
+      {
+        "block": 4,
+        "native": 205938.157,
+        "comparator": 206566.859
+      },
+      {
+        "block": 5,
+        "native": 206225.406,
+        "comparator": 206453.154
+      }
+    ],
+    "n_finite": 5,
+    "median": -167.24499999999534,
+    "minimum": -628.7019999999902,
+    "maximum": 659.5799999999872,
+    "median_percent": -0.0806927402635993,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "stock",
+    "rate": 650000,
+    "metric": "goodput_ops_s",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 649913.625,
+        "comparator": 649906.875
+      },
+      {
+        "block": 2,
+        "native": 650442.125,
+        "comparator": 650435.0
+      },
+      {
+        "block": 3,
+        "native": 649680.0,
+        "comparator": 649678.375
+      },
+      {
+        "block": 4,
+        "native": 650179.75,
+        "comparator": 650185.375
+      },
+      {
+        "block": 5,
+        "native": 650608.0,
+        "comparator": 650607.875
+      }
+    ],
+    "n_finite": 5,
+    "median": 1.625,
+    "minimum": -5.625,
+    "maximum": 7.125,
+    "median_percent": 0.00025012376316801976,
+    "native_higher": 4,
+    "native_lower": 1
+  },
+  {
+    "comparator": "stock",
+    "rate": 650000,
+    "metric": "worker_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 98.45065996025802,
+        "comparator": 98.55665755801876
+      },
+      {
+        "block": 2,
+        "native": 98.34451784486131,
+        "comparator": 98.40245141778777
+      },
+      {
+        "block": 3,
+        "native": 98.40365609297845,
+        "comparator": 98.58289689045392
+      },
+      {
+        "block": 4,
+        "native": 98.53263903269183,
+        "comparator": 98.41655606424587
+      },
+      {
+        "block": 5,
+        "native": 98.44080741355944,
+        "comparator": 98.44854976673179
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.05793357292645851,
+    "minimum": -0.1792407974754724,
+    "maximum": 0.11608296844596566,
+    "median_percent": -0.05887411552430999,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "stock",
+    "rate": 650000,
+    "metric": "poller_pct",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 100.0017192982219,
+        "comparator": 100.00329364170356
+      },
+      {
+        "block": 2,
+        "native": 100.00205360240375,
+        "comparator": 99.99015930159506
+      },
+      {
+        "block": 3,
+        "native": 100.00116013541985,
+        "comparator": 100.00238230493215
+      },
+      {
+        "block": 4,
+        "native": 99.99301004271382,
+        "comparator": 99.99106300137838
+      },
+      {
+        "block": 5,
+        "native": 100.00586414625727,
+        "comparator": 100.00361628385716
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.001947041335441213,
+    "minimum": -0.0015743434816641866,
+    "maximum": 0.011894300808691582,
+    "median_percent": 0.0019472153580446516,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "stock",
+    "rate": 650000,
+    "metric": "foreground_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.5149112368132611,
+        "comparator": 1.5165092274661611
+      },
+      {
+        "block": 2,
+        "native": 1.5120946866100535,
+        "comparator": 1.513051327972761
+      },
+      {
+        "block": 3,
+        "native": 1.514791250711395,
+        "comparator": 1.5175589040466715
+      },
+      {
+        "block": 4,
+        "native": 1.5154852356047415,
+        "comparator": 1.5137471311154185
+      },
+      {
+        "block": 5,
+        "native": 1.5131254613568579,
+        "comparator": 1.513294027066674
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.0009566413627075665,
+    "minimum": -0.00276765333527651,
+    "maximum": 0.0017381044893229891,
+    "median_percent": -0.06322596894245969,
+    "native_higher": 1,
+    "native_lower": 4
+  },
+  {
+    "comparator": "stock",
+    "rate": 650000,
+    "metric": "poller_us_per_reply",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 1.5387781892643075,
+        "comparator": 1.538768880178126
+      },
+      {
+        "block": 2,
+        "native": 1.5375801032532044,
+        "comparator": 1.5374641702080427
+      },
+      {
+        "block": 3,
+        "native": 1.53938266573138,
+        "comparator": 1.53941008511208
+      },
+      {
+        "block": 4,
+        "native": 1.537946530926987,
+        "comparator": 1.5379646556287714
+      },
+      {
+        "block": 5,
+        "native": 1.537181818196398,
+        "comparator": 1.537197607948598
+      }
+    ],
+    "n_finite": 5,
+    "median": -1.5789752199957263e-05,
+    "minimum": -2.741938069994454e-05,
+    "maximum": 0.0001159330451616647,
+    "median_percent": -0.0010271777758585898,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "stock",
+    "rate": 650000,
+    "metric": "p50_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 102.599,
+        "comparator": 106.579
+      },
+      {
+        "block": 2,
+        "native": 102.963,
+        "comparator": 103.137
+      },
+      {
+        "block": 3,
+        "native": 105.221,
+        "comparator": 105.285
+      },
+      {
+        "block": 4,
+        "native": 103.989,
+        "comparator": 104.462
+      },
+      {
+        "block": 5,
+        "native": 103.328,
+        "comparator": 107.055
+      }
+    ],
+    "n_finite": 5,
+    "median": -0.472999999999999,
+    "minimum": -3.9799999999999898,
+    "maximum": -0.06399999999999295,
+    "median_percent": -0.4527962321226875,
+    "native_higher": 0,
+    "native_lower": 5
+  },
+  {
+    "comparator": "stock",
+    "rate": 650000,
+    "metric": "p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 466.281,
+        "comparator": 457.893
+      },
+      {
+        "block": 2,
+        "native": 486.62,
+        "comparator": 474.453
+      },
+      {
+        "block": 3,
+        "native": 496.348,
+        "comparator": 504.122
+      },
+      {
+        "block": 4,
+        "native": 459.116,
+        "comparator": 468.345
+      },
+      {
+        "block": 5,
+        "native": 466.7,
+        "comparator": 476.096
+      }
+    ],
+    "n_finite": 5,
+    "median": -7.774000000000001,
+    "minimum": -9.396000000000015,
+    "maximum": 12.16700000000003,
+    "median_percent": -1.5420870344876825,
+    "native_higher": 2,
+    "native_lower": 3
+  },
+  {
+    "comparator": "stock",
+    "rate": 650000,
+    "metric": "timeout",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 2,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 3,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 4,
+        "native": 0,
+        "comparator": 0
+      },
+      {
+        "block": 5,
+        "native": 0,
+        "comparator": 0
+      }
+    ],
+    "n_finite": 5,
+    "median": 0,
+    "minimum": 0,
+    "maximum": 0,
+    "median_percent": null,
+    "native_higher": 0,
+    "native_lower": 0
+  },
+  {
+    "comparator": "stock",
+    "rate": 650000,
+    "metric": "final_backlog",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 86,
+        "comparator": 68
+      },
+      {
+        "block": 2,
+        "native": 70,
+        "comparator": 74
+      },
+      {
+        "block": 3,
+        "native": 112,
+        "comparator": 106
+      },
+      {
+        "block": 4,
+        "native": 62,
+        "comparator": 78
+      },
+      {
+        "block": 5,
+        "native": 55,
+        "comparator": 46
+      }
+    ],
+    "n_finite": 5,
+    "median": 6,
+    "minimum": -16,
+    "maximum": 18,
+    "median_percent": 5.660377358490565,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "stock",
+    "rate": 650000,
+    "metric": "attempt_lag_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 65.855,
+        "comparator": 65.77
+      },
+      {
+        "block": 2,
+        "native": 63.951,
+        "comparator": 65.126
+      },
+      {
+        "block": 3,
+        "native": 64.782,
+        "comparator": 64.355
+      },
+      {
+        "block": 4,
+        "native": 65.586,
+        "comparator": 64.922
+      },
+      {
+        "block": 5,
+        "native": 64.187,
+        "comparator": 65.201
+      }
+    ],
+    "n_finite": 5,
+    "median": 0.08500000000000796,
+    "minimum": -1.1750000000000043,
+    "maximum": 0.6640000000000015,
+    "median_percent": 0.12923825452335613,
+    "native_higher": 3,
+    "native_lower": 2
+  },
+  {
+    "comparator": "stock",
+    "rate": 650000,
+    "metric": "send_to_reply_p99_us",
+    "pairs": [
+      {
+        "block": 1,
+        "native": 447.792,
+        "comparator": 439.126
+      },
+      {
+        "block": 2,
+        "native": 468.832,
+        "comparator": 455.948
+      },
+      {
+        "block": 3,
+        "native": 478.7,
+        "comparator": 486.466
+      },
+      {
+        "block": 4,
+        "native": 440.138,
+        "comparator": 449.797
+      },
+      {
+        "block": 5,
+        "native": 448.454,
+        "comparator": 457.471
+      }
+    ],
+    "n_finite": 5,
+    "median": -7.7660000000000196,
+    "minimum": -9.659000000000049,
+    "maximum": 12.884000000000015,
+    "median_percent": -1.5964116711137066,
+    "native_higher": 2,
+    "native_lower": 3
+  }
+]

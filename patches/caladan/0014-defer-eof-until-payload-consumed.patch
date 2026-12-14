@@ -1,0 +1,46 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: RobertAris <robert.jahnke@gmx.net>
+Date: Sun, 06 Dec 2026 19:36:19 +0000
+Subject: [PATCH] tcp: defer receive EOF until FIN payload is consumed
+
+A bounded copied read can reach a FIN-bearing mbuf and consume only
+part of its payload. Closing receive at that point makes the next
+read return EOF with the suffix still queued.
+
+Check the remaining byte budget before processing FIN so the unread
+suffix stays readable. A FIN whose payload fits, including an empty
+FIN, still closes receive on the read that reaches it.
+---
+ runtime/net/tcp.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/runtime/net/tcp.c b/runtime/net/tcp.c
+index 0af66f354999..0a6d4999d366 100644
+--- a/runtime/net/tcp.c
++++ b/runtime/net/tcp.c
+@@ -985,19 +985,19 @@ static ssize_t tcp_read_wait(tcpconn_t *c, size_t len,
+ 		if (!m)
+ 			break;
+ 
+-		if (unlikely((m->flags & TCP_FIN) > 0)) {
+-			tcp_conn_shutdown_rx(c);
+-			if (mbuf_length(m) == 0)
+-				break;
+-		}
+-
+ 		if (len - readlen < mbuf_length(m)) {
+ 			c->rx_exclusive = true;
+ 			*mout = m;
+ 			readlen = len;
+ 			break;
+ 		}
+ 
++		if (unlikely((m->flags & TCP_FIN) > 0)) {
++			tcp_conn_shutdown_rx(c);
++			if (mbuf_length(m) == 0)
++				break;
++		}
++
+ 		list_del_from(&c->rxq, &m->link);
+ 		list_add_tail(q, &m->link);
+ 		readlen += mbuf_length(m);

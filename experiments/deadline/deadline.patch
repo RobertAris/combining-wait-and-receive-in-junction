@@ -1,0 +1,37 @@
+diff --git a/junction/net/wait_recv.cc b/junction/net/wait_recv.cc
+--- a/junction/net/wait_recv.cc
++++ b/junction/net/wait_recv.cc
+@@ -97,7 +97,7 @@
+       expired = true;
+       waker_.Wake();
+     });
+-    if (timeout_us > 0) timer.Start(Duration(timeout_us));
++    if (timeout_us > 0) timer.StartAt(Time(deadline.Expiration()));
+ 
+     struct FinishBatch {
+       WaitRecvSet &set;
+@@ -129,6 +129,9 @@
+           queue_.Complete(r, terminal, stale);
+         }
+         if (interrupted) return count ? static_cast<long>(count) : -EINTR;
++        if (stale && timeout_us > 0 &&
++            deadline.Expired(Time::Now().Microseconds()))
++          return count;
+         if (!stale) {
+           // Per-connection terminal failures are records, not call failures.
+           int64_t value = received ? static_cast<int64_t>(*received)
+diff --git a/junction/net/wait_recv_core.h b/junction/net/wait_recv_core.h
+--- a/junction/net/wait_recv_core.h
++++ b/junction/net/wait_recv_core.h
+@@ -171,6 +171,11 @@
+     deadline_ = duration > max - now ? max : now + duration;
+   }
+ 
++  [[nodiscard]] uint64_t Expiration() const {
++    assert(deadline_);
++    return *deadline_;
++  }
++
+   [[nodiscard]] bool Expired(uint64_t now) const {
+     return deadline_ && now >= *deadline_;
+   }

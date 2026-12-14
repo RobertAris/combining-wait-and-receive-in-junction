@@ -1,0 +1,722 @@
+[
+  {
+    "block": 1,
+    "rate": 850000,
+    "seed": 331446105,
+    "arm": "ordinary",
+    "plan": "b1-r850000",
+    "id": "b1-r850000-ordinary"
+  },
+  {
+    "block": 1,
+    "rate": 850000,
+    "seed": 331446105,
+    "arm": "native",
+    "plan": "b1-r850000",
+    "id": "b1-r850000-native"
+  },
+  {
+    "block": 1,
+    "rate": 850000,
+    "seed": 331446105,
+    "arm": "epoll",
+    "plan": "b1-r850000",
+    "id": "b1-r850000-epoll"
+  },
+  {
+    "block": 1,
+    "rate": 950000,
+    "seed": 331446106,
+    "arm": "native",
+    "plan": "b1-r950000",
+    "id": "b1-r950000-native"
+  },
+  {
+    "block": 1,
+    "rate": 950000,
+    "seed": 331446106,
+    "arm": "ordinary",
+    "plan": "b1-r950000",
+    "id": "b1-r950000-ordinary"
+  },
+  {
+    "block": 1,
+    "rate": 750000,
+    "seed": 331446104,
+    "arm": "ordinary",
+    "plan": "b1-r750000",
+    "id": "b1-r750000-ordinary"
+  },
+  {
+    "block": 1,
+    "rate": 750000,
+    "seed": 331446104,
+    "arm": "native",
+    "plan": "b1-r750000",
+    "id": "b1-r750000-native"
+  },
+  {
+    "block": 1,
+    "rate": 650000,
+    "seed": 331446103,
+    "arm": "epoll",
+    "plan": "b1-r650000",
+    "id": "b1-r650000-epoll"
+  },
+  {
+    "block": 1,
+    "rate": 650000,
+    "seed": 331446103,
+    "arm": "ordinary",
+    "plan": "b1-r650000",
+    "id": "b1-r650000-ordinary"
+  },
+  {
+    "block": 1,
+    "rate": 650000,
+    "seed": 331446103,
+    "arm": "stock",
+    "plan": "b1-r650000",
+    "id": "b1-r650000-stock"
+  },
+  {
+    "block": 1,
+    "rate": 650000,
+    "seed": 331446103,
+    "arm": "native",
+    "plan": "b1-r650000",
+    "id": "b1-r650000-native"
+  },
+  {
+    "block": 1,
+    "rate": 300000,
+    "seed": 331446101,
+    "arm": "epoll",
+    "plan": "b1-r300000",
+    "id": "b1-r300000-epoll"
+  },
+  {
+    "block": 1,
+    "rate": 300000,
+    "seed": 331446101,
+    "arm": "ordinary",
+    "plan": "b1-r300000",
+    "id": "b1-r300000-ordinary"
+  },
+  {
+    "block": 1,
+    "rate": 300000,
+    "seed": 331446101,
+    "arm": "native",
+    "plan": "b1-r300000",
+    "id": "b1-r300000-native"
+  },
+  {
+    "block": 1,
+    "rate": 75000,
+    "seed": 331446100,
+    "arm": "native",
+    "plan": "b1-r75000",
+    "id": "b1-r75000-native"
+  },
+  {
+    "block": 1,
+    "rate": 75000,
+    "seed": 331446100,
+    "arm": "ordinary",
+    "plan": "b1-r75000",
+    "id": "b1-r75000-ordinary"
+  },
+  {
+    "block": 1,
+    "rate": 500000,
+    "seed": 331446102,
+    "arm": "ordinary",
+    "plan": "b1-r500000",
+    "id": "b1-r500000-ordinary"
+  },
+  {
+    "block": 1,
+    "rate": 500000,
+    "seed": 331446102,
+    "arm": "native",
+    "plan": "b1-r500000",
+    "id": "b1-r500000-native"
+  },
+  {
+    "block": 2,
+    "rate": 750000,
+    "seed": 331446204,
+    "arm": "native",
+    "plan": "b2-r750000",
+    "id": "b2-r750000-native"
+  },
+  {
+    "block": 2,
+    "rate": 750000,
+    "seed": 331446204,
+    "arm": "ordinary",
+    "plan": "b2-r750000",
+    "id": "b2-r750000-ordinary"
+  },
+  {
+    "block": 2,
+    "rate": 850000,
+    "seed": 331446205,
+    "arm": "native",
+    "plan": "b2-r850000",
+    "id": "b2-r850000-native"
+  },
+  {
+    "block": 2,
+    "rate": 850000,
+    "seed": 331446205,
+    "arm": "ordinary",
+    "plan": "b2-r850000",
+    "id": "b2-r850000-ordinary"
+  },
+  {
+    "block": 2,
+    "rate": 850000,
+    "seed": 331446205,
+    "arm": "epoll",
+    "plan": "b2-r850000",
+    "id": "b2-r850000-epoll"
+  },
+  {
+    "block": 2,
+    "rate": 950000,
+    "seed": 331446206,
+    "arm": "ordinary",
+    "plan": "b2-r950000",
+    "id": "b2-r950000-ordinary"
+  },
+  {
+    "block": 2,
+    "rate": 950000,
+    "seed": 331446206,
+    "arm": "native",
+    "plan": "b2-r950000",
+    "id": "b2-r950000-native"
+  },
+  {
+    "block": 2,
+    "rate": 75000,
+    "seed": 331446200,
+    "arm": "ordinary",
+    "plan": "b2-r75000",
+    "id": "b2-r75000-ordinary"
+  },
+  {
+    "block": 2,
+    "rate": 75000,
+    "seed": 331446200,
+    "arm": "native",
+    "plan": "b2-r75000",
+    "id": "b2-r75000-native"
+  },
+  {
+    "block": 2,
+    "rate": 650000,
+    "seed": 331446203,
+    "arm": "native",
+    "plan": "b2-r650000",
+    "id": "b2-r650000-native"
+  },
+  {
+    "block": 2,
+    "rate": 650000,
+    "seed": 331446203,
+    "arm": "stock",
+    "plan": "b2-r650000",
+    "id": "b2-r650000-stock"
+  },
+  {
+    "block": 2,
+    "rate": 650000,
+    "seed": 331446203,
+    "arm": "ordinary",
+    "plan": "b2-r650000",
+    "id": "b2-r650000-ordinary"
+  },
+  {
+    "block": 2,
+    "rate": 650000,
+    "seed": 331446203,
+    "arm": "epoll",
+    "plan": "b2-r650000",
+    "id": "b2-r650000-epoll"
+  },
+  {
+    "block": 2,
+    "rate": 300000,
+    "seed": 331446201,
+    "arm": "epoll",
+    "plan": "b2-r300000",
+    "id": "b2-r300000-epoll"
+  },
+  {
+    "block": 2,
+    "rate": 300000,
+    "seed": 331446201,
+    "arm": "native",
+    "plan": "b2-r300000",
+    "id": "b2-r300000-native"
+  },
+  {
+    "block": 2,
+    "rate": 300000,
+    "seed": 331446201,
+    "arm": "ordinary",
+    "plan": "b2-r300000",
+    "id": "b2-r300000-ordinary"
+  },
+  {
+    "block": 2,
+    "rate": 500000,
+    "seed": 331446202,
+    "arm": "native",
+    "plan": "b2-r500000",
+    "id": "b2-r500000-native"
+  },
+  {
+    "block": 2,
+    "rate": 500000,
+    "seed": 331446202,
+    "arm": "ordinary",
+    "plan": "b2-r500000",
+    "id": "b2-r500000-ordinary"
+  },
+  {
+    "block": 3,
+    "rate": 750000,
+    "seed": 331446304,
+    "arm": "ordinary",
+    "plan": "b3-r750000",
+    "id": "b3-r750000-ordinary"
+  },
+  {
+    "block": 3,
+    "rate": 750000,
+    "seed": 331446304,
+    "arm": "native",
+    "plan": "b3-r750000",
+    "id": "b3-r750000-native"
+  },
+  {
+    "block": 3,
+    "rate": 650000,
+    "seed": 331446303,
+    "arm": "ordinary",
+    "plan": "b3-r650000",
+    "id": "b3-r650000-ordinary"
+  },
+  {
+    "block": 3,
+    "rate": 650000,
+    "seed": 331446303,
+    "arm": "native",
+    "plan": "b3-r650000",
+    "id": "b3-r650000-native"
+  },
+  {
+    "block": 3,
+    "rate": 650000,
+    "seed": 331446303,
+    "arm": "epoll",
+    "plan": "b3-r650000",
+    "id": "b3-r650000-epoll"
+  },
+  {
+    "block": 3,
+    "rate": 650000,
+    "seed": 331446303,
+    "arm": "stock",
+    "plan": "b3-r650000",
+    "id": "b3-r650000-stock"
+  },
+  {
+    "block": 3,
+    "rate": 75000,
+    "seed": 331446300,
+    "arm": "native",
+    "plan": "b3-r75000",
+    "id": "b3-r75000-native"
+  },
+  {
+    "block": 3,
+    "rate": 75000,
+    "seed": 331446300,
+    "arm": "ordinary",
+    "plan": "b3-r75000",
+    "id": "b3-r75000-ordinary"
+  },
+  {
+    "block": 3,
+    "rate": 950000,
+    "seed": 331446306,
+    "arm": "native",
+    "plan": "b3-r950000",
+    "id": "b3-r950000-native"
+  },
+  {
+    "block": 3,
+    "rate": 950000,
+    "seed": 331446306,
+    "arm": "ordinary",
+    "plan": "b3-r950000",
+    "id": "b3-r950000-ordinary"
+  },
+  {
+    "block": 3,
+    "rate": 500000,
+    "seed": 331446302,
+    "arm": "ordinary",
+    "plan": "b3-r500000",
+    "id": "b3-r500000-ordinary"
+  },
+  {
+    "block": 3,
+    "rate": 500000,
+    "seed": 331446302,
+    "arm": "native",
+    "plan": "b3-r500000",
+    "id": "b3-r500000-native"
+  },
+  {
+    "block": 3,
+    "rate": 850000,
+    "seed": 331446305,
+    "arm": "ordinary",
+    "plan": "b3-r850000",
+    "id": "b3-r850000-ordinary"
+  },
+  {
+    "block": 3,
+    "rate": 850000,
+    "seed": 331446305,
+    "arm": "epoll",
+    "plan": "b3-r850000",
+    "id": "b3-r850000-epoll"
+  },
+  {
+    "block": 3,
+    "rate": 850000,
+    "seed": 331446305,
+    "arm": "native",
+    "plan": "b3-r850000",
+    "id": "b3-r850000-native"
+  },
+  {
+    "block": 3,
+    "rate": 300000,
+    "seed": 331446301,
+    "arm": "ordinary",
+    "plan": "b3-r300000",
+    "id": "b3-r300000-ordinary"
+  },
+  {
+    "block": 3,
+    "rate": 300000,
+    "seed": 331446301,
+    "arm": "native",
+    "plan": "b3-r300000",
+    "id": "b3-r300000-native"
+  },
+  {
+    "block": 3,
+    "rate": 300000,
+    "seed": 331446301,
+    "arm": "epoll",
+    "plan": "b3-r300000",
+    "id": "b3-r300000-epoll"
+  },
+  {
+    "block": 4,
+    "rate": 650000,
+    "seed": 331446403,
+    "arm": "stock",
+    "plan": "b4-r650000",
+    "id": "b4-r650000-stock"
+  },
+  {
+    "block": 4,
+    "rate": 650000,
+    "seed": 331446403,
+    "arm": "epoll",
+    "plan": "b4-r650000",
+    "id": "b4-r650000-epoll"
+  },
+  {
+    "block": 4,
+    "rate": 650000,
+    "seed": 331446403,
+    "arm": "native",
+    "plan": "b4-r650000",
+    "id": "b4-r650000-native"
+  },
+  {
+    "block": 4,
+    "rate": 650000,
+    "seed": 331446403,
+    "arm": "ordinary",
+    "plan": "b4-r650000",
+    "id": "b4-r650000-ordinary"
+  },
+  {
+    "block": 4,
+    "rate": 950000,
+    "seed": 331446406,
+    "arm": "ordinary",
+    "plan": "b4-r950000",
+    "id": "b4-r950000-ordinary"
+  },
+  {
+    "block": 4,
+    "rate": 950000,
+    "seed": 331446406,
+    "arm": "native",
+    "plan": "b4-r950000",
+    "id": "b4-r950000-native"
+  },
+  {
+    "block": 4,
+    "rate": 500000,
+    "seed": 331446402,
+    "arm": "native",
+    "plan": "b4-r500000",
+    "id": "b4-r500000-native"
+  },
+  {
+    "block": 4,
+    "rate": 500000,
+    "seed": 331446402,
+    "arm": "ordinary",
+    "plan": "b4-r500000",
+    "id": "b4-r500000-ordinary"
+  },
+  {
+    "block": 4,
+    "rate": 75000,
+    "seed": 331446400,
+    "arm": "ordinary",
+    "plan": "b4-r75000",
+    "id": "b4-r75000-ordinary"
+  },
+  {
+    "block": 4,
+    "rate": 75000,
+    "seed": 331446400,
+    "arm": "native",
+    "plan": "b4-r75000",
+    "id": "b4-r75000-native"
+  },
+  {
+    "block": 4,
+    "rate": 850000,
+    "seed": 331446405,
+    "arm": "epoll",
+    "plan": "b4-r850000",
+    "id": "b4-r850000-epoll"
+  },
+  {
+    "block": 4,
+    "rate": 850000,
+    "seed": 331446405,
+    "arm": "ordinary",
+    "plan": "b4-r850000",
+    "id": "b4-r850000-ordinary"
+  },
+  {
+    "block": 4,
+    "rate": 850000,
+    "seed": 331446405,
+    "arm": "native",
+    "plan": "b4-r850000",
+    "id": "b4-r850000-native"
+  },
+  {
+    "block": 4,
+    "rate": 750000,
+    "seed": 331446404,
+    "arm": "native",
+    "plan": "b4-r750000",
+    "id": "b4-r750000-native"
+  },
+  {
+    "block": 4,
+    "rate": 750000,
+    "seed": 331446404,
+    "arm": "ordinary",
+    "plan": "b4-r750000",
+    "id": "b4-r750000-ordinary"
+  },
+  {
+    "block": 4,
+    "rate": 300000,
+    "seed": 331446401,
+    "arm": "native",
+    "plan": "b4-r300000",
+    "id": "b4-r300000-native"
+  },
+  {
+    "block": 4,
+    "rate": 300000,
+    "seed": 331446401,
+    "arm": "ordinary",
+    "plan": "b4-r300000",
+    "id": "b4-r300000-ordinary"
+  },
+  {
+    "block": 4,
+    "rate": 300000,
+    "seed": 331446401,
+    "arm": "epoll",
+    "plan": "b4-r300000",
+    "id": "b4-r300000-epoll"
+  },
+  {
+    "block": 5,
+    "rate": 500000,
+    "seed": 331446502,
+    "arm": "ordinary",
+    "plan": "b5-r500000",
+    "id": "b5-r500000-ordinary"
+  },
+  {
+    "block": 5,
+    "rate": 500000,
+    "seed": 331446502,
+    "arm": "native",
+    "plan": "b5-r500000",
+    "id": "b5-r500000-native"
+  },
+  {
+    "block": 5,
+    "rate": 650000,
+    "seed": 331446503,
+    "arm": "epoll",
+    "plan": "b5-r650000",
+    "id": "b5-r650000-epoll"
+  },
+  {
+    "block": 5,
+    "rate": 650000,
+    "seed": 331446503,
+    "arm": "ordinary",
+    "plan": "b5-r650000",
+    "id": "b5-r650000-ordinary"
+  },
+  {
+    "block": 5,
+    "rate": 650000,
+    "seed": 331446503,
+    "arm": "stock",
+    "plan": "b5-r650000",
+    "id": "b5-r650000-stock"
+  },
+  {
+    "block": 5,
+    "rate": 650000,
+    "seed": 331446503,
+    "arm": "native",
+    "plan": "b5-r650000",
+    "id": "b5-r650000-native"
+  },
+  {
+    "block": 5,
+    "rate": 950000,
+    "seed": 331446506,
+    "arm": "native",
+    "plan": "b5-r950000",
+    "id": "b5-r950000-native"
+  },
+  {
+    "block": 5,
+    "rate": 950000,
+    "seed": 331446506,
+    "arm": "ordinary",
+    "plan": "b5-r950000",
+    "id": "b5-r950000-ordinary"
+  },
+  {
+    "block": 5,
+    "rate": 850000,
+    "seed": 331446505,
+    "arm": "native",
+    "plan": "b5-r850000",
+    "id": "b5-r850000-native"
+  },
+  {
+    "block": 5,
+    "rate": 850000,
+    "seed": 331446505,
+    "arm": "epoll",
+    "plan": "b5-r850000",
+    "id": "b5-r850000-epoll"
+  },
+  {
+    "block": 5,
+    "rate": 850000,
+    "seed": 331446505,
+    "arm": "ordinary",
+    "plan": "b5-r850000",
+    "id": "b5-r850000-ordinary"
+  },
+  {
+    "block": 5,
+    "rate": 300000,
+    "seed": 331446501,
+    "arm": "native",
+    "plan": "b5-r300000",
+    "id": "b5-r300000-native"
+  },
+  {
+    "block": 5,
+    "rate": 300000,
+    "seed": 331446501,
+    "arm": "epoll",
+    "plan": "b5-r300000",
+    "id": "b5-r300000-epoll"
+  },
+  {
+    "block": 5,
+    "rate": 300000,
+    "seed": 331446501,
+    "arm": "ordinary",
+    "plan": "b5-r300000",
+    "id": "b5-r300000-ordinary"
+  },
+  {
+    "block": 5,
+    "rate": 750000,
+    "seed": 331446504,
+    "arm": "ordinary",
+    "plan": "b5-r750000",
+    "id": "b5-r750000-ordinary"
+  },
+  {
+    "block": 5,
+    "rate": 750000,
+    "seed": 331446504,
+    "arm": "native",
+    "plan": "b5-r750000",
+    "id": "b5-r750000-native"
+  },
+  {
+    "block": 5,
+    "rate": 75000,
+    "seed": 331446500,
+    "arm": "native",
+    "plan": "b5-r75000",
+    "id": "b5-r75000-native"
+  },
+  {
+    "block": 5,
+    "rate": 75000,
+    "seed": 331446500,
+    "arm": "ordinary",
+    "plan": "b5-r75000",
+    "id": "b5-r75000-ordinary"
+  }
+]

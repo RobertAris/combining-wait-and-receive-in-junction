@@ -1,0 +1,60 @@
+{
+  "assets": [
+    {
+      "asset": "paper-figure-1-01.tar.zst",
+      "bytes": 1067520444,
+      "sha256": "7c68069676c29c3445016fabac8603647f866339cc998e5f66c6d62e01afb5e2",
+      "files": 388,
+      "source_bytes": 1087300107
+    },
+    {
+      "asset": "paper-figures-2-3-01.tar.zst",
+      "bytes": 1506079946,
+      "sha256": "c371204e47b5953f26c0c2b73ab27ff4cc56d4f4fd18cee5535554eb3f8bf42d",
+      "files": 25,
+      "source_bytes": 1508024033
+    },
+    {
+      "asset": "paper-figures-2-3-02.tar.zst",
+      "bytes": 1545554197,
+      "sha256": "e0564b21390d29f4924468314e938832bd4de2f5cad766724198ec7d1c896a85",
+      "files": 51,
+      "source_bytes": 1545490881
+    },
+    {
+      "asset": "paper-figures-2-3-03.tar.zst",
+      "bytes": 1537189154,
+      "sha256": "009e79bb9e48e3669acf2d06bb35d3fbd83c13535fcb64e6fa1da18044af2ea6",
+      "files": 110,
+      "source_bytes": 1537104273
+    },
+    {
+      "asset": "paper-figures-2-3-04.tar.zst",
+      "bytes": 1506010406,
+      "sha256": "fc00eccd868421ca7417c3d160c0b0f304a436c40532fdcdc11c8dc962d3f32f",
+      "files": 95,
+      "source_bytes": 1505932405
+    },
+    {
+      "asset": "paper-figures-2-3-05.tar.zst",
+      "bytes": 1506862747,
+      "sha256": "17469944eeceb7d6f87d7a028038de9bc2afea095b7e905fbff32a73b5e9a20a",
+      "files": 96,
+      "source_bytes": 1506785466
+    },
+    {
+      "asset": "paper-figures-2-3-06.tar.zst",
+      "bytes": 1523417332,
+      "sha256": "f1a7c8edeca57bf431efa8c77ab4ff577d2873b2740b751e2cb3a3483ea55556",
+      "files": 95,
+      "source_bytes": 1523342792
+    },
+    {
+      "asset": "paper-figures-2-3-07.tar.zst",
+      "bytes": 1419971199,
+      "sha256": "101fd7b6ab78f2fdc86b0b08d78cf281f49e8f61b165b35782cf84a2de93064b",
+      "files": 50,
+      "source_bytes": 1419921017
+    }
+  ]
+}

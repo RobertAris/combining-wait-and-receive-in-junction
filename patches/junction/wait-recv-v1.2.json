@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "base_revision": "306b7d1b428b884c5b5bfe0461459e0570800eea",
+  "patch_sha256": "649fad58b4ccc620eb7833b102e39ab7ab776488f48643dba089cd15bdc583a8",
+  "status": "Finite-deadline correction to the 2026-12-12 measured v1.1 edition. Version-specific functional and physical evidence is in artifacts/cloudlab-2026-12-13-deadline.",
+  "files": {
+    "junction/net/CMakeLists.txt": "c18c2838190a7c1e15f9b081122ea6f17d8ccc2952690c1375197e3adc7bd8c1",
+    "junction/net/tcp_socket.h": "0ad5362507eab97fde6e3643a9d2ce3786556c018dbee52a7a4a376bf1c6de3c",
+    "junction/net/wait_recv.cc": "5c3a32e4764b13021edaf25494c746f5e36f61ed00c1467b3a37ceca3d4eb341",
+    "junction/net/wait_recv.h": "9db18d80f2ef419da307dcaca7bfb28b42cb53f8b18355f063e95b8f4e9aa68f",
+    "junction/net/wait_recv_core.h": "34e9dc90633aee76fcdbfb08f1f3ef4148fcc2d9a721af8b86c026cd2a3b5dbb",
+    "junction/net/wait_recv_core_test.cc": "bca56dfb19db883597f194193bba94a6c6a911b564c89b679a1f62de747fad7d",
+    "junction/net/wait_recv_test.cc": "751c665e8785c25c3a67746ece8bf86762e95a91e7dccadd6398a47a86c21cc8",
+    "junction/syscall/systbl.h": "fa01b528b1ef7769a2d47d4acf2a856e633b4bb1d49e73527cecb57db83e4329",
+    "junction/syscall/systbl.py": "cd2fa7cb81767c82a00ce2f3b4e8a28ac93b823b5b7a94db0741c03d5dd8b5ed",
+    "lib/patches/caladan/0014-defer-eof-until-payload-consumed.patch": "11e57603bf9dc9af435980383fd745215be4ac40ee2c1af87253240cce4ac0f2"
+  },
+  "edition": "wait-recv-v1.2"
+}

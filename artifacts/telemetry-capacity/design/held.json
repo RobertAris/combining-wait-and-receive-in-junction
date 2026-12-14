@@ -1,0 +1,1924 @@
+{
+  "rows": [
+    {
+      "id": "tcp-j-c18-held-r19200000-b1-direct",
+      "rate": 19200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 9514845754858254691,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r19200000-b1-native",
+      "rate": 19200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 9514845754858254691,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r19200000-b2-direct",
+      "rate": 19200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 14302213544499120834,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r19200000-b2-native",
+      "rate": 19200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 14302213544499120834,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r19200000-b3-direct",
+      "rate": 19200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 3166872279165795211,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r19200000-b3-native",
+      "rate": 19200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 3166872279165795211,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r19200000-b4-direct",
+      "rate": 19200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 4047058639365054202,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r19200000-b4-native",
+      "rate": 19200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 4047058639365054202,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r19200000-b5-direct",
+      "rate": 19200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 134328879571834760,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r19200000-b5-native",
+      "rate": 19200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 134328879571834760,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r19200000-b6-native",
+      "rate": 19200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 8254201975355475994,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r19200000-b6-direct",
+      "rate": 19200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 8254201975355475994,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r20400000-b1-direct",
+      "rate": 20400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 3932979785651399819,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r20400000-b1-native",
+      "rate": 20400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 3932979785651399819,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r20400000-b2-direct",
+      "rate": 20400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 3495243112107516302,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r20400000-b2-native",
+      "rate": 20400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 3495243112107516302,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r20400000-b3-direct",
+      "rate": 20400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 1201791534306145519,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r20400000-b3-native",
+      "rate": 20400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 1201791534306145519,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r20400000-b4-direct",
+      "rate": 20400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 203064780955216886,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r20400000-b4-native",
+      "rate": 20400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 203064780955216886,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r20400000-b5-direct",
+      "rate": 20400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 18308782308250575886,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r20400000-b5-native",
+      "rate": 20400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 18308782308250575886,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r20400000-b6-native",
+      "rate": 20400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 1684094688974879708,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r20400000-b6-direct",
+      "rate": 20400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 1684094688974879708,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21000000-b1-native",
+      "rate": 21000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 13546826573577737712,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21000000-b1-direct",
+      "rate": 21000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 13546826573577737712,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21000000-b2-native",
+      "rate": 21000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 7953868692485554707,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21000000-b2-direct",
+      "rate": 21000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 7953868692485554707,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21000000-b3-direct",
+      "rate": 21000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 6071866763466349822,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21000000-b3-native",
+      "rate": 21000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 6071866763466349822,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21000000-b4-direct",
+      "rate": 21000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 14455785121475949291,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21000000-b4-native",
+      "rate": 21000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 14455785121475949291,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21000000-b5-native",
+      "rate": 21000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 11439500159232314637,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21000000-b5-direct",
+      "rate": 21000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 11439500159232314637,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21000000-b6-direct",
+      "rate": 21000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 12350029611870410986,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21000000-b6-native",
+      "rate": 21000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 12350029611870410986,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21600000-b1-native",
+      "rate": 21600000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 14415665106035311524,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21600000-b1-direct",
+      "rate": 21600000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 14415665106035311524,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21600000-b2-native",
+      "rate": 21600000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 9275198915292210859,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21600000-b2-direct",
+      "rate": 21600000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 9275198915292210859,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21600000-b3-native",
+      "rate": 21600000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 365471505412363744,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21600000-b3-direct",
+      "rate": 21600000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 365471505412363744,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21600000-b4-direct",
+      "rate": 21600000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 9643118008101561420,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21600000-b4-native",
+      "rate": 21600000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 9643118008101561420,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21600000-b5-direct",
+      "rate": 21600000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 17557229119470725698,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21600000-b5-native",
+      "rate": 21600000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 17557229119470725698,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21600000-b6-native",
+      "rate": 21600000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 9316259565819537035,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r21600000-b6-direct",
+      "rate": 21600000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 9316259565819537035,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22200000-b1-native",
+      "rate": 22200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 11914024466969204193,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22200000-b1-direct",
+      "rate": 22200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 11914024466969204193,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22200000-b2-direct",
+      "rate": 22200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 12980958487630941356,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22200000-b2-native",
+      "rate": 22200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 12980958487630941356,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22200000-b3-native",
+      "rate": 22200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 15384873165194512761,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22200000-b3-direct",
+      "rate": 22200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 15384873165194512761,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22200000-b4-direct",
+      "rate": 22200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 6011006951358247703,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22200000-b4-native",
+      "rate": 22200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 6011006951358247703,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22200000-b5-native",
+      "rate": 22200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 3345054570572086434,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22200000-b5-direct",
+      "rate": 22200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 3345054570572086434,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22200000-b6-direct",
+      "rate": 22200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 4219389087242051136,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22200000-b6-native",
+      "rate": 22200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 4219389087242051136,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22800000-b1-direct",
+      "rate": 22800000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 4709460486388384936,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22800000-b1-native",
+      "rate": 22800000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 4709460486388384936,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22800000-b2-direct",
+      "rate": 22800000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 8271034441707005031,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22800000-b2-native",
+      "rate": 22800000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 8271034441707005031,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22800000-b3-native",
+      "rate": 22800000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 4850426685144914498,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22800000-b3-direct",
+      "rate": 22800000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 4850426685144914498,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22800000-b4-native",
+      "rate": 22800000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 298018916863492332,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22800000-b4-direct",
+      "rate": 22800000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 298018916863492332,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22800000-b5-native",
+      "rate": 22800000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 9246095880326984436,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22800000-b5-direct",
+      "rate": 22800000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 9246095880326984436,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22800000-b6-direct",
+      "rate": 22800000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 12542360175009989148,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r22800000-b6-native",
+      "rate": 22800000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 12542360175009989148,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r23400000-b1-direct",
+      "rate": 23400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 5644411571954361594,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r23400000-b1-native",
+      "rate": 23400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 5644411571954361594,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r23400000-b2-native",
+      "rate": 23400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 17913763953920002360,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r23400000-b2-direct",
+      "rate": 23400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 17913763953920002360,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r23400000-b3-native",
+      "rate": 23400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 11130110061775516043,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r23400000-b3-direct",
+      "rate": 23400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 11130110061775516043,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r23400000-b4-direct",
+      "rate": 23400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 15515526331544454120,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r23400000-b4-native",
+      "rate": 23400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 15515526331544454120,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r23400000-b5-direct",
+      "rate": 23400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 14842373300660449776,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r23400000-b5-native",
+      "rate": 23400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 14842373300660449776,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r23400000-b6-direct",
+      "rate": 23400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 18374155474219950030,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r23400000-b6-native",
+      "rate": 23400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 18374155474219950030,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r24000000-b1-native",
+      "rate": 24000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 294860579114136472,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r24000000-b1-direct",
+      "rate": 24000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 294860579114136472,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r24000000-b2-native",
+      "rate": 24000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 5841251274916206008,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r24000000-b2-direct",
+      "rate": 24000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 5841251274916206008,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r24000000-b3-direct",
+      "rate": 24000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 14304454435150410068,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r24000000-b3-native",
+      "rate": 24000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 14304454435150410068,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r24000000-b4-native",
+      "rate": 24000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 7860248063385465036,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r24000000-b4-direct",
+      "rate": 24000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 7860248063385465036,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r24000000-b5-direct",
+      "rate": 24000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 16745849835967225301,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r24000000-b5-native",
+      "rate": 24000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 16745849835967225301,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r24000000-b6-native",
+      "rate": 24000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 6074676637350947479,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r24000000-b6-direct",
+      "rate": 24000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 6074676637350947479,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r25200000-b1-direct",
+      "rate": 25200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 12459330896479118875,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r25200000-b1-native",
+      "rate": 25200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 12459330896479118875,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r25200000-b2-direct",
+      "rate": 25200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 6856746877416595482,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r25200000-b2-native",
+      "rate": 25200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 6856746877416595482,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r25200000-b3-direct",
+      "rate": 25200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 15298473723298961526,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r25200000-b3-native",
+      "rate": 25200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 15298473723298961526,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r25200000-b4-direct",
+      "rate": 25200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 8766171310163397920,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r25200000-b4-native",
+      "rate": 25200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 8766171310163397920,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r25200000-b5-direct",
+      "rate": 25200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 4893717376692113752,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r25200000-b5-native",
+      "rate": 25200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 4893717376692113752,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r25200000-b6-direct",
+      "rate": 25200000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 14812736731640710192,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r25200000-b6-native",
+      "rate": 25200000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 14812736731640710192,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r26400000-b1-direct",
+      "rate": 26400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 6661935619009447179,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r26400000-b1-native",
+      "rate": 26400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 6661935619009447179,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r26400000-b2-native",
+      "rate": 26400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 9063373210660896718,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r26400000-b2-direct",
+      "rate": 26400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 9063373210660896718,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r26400000-b3-native",
+      "rate": 26400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 12567949040008047396,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r26400000-b3-direct",
+      "rate": 26400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 12567949040008047396,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r26400000-b4-native",
+      "rate": 26400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 2262431386138855119,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r26400000-b4-direct",
+      "rate": 26400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 2262431386138855119,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r26400000-b5-native",
+      "rate": 26400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 9028273314488516698,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r26400000-b5-direct",
+      "rate": 26400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 9028273314488516698,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r26400000-b6-direct",
+      "rate": 26400000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 1896194958090054065,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r26400000-b6-native",
+      "rate": 26400000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 1896194958090054065,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r27600000-b1-native",
+      "rate": 27600000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 8682658762148937973,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r27600000-b1-direct",
+      "rate": 27600000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 8682658762148937973,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r27600000-b2-native",
+      "rate": 27600000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 3324246520399727152,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r27600000-b2-direct",
+      "rate": 27600000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 3324246520399727152,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r27600000-b3-native",
+      "rate": 27600000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 12562612952095922776,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r27600000-b3-direct",
+      "rate": 27600000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 12562612952095922776,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r27600000-b4-native",
+      "rate": 27600000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 10599245364222158576,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r27600000-b4-direct",
+      "rate": 27600000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 10599245364222158576,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r27600000-b5-direct",
+      "rate": 27600000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 2278147912921181072,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r27600000-b5-native",
+      "rate": 27600000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 2278147912921181072,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r27600000-b6-native",
+      "rate": 27600000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 2004884308870079681,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r27600000-b6-direct",
+      "rate": 27600000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 2004884308870079681,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r28800000-b1-native",
+      "rate": 28800000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 8301997521469731710,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r28800000-b1-direct",
+      "rate": 28800000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 8301997521469731710,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r28800000-b2-native",
+      "rate": 28800000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 15710004051479665410,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r28800000-b2-direct",
+      "rate": 28800000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 15710004051479665410,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r28800000-b3-direct",
+      "rate": 28800000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 5067177352144866192,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r28800000-b3-native",
+      "rate": 28800000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 5067177352144866192,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r28800000-b4-direct",
+      "rate": 28800000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 4147334767367290868,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r28800000-b4-native",
+      "rate": 28800000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 4147334767367290868,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r28800000-b5-native",
+      "rate": 28800000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 5716549435203623579,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r28800000-b5-direct",
+      "rate": 28800000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 5716549435203623579,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r28800000-b6-direct",
+      "rate": 28800000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 11911571177921741425,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r28800000-b6-native",
+      "rate": 28800000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 11911571177921741425,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r30000000-b1-direct",
+      "rate": 30000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 13777523361441604744,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r30000000-b1-native",
+      "rate": 30000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 13777523361441604744,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r30000000-b2-native",
+      "rate": 30000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 17111984559380973410,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r30000000-b2-direct",
+      "rate": 30000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 17111984559380973410,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r30000000-b3-native",
+      "rate": 30000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 4720250117890279844,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r30000000-b3-direct",
+      "rate": 30000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 4720250117890279844,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r30000000-b4-direct",
+      "rate": 30000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 17875194505354967294,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r30000000-b4-native",
+      "rate": 30000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 17875194505354967294,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r30000000-b5-native",
+      "rate": 30000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 8753888412512352860,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r30000000-b5-direct",
+      "rate": 30000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 8753888412512352860,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r30000000-b6-native",
+      "rate": 30000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 11780413311086413607,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r30000000-b6-direct",
+      "rate": 30000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 11780413311086413607,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r33000000-b1-native",
+      "rate": 33000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 6044120053602668934,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r33000000-b1-direct",
+      "rate": 33000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 6044120053602668934,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r33000000-b2-native",
+      "rate": 33000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 13113666562796258739,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r33000000-b2-direct",
+      "rate": 33000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 13113666562796258739,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r33000000-b3-native",
+      "rate": 33000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 17460494286012360090,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r33000000-b3-direct",
+      "rate": 33000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 17460494286012360090,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r33000000-b4-direct",
+      "rate": 33000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 1783489205191802163,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r33000000-b4-native",
+      "rate": 33000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 1783489205191802163,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r33000000-b5-direct",
+      "rate": 33000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 14896049290888911158,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r33000000-b5-native",
+      "rate": 33000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 14896049290888911158,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r33000000-b6-direct",
+      "rate": 33000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 1919305412006934912,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r33000000-b6-native",
+      "rate": 33000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 1919305412006934912,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r36000000-b1-direct",
+      "rate": 36000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 14280561240101722854,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r36000000-b1-native",
+      "rate": 36000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 14280561240101722854,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r36000000-b2-native",
+      "rate": 36000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 8968643631164391459,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r36000000-b2-direct",
+      "rate": 36000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 8968643631164391459,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r36000000-b3-direct",
+      "rate": 36000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 4634312852420450090,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r36000000-b3-native",
+      "rate": 36000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 4634312852420450090,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r36000000-b4-direct",
+      "rate": 36000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 17281344671764302763,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r36000000-b4-native",
+      "rate": 36000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 17281344671764302763,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r36000000-b5-native",
+      "rate": 36000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 13126043773646048421,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r36000000-b5-direct",
+      "rate": 36000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 13126043773646048421,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r36000000-b6-native",
+      "rate": 36000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 8201770906515387082,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r36000000-b6-direct",
+      "rate": 36000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 8201770906515387082,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r39000000-b1-native",
+      "rate": 39000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 17989882367518312340,
+      "block": 1,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r39000000-b1-direct",
+      "rate": 39000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 17989882367518312340,
+      "block": 1,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r39000000-b2-direct",
+      "rate": 39000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 3332790293216770962,
+      "block": 2,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r39000000-b2-native",
+      "rate": 39000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 3332790293216770962,
+      "block": 2,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r39000000-b3-direct",
+      "rate": 39000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 9067469934763032872,
+      "block": 3,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r39000000-b3-native",
+      "rate": 39000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 9067469934763032872,
+      "block": 3,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r39000000-b4-native",
+      "rate": 39000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 15703416944030775685,
+      "block": 4,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r39000000-b4-direct",
+      "rate": 39000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 15703416944030775685,
+      "block": 4,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r39000000-b5-native",
+      "rate": 39000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 18123281862883439953,
+      "block": 5,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r39000000-b5-direct",
+      "rate": 39000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 18123281862883439953,
+      "block": 5,
+      "position": 2,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r39000000-b6-native",
+      "rate": 39000000,
+      "mode": "native",
+      "diagnostic": 0,
+      "seed": 14472671277062813988,
+      "block": 6,
+      "position": 1,
+      "phase": "held"
+    },
+    {
+      "id": "tcp-j-c18-held-r39000000-b6-direct",
+      "rate": 39000000,
+      "mode": "direct",
+      "diagnostic": 0,
+      "seed": 14472671277062813988,
+      "block": 6,
+      "position": 2,
+      "phase": "held"
+    }
+  ]
+}

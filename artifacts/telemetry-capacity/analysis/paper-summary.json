@@ -1,0 +1,109 @@
+{
+  "by_offer": {
+    "27600000": {
+      "direct": {
+        "attempted": 6,
+        "valid": 6,
+        "sustained": 6,
+        "adverse": 0,
+        "reserve_qualified": 6,
+        "all_invalid_errors": [],
+        "validated_records_s_range": [
+          27593208.2,
+          27593294.6
+        ],
+        "validated_records_s_median": 27593229.200000003
+      },
+      "native": {
+        "attempted": 6,
+        "valid": 6,
+        "sustained": 6,
+        "adverse": 0,
+        "reserve_qualified": 6,
+        "all_invalid_errors": [],
+        "validated_records_s_range": [
+          27593167.6,
+          27593254.4
+        ],
+        "validated_records_s_median": 27593237.0
+      },
+      "complete_pairs": 6,
+      "cutoff_unwritten": [
+        0,
+        3520
+      ],
+      "cutoff_written_unvalidated": [
+        -68,
+        3410
+      ],
+      "delta_records_s": {
+        "median": -1.4000000000000001,
+        "range": [
+          -49.0,
+          46.2
+        ],
+        "median_clock_bounds": [
+          -40.400000000000006,
+          13.8
+        ],
+        "positive": 3,
+        "negative": 3
+      },
+      "median_guest_cpu_saving_percent_bounds": [
+        2.3884903912380127,
+        2.467296827294491
+      ]
+    },
+    "39000000": {
+      "direct": {
+        "attempted": 6,
+        "valid": 4,
+        "sustained": 0,
+        "adverse": 4,
+        "reserve_qualified": 0,
+        "all_invalid_errors": [
+          [
+            "amd119 NIC {'rx_missed_errors': 34}"
+          ],
+          [
+            "amd121 NIC {'rx_missed_errors': 11}"
+          ]
+        ],
+        "validated_records_s_range": [
+          35515117.4,
+          36026360.0
+        ],
+        "validated_records_s_median": 35977263.599999994
+      },
+      "native": {
+        "attempted": 6,
+        "valid": 4,
+        "sustained": 0,
+        "adverse": 4,
+        "reserve_qualified": 0,
+        "all_invalid_errors": [
+          [
+            "amd119 NIC {'rx_missed_errors': 104}"
+          ],
+          [
+            "amd119 NIC {'rx_missed_errors': 73}"
+          ]
+        ],
+        "validated_records_s_range": [
+          35519025.0,
+          36336412.2
+        ],
+        "validated_records_s_median": 35772957.0
+      },
+      "complete_pairs": 3,
+      "cutoff_unwritten": [
+        12187526,
+        16478256
+      ],
+      "cutoff_written_unvalidated": [
+        883556,
+        1607362
+      ]
+    }
+  }
+}
